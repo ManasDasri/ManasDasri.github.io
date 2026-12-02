@@ -95,19 +95,6 @@ export function Greeting() {
   return <span className={word ? '' : 'invisible'}>{word ?? 'Hello'}</span>;
 }
 
-// My time in India, ticking each minute.
-export function LocalTime() {
-  const [time, setTime] = useState(null);
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
-    const tick = () => setTime(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, 30000);
-    return () => clearInterval(id);
-  }, []);
-  return <span suppressHydrationWarning>{time ?? '--:--'}</span>;
-}
-
 // The email cell of the socials grid: a click copies the address instead of opening mail.
 export function CopyEmail({ className }) {
   const [copied, setCopied] = useState(false);
