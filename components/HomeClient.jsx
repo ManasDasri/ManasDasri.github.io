@@ -83,7 +83,7 @@ export function TopNav() {
         </button>
         <button
           type="button"
-          onClick={() => setTheme(dark ? 'light' : 'dark')}
+          onClick={(e) => setTheme(dark ? 'light' : 'dark', e.currentTarget)}
           className="w-8 h-8 flex items-center justify-center rounded-full text-text/80 hover:bg-raised hover:text-text"
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
         >

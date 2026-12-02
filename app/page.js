@@ -232,7 +232,7 @@ export default async function Home() {
           <h2 className="sec-title px-6 sm:px-9 mb-3">Stack</h2>
           {skills.map((group, i) => (
             <div key={group.group} className="sm:grid sm:grid-cols-[9.5rem_1fr] gap-3 px-6 sm:px-9 py-3.5 border-t border-dashed border-line">
-              <h3 className="text-[13px] font-medium text-mute mb-2 sm:mb-0 sm:pt-1.5">
+              <h3 className="text-[18px] text-mute mb-2 sm:mb-0 sm:pt-1.5">
                 {String(i + 1).padStart(2, '0')} {group.group}
               </h3>
               <div className="flex flex-wrap gap-1.5">

@@ -149,9 +149,9 @@ export default function SproutTerminal({ greet = 'sprout' }) {
       <div className="rounded-lg border border-line bg-ink overflow-hidden">
         <div className="flex items-center gap-3 px-4 py-2 border-b border-line bg-raised/60">
           <span className="flex gap-1.5" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-signal/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-mature/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
           </span>
           <span className="font-mono text-xs text-mute">~/ManasDasri.github.io</span>
           <span className="ml-auto font-mono text-[11px] text-mute/70">type help</span>
