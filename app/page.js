@@ -8,7 +8,8 @@ import TabbedSection from '@/components/TabbedSection';
 import Section from '@/components/Section';
 import { Greeting, LocalTime, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
-import { getContributions, getTickerData } from '@/lib/ticker';
+import { getContributions, getTickerData, prDetails } from '@/lib/ticker';
+import OssPeek from '@/components/OssPeek';
 import { projects, socials, skills, status, oss } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
@@ -67,6 +68,7 @@ const byYear = Object.entries(
 export default async function Home() {
   const leetcode = await getLeetCodeStats('ManasDasari');
   const contributions = await getContributions();
+  const prs = await prDetails(oss);
   const { sprout, mergedPRs } = await getTickerData();
 
   return (
@@ -159,14 +161,14 @@ export default async function Home() {
               const [owner] = o.repo.split('/');
               return (
                 <li key={o.repo}>
-                  <a href={o.href} target="_blank" rel="noopener noreferrer" title={`${o.repo}: ${o.about}`} className="group flex items-center gap-3 py-1.5 no-underline">
+                  <OssPeek o={o} pr={prs[o.repo]} href={o.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 py-1.5 no-underline">
                     <img src={`https://github.com/${owner}.png?size=40`} alt="" loading="lazy" className="shrink-0 w-5 h-5 rounded-[5px]" />
                     <span className="text-[13.5px] text-text border-b border-dashed border-text/35 group-hover:border-text transition-colors">{o.name}</span>
                     {o.stars && <span className="font-mono text-[10px] text-mute">★ {o.stars}</span>}
                     <span className="ml-auto font-mono text-[12px] text-mute whitespace-nowrap group-hover:text-text transition-colors">
                       {o.pr} · <span className="text-[#8957E5]">Merged</span>
                     </span>
-                  </a>
+                  </OssPeek>
                 </li>
               );
             })}

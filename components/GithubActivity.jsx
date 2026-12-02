@@ -19,9 +19,8 @@ const CALENDAR = {
   labels: { legend: { less: 'Less active', more: 'More active' } },
 };
 
-// GitHub's own greens for contributions, LeetCode's orange for submissions
+// GitHub's own greens, for contributions and LeetCode submissions alike
 const GREENS = { light: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'], dark: ['#1c1c1b', '#0e4429', '#006d32', '#26a641', '#39d353'] };
-const ORANGES = { light: ['#ebedf0', '#ffd8a8', '#ffa94d', '#f76707', '#c2410c'], dark: ['#1c1c1b', '#5c2b06', '#a8460a', '#f76707', '#ffa94d'] };
 
 const withTooltip = (noun) => (block, activity) =>
   cloneElement(block, {
@@ -88,7 +87,7 @@ function LeetCodePanel({ stats }) {
       <div className={grid}>
         <ActivityCalendar
           {...CALENDAR}
-            theme={ORANGES}
+            theme={GREENS}
             colorScheme={scheme}
           data={stats.days}
           labels={{ ...CALENDAR.labels, totalCount: '{{count}} submissions in the last 8 months' }}
