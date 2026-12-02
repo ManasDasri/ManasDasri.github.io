@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Lightbulb, Mail, Folder, Feather, Book } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
+import { SiGithub } from 'react-icons/si';
 import Goo from './Goo';
 import { keySound, loadKeys } from './keysound';
 
@@ -81,6 +82,16 @@ export function TopNav() {
         >
           <kbd className="font-mono">⌘K</kbd>
         </button>
+        <a
+          href="https://github.com/ManasDasri/ManasDasri.github.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden sm:flex w-8 h-8 items-center justify-center rounded-full text-text/80 hover:bg-raised hover:text-text"
+          aria-label="Source code for this site on GitHub"
+          title="Source code for this site"
+        >
+          <SiGithub size={15} aria-hidden="true" />
+        </a>
         <button
           type="button"
           onClick={(e) => setTheme(dark ? 'light' : 'dark', e.currentTarget)}
@@ -295,7 +306,7 @@ export function NoteBox() {
         onKeyUp={up}
         onFocus={() => sound && loadKeys(audio())}
         placeholder="Start typing a note to me here…"
-        className="w-full resize-none bg-transparent text-[14px] text-text placeholder:text-mute/80 outline-none"
+        className="w-full resize-none bg-transparent font-['Shadows_Into_Light',cursive] text-[21px] leading-[1.45] tracking-[0.01em] text-text placeholder:font-body placeholder:text-[14px] placeholder:tracking-normal placeholder:text-mute/80 outline-none"
       />
       <div className="flex items-center justify-between gap-3 pt-2 border-t border-dashed border-line">
         <span className="flex items-center gap-3 font-mono text-[11px] text-mute min-w-0">

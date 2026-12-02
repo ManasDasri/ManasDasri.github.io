@@ -177,7 +177,7 @@ export default async function ProjectPage({ params }) {
         >
           <span className="font-mono text-xs text-mute">next project</span>
           <span
-            className="block w-fit mt-2 text-3xl font-medium tracking-tight leading-none text-text group-hover:translate-x-1 transition-transform"
+            className="block w-fit mt-2 font-fancy text-[2.4rem] leading-none text-text group-hover:translate-x-1 transition-transform"
             style={{ viewTransitionName: `project-${next.slug}` }}
           >
             {next.name}
