@@ -92,7 +92,7 @@ export default function Work({ years }) {
             style={{ '--g': g + yi }}
           >
             <Folder open={open[y]} />
-            <span className="tree-year-label font-fancy">{y}</span>
+            <span className="tree-year-label">{y}</span>
             <span className="font-mono text-[10.5px] text-mute">{list.length} {list.length === 1 ? 'project' : 'projects'}</span>
           </button>
 
@@ -139,7 +139,7 @@ export default function Work({ years }) {
               ? <img src={peek.p.screenshots[0].src} alt="" className="w-full aspect-[16/10] object-cover object-top rounded-[6px]" />
               : hasArt(key(peek.p)) && <RisoScene scene={key(peek.p)} className="w-full aspect-[16/10] rounded-[6px]" />}
             <span className="flex items-baseline justify-between mt-2 px-0.5">
-              <span className="font-fancy text-[1.3rem] leading-none text-text">{peek.p.name}</span>
+              <span className="text-[14px] font-medium leading-none text-text">{peek.p.name}</span>
               <span className="font-mono text-[10px] text-mute">{peek.year}</span>
             </span>
           </div>

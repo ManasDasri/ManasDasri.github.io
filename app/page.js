@@ -126,7 +126,7 @@ export default async function Home() {
 
         {/* about, as a greeting */}
         <section id="about" className="hatch-top px-6 sm:px-9 pt-10 pb-12">
-          <h2 className="font-fancy text-[1.75rem] leading-none text-text">
+          <h2 className="sec-title">
             <Greeting />!
           </h2>
           <ul className="about-list mt-5 space-y-3 text-[14.5px] leading-[1.8] text-text/85 max-w-[58ch]">
@@ -152,8 +152,8 @@ export default async function Home() {
         {/* work */}
         <section id="work" className="hatch-top pt-8 pb-8">
           <header className="px-6 sm:px-9 mb-2 flex items-baseline justify-between">
-            <h2 className="text-lg font-medium tracking-tight">Work</h2>
-            <a href="/projects/" className="font-mono text-[11px] text-mute hover:text-text no-underline">every project, with what it does →</a>
+            <h2 className="sec-title">Work</h2>
+            <a href="/projects/" className="sec-note hover:text-text no-underline">every project, with what it does →</a>
           </header>
           <Work years={byYear} />
         </section>
@@ -161,8 +161,8 @@ export default async function Home() {
         {/* notable contributions to other people's projects */}
         <section id="open-source" className="hatch-top pt-8 pb-6">
           <div className="px-6 sm:px-9 flex items-baseline justify-between gap-4 mb-3">
-            <h2 className="font-fancy text-[1.6rem] leading-none tracking-normal">Open source</h2>
-            <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="font-mono text-[11px] text-mute hover:text-text no-underline">every merged PR ↗</a>
+            <h2 className="sec-title">Open source</h2>
+            <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="sec-note hover:text-text no-underline">every merged PR ↗</a>
           </div>
           <ul className="list-none m-0 px-6 sm:px-9">
             {oss.map((o) => {
@@ -183,29 +183,9 @@ export default async function Home() {
           </ul>
         </section>
 
-        {/* certificates, each linking to where it can be checked */}
-        <section id="certificates" className="hatch-top pt-8">
-          <h2 className="px-6 sm:px-9 font-fancy text-[1.6rem] leading-none tracking-normal mb-4">Certificates</h2>
-          <div className="grid sm:grid-cols-2 border-t border-line">
-            {certificates.map((c) => {
-              const Logo = CERT_LOGOS[c.issuer];
-              return (
-                <a key={c.title} href={c.href} target="_blank" rel="noopener noreferrer" className="cert-cell group" title={[c.expires && `Valid until ${c.expires}`, c.id && `Credential ID ${c.id}`].filter(Boolean).join(' · ') || undefined}>
-                  <span className="cert-logo">{Logo}</span>
-                  <span className="min-w-0">
-                    <span className="block text-[14px] text-text leading-snug">{c.title}</span>
-                    <span className="block font-mono text-[11px] text-mute mt-1">{c.domain} · {c.issued}</span>
-                  </span>
-                  <span className="cert-arrow" aria-hidden="true">↗</span>
-                </a>
-              );
-            })}
-          </div>
-        </section>
-
         {/* socials */}
         <section id="socials" className="hatch-top pt-8">
-          <h2 className="px-6 sm:px-9 text-lg font-medium tracking-tight mb-4">Socials</h2>
+          <h2 className="sec-title px-6 sm:px-9 mb-4">Socials</h2>
           <div className="grid sm:grid-cols-2 border-t border-line">
             {socials.map((s) => {
               const Icon = SOCIAL_ICONS[s.label];
@@ -226,9 +206,30 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* certificates, each linking to where it can be checked */}
+        <section id="certificates" className="hatch-top pt-8">
+          <h2 className="sec-title px-6 sm:px-9 mb-4">Certificates</h2>
+          <div className="grid sm:grid-cols-2 border-t border-line">
+            {certificates.map((c) => {
+              const Logo = CERT_LOGOS[c.issuer];
+              return (
+                <a key={c.title} href={c.href} target="_blank" rel="noopener noreferrer" className="social-cell group" title={[c.expires && `Valid until ${c.expires}`, c.id && `Credential ID ${c.id}`].filter(Boolean).join(' · ') || undefined}>
+                  <span className="social-chip">{Logo}</span>
+                  <span className="min-w-0">
+                    <span className="block text-[14px] text-text leading-snug truncate">{c.title}</span>
+                    <span className="block font-mono text-[11px] text-mute mt-1">{c.domain} · {c.issued}</span>
+                  </span>
+                  <span className="ml-auto text-mute group-hover:text-text transition-colors" aria-hidden="true">↗</span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
+
         {/* stack */}
         <section id="stack" className="hatch-top pt-8 pb-4">
-          <h2 className="px-6 sm:px-9 text-lg font-medium tracking-tight mb-3">Stack</h2>
+          <h2 className="sec-title px-6 sm:px-9 mb-3">Stack</h2>
           {skills.map((group, i) => (
             <div key={group.group} className="sm:grid sm:grid-cols-[9.5rem_1fr] gap-3 px-6 sm:px-9 py-3.5 border-t border-dashed border-line">
               <h3 className="font-mono text-[11px] text-mute mb-2 sm:mb-0 sm:pt-1.5">

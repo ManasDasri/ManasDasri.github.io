@@ -21,8 +21,8 @@ export default function Section({ id, title, note, children }) {
     <>
       <section id={id} className="hatch-top px-6 sm:px-9 pt-8 pb-12">
         <header className="mb-5">
-          <h2 className="text-base font-medium tracking-tight text-text leading-none">{title}</h2>
-          {note && <p className="font-mono text-[11px] text-mute leading-relaxed mt-2">{note}</p>}
+          <h2 className="sec-title">{title}</h2>
+          {note && <p className="sec-note mt-2">{note}</p>}
         </header>
         <div ref={ref} className={`reveal min-w-0 ${seen ? 'in' : ''}`}>
           {children}

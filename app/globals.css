@@ -8,7 +8,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 15.5px; /* a touch under the browser's 16px; every rem size follows */
+  font-size: 16px; /* the browser's own size; every rem size follows */
 }
 body { letter-spacing: -0.004em; -webkit-font-smoothing: antialiased; }
 
@@ -841,7 +841,7 @@ body::after {
 /* Work as `tree ~/work` (components/Work.jsx) */
 .tree-year { display: flex; align-items: center; gap: 0.75rem; padding: 0.2rem 0.4rem 0.2rem 0; border-radius: 0.6rem; text-align: left; }
 .tree-year .gfolder { width: 2.6rem; margin: 0; }
-.tree-year-label { font-size: 1.55rem; line-height: 1; padding: 0.15rem 0.55rem 0.2rem; border-radius: 4px; background: rgb(var(--c-raised)); color: rgb(var(--c-text)); transform: rotate(-1.5deg); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.tree-year-label { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1; padding: 0.3rem 0.55rem; border-radius: 4px; background: rgb(var(--c-raised)); color: rgb(var(--c-text)); transform: rotate(-1.5deg); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .tree-year:hover .tree-year-label { transform: rotate(1deg) scale(1.04); }
 .tree-year:not(.is-open) .gfolder { opacity: 0.6; }
 .tree-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -922,11 +922,7 @@ body::after {
 .inline-sticker { display: inline-block; vertical-align: middle; margin: -0.35em 0.15em -0.25em; line-height: 0; filter: drop-shadow(0 0 0.6px rgb(var(--c-paper))) drop-shadow(0 2px 3px rgb(0 0 0 / 0.2)); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .inline-sticker:hover, li:hover > .inline-sticker { transform: rotate(-10deg) scale(1.18); }
 
-/* certificates on the home page */
-.cert-cell { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.5rem; text-decoration: none; border-bottom: 1px solid rgb(var(--c-line)); transition: background 0.2s; }
-@media (min-width: 640px) { .cert-cell:nth-child(odd) { border-right: 1px solid rgb(var(--c-line)); } .cert-cell { padding: 1.1rem 2.25rem; } }
-.cert-cell:hover { background: repeating-linear-gradient(45deg, rgb(var(--c-text) / 0.03) 0 1px, transparent 1px 7px), rgb(var(--c-raised) / 0.5); }
-.cert-logo { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex-shrink: 0; border-radius: 0.6rem; border: 1px solid rgb(var(--c-line)); background: rgb(var(--c-paper)); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.cert-cell:hover .cert-logo { transform: rotate(-6deg) scale(1.06); }
-.cert-arrow { margin-left: auto; color: rgb(var(--c-mute)); transition: transform 0.25s, color 0.2s; }
-.cert-cell:hover .cert-arrow { color: rgb(var(--c-pop)); transform: translate(2px, -2px); }
+
+/* one heading style for every section, and one note style under it */
+.sec-title { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.1; color: rgb(var(--c-text)); }
+.sec-note { font-size: 0.8rem; line-height: 1.5; color: rgb(var(--c-mute)); }
