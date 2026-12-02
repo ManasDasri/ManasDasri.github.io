@@ -57,7 +57,7 @@ export default function Projects() {
               <a
                 href={href}
                 {...out}
-                className="w-fit text-2xl font-medium tracking-tight leading-tight text-text no-underline hover:underline underline-offset-4"
+                className="w-fit font-fancy text-[1.8rem] leading-tight text-text no-underline hover:underline underline-offset-4"
                 style={p.slug ? { viewTransitionName: `project-${p.slug}` } : undefined}
               >
                 {p.name}
