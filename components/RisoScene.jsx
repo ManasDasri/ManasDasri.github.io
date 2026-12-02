@@ -5,9 +5,9 @@ import { useEffect, useRef } from 'react';
 // A static picture printed like a two-colour risograph: the page's ink (black, or white in dark
 // mode) and a fluorescent pink, each laid down as its own rotated halftone screen, a hair out
 // of register, with paper grain. Drawn once per size and theme by one WebGL fragment shader.
-// scene="eeg": an EEG montage as a ridgeline, one channel per row, with a burst of gamma
-//   activity picked out in pink (the kind of signal Med-EEG looks for).
-// scene="planet": a planet's rim rising from the bottom, its bands printed in pink.
+// scene="sky": a night sky with a spiral galaxy and a ringed planet (the header).
+// scene="land": hills drawn in contour lines under a setting pink planet (the footer).
+// Stickers and labels go on top as children.
 
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
 
@@ -15,75 +15,99 @@ const FRAG = `
 precision highp float;
 uniform vec2 res;
 uniform float dpr;
-uniform int scene;     // 0 eeg, 1 planet
+uniform int scene;     // 0 sky, 1 land
 uniform vec3 ink;
 uniform vec3 pop;
 uniform vec3 paper;
 
-const int CH = 9;
-
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float noise(float x){ float i = floor(x), f = fract(x); return mix(hash(vec2(i, 0.)), hash(vec2(i + 1., 0.)), f * f * (3. - 2. * f)); }
-float noise2(vec2 p){
+float noise(vec2 p){
   vec2 i = floor(p), f = fract(p), u = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
 }
-float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 4; i++){ v += a * noise2(p); p *= 2.03; a *= .5; } return v; }
+float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++){ v += a * noise(p); p *= 2.03; a *= .5; } return v; }
+mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 
-// the burst: where along the trace it happens
-float burstAt(float x){ return exp(-pow((x - .63) / .05, 2.)); }
-
-// one channel's voltage at x (0..1), in units of row height
-float signal(float x, float k){
-  float alpha = sin(x * 58. + k * 1.7) * .22 + sin(x * 23. + k * 2.9) * .18;
-  float drift = (noise(x * 9. + k * 7.) - .5) * .7;
-  float jitter = (noise(x * 160. + k * 31.) - .5) * .22;
-  float gamma = burstAt(x) * sin(x * 420. + k) * (.55 + .45 * sin(k * 1.3)) * 1.3;
-  return (alpha + drift + jitter + gamma) * .55;
+// stars: one chance per cell; the brightest get a four-point glint
+float stars(vec2 p, float cell, float chance){
+  vec2 c = floor(p / cell), f = p - (c + .5) * cell;
+  float h = hash(c);
+  if (h < 1. - chance) return 0.;
+  vec2 o = (vec2(hash(c + 3.1), hash(c + 7.7)) - .5) * cell * .7;
+  vec2 d = abs(f - o);
+  float r = .6 + 1.4 * fract(h * 91.);
+  float s = step(length(d), r);
+  if (fract(h * 37.) > .82) s = max(s, step(d.x, .5) * step(d.y, r * 5.) + step(d.y, .5) * step(d.x, r * 5.));
+  return min(s, 1.);
 }
 
-// coverage of each ink at uv (0..1, y down): x = ink, y = pink
-vec2 eeg(vec2 uv){
-  float rowH = .7 / float(CH);
-  float lw = 1.6 * dpr / res.y;          // the trace's half-width
-  // front rows are lower on the page; the first row (from the front) whose trace is above the
-  // pixel hides everything behind it
-  for (int j = 0; j < CH; j++){
-    float k = float(CH - 1 - j);
-    float base = .24 + rowH * (k + 1.);
-    float line = base - signal(uv.x, k) * rowH;
-    if (uv.y >= line - lw){
-      if (uv.y < line + lw) return vec2(1., 0.);
-      // under the trace: a printed fill that fades with depth, pink where the burst is
-      float depth = (uv.y - line) / rowH;
-      float shade = .42 * exp(-depth * 2.2);
-      float b = burstAt(uv.x) * step(2., mod(k + 1., 3.) + 1.); // two channels in three carry it
-      return vec2(shade * (1. - b * .6), b * .75 * exp(-depth * 1.4));
+// coverage of each ink at p (css px): x = ink, y = pink
+vec2 sky(vec2 p, vec2 size){
+  float inkC = stars(p, 16., .16) + .05 * step(.9, hash(floor(p / 2.)));
+  float popC = 0.;
+
+  // the galaxy, tilted and seen at an angle, two arms winding out of a bright core
+  vec2 q = rot(-.32) * (p - size * vec2(.44, .52));
+  q.y *= 2.7;
+  float r = length(q) / (size.y * .72);
+  float th = atan(q.y, q.x);
+  float arms = pow(.5 + .5 * cos(2. * th - 9. * log(r + .04)), 2.);
+  float dust = fbm(q * .035);
+  float g = exp(-r * 3.2) * (.25 + .75 * arms) * (.5 + .9 * dust) + exp(-r * r * 90.) * .9;
+  inkC = max(inkC, g * 1.1);
+  popC = max(popC, exp(-r * r * 22.) * .85 + arms * exp(-r * 4.) * dust * .5);
+
+  // a ringed planet, lit from the top left; the near half of its ring crosses in front
+  vec2 c = size * vec2(.86, .38);
+  float R = size.y * .17;
+  vec2 d = p - c;
+  vec2 rq = rot(.38) * d; rq.y *= 3.6;
+  float ringR = length(rq) / R;
+  float ring = step(1.45, ringR) * step(ringR, 2.15) * (.55 + .35 * step(.5, fract(ringR * 5.)));
+  float front = step(0., rq.y);
+  if (length(d) < R){
+    float lit = dot(normalize(vec3(d / R, sqrt(max(0., 1. - dot(d, d) / (R * R))))), normalize(vec3(-.6, -.6, .5)));
+    inkC = .08 + .8 * smoothstep(-.2, 1., lit);
+    popC = smoothstep(.45, .6, fbm(vec2(d.x * .02, d.y * .11) + 3.)) * .8 * smoothstep(-.4, .4, lit);
+    if (front > 0.) inkC = max(inkC, ring);
+  } else if (ring > 0.) {
+    inkC = ring;
+  }
+  return vec2(clamp(inkC, 0., 1.), popC);
+}
+
+vec2 land(vec2 p, vec2 size){
+  float inkC = stars(p, 18., .12);
+  float popC = 0.;
+
+  // the planet setting behind the hills, its glow in pink
+  vec2 c = size * vec2(.68, .66);
+  float R = size.y * .42;
+  float r = length(p - c);
+  if (r < R){
+    vec2 d = (p - c) / R;
+    inkC = .06 + .4 * smoothstep(.2, -.9, d.x + d.y);
+    popC = .35 + .55 * smoothstep(.45, .62, fbm(vec2(d.x * 2., d.y * 9.)));
+  } else {
+    popC = exp(-pow((r - R) / 7., 2.)) * .7;
+  }
+
+  // two ridges; each hill is shaded with contour lines of its own height
+  for (int i = 0; i < 2; i++){
+    float k = float(i);
+    float top = size.y * (.6 + .16 * k) - size.y * (.12 - k * .04) * fbm(vec2(p.x * .007 + k * 4., k));
+    if (p.y > top){
+      float h = fbm(p * vec2(.006, .02) + k * 9.) * 9. + p.y * .06;
+      float line = step(.82, fract(h));
+      float edge = step(p.y - top, 1.6);
+      return vec2(max(max(edge, line * .9), .05 + .05 * k), 0.);
     }
   }
-  // above every trace: faint ticks, like chart paper
-  return vec2(step(.985, fract(uv.x * 24.)) * .12, 0.);
-}
-
-vec2 planet(vec2 uv){
-  float aspect = res.x / res.y;
-  vec2 s = vec2((uv.x - .5) * aspect, uv.y);
-  vec2 d = s - vec2(0., 2.25);
-  float R = 1.75, r = length(d);
-  if (r > R){
-    float glow = exp(-pow((r - R) / .06, 2.)) * .5;
-    float star = step(.996, hash(floor(uv * res / (4. * dpr))));
-    return vec2(max(.06, star), glow);
-  }
-  float lit = clamp(dot(normalize(d), normalize(vec2(-.9, -1.))), -1., 1.);
-  float bands = fbm(vec2(d.x * 2.5, d.y * 9.));
-  float shadow = 1. - smoothstep(-.5, 1., lit);
-  return vec2(.15 + .75 * shadow, smoothstep(.42, .62, bands) * (.3 + .6 * (1. - shadow)));
+  return vec2(inkC, popC);
 }
 
 float screen(vec2 px, float ang, float cell, float cov){
-  float cs = cos(ang), sn = sin(ang);
-  vec2 q = mat2(cs, -sn, sn, cs) * px;
+  vec2 q = rot(ang) * px;
   vec2 g = (fract(q / cell) - .5) * cell;
   float rad = sqrt(clamp(cov, 0., 1.)) * cell * .7;
   return smoothstep(rad + .7, rad - .7, length(g));
@@ -91,11 +115,11 @@ float screen(vec2 px, float ang, float cell, float cov){
 
 void main(){
   vec2 px = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y);
-  vec2 uv = px / res;
-  float cell = 3.2 * dpr;
-  vec2 o = vec2(1.1 * dpr) / res;               // the pink drum sits slightly off register
-  vec2 a = scene == 0 ? eeg(uv) : planet(uv);
-  vec2 b = scene == 0 ? eeg(uv + o) : planet(uv + o);
+  vec2 p = px / dpr, size = res / dpr;
+  vec2 o = vec2(1.1, .8);                       // the pink drum sits slightly off register
+  vec2 a = scene == 0 ? sky(p, size) : land(p, size);
+  vec2 b = scene == 0 ? sky(p + o, size) : land(p + o, size);
+  float cell = 3. * dpr;
   float inkDots = a.x >= .999 ? 1. : screen(px, .785, cell, a.x);
   float popDots = screen(px + 1.7 * dpr, .262, cell, b.y);
   vec3 col = paper;
@@ -105,7 +129,7 @@ void main(){
   gl_FragColor = vec4(col, 1.);
 }`;
 
-export default function RisoScene({ scene = 'eeg', className = '', children }) {
+export default function RisoScene({ scene = 'sky', className = '', children }) {
   const canvas = useRef(null);
 
   useEffect(() => {
@@ -130,7 +154,7 @@ export default function RisoScene({ scene = 'eeg', className = '', children }) {
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     const u = Object.fromEntries(['res', 'dpr', 'scene', 'ink', 'pop', 'paper'].map((n) => [n, gl.getUniformLocation(prog, n)]));
-    gl.uniform1i(u.scene, scene === 'planet' ? 1 : 0);
+    gl.uniform1i(u.scene, scene === 'land' ? 1 : 0);
 
     const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
     let raf = 0;
@@ -162,7 +186,7 @@ export default function RisoScene({ scene = 'eeg', className = '', children }) {
   }, [scene]);
 
   return (
-    <div className={`relative select-none ${className}`}>
+    <div className={`relative select-none overflow-hidden ${className}`}>
       <canvas ref={canvas} aria-hidden="true" className="block w-full h-full bg-paper" />
       {children}
     </div>

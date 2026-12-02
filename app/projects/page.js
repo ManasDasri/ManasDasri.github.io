@@ -1,6 +1,7 @@
 import { SiGithub } from 'react-icons/si';
 import { byRank, projects } from '@/lib/data';
 import PageShell from '@/components/PageShell';
+import KoiShot from '@/components/KoiShot';
 
 export const metadata = {
   title: 'Projects · Manas Dasari',
@@ -26,16 +27,18 @@ export default function Projects() {
           return (
             <li key={p.name} className="flex flex-col">
               <a href={href} {...out} className="group block no-underline" aria-label={p.name}>
-                <span className="shot-frame block">
-                  {p.screenshots?.length ? (
+                {p.screenshots?.length ? (
+                  <KoiShot>
                     <img src={p.screenshots[0].src} alt="" loading="lazy" />
-                  ) : (
-                    // nothing to show yet: the GitHub mark on a dotted tile, since the source is what there is
+                  </KoiShot>
+                ) : (
+                <span className="shot-frame block">
+                    {/* nothing to show yet: the GitHub mark on a dotted tile, since the source is what there is */}
                     <span className="flex w-full h-full items-center justify-center bg-[radial-gradient(rgb(var(--c-text)/0.18)_1.2px,transparent_1.3px)] [background-size:10px_10px]">
                       <SiGithub className="w-12 h-12 text-text/80" aria-hidden="true" />
                     </span>
-                  )}
                 </span>
+                )}
               </a>
               <div className="flex items-start justify-between gap-3 mt-3">
                 <span className="font-mono text-[11px] text-mute pt-1">

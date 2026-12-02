@@ -1,40 +1,49 @@
+import { Rocket, SparkleFour, Earth, Mushroom, SleepyFox, SpikyGrass } from 'trazo-stickers';
 import RisoScene from './RisoScene';
 import Footer from './Footer';
 import CommandPalette from './CommandPalette';
-import { TopNav, IndexRail } from './HomeClient';
+import ViewCount from './ViewCount';
+import { TopNav, IndexRail, ContactPill } from './HomeClient';
 
-// the montage's channels, top to bottom, at the rows RisoScene draws them (base = .24 + .7/9 · (k+1))
-const CHANNELS = ['Fp1', 'Fp2', 'F3', 'Fz', 'F4', 'C3', 'Cz', 'C4', 'Pz'];
+// a Trazo sticker stuck onto a print (trazo-stickers, MIT)
+function Stuck({ as: S, size, rotate, style }) {
+  return (
+    <span className="sticker absolute" style={style} aria-hidden="true">
+      <S size={size} rotate={rotate} />
+    </span>
+  );
+}
 
-// Every page: the nav bar riding over a riso-printed EEG strip, the column with hatched sides,
-// the footer. `tall` is the home page's bigger print, with its channel labels and caption;
-// `index` lists sections for the side rail.
+// Every page: the nav bar riding over a riso-printed night sky, the column with hatched sides,
+// the footer, and a print of hills at the bottom of the column. `tall` is the home page's
+// bigger sky; `index` lists sections for the side rail.
 export default function Shell({ tall = false, index, children }) {
   return (
     <>
       {index && <IndexRail items={index} />}
+      <span id="top" />
       <main id="main" className="max-w-2xl mx-auto border-x border-dashed border-line relative">
-        <span id="top" />
         <TopNav />
         <RisoScene className={`-mt-[3.25rem] ${tall ? 'h-[230px] sm:h-[270px]' : 'h-[130px] sm:h-[150px]'}`}>
-          {tall && (
-            <>
-              <ul aria-hidden="true" className="absolute inset-y-0 left-1.5 list-none m-0 p-0 font-mono text-[9px] text-text/60">
-                {CHANNELS.map((c, k) => (
-                  <li key={c} className="absolute bg-paper/80 px-0.5 leading-none" style={{ top: `calc(${(0.24 + (0.7 / 9) * (k + 1)) * 100}% - 9px)` }}>{c}</li>
-                ))}
-              </ul>
-              <a href="/projects/med-eeg/" className="absolute right-2.5 bottom-2 font-mono text-[10px] text-text/80 bg-paper/90 px-1.5 py-0.5 rounded no-underline hover:text-text">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-pop mr-1.5 align-middle" aria-hidden="true" />
-                a gamma burst, from Med-EEG ↗
-              </a>
-            </>
-          )}
+          <Stuck as={Rocket} size={tall ? 58 : 40} rotate={32} style={{ left: '7%', top: tall ? '34%' : '40%' }} />
+          {tall && <Stuck as={SparkleFour} size={26} rotate={-10} style={{ left: '62%', top: '30%' }} />}
+          {tall && <Stuck as={Earth} size={34} rotate={0} style={{ left: '24%', bottom: '12%' }} />}
         </RisoScene>
         {children}
         <Footer />
+        <RisoScene scene="land" className="h-[210px] sm:h-[240px]">
+          <Stuck as={SpikyGrass} size={40} rotate={0} style={{ left: '9%', bottom: '24%' }} />
+          <Stuck as={Mushroom} size={44} rotate={-6} style={{ left: '22%', bottom: '22%' }} />
+          <Stuck as={SleepyFox} size={62} rotate={0} style={{ right: '12%', bottom: '19%' }} />
+          <p className="absolute inset-x-0 bottom-4 flex justify-center pointer-events-none">
+            <span className="rounded-full border border-line bg-paper/90 backdrop-blur px-3 py-1 font-mono text-[11px] text-mute">
+              thanks for dropping by <ViewCount />
+            </span>
+          </p>
+        </RisoScene>
         <CommandPalette />
       </main>
+      <ContactPill />
     </>
   );
 }

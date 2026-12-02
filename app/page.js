@@ -1,3 +1,4 @@
+import { Scale, Brain, Sprout } from 'kubai-icons-react';
 import Shell from '@/components/Shell';
 import Work from '@/components/Work';
 import DocLink from '@/components/DocLink';
@@ -8,7 +9,7 @@ import Section from '@/components/Section';
 import { Greeting, LocalTime, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
 import { getContributions, getTickerData } from '@/lib/ticker';
-import { projects, socials, skills, status } from '@/lib/data';
+import { projects, socials, skills, status, oss } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
 // only the home page is canonical for '/' (set here, not in the layout, or every page would claim it)
@@ -26,9 +27,20 @@ const STACK_COLOUR = {
 };
 const HANDLE = { GitHub: '@ManasDasri', LinkedIn: 'manas-dasari' };
 
+// a project name in a sentence: a small pill with its icon
+function Chip({ href, icon: Icon, color, children }) {
+  return (
+    <a href={href} data-kubai-trigger className="chip-link">
+      <Icon size={15} color={color} trigger="parent" />
+      {children}
+    </a>
+  );
+}
+
 const INDEX = [
   ['about', 'About'],
   ['work', 'Work'],
+  ['open-source', 'Open source'],
   ['socials', 'Socials'],
   ['stack', 'Stack'],
   ['activity', 'Activity'],
@@ -108,11 +120,11 @@ export default async function Home() {
               I run machine learning experiments built to be checked: held-out tests, baselines, and the null results reported alongside the rest.
             </li>
             <li>
-              Right now that&rsquo;s <a href="/projects/clause-risk-review/" className="ink-link">Clause Risk Review</a>, BERT against Legal-BERT on
-              contracts, and <a href="/projects/med-eeg/" className="ink-link">Med-EEG</a>, EEG biomarkers tested against non-EEG baselines.
+              Right now that&rsquo;s <Chip href="/projects/clause-risk-review/" icon={Scale} color="#7C5CFF">Clause Risk Review</Chip>, BERT against Legal-BERT on
+              contracts, and <Chip href="/projects/med-eeg/" icon={Brain} color="#EC4899">Med-EEG</Chip>, EEG biomarkers tested against non-EEG baselines.
             </li>
             <li>
-              I also build developer tools, like <a href="/projects/sprout/" className="ink-link">Sprout</a>, a codebase mapper for developers and AI agents
+              I also build developer tools, like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
               {sprout ? <span className="font-mono text-xs text-mute"> (now {sprout})</span> : null}.
             </li>
             {mergedPRs ? (
@@ -130,6 +142,30 @@ export default async function Home() {
             <a href="/projects/" className="font-mono text-[11px] text-mute hover:text-text no-underline">every project, with what it does →</a>
           </header>
           <Work years={byYear} />
+        </section>
+
+        {/* open source, in other people's projects */}
+        <section id="open-source" className="hatch-top pt-8 pb-6">
+          <h2 className="px-6 sm:px-9 text-lg font-medium tracking-tight mb-3">Open source</h2>
+          <ul className="list-none m-0 p-0">
+            {oss.map((o) => {
+              const [owner] = o.repo.split('/');
+              return (
+                <li key={o.repo}>
+                  <a href={o.href} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-3.5 px-6 sm:px-9 py-3 no-underline hover:bg-raised/70 transition-colors">
+                    <img src={`https://github.com/${owner}.png?size=64`} alt="" loading="lazy" className="shrink-0 w-8 h-8 rounded-lg border border-line bg-paper" />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span className="text-[15px] font-medium text-text">{o.repo}</span>
+                        <span className="font-mono text-[11px] text-mute whitespace-nowrap">{o.prs}</span>
+                      </span>
+                      <span className="block text-sm text-mute leading-relaxed mt-0.5">{o.about}</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         {/* socials */}

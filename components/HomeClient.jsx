@@ -178,3 +178,16 @@ export function NoteBox() {
     </form>
   );
 }
+
+// A small "Contact" pill that stays in the corner of the window.
+export function ContactPill() {
+  return (
+    <a
+      href={`mailto:${EMAIL}`}
+      className="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-text text-paper pl-3 pr-4 py-2 text-[13px] font-medium no-underline shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] transition-transform hover:-translate-y-0.5"
+    >
+      <Mail size={16} />
+      Contact
+    </a>
+  );
+}

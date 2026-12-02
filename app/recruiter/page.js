@@ -1,5 +1,5 @@
 import DocLink from '@/components/DocLink';
-import { projects, socials } from '@/lib/data';
+import { projects, socials, oss as OSS } from '@/lib/data';
 import { getTickerData } from '@/lib/ticker';
 import PrintButton from '@/components/PrintButton';
 
@@ -26,11 +26,6 @@ const SKILLS = [
   { group: 'Machine learning', items: [['Python'], ['PyTorch', 'clause-risk-review'], ['Transformers', 'clause-risk-review'], ['scikit-learn', 'med-eeg'], ['held-out and cross-subject evaluation', 'med-eeg'], ['leakage prevention', 'clause-risk-review']] },
   { group: 'Research and signals', items: [['MNE (EEG)', 'med-eeg'], ['spectral analysis', 'med-eeg'], ['mixed-effects models (statsmodels)', 'med-eeg'], ['permutation tests', 'med-eeg'], ['pre-registration', 'med-eeg']] },
   { group: 'Engineering', items: [['Go', 'sprout'], ['JavaScript / TypeScript', 'forme'], ['React', 'forme'], ['FastAPI', 'atmos'], ['Git, Linux, CI'], ['MCP', 'sprout']] },
-];
-const OSS = [
-  { repo: 'exercism/vbnet', href: 'https://github.com/exercism/vbnet/pulls?q=is%3Apr+is%3Amerged+author%3AManasDasri', what: '12 merged PRs syncing exercises and their tests with the canonical problem specifications (poker, linked-list, wordy, crypto-square and others)' },
-  { repo: 'AnushreeKasturi/Survivorship', href: 'https://github.com/AnushreeKasturi/Survivorship/pulls?q=is%3Apr+is%3Amerged+author%3AManasDasri', what: '15 merged PRs as a contributor to a Scala + Spark study of whether news sentiment predicts startup survival: leak-free features and cross-validated evaluation, Scala CI, the web demo and its deployment' },
-  { repo: 'gleam-lang/gleam', href: 'https://github.com/gleam-lang/gleam/pull/6361', what: '1 merged PR: link to the Hex diff for changed packages when updating dependencies' },
 ];
 const WRITING = [
   { title: 'Building Sprout: a map of your codebase, for you and your AI agent', href: '/writing/building-sprout/' },

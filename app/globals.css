@@ -526,7 +526,10 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   height: 100%;
   object-fit: cover;
   object-position: top;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.4s;
 }
+.group:hover .shot > img { filter: none; }
 .shot > canvas {
   position: absolute;
   inset: 0;
@@ -695,12 +698,16 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  transition: border-color 0.5s, box-shadow 0.6s;
+  height: 5.5rem;
+  border-radius: 1rem;
+  background: #05060d;
+  color: #eef1ff;
+  transition: box-shadow 0.6s, translate 0.5s var(--ease);
 }
 .forme-ad:hover,
 .forme-ad:focus-visible {
-  border-color: rgb(170 185 255 / 0.45);
-  box-shadow: 0 24px 60px -30px rgb(120 140 255 / 0.55);
+  translate: 0 -2px;
+  box-shadow: 0 26px 60px -28px rgb(110 130 255 / 0.7);
 }
 .forme-ad-sky {
   position: absolute;
@@ -712,39 +719,31 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
     radial-gradient(1px 1px at 57% 18%, #fffb, transparent), radial-gradient(1.5px 1.5px at 66% 55%, #fff, transparent),
     radial-gradient(1px 1px at 78% 28%, #fffa, transparent), radial-gradient(1px 1px at 88% 72%, #fff, transparent),
     radial-gradient(1px 1px at 95% 12%, #fff9, transparent), radial-gradient(1px 1px at 52% 45%, #fff7, transparent);
-  opacity: 0;
-  transition: opacity 0.7s, translate 6s linear;
+  opacity: 0.7;
+  transition: translate 6s linear, opacity 0.6s;
 }
-.forme-ad:hover .forme-ad-sky,
-.forme-ad:focus-visible .forme-ad-sky {
-  opacity: 0.85;
-  translate: 0 -8px;
-}
-/* the planet: a dark disc whose rim glows, waiting below the card */
+.forme-ad:hover .forme-ad-sky { translate: 0 -8px; opacity: 1; }
+/* Forme's planet: a dark disc whose rim glows, rising from the bottom edge */
 .forme-ad-horizon {
   position: absolute;
-  left: 50%;
+  left: 30%;
   top: 100%;
   z-index: -1;
-  width: 170%;
+  width: 130%;
   aspect-ratio: 3 / 1;
   border-radius: 50%;
-  background: rgb(var(--c-ink));
-  box-shadow: 0 -1px 0 1px rgb(235 240 255 / 0.95), 0 -6px 18px rgb(175 195 255 / 0.75), 0 -28px 70px rgb(110 130 255 / 0.5);
-  translate: -50% 10%;
-  opacity: 0;
-  transition: translate 0.9s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.5s;
+  background: #05060d;
+  box-shadow: 0 -1px 0 1px rgb(235 240 255 / 0.9), 0 -6px 18px rgb(175 195 255 / 0.65), 0 -30px 70px rgb(110 130 255 / 0.45);
+  translate: -50% -18%;
+  transition: translate 0.9s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
-.forme-ad:hover .forme-ad-horizon,
-.forme-ad:focus-visible .forme-ad-horizon {
-  translate: -50% -22%;
-  opacity: 1;
-}
-/* the screenshots: stacked, then fanned out like a hand of cards */
+.forme-ad:hover .forme-ad-horizon { translate: -50% -30%; }
+/* the screenshots peek in from the right edge, then fan out */
 .forme-ad-deck {
-  position: relative;
-  flex-shrink: 0;
-  width: 3.6rem;
+  position: absolute;
+  right: -1.2rem;
+  top: 1rem;
+  width: 9rem;
   aspect-ratio: 16 / 10;
 }
 .forme-ad-deck img {
@@ -754,46 +753,29 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   height: 100%;
   object-fit: cover;
   object-position: top;
-  border-radius: 6px;
-  border: 1px solid rgb(var(--c-line));
-  box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.8);
-  transform-origin: 50% 120%;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.9);
+  transform-origin: 50% 130%;
   transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
   z-index: calc(3 - var(--k));
 }
-.forme-ad-deck img:nth-child(2) {
-  transform: rotate(-3deg);
-}
-.forme-ad-deck img:nth-child(3) {
-  transform: rotate(3deg);
-}
-.forme-ad:hover .forme-ad-deck img:nth-child(1),
-.forme-ad:focus-visible .forme-ad-deck img:nth-child(1) {
-  transform: translateY(-6px) scale(1.05);
-}
-.forme-ad:hover .forme-ad-deck img:nth-child(2),
-.forme-ad:focus-visible .forme-ad-deck img:nth-child(2) {
-  transform: translateX(-12px) rotate(-11deg);
-  transition-delay: 0.04s;
-}
-.forme-ad:hover .forme-ad-deck img:nth-child(3),
-.forme-ad:focus-visible .forme-ad-deck img:nth-child(3) {
-  transform: translateX(10px) rotate(9deg);
-  transition-delay: 0.08s;
-}
+.forme-ad-deck img:nth-child(1) { transform: rotate(-6deg); }
+.forme-ad-deck img:nth-child(2) { transform: rotate(-12deg) translateX(-10px); }
+.forme-ad-deck img:nth-child(3) { transform: rotate(0deg) translateX(8px); }
+.forme-ad:hover .forme-ad-deck img:nth-child(1) { transform: rotate(-4deg) translateY(-10px); }
+.forme-ad:hover .forme-ad-deck img:nth-child(2) { transform: rotate(-20deg) translateX(-34px); transition-delay: 0.04s; }
+.forme-ad:hover .forme-ad-deck img:nth-child(3) { transform: rotate(8deg) translateX(22px); transition-delay: 0.08s; }
 /* the name catches the light: a sheen runs across it */
 .forme-ad-name {
-  background-image: linear-gradient(100deg, rgb(var(--c-text)) 40%, #e0e7ff 50%, rgb(var(--c-text)) 60%);
+  background-image: linear-gradient(100deg, #eef1ff 40%, #a5b4ff 50%, #eef1ff 60%);
   background-size: 250% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.forme-ad:hover .forme-ad-name,
-.forme-ad:focus-visible .forme-ad-name {
-  animation: forme-sheen 1.3s ease-out;
-}
+.forme-ad:hover .forme-ad-name { animation: forme-sheen 1.3s ease-out; }
 @keyframes forme-sheen {
   from { background-position: 100% 0; }
   to { background-position: 0% 0; }
@@ -842,3 +824,24 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .shot-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 0.6rem; filter: grayscale(1) contrast(1.05); transition: filter 0.4s; }
 .group:hover .shot-frame { transform: translateY(-3px) rotate(-0.6deg); box-shadow: 0 22px 40px -26px rgb(0 0 0 / 0.5); }
 .group:hover .shot-frame img { filter: none; }
+
+/* a project named in a sentence: a small pill with its icon (app/page.js) */
+.chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0 0.1rem;
+  padding: 0.05rem 0.45rem 0.05rem 0.35rem;
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 0.45rem;
+  background: rgb(var(--c-raised) / 0.6);
+  color: rgb(var(--c-text));
+  font-weight: 500;
+  text-decoration: none;
+  vertical-align: baseline;
+  transition: border-color 0.2s, background 0.2s;
+}
+.chip-link:hover { border-color: rgb(var(--c-text) / 0.35); background: rgb(var(--c-raised)); }
+
+/* Trazo stickers stuck on the prints: a paper-coloured edge and a small lift */
+.sticker { line-height: 0; filter: drop-shadow(0 0 0.6px rgb(var(--c-paper))) drop-shadow(0 0 1.4px rgb(var(--c-paper))) drop-shadow(0 4px 5px rgb(0 0 0 / 0.22)); }

@@ -1,7 +1,5 @@
 import { execSync } from 'node:child_process';
-import RisoScene from './RisoScene';
 import { NoteBox } from './HomeClient';
-import ViewCount from './ViewCount';
 import { projects, socials } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
@@ -49,7 +47,7 @@ export default function Footer() {
           here (components/SegmentedSwitch.jsx, NumberTicker.jsx) are ported from it. On hover it
           turns into Forme's own homepage: stars come out, a planet's glowing horizon rises behind
           the card, and its three screenshots fan out like a hand of cards (app/globals.css) */}
-      <a href={forme.link} target="_blank" rel="noopener noreferrer" className="forme-ad group mt-8 flex items-center gap-3 w-fit max-w-full rounded-full border border-line bg-paper py-1.5 pl-1.5 pr-4 no-underline">
+      <a href={forme.link} target="_blank" rel="noopener noreferrer" className="forme-ad group mt-8 flex items-center pl-5 pr-40 no-underline">
         <span className="forme-ad-sky" aria-hidden="true" />
         <span className="forme-ad-horizon" aria-hidden="true" />
         <span className="forme-ad-deck" aria-hidden="true">
@@ -57,12 +55,11 @@ export default function Footer() {
             <img key={shot.src} src={shot.src} alt="" loading="lazy" style={{ '--k': k }} />
           ))}
         </span>
-        <span className="relative z-[1] min-w-0 text-[13px] leading-tight text-text truncate">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-mute mr-1.5">also by me</span>
-          <span className="forme-ad-name font-medium">Forme</span>
-          <span className="text-mute"> · {forme.tagline}</span>
+        <span className="relative min-w-0">
+          <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#a5b4ff]/80">also by me ↗</span>
+          <span className="forme-ad-name block font-fancy text-[1.9rem] leading-none mt-1">Forme</span>
+          <span className="block text-[12.5px] text-[#eef1ff]/65 mt-1 truncate">{forme.tagline}</span>
         </span>
-        <span className="relative shrink-0 text-mute transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
       </a>
 
       <div className="mt-6 pt-6 border-t border-line/60 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
@@ -101,13 +98,6 @@ export default function Footer() {
         </p>
       </div>
     </footer>
-    <RisoScene scene="planet" className="h-[200px] sm:h-[230px]">
-      <p className="absolute inset-x-0 bottom-5 flex justify-center pointer-events-none">
-        <span className="rounded-full border border-line bg-paper/90 backdrop-blur px-3 py-1 font-mono text-[11px] text-mute">
-          thanks for dropping by <ViewCount />
-        </span>
-      </p>
-    </RisoScene>
     </>
   );
 }
