@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Lightbulb, Mail, Folder, Feather, Book } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
 import Goo from './Goo';
+import { keySound } from './keysound';
 
 const EMAIL = 'dasarimanas049@gmail.com';
 
@@ -209,37 +210,17 @@ export function IndexRail({ items }) {
 }
 
 // Type a note and press ⌘/Ctrl + Enter: it opens your mail app with the note already in it.
-// Typing in the note box pops little bubbles, made live with Web Audio (no audio files): a
-// sine whose pitch sweeps up as it fades, like a drop landing in water, tuned a little
-// differently on every key. Space is a deeper bubble, enter a pair, backspace sinks instead.
+// Typing in the note box sounds like a calm mechanical keyboard (components/keysound.js).
 let ctx;
 const audio = () => {
   ctx ??= new (window.AudioContext || window.webkitAudioContext)();
   if (ctx.state === 'suspended') ctx.resume();
   return ctx;
 };
-function bubble(from, to, len = 0.09, vol = 0.28, when = 0) {
+const pop = (key, up = false) => {
   const c = audio();
-  const t = c.currentTime + when;
-  const o = c.createOscillator();
-  o.type = 'sine';
-  o.frequency.setValueAtTime(from, t);
-  o.frequency.exponentialRampToValueAtTime(to, t + len * 0.7);
-  const g = c.createGain();
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-  o.connect(g).connect(c.destination);
-  o.start(t);
-  o.stop(t + len + 0.02);
-}
-function pop(key) {
-  const r = 1 + (Math.random() - 0.5) * 0.35;
-  if (key === ' ') return bubble(220 * r, 520 * r, 0.12, 0.3);
-  if (key === 'Enter') return bubble(380 * r, 900 * r), bubble(520 * r, 1250 * r, 0.09, 0.22, 0.07);
-  if (key === 'Backspace') return bubble(900 * r, 420 * r, 0.08, 0.2);
-  bubble(420 * r, 1050 * r);
-}
+  keySound(c, c.destination, c.currentTime, key, up);
+};
 const QUIET = ['Shift', 'Meta', 'Control', 'Alt', 'CapsLock', 'Tab'];
 
 export function NoteBox() {
@@ -260,6 +241,7 @@ export function NoteBox() {
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') return send();
     if (sound && !e.repeat && !QUIET.includes(e.key)) pop(e.key);
   };
+  const up = (e) => sound && !QUIET.includes(e.key) && pop(e.key, true);
 
   return (
     <form
@@ -276,6 +258,7 @@ export function NoteBox() {
         value={text}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={down}
+        onKeyUp={up}
         placeholder="Start typing a note to me here…"
         className="w-full resize-none bg-transparent text-[14px] text-text placeholder:text-mute/80 outline-none"
       />
@@ -286,7 +269,7 @@ export function NoteBox() {
             onClick={toggle}
             className="note-sound shrink-0"
             aria-pressed={sound}
-            title="Bubbles as you type"
+            title="Keyboard sounds as you type"
           >
             <span className={`note-sound-dot ${sound ? 'is-on' : ''}`} aria-hidden="true" />
             sound {sound ? 'on' : 'off'}
