@@ -29,6 +29,7 @@ module.exports = {
         body: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
         display: ['"DM Mono"', 'monospace'],
         mono: ['"DM Mono"', 'monospace'],
+        fancy: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       // where the dock moves to the left side: the 42rem column plus room for the dock beside it
       screens: { dock: '960px' },
