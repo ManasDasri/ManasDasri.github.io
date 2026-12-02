@@ -5,7 +5,7 @@ import { useRef, useState } from 'react';
 // A contribution row that, on hover or focus, raises a small card with the pull request
 // itself: its title and how big the change was, in GitHub's own +/− terms. The card slides
 // along with the pointer.
-const date = (d) => new Date(d).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' });
+const date = (d) => new Date(d).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 export default function OssPeek({ o, pr, children, ...props }) {
   const [show, setShow] = useState(false);

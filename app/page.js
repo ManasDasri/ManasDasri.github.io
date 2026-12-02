@@ -52,8 +52,8 @@ const INDEX = [
   ['about', 'About'],
   ['work', 'Work'],
   ['open-source', 'Contributions'],
-  ['certificates', 'Certificates'],
   ['socials', 'Socials'],
+  ['certificates', 'Certificates'],
   ['stack', 'Stack'],
   ['activity', 'Activity'],
 ];

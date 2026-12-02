@@ -949,3 +949,6 @@ body::after {
 .note-box { transition: border-color 0.25s, box-shadow 0.25s; }
 .note-box textarea:focus-visible { outline: none; }
 .note-box:focus-within { border-color: rgb(var(--c-pop) / 0.55); box-shadow: 0 0 0 3px rgb(var(--c-pop) / 0.12); }
+
+/* jumping to a section leaves room for the sticky nav */
+section[id] { scroll-margin-top: 4.5rem; }

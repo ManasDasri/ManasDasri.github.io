@@ -13,7 +13,12 @@ const EMAIL = 'dasarimanas049@gmail.com';
 export function TopNav() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
-    const sync = () => setDark(readTheme() === 'dark');
+    // re-apply the saved theme too, in case anything redrew <html> without it
+    const sync = () => {
+      const t = readTheme();
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      setDark(t === 'dark');
+    };
     sync();
     window.addEventListener('theme-change', sync);
     return () => window.removeEventListener('theme-change', sync);
@@ -135,7 +140,11 @@ const TICKS = 4; // short dashes after each section's own dash
 export function IndexRail({ items }) {
   const [active, setActive] = useState(0);
   const [awake, setAwake] = useState(false);
-  const [near, setNear] = useState(null); // the pointer's y within the rail, or null
+  // where the pointer is along the rail, eased each frame so the dashes glide instead of
+  // jumping with every mouse event; amp fades the swell in and out
+  const [view, setView] = useState({ y: 0, amp: 0 });
+  const target = useRef(null);
+  const kick = useRef(() => {});
   const rail = useRef(null);
 
   useEffect(() => {
@@ -145,6 +154,8 @@ export function IndexRail({ items }) {
       raf = 0;
       let k = 0;
       els.forEach((el, i) => { if (el && el.getBoundingClientRect().top < innerHeight * 0.4) k = i; });
+      // the last sections may be too short to reach that line: at the bottom, the last one is on
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) k = els.length - 1;
       setActive(k);
     };
     const onScroll = () => {
@@ -162,17 +173,40 @@ export function IndexRail({ items }) {
     };
   }, [items]);
 
+  useEffect(() => {
+    let raf = 0;
+    const st = { y: 0, amp: 0 };
+    const tick = () => {
+      const t = target.current;
+      const goal = t == null ? 0 : 1;
+      if (t != null) st.y = st.amp < 0.05 ? t : st.y + (t - st.y) * 0.28;
+      st.amp += (goal - st.amp) * 0.2;
+      const moving = Math.abs(goal - st.amp) > 0.004 || (t != null && Math.abs(t - st.y) > 0.2);
+      if (!moving) st.amp = goal;
+      setView({ y: st.y, amp: st.amp });
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    };
+    kick.current = () => raf || (raf = requestAnimationFrame(tick));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   const rows = items.flatMap(([id, label], i) => [{ id, label, i, head: true }, ...Array.from({ length: TICKS }, (_, t) => ({ id, i, t }))]);
   const ROW = 9; // px between dashes
-  const pull = (k) => (near == null ? 0 : Math.exp(-(((k * ROW + 4 - near) / 26) ** 2))); // 1 under the pointer, 0 far away
+  const pull = (k) => view.amp * Math.exp(-(((k * ROW + 4 - view.y) / 26) ** 2)); // 1 under the pointer, 0 far away
 
   return (
     <nav
       aria-label="On this page"
       ref={rail}
-      onPointerMove={(e) => setNear(e.clientY - rail.current.getBoundingClientRect().top)}
-      onPointerLeave={() => setNear(null)}
-      className={`hidden min-[1180px]:block fixed top-1/2 -translate-y-1/2 right-[calc(50%+25.25rem)] w-36 py-3 transition-opacity duration-500 ${awake || near != null ? 'opacity-100' : 'opacity-30'}`}
+      onPointerMove={(e) => {
+        target.current = e.clientY - rail.current.getBoundingClientRect().top;
+        kick.current();
+      }}
+      onPointerLeave={() => {
+        target.current = null;
+        kick.current();
+      }}
+      className={`hidden min-[1180px]:block fixed z-20 top-1/2 -translate-y-1/2 right-[calc(50%+25.25rem)] w-36 py-3 transition-opacity duration-500 ${awake || view.amp > 0.05 ? 'opacity-100' : 'opacity-30'}`}
     >
       <ul className="list-none p-0 m-0">
         {rows.map((r, k) => {
@@ -186,18 +220,18 @@ export function IndexRail({ items }) {
                 tabIndex={r.head ? 0 : -1}
                 aria-hidden={r.head ? undefined : true}
                 aria-current={r.head && on ? 'true' : undefined}
-                className="group absolute inset-y-[-2px] right-0 left-0 flex items-center justify-end gap-2 no-underline"
+                className="group absolute inset-y-[-1px] right-0 left-0 flex items-center justify-end gap-2 no-underline"
               >
                 {r.head && (
                   <span
-                    className={`absolute right-[58px] font-mono text-[10px] whitespace-nowrap transition-opacity duration-200 ${on ? 'text-text' : 'text-mute'}`}
-                    style={{ opacity: Math.max(p, on && awake ? 0.9 : 0) }}
+                    className={`absolute right-[58px] font-mono text-[10px] whitespace-nowrap ${on ? 'text-text' : 'text-mute'}`}
+                    style={{ opacity: Math.max(p, on && awake ? 0.9 : 0), transform: `translateX(${-p * 4}px)` }}
                   >
                     {r.label}
                   </span>
                 )}
                 <span
-                  className={`block h-px origin-right transition-[transform,background-color] duration-200 ease-out ${on ? (r.head ? 'bg-pop' : 'bg-text/70') : r.head ? 'bg-text/55' : 'bg-text/25'} group-focus-visible:bg-text`}
+                  className={`block h-px origin-right transition-colors duration-200 ${on ? (r.head ? 'bg-pop' : 'bg-text/70') : r.head ? 'bg-text/55' : 'bg-text/25'} group-focus-visible:bg-text`}
                   style={{ width: base, transform: `scaleX(${1 + p * (r.head ? 1.3 : 1.6)})` }}
                 />
               </a>
