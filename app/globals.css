@@ -390,7 +390,7 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 
 /* now-playing equaliser: three bars bouncing out of step */
 .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
-.eq span { width: 2px; height: 100%; background: rgb(var(--c-signal)); transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
+.eq span { width: 2px; height: 100%; background: #1DB954; transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
 .eq span:nth-child(2) { animation-delay: -0.3s; }
 .eq span:nth-child(3) { animation-delay: -0.6s; }
 @keyframes eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
