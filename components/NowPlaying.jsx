@@ -56,27 +56,23 @@ export default function NowPlaying() {
   }, []);
 
   if (!track) return null;
+  const art = track.art ? { backgroundImage: `url(${track.art})` } : undefined;
   return (
     <a
       href={track.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="pointer-events-auto group inline-flex items-center gap-2.5 mt-3 max-w-full font-mono text-xs text-mute no-underline"
+      className={`vinyl ${track.playing ? 'is-playing' : ''}`}
+      title={track.playing ? 'Playing now' : `Played ${ago(+track.playedAt)}`}
     >
-      {track.art && <img src={track.art} alt="" width={22} height={22} className="w-[22px] h-[22px] rounded-[3px] ring-1 ring-line object-cover shrink-0" />}
-      {track.playing ? (
-        <span className="eq" aria-label="playing now">
-          <span />
-          <span />
-          <span />
-        </span>
-      ) : (
-        <span aria-hidden="true">♪</span>
-      )}
+      <span className="vinyl-deck" aria-hidden="true">
+        <span className="vinyl-disc"><span className="vinyl-label" style={art} /></span>
+        <span className="vinyl-sleeve" style={art} />
+      </span>
       <span className="truncate">
-        <span className="text-text group-hover:text-signal transition-colors">{track.title}</span>
-        {track.artist && <span> · {track.artist}</span>}
-        {!track.playing && track.playedAt && <span> · {ago(+track.playedAt)}</span>}
+        <span className="font-fancy text-[15px] text-text">{track.title}</span>
+        {track.artist && <span className="text-mute"> · {track.artist}</span>}
+        <span className="text-mute/70"> · {track.playing ? 'now' : ago(+track.playedAt)}</span>
       </span>
     </a>
   );

@@ -90,7 +90,7 @@ export default async function Home() {
               alt="Manas Dasari"
               className="w-[4.5rem] h-[4.5rem] rounded-xl object-cover border-[5px] border-paper shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)] ring-1 ring-line"
             />
-            <div className="pb-1">
+            <div className="pb-1 min-w-0">
               <h1 className="text-[1.7rem] sm:text-[1.9rem] font-medium tracking-tight leading-none">Manas Dasari</h1>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 font-mono text-[11px] text-mute">
                 <span>CSE, Amrita School of Engineering, class of 2028</span>
