@@ -5,6 +5,7 @@ import '@fontsource-variable/mona-sans';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/shadows-into-light/latin-400.css';
 import { SITE, socials } from '@/lib/data';
 import { THEME_SCRIPT } from '@/lib/themes';
 import DocViewer from '@/components/DocViewer';
