@@ -6,10 +6,14 @@ import GithubActivity from '@/components/GithubActivity';
 import ProofOfWork from '@/components/ProofOfWork';
 import TabbedSection from '@/components/TabbedSection';
 import Section from '@/components/Section';
-import { Greeting, LocalTime, CopyEmail } from '@/components/HomeClient';
+import { Greeting, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
-import { getContributions, getTickerData } from '@/lib/ticker';
-import { projects, socials, skills, status, oss } from '@/lib/data';
+import { getContributions, getTickerData, prDetails } from '@/lib/ticker';
+import OssPeek from '@/components/OssPeek';
+import NowPlaying from '@/components/NowPlaying';
+import { InlineSticker } from '@/components/Sticker';
+import { SiCoursera, SiDatacamp } from 'react-icons/si';
+import { projects, socials, skills, status, oss, certificates } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
 // only the home page is canonical for '/' (set here, not in the layout, or every page would claim it)
@@ -37,12 +41,18 @@ function Chip({ href, icon: Icon, color, children }) {
   );
 }
 
+const CERT_LOGOS = {
+  Coursera: <SiCoursera className="w-[18px] h-[18px] text-[#0056D2]" aria-hidden="true" />,
+  DataCamp: <SiDatacamp className="w-[18px] h-[18px] text-[#03EF62]" aria-hidden="true" />,
+  IBM: <span className="font-mono text-[11px] font-medium tracking-tight text-[#0F62FE]" aria-hidden="true">IBM</span>,
+};
 const MERGED_PRS = 'https://github.com/search?q=author%3AManasDasri+is%3Apr+is%3Amerged+-user%3AManasDasri+-user%3ASprout-DevLabs+-user%3AFieldLensAI&type=pullrequests';
 
 const INDEX = [
   ['about', 'About'],
   ['work', 'Work'],
   ['open-source', 'Contributions'],
+  ['certificates', 'Certificates'],
   ['socials', 'Socials'],
   ['stack', 'Stack'],
   ['activity', 'Activity'],
@@ -67,6 +77,7 @@ const byYear = Object.entries(
 export default async function Home() {
   const leetcode = await getLeetCodeStats('ManasDasari');
   const contributions = await getContributions();
+  const prs = await prDetails(oss);
   const { sprout, mergedPRs } = await getTickerData();
 
   return (
@@ -77,15 +88,14 @@ export default async function Home() {
             <img
               src="/pfp_main.jpeg"
               alt="Manas Dasari"
-              className="w-[4.5rem] h-[4.5rem] rounded-xl object-cover border-[5px] border-paper shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)] ring-1 ring-line -rotate-3 hover:rotate-2 hover:scale-105 transition-transform duration-500"
+              className="w-[4.5rem] h-[4.5rem] rounded-xl object-cover border-[5px] border-paper shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)] ring-1 ring-line"
             />
-            <div className="pb-1">
+            <div className="pb-1 min-w-0">
               <h1 className="text-[1.7rem] sm:text-[1.9rem] font-medium tracking-tight leading-none">Manas Dasari</h1>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 font-mono text-[11px] text-mute">
                 <span>CSE, Amrita School of Engineering, class of 2028</span>
-                <span aria-hidden="true">·</span>
-                <span><LocalTime /> in India</span>
               </p>
+              <NowPlaying />
             </div>
           </div>
 
@@ -116,24 +126,24 @@ export default async function Home() {
 
         {/* about, as a greeting */}
         <section id="about" className="hatch-top px-6 sm:px-9 pt-10 pb-12">
-          <h2 className="font-fancy text-[1.75rem] leading-none text-text">
+          <h2 className="sec-title">
             <Greeting />!
           </h2>
           <ul className="about-list mt-5 space-y-3 text-[14.5px] leading-[1.8] text-text/85 max-w-[58ch]">
             <li>
-              I run machine learning experiments built to be checked: held-out tests, baselines, and the null results reported alongside the rest.
+              I run <strong className="font-medium text-text">machine learning experiments built to be checked</strong> <InlineSticker name="Checkmark" rotate={-8} /> held-out tests, baselines, and the null results reported alongside the rest.
             </li>
             <li>
               Right now that&rsquo;s <Chip href="/projects/clause-risk-review/" icon={Scale} color="#7C5CFF">Clause Risk Review</Chip>, BERT against Legal-BERT on
               contracts, and <Chip href="/projects/med-eeg/" icon={Brain} color="#EC4899">Med-EEG</Chip>, EEG biomarkers tested against non-EEG baselines.
             </li>
             <li>
-              I also build developer tools, like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
+              I also build <strong className="font-medium text-text">developer tools</strong> <InlineSticker name="CraftScissors" rotate={10} /> like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
               {sprout ? <span className="font-mono text-xs text-mute"> (now {sprout})</span> : null}.
             </li>
             {mergedPRs ? (
               <li>
-                Outside my own repos, <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="ink-link">{mergedPRs} of my pull requests</a> have been merged into open source.
+                Outside my own repos, <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="ink-link">{mergedPRs} of my pull requests</a> have been merged into open source <InlineSticker name="PaperPlane" rotate={-12} />
               </li>
             ) : null}
           </ul>
@@ -142,8 +152,8 @@ export default async function Home() {
         {/* work */}
         <section id="work" className="hatch-top pt-8 pb-8">
           <header className="px-6 sm:px-9 mb-2 flex items-baseline justify-between">
-            <h2 className="text-lg font-medium tracking-tight">Work</h2>
-            <a href="/projects/" className="font-mono text-[11px] text-mute hover:text-text no-underline">every project, with what it does →</a>
+            <h2 className="sec-title">Work</h2>
+            <a href="/projects/" className="sec-note hover:text-text no-underline">every project, with what it does →</a>
           </header>
           <Work years={byYear} />
         </section>
@@ -151,22 +161,22 @@ export default async function Home() {
         {/* notable contributions to other people's projects */}
         <section id="open-source" className="hatch-top pt-8 pb-6">
           <div className="px-6 sm:px-9 flex items-baseline justify-between gap-4 mb-3">
-            <h2 className="font-fancy text-[1.6rem] leading-none tracking-normal">Open source</h2>
-            <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="font-mono text-[11px] text-mute hover:text-text no-underline">every merged PR ↗</a>
+            <h2 className="sec-title">Open source</h2>
+            <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="sec-note hover:text-text no-underline">every merged PR ↗</a>
           </div>
           <ul className="list-none m-0 px-6 sm:px-9">
             {oss.map((o) => {
               const [owner] = o.repo.split('/');
               return (
-                <li key={o.repo}>
-                  <a href={o.href} target="_blank" rel="noopener noreferrer" title={`${o.repo}: ${o.about}`} className="group flex items-center gap-3 py-1.5 no-underline">
+                <li key={o.repo + o.pr}>
+                  <OssPeek o={o} pr={prs[o.repo + o.pr]} href={o.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 py-1.5 no-underline">
                     <img src={`https://github.com/${owner}.png?size=40`} alt="" loading="lazy" className="shrink-0 w-5 h-5 rounded-[5px]" />
                     <span className="text-[13.5px] text-text border-b border-dashed border-text/35 group-hover:border-text transition-colors">{o.name}</span>
                     {o.stars && <span className="font-mono text-[10px] text-mute">★ {o.stars}</span>}
                     <span className="ml-auto font-mono text-[12px] text-mute whitespace-nowrap group-hover:text-text transition-colors">
                       {o.pr} · <span className="text-[#8957E5]">Merged</span>
                     </span>
-                  </a>
+                  </OssPeek>
                 </li>
               );
             })}
@@ -175,7 +185,7 @@ export default async function Home() {
 
         {/* socials */}
         <section id="socials" className="hatch-top pt-8">
-          <h2 className="px-6 sm:px-9 text-lg font-medium tracking-tight mb-4">Socials</h2>
+          <h2 className="sec-title px-6 sm:px-9 mb-4">Socials</h2>
           <div className="grid sm:grid-cols-2 border-t border-line">
             {socials.map((s) => {
               const Icon = SOCIAL_ICONS[s.label];
@@ -196,12 +206,33 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* certificates, each linking to where it can be checked */}
+        <section id="certificates" className="hatch-top pt-8">
+          <h2 className="sec-title px-6 sm:px-9 mb-4">Certificates</h2>
+          <div className="grid sm:grid-cols-2 border-t border-line">
+            {certificates.map((c) => {
+              const Logo = CERT_LOGOS[c.issuer];
+              return (
+                <a key={c.title} href={c.href} target="_blank" rel="noopener noreferrer" className="social-cell group" title={[c.expires && `Valid until ${c.expires}`, c.id && `Credential ID ${c.id}`].filter(Boolean).join(' · ') || undefined}>
+                  <span className="social-chip">{Logo}</span>
+                  <span className="min-w-0">
+                    <span className="block text-[14px] text-text leading-snug truncate">{c.title}</span>
+                    <span className="block font-mono text-[11px] text-mute mt-1">{c.domain} · {c.issued}</span>
+                  </span>
+                  <span className="ml-auto text-mute group-hover:text-text transition-colors" aria-hidden="true">↗</span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
+
         {/* stack */}
         <section id="stack" className="hatch-top pt-8 pb-4">
-          <h2 className="px-6 sm:px-9 text-lg font-medium tracking-tight mb-3">Stack</h2>
+          <h2 className="sec-title px-6 sm:px-9 mb-3">Stack</h2>
           {skills.map((group, i) => (
             <div key={group.group} className="sm:grid sm:grid-cols-[9.5rem_1fr] gap-3 px-6 sm:px-9 py-3.5 border-t border-dashed border-line">
-              <h3 className="font-mono text-[11px] text-mute mb-2 sm:mb-0 sm:pt-1.5">
+              <h3 className="text-[13px] font-medium text-mute mb-2 sm:mb-0 sm:pt-1.5">
                 {String(i + 1).padStart(2, '0')} {group.group}
               </h3>
               <div className="flex flex-wrap gap-1.5">

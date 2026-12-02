@@ -95,19 +95,6 @@ export function Greeting() {
   return <span className={word ? '' : 'invisible'}>{word ?? 'Hello'}</span>;
 }
 
-// My time in India, ticking each minute.
-export function LocalTime() {
-  const [time, setTime] = useState(null);
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
-    const tick = () => setTime(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, 30000);
-    return () => clearInterval(id);
-  }, []);
-  return <span suppressHydrationWarning>{time ?? '--:--'}</span>;
-}
-
 // The email cell of the socials grid: a click copies the address instead of opening mail.
 export function CopyEmail({ className }) {
   const [copied, setCopied] = useState(false);
@@ -181,7 +168,7 @@ export function IndexRail({ items }) {
       ref={rail}
       onPointerMove={(e) => setNear(e.clientY - rail.current.getBoundingClientRect().top)}
       onPointerLeave={() => setNear(null)}
-      className={`hidden min-[1180px]:block fixed top-1/2 -translate-y-1/2 right-[calc(50%+24.25rem)] w-36 py-3 transition-opacity duration-500 ${awake || near != null ? 'opacity-100' : 'opacity-30'}`}
+      className={`hidden min-[1180px]:block fixed top-1/2 -translate-y-1/2 right-[calc(50%+25.25rem)] w-36 py-3 transition-opacity duration-500 ${awake || near != null ? 'opacity-100' : 'opacity-30'}`}
     >
       <ul className="list-none p-0 m-0">
         {rows.map((r, k) => {
@@ -199,7 +186,7 @@ export function IndexRail({ items }) {
               >
                 {r.head && (
                   <span
-                    className={`font-mono text-[10px] whitespace-nowrap transition-opacity duration-200 ${on ? 'text-text' : 'text-mute'}`}
+                    className={`absolute right-[58px] font-mono text-[10px] whitespace-nowrap transition-opacity duration-200 ${on ? 'text-text' : 'text-mute'}`}
                     style={{ opacity: Math.max(p, on && awake ? 0.9 : 0) }}
                   >
                     {r.label}
@@ -260,7 +247,7 @@ export function ContactPill() {
   return (
     <a
       href={`mailto:${EMAIL}`}
-      className="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-text text-paper pl-3 pr-4 py-2 text-[13px] font-medium no-underline shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] transition-transform hover:-translate-y-0.5"
+      className="magnetic fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-text text-paper pl-3 pr-4 py-2 text-[13px] font-medium no-underline shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] hover:-translate-y-0.5"
     >
       <Mail size={16} />
       Contact

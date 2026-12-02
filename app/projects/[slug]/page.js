@@ -149,7 +149,7 @@ export default async function ProjectPage({ params }) {
         {/* the repo's latest commits, as of the last build */}
         {commits?.length > 0 && (
           <section className="hatch-top px-6 sm:px-9 pt-10 pb-12" aria-labelledby="activity">
-            <h2 id="activity" className="font-fancy text-[1.6rem] leading-none mb-4">Activity</h2>
+            <h2 id="activity" className="sec-title mb-4">Activity</h2>
             <ol className="list-none m-0 p-0">
               {commits.map((c) => (
                 <li key={c.sha}>
@@ -177,7 +177,7 @@ export default async function ProjectPage({ params }) {
         >
           <span className="font-mono text-xs text-mute">next project</span>
           <span
-            className="block w-fit mt-2 font-fancy text-5xl leading-none text-text group-hover:translate-x-1 transition-transform"
+            className="block w-fit mt-2 text-3xl font-medium tracking-tight leading-none text-text group-hover:translate-x-1 transition-transform"
             style={{ viewTransitionName: `project-${next.slug}` }}
           >
             {next.name}

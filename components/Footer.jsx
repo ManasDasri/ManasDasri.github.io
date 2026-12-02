@@ -25,7 +25,7 @@ export default function Footer() {
     <>
     <footer className="hatch-top px-6 sm:px-9 pt-14 pb-10">
       <div className="text-center">
-        <p className="font-fancy text-2xl sm:text-[1.7rem] text-text leading-tight max-w-md mx-auto text-balance m-0">
+        <p className="font-fancy text-2xl sm:text-[1.8rem] text-text leading-tight max-w-md mx-auto text-balance m-0">
           “You have power over your mind, not outside events.”
         </p>
         <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-mute mt-3">Marcus Aurelius</p>
@@ -84,6 +84,7 @@ export default function Footer() {
               </>
             )}
           </span>
+          <a href="https://github.com/aeivrix" target="_blank" rel="noopener noreferrer" className="hover:text-signal">alt: @aeivrix</a>
           <a href="/feed.xml" className="text-text/80 hover:text-signal">rss feed</a>
           <a href="#top" className="text-text/80 hover:text-signal">back to top ↑</a>
         </p>

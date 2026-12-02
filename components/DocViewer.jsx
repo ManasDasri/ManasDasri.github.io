@@ -4,13 +4,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { DOCS } from '@/lib/docs';
 
 // The site's document viewer. A link with data-doc="id" (lib/docs.js) opens it in place of a
-// new tab: the page pours out of the link like a window out of the Mac's dock (the genie, or
-// magic lamp), and pours back into it on close. Pages are drawn with pdf.js (loaded only on
-// first open) as paper on the dark page, with the PDF's own links kept clickable on top. A
-// toolbar has the page count, zoom, download, a new-tab link and close; Esc closes, + and -
-// zoom. Cmd- or middle-click on the link still opens a new tab, and without JavaScript the
-// link is a plain link to the file. The open document is in the address (#doc=id), so it can
-// be shared.
+// new tab, as a print job: a printer's slot sits at the top of a dotted desk and the pages
+// feed out of it, an ink roller running down each as it prints, then rest a little askew and
+// tilt toward the pointer. Closing feeds them back in. Pages are drawn with pdf.js (loaded
+// only on first open) with the PDF's own links kept clickable on top. A floating bar has the
+// page count, zoom, download, a new-tab link and close; Esc closes, + and - zoom. Cmd- or
+// middle-click on the link still opens a new tab, and without JavaScript the link is a plain
+// link to the file. The open document is in the address (#doc=id), so it can be shared.
 
 let pdfjs;
 const loadPdfjs = async () => {
@@ -22,7 +22,7 @@ const loadPdfjs = async () => {
   return pdfjs;
 };
 
-function Sheet({ pdf, n, scale, sizeHint, onVisible, onPrinted }) {
+function Sheet({ pdf, n, i, scale, sizeHint, onVisible, onPrinted }) {
   const ref = useRef(null);
   const canvasRef = useRef(null);
   const [links, setLinks] = useState([]);
@@ -70,7 +70,7 @@ function Sheet({ pdf, n, scale, sizeHint, onVisible, onPrinted }) {
     <div
       ref={ref}
       className="doc-sheet"
-      style={{ width: size?.w ?? sizeHint.w * scale, height: size?.h ?? sizeHint.h * scale }}
+      style={{ width: size?.w ?? sizeHint.w * scale, height: size?.h ?? sizeHint.h * scale, '--n': i }}
       aria-label={`Page ${n}`}
     >
       <canvas ref={canvasRef} style={{ width: '100%', height: '100%' }} />
@@ -89,66 +89,15 @@ const loadDoc = (id) =>
     .then(async (p) => ({ pdf: p, size: (await p.getPage(1)).getViewport({ scale: 1 }) })));
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const smooth = (x) => x * x * (3 - 2 * x);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const FEED = 1150; // ms for a page to print out of the slot
+const UNFEED = 600;
 
-// The genie: the page cut into thin horizontal strips that slide into the link one after
-// another, nearest first, each narrowing as it nears it, so the sides curve into a funnel
-// and the page pours in. `opening` plays it backwards, out of the link.
-function genie(overlay, src, sheet, link, opening) {
-  return new Promise((done) => {
-    const g = overlay.getContext('2d');
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    overlay.width = innerWidth * dpr;
-    overlay.height = innerHeight * dpr;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const below = link.top + link.height / 2 > sheet.top + sheet.height / 2;
-    const ty = below ? link.top + link.height * 0.3 : link.bottom - link.height * 0.3;
-    const tx = link.left + link.width / 2, tw = Math.max(12, link.width * 0.8);
-    const far = below ? sheet.top : sheet.bottom, span = Math.abs(ty - far) || 1;
-    const N = Math.max(40, Math.ceil(sheet.height / 3));
-    const sh = src.height / N, dh = sheet.height / N;
-    const began = performance.now(), dur = opening ? 600 : 560;
-    const frame = (now) => {
-      const k = Math.min(1, (now - began) / dur);
-      const e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
-      const p = opening ? 1 - e : e;
-      g.clearRect(0, 0, innerWidth, innerHeight);
-      // where each strip's top edge is now: strips nearer the link set off sooner
-      const slideAt = (v) => smooth(Math.min(1, Math.max(0, p * 1.6 - (1 - (below ? v : 1 - v)) * 0.6)));
-      const edge = (j) => {
-        const y0 = sheet.top + j * dh;
-        return y0 + (ty - y0) * slideAt(j / N);
-      };
-      let top = edge(0);
-      for (let i = 0; i < N; i++) {
-        // each strip runs from its own edge to the next one's, so neighbours always meet
-        const bottom = edge(i + 1);
-        const y = Math.min(top, bottom), h = Math.max(0.6, Math.abs(bottom - top));
-        const slide = slideAt((i + 0.5) / N);
-        const mid = y + h / 2;
-        const f = smooth(Math.min(1, Math.max(0, 1 - Math.abs(mid - ty) / span))) * Math.min(1, p * 2.2);
-        const cx = sheet.left + sheet.width / 2 + (tx - sheet.left - sheet.width / 2) * f;
-        const hw = sheet.width / 2 + (tw / 2 - sheet.width / 2) * f;
-        g.globalAlpha = 1 - Math.max(0, (slide - 0.85) / 0.15); // gone into the link at the very end
-        g.drawImage(src, 0, i * sh, src.width, sh, cx - hw, y, hw * 2, h + 0.5);
-        top = bottom;
-      }
-      g.globalAlpha = 1;
-      if (k < 1) requestAnimationFrame(frame);
-      else {
-        g.clearRect(0, 0, innerWidth, innerHeight);
-        done();
-      }
-    };
-    requestAnimationFrame(frame);
-  });
-}
 const announce = (state, from) => window.dispatchEvent(new CustomEvent('doc-state', { detail: { state, from } }));
 
 export default function DocViewer() {
   const dialog = useRef(null);
   const stack = useRef(null);
-  const overlay = useRef(null);
   const fromRef = useRef(null);
   const canvases = useRef(new Map()); // page number → its rendered canvas
   const phaseRef = useRef('closed');
@@ -164,8 +113,6 @@ export default function DocViewer() {
     phaseRef.current = v;
     setPhaseState(v);
   };
-  // the genie only runs from a link that's on screen, and not for reduced motion
-  const canGenie = () => !reduced() && fromRef.current?.isConnected && overlay.current;
 
   const open = useCallback(async (id, from) => {
     const d = DOCS[id];
@@ -191,12 +138,15 @@ export default function DocViewer() {
     }
   }, []);
 
-  // the first page is drawn (still hidden): pour it out of the link, then show the real pages
+  // the first page is drawn (still hidden): print it out of the slot, then it's open
   const onPrinted = useCallback(async (n, canvas) => {
     canvases.current.set(n, canvas);
     if (n !== 1 || phaseRef.current !== 'opening') return;
-    if (canGenie()) await genie(overlay.current, canvas, canvas.getBoundingClientRect(), fromRef.current.getBoundingClientRect(), true);
-    if (phaseRef.current === 'opening') setPhase('open');
+    if (!reduced()) {
+      setPhase('feeding');
+      await wait(FEED);
+    }
+    if (phaseRef.current === 'opening' || phaseRef.current === 'feeding') setPhase('open');
   }, []);
 
   const finish = useCallback(() => {
@@ -205,16 +155,28 @@ export default function DocViewer() {
     announce('closed', fromRef.current);
   }, []);
 
-  // pour back into the link, then close; from the page you're on
+  // feed the pages back into the slot, then close
   const close = useCallback(async () => {
     if (phaseRef.current === 'closing') return;
-    const src = canvases.current.get(page) ?? canvases.current.get(1);
-    if (!canGenie() || !src || phaseRef.current !== 'open') return finish();
-    const rect = src.getBoundingClientRect();
+    if (reduced() || phaseRef.current !== 'open') return finish();
     setPhase('closing');
-    await genie(overlay.current, src, rect, fromRef.current.getBoundingClientRect(), false);
+    await wait(UNFEED);
     finish();
-  }, [page, finish]);
+  }, [finish]);
+
+  // the sheet under the pointer leans toward it, with a glare where the light would catch
+  const tilt = (e) => {
+    const sheet = e.target.closest?.('.doc-sheet');
+    document.querySelectorAll('.doc-sheet.is-tilted').forEach((el) => el !== sheet && el.classList.remove('is-tilted'));
+    if (!sheet || reduced()) return;
+    const r = sheet.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    sheet.classList.add('is-tilted');
+    sheet.style.setProperty('--ry', `${(x - 0.5) * 3}deg`);
+    sheet.style.setProperty('--rx', `${(0.5 - y) * 2}deg`);
+    sheet.style.setProperty('--gx', `${x * 100}%`);
+    sheet.style.setProperty('--gy', `${y * 100}%`);
+  };
 
   useEffect(() => {
     // any link marked data-doc opens here, unless it's a modified or middle click; hovering
@@ -300,7 +262,13 @@ export default function DocViewer() {
               <button type="button" className={btn} onClick={close} aria-label="Close">✕</button>
             </span>
           </div>
-          <div className="doc-pages" onClick={(e) => e.target === e.currentTarget && close()}>
+          <div className="doc-pages" onClick={(e) => e.target === e.currentTarget && close()} onPointerMove={tilt}>
+            <div className={`doc-slot ${phase}`} aria-hidden="true">
+              <span className="doc-slot-led" />
+              <span className="font-mono text-[10px] tracking-[0.2em] uppercase">
+                {phase === 'open' ? doc.title : phase === 'closing' ? 'feeding back in' : error ? 'paper jam' : `printing ${doc.title}…`}
+              </span>
+            </div>
             {error && (
               <p className="font-mono text-sm text-mute text-center mt-24">
                 Couldn&rsquo;t show it here.{' '}
@@ -312,14 +280,13 @@ export default function DocViewer() {
             {pdf && first && (
               <div ref={stack} className={`doc-stack ${phase}`} onClick={(e) => e.target === e.currentTarget && close()}>
                 {Array.from({ length: pdf.numPages }, (_, i) => (
-                  <Sheet key={i} pdf={pdf} n={i + 1} scale={scale} sizeHint={first} onVisible={setPage} onPrinted={onPrinted} />
+                  <Sheet key={i} pdf={pdf} n={i + 1} i={i} scale={scale} sizeHint={first} onVisible={setPage} onPrinted={onPrinted} />
                 ))}
               </div>
             )}
           </div>
         </>
       )}
-      <canvas ref={overlay} className="doc-genie" aria-hidden="true" />
     </dialog>
   );
 }

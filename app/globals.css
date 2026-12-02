@@ -8,7 +8,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 15px; /* a step under the browser's 16px; every rem size follows */
+  font-size: 16px; /* the browser's own size; every rem size follows */
 }
 body { letter-spacing: -0.004em; -webkit-font-smoothing: antialiased; }
 
@@ -33,8 +33,8 @@ body { letter-spacing: -0.004em; -webkit-font-smoothing: antialiased; }
   --c-mature: 12 12 12;
   --c-old: 110 110 106;
   --c-accent: 12 12 12;
-  /* the one riso colour: fluorescent pink, for highlights */
-  --c-pop: 255 72 176;
+  /* the one riso colour: cobalt blue, the header's night sky, for highlights */
+  --c-pop: 46 84 214;
   color-scheme: light;
 }
 .dark {
@@ -49,7 +49,7 @@ body { letter-spacing: -0.004em; -webkit-font-smoothing: antialiased; }
   --c-mature: 240 240 236;
   --c-old: 146 146 140;
   --c-accent: 240 240 236;
-  --c-pop: 255 98 190;
+  --c-pop: 132 156 255;
   color-scheme: dark;
 }
 
@@ -119,7 +119,7 @@ body::before {
   color: rgb(var(--c-text));
   text-decoration: none;
   box-shadow: 0 1px 0 rgb(0 0 0 / 0.04);
-  transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s;
+  transition: transform 0.2s var(--ease), translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, background 0.2s;
 }
 .btn:hover { transform: translateY(-1px); border-color: rgb(var(--c-text) / 0.4); }
 .btn-solid { background: rgb(var(--c-text)); color: rgb(var(--c-paper)); border-color: rgb(var(--c-text)); }
@@ -209,8 +209,8 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
     rgb(var(--c-ink));
   border-block: 1px dashed rgb(var(--c-line) / 0.7);
   /* solid across the column, fading out over the margins so the pond shows at the ends */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 22.5rem), #000 calc(50% + 22.5rem), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 22.5rem), #000 calc(50% + 22.5rem), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 23.5rem), #000 calc(50% + 23.5rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 23.5rem), #000 calc(50% + 23.5rem), transparent);
 }
 .band::after {
   content: '';
@@ -249,7 +249,7 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.25);
-  font-family: 'Geist Mono Variable', monospace;
+  font-family: 'DM Mono', monospace;
 }
 
 [cmdk-input] {
@@ -355,7 +355,7 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .post-body pre code { background: none; border: 0; padding: 0; }
 /* code blocks: a language label and copy button (components/CodeCopy.jsx) */
 .post-body pre { position: relative; }
-.post-body .code-tools { display: flex; justify-content: flex-end; gap: 0.75rem; margin: -0.35rem -0.4rem 0.5rem 0; font-family: 'Geist Mono Variable', monospace; font-size: 0.7rem; color: rgb(var(--c-mute)); }
+.post-body .code-tools { display: flex; justify-content: flex-end; gap: 0.75rem; margin: -0.35rem -0.4rem 0.5rem 0; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: rgb(var(--c-mute)); }
 .post-body .code-tools button { color: rgb(var(--c-mute)); border: 1px solid rgb(var(--c-line)); border-radius: 4px; padding: 0 0.4rem; }
 .post-body .code-tools button:hover { color: rgb(var(--c-signal)); border-color: rgb(var(--c-signal)); }
 /* headings land below the top of the screen when jumped to */
@@ -389,12 +389,22 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .react-activity-calendar__scroll-container > * { direction: ltr; }
 
 /* now-playing equaliser: three bars bouncing out of step */
-.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
-.eq span { width: 2px; height: 100%; background: rgb(var(--c-signal)); transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
-.eq span:nth-child(2) { animation-delay: -0.3s; }
-.eq span:nth-child(3) { animation-delay: -0.6s; }
-@keyframes eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
-@media (prefers-reduced-motion: reduce) { .eq span { animation: none; transform: scaleY(0.6); } }
+/* now playing (components/NowPlaying.jsx): a tiny record peeking out of its sleeve. It slides
+   out and its label turns while a song plays; pointing at it pulls it further out. */
+.vinyl { display: inline-flex; align-items: center; gap: 0.6rem; max-width: 100%; margin-top: 0.6rem; font-family: 'DM Mono', monospace; font-size: 11px; text-decoration: none; }
+.vinyl-deck { position: relative; width: 1.75rem; height: 1.15rem; flex-shrink: 0; }
+.vinyl-sleeve { position: absolute; inset: 0 auto 0 0; width: 1.15rem; z-index: 1; border-radius: 2px; background: rgb(var(--c-raised)) center / cover; box-shadow: 0 2px 5px -2px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+.vinyl-disc {
+  position: absolute; left: 0.05rem; top: 0.05rem; width: 1.05rem; height: 1.05rem; border-radius: 50%;
+  background: conic-gradient(from 30deg, transparent 0 12%, rgb(255 255 255 / 0.16) 16%, transparent 22% 62%, rgb(255 255 255 / 0.1) 66%, transparent 72%), repeating-radial-gradient(circle, #151515 0 0.6px, #262626 0.6px 1.3px);
+  transform: translateX(0.3rem); transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.vinyl-label { position: absolute; inset: 32%; border-radius: 50%; background: rgb(var(--c-pop)) center / cover; animation: vinyl-spin 1.8s linear infinite paused; }
+.is-playing .vinyl-disc { transform: translateX(0.6rem); }
+.is-playing .vinyl-label { animation-play-state: running; }
+.vinyl:hover .vinyl-disc { transform: translateX(0.7rem); }
+@keyframes vinyl-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .vinyl-label { animation: none; } }
 
 
 /* titles: a light sweep across the letters on hover */
@@ -427,19 +437,19 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   position: relative;
   isolation: isolate;
   display: inline-grid;
-  padding: 4px;
+  padding: 3px;
   border-radius: 999px;
   border: 1px solid rgb(var(--c-line));
   background: rgb(var(--c-raised));
-  font-family: 'Geist Mono Variable', monospace;
-  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
 }
 /* the thumb: a solid ink pill with a faint halftone, springing to the chosen tab */
 .segmented-thumb {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
   z-index: -1;
   width: calc((100% - 8px) / var(--seg-count));
   border-radius: 999px;
@@ -456,9 +466,9 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  height: 32px;
-  padding: 0 16px;
+  gap: 6px;
+  height: 26px;
+  padding: 0 12px;
   border-radius: 999px;
   color: rgb(var(--c-mute));
   white-space: nowrap;
@@ -468,8 +478,8 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .segmented > label::before,
 .segmented > button::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 999px;
   background: currentColor;
   opacity: 0.35;
@@ -559,111 +569,96 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   }
 }
 
-/* the document viewer (components/DocViewer.jsx): the page pours out of the link that opened
-   it, and back in on close, like the Mac's genie */
+/* the document viewer (components/DocViewer.jsx): a print job. A printer's slot at the top
+   of a dotted desk; pages feed out of it with an ink roller running down them, rest a little
+   askew, and lean toward the pointer. Closing feeds them back in. */
 .doc-viewer {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: rgb(var(--c-text));
-  overflow: hidden;
+  position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: transparent; color: rgb(var(--c-text)); overflow: hidden;
 }
-.doc-viewer::backdrop {
-  background: rgb(var(--c-ink) / 0.82);
-  backdrop-filter: blur(6px);
-}
-.doc-viewer[open] {
-  display: flex;
-  flex-direction: column;
-}
-.doc-viewer[open]::backdrop {
-  animation: doc-fade 0.3s ease-out;
-}
+.doc-viewer::backdrop { background: rgb(var(--c-ink) / 0.88); backdrop-filter: blur(8px); }
+.doc-viewer[open] { display: flex; flex-direction: column; }
+.doc-viewer[open]::backdrop { animation: doc-fade 0.3s ease-out; }
+.doc-viewer.closing::backdrop { animation: doc-fade 0.6s ease-in reverse forwards; }
+
+/* the controls float at the bottom */
 .doc-bar {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: min(900px, calc(100vw - 24px));
-  margin: 12px auto 0;
-  padding: 4px 4px 4px 14px;
-  border: 1px solid rgb(var(--c-line));
-  border-radius: 12px;
-  background: rgb(var(--c-paper) / 0.92);
+  position: fixed; z-index: 3; left: 50%; bottom: 16px; translate: -50% 0;
+  display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px);
+  padding: 4px 4px 4px 14px; border: 1px solid rgb(var(--c-line)); border-radius: 999px;
+  background: rgb(var(--c-paper) / 0.9); backdrop-filter: blur(10px);
   box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.8);
-  animation: doc-drop 0.4s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+  animation: doc-rise 0.45s 0.3s cubic-bezier(0.3, 1.3, 0.5, 1) both;
 }
+.doc-viewer.closing .doc-bar { animation: doc-rise 0.3s ease-in reverse forwards; }
+
+/* the desk */
 .doc-pages {
-  flex: 1;
-  overflow: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  padding: 24px 12px 64px;
-  overscroll-behavior: contain;
+  flex: 1; overflow: auto; display: flex; flex-direction: column; align-items: center;
+  padding: 0 12px 96px; overscroll-behavior: contain; perspective: 1400px;
+  background-image: radial-gradient(rgb(var(--c-text) / 0.09) 1px, transparent 1.2px); background-size: 18px 18px;
 }
+
+/* the printer's slot, pinned to the top; the pages come out from under it */
+.doc-slot {
+  position: sticky; top: 0; z-index: 2; flex-shrink: 0;
+  width: min(920px, calc(100vw - 16px)); height: 34px; margin-bottom: 18px;
+  display: flex; align-items: center; justify-content: center; gap: 10px; color: rgb(255 255 255 / 0.55);
+  border-radius: 0 0 14px 14px; background: linear-gradient(#1b1b1d, #0d0d0e);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 14px 24px -12px rgb(0 0 0 / 0.9);
+  animation: doc-slot-in 0.4s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+.doc-slot::after { /* the slit */
+  content: ''; position: absolute; left: 3%; right: 3%; bottom: 5px; height: 3px; border-radius: 3px;
+  background: #000; box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
+}
+.doc-slot-led { width: 6px; height: 6px; border-radius: 99px; background: #3fb950; box-shadow: 0 0 8px #3fb950; }
+.doc-slot.opening .doc-slot-led, .doc-slot.feeding .doc-slot-led, .doc-slot.closing .doc-slot-led { background: #f0b429; box-shadow: 0 0 8px #f0b429; animation: led 0.5s steps(1) infinite; }
+.doc-viewer.closing .doc-slot { animation: doc-slot-in 0.35s 0.3s ease-in reverse forwards; }
+@keyframes led { 50% { opacity: 0.25; } }
+@keyframes doc-slot-in { from { transform: translateY(-100%); } }
+@keyframes doc-rise { from { opacity: 0; transform: translateY(18px); } }
+
+.doc-stack { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.doc-stack.opening { visibility: hidden; } /* laid out and drawn, waiting to print */
+
 .doc-sheet {
-  position: relative;
-  flex-shrink: 0;
-  background: #fbf8f1;
-  border-radius: 3px;
+  position: relative; flex-shrink: 0; background: #fbf8f1; border-radius: 3px; overflow: hidden;
   box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(0 0 0 / 0.25);
-  overflow: hidden;
+  rotate: -0.35deg; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
 }
-/* the pages, together; while the genie plays they're laid out and drawn but hidden, and the
-   genie (canvas.doc-genie) stands in for them */
-.doc-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
+.doc-sheet:nth-child(even) { rotate: 0.45deg; }
+.doc-sheet:not(.is-tilted) { --rx: 0deg; --ry: 0deg; }
+.doc-sheet.is-tilted { transition-duration: 0.15s; box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(0 0 0 / 0.25); }
+.doc-sheet::after { /* the glare */
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.35), transparent 45%);
+  mix-blend-mode: soft-light;
 }
-.doc-stack.opening,
-.doc-stack.closing {
-  visibility: hidden;
+.doc-sheet.is-tilted::after { opacity: 1; }
+.doc-sheet canvas { display: block; }
+
+/* printing: each page slides out of the slot as its print is revealed top to bottom, the
+   ink roller (a cobalt band) riding the edge */
+.doc-stack.feeding .doc-sheet { animation: doc-feed 1.05s cubic-bezier(0.45, 0, 0.2, 1) both; animation-delay: calc(var(--n) * 140ms); }
+.doc-stack.feeding .doc-sheet::before {
+  content: ''; position: absolute; z-index: 1; left: 0; right: 0; height: 28px; translate: 0 -100%;
+  background: linear-gradient(transparent, rgb(var(--c-pop) / 0.35) 70%, rgb(var(--c-pop) / 0.6) 92%, transparent);
+  animation: doc-roller 1.05s cubic-bezier(0.45, 0, 0.2, 1) both; animation-delay: calc(var(--n) * 140ms);
 }
-.doc-genie {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100dvh;
-  pointer-events: none;
-  z-index: 2;
+.doc-stack.closing .doc-sheet { animation: doc-unfeed 0.6s cubic-bezier(0.6, 0, 0.8, 0.4) forwards; }
+@keyframes doc-feed {
+  0% { clip-path: inset(0 0 100% 0); transform: translateY(-46px); }
+  100% { clip-path: inset(0 0 0 0); transform: none; }
 }
-.doc-viewer.closing::backdrop {
-  animation: doc-fade 0.55s ease-in reverse forwards;
-}
-.doc-viewer.closing .doc-bar {
-  animation: doc-drop 0.35s ease-in reverse forwards;
-}
-.doc-sheet canvas {
-  display: block;
-}
-.doc-link {
-  position: absolute;
-  border-radius: 2px;
-}
-.doc-link:hover,
-.doc-link:focus-visible {
-  background: rgb(var(--c-signal) / 0.15);
-  outline: 1px solid rgb(var(--c-signal) / 0.6);
-}
-@keyframes doc-fade {
-  from { opacity: 0; }
-}
-@keyframes doc-drop {
-  from { opacity: 0; transform: translateY(-16px); }
-}
+@keyframes doc-roller { from { top: 0; } to { top: 100%; opacity: 0; } }
+@keyframes doc-unfeed { to { clip-path: inset(0 0 100% 0); transform: translateY(-60px); opacity: 0.6; } }
+.doc-link { position: absolute; border-radius: 2px; }
+.doc-link:hover, .doc-link:focus-visible { background: rgb(var(--c-pop) / 0.15); outline: 1px solid rgb(var(--c-pop) / 0.6); }
+@keyframes doc-fade { from { opacity: 0; } }
+@keyframes doc-drop { from { opacity: 0; transform: translateY(-16px); } }
+@media (prefers-reduced-motion: reduce) { .doc-sheet, .doc-slot, .doc-bar { animation: none !important; transition: none; } }
 /* the link's letters (components/DocLink.jsx): they lift away into the sheet as it opens,
    and drop back in, decoding, when it floats home */
 .doc-word .doc-ch {
@@ -779,8 +774,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .year-folder:not(.is-open) .gfolder { opacity: 0.45; filter: saturate(0); }
 .year-folder:not(.is-open):hover .gfolder { opacity: 0.8; }
 .dark .gfolder { --fb: #2b2b29; --ff1: #3a3a37; --ff2: #31312f; --fl: rgb(255 255 255 / 0.12); --fs: rgb(0 0 0 / 0.35); }
-.year-folder.is-open .gfolder { --fb: #f2a3cc; --ff1: #ffd3ea; --ff2: #ffbfe0; }
-.dark .year-folder.is-open .gfolder { --fb: #6b2a4c; --ff1: #8f3a66; --ff2: #7d3259; }
 
 .proj-folder { border-radius: 0.75rem; padding: 0.35rem; transition: background 0.2s; }
 .proj-folder:hover { background: rgb(var(--c-raised) / 0.7); }
@@ -838,3 +831,108 @@ body::after {
 /* white text, difference-blended: dark on the page, light on the blob, in either theme,
    flipping exactly at the blob's edge as it moves */
 .goo-label { position: relative; color: #fff; mix-blend-mode: difference; }
+
+/* draggable stickers (components/Sticker.jsx) */
+.sticker-drag { cursor: grab; touch-action: none; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s; }
+.sticker-drag.is-held { cursor: grabbing; z-index: 5; transition: filter 0.2s; filter: drop-shadow(0 0 0.6px rgb(var(--c-paper))) drop-shadow(0 0 1.4px rgb(var(--c-paper))) drop-shadow(0 14px 12px rgb(0 0 0 / 0.3)); }
+
+/* progressive blur along the bottom of the window (components/EdgeBlur.jsx) */
+.edge-blur { position: fixed; left: 0; right: 0; bottom: 0; height: 6.5rem; z-index: 25; pointer-events: none; transition: opacity 0.4s; }
+.edge-blur::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, rgb(var(--c-ink) / 0.55)); }
+.edge-blur i {
+  position: absolute; inset: 0;
+  backdrop-filter: blur(var(--b)); -webkit-backdrop-filter: blur(var(--b));
+  --s: calc(var(--k) * 20%);
+  mask-image: linear-gradient(to bottom, transparent var(--s), #000 calc(var(--s) + 20%), #000 calc(var(--s) + 40%), transparent calc(var(--s) + 60%));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--s), #000 calc(var(--s) + 20%), #000 calc(var(--s) + 40%), transparent calc(var(--s) + 60%));
+}
+.edge-blur i:last-child { mask-image: linear-gradient(to bottom, transparent 80%, #000); -webkit-mask-image: linear-gradient(to bottom, transparent 80%, #000); }
+
+/* Work as `tree ~/work` (components/Work.jsx) */
+.tree-year { display: flex; align-items: center; gap: 0.75rem; padding: 0.2rem 0.4rem 0.2rem 0; border-radius: 0.6rem; text-align: left; }
+.tree-year .gfolder { width: 2.6rem; margin: 0; }
+.tree-year-label { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1; padding: 0.3rem 0.55rem; border-radius: 4px; background: rgb(var(--c-raised)); color: rgb(var(--c-text)); transform: rotate(-1.5deg); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.tree-year:hover .tree-year-label { transform: rotate(1deg) scale(1.04); }
+.tree-year:not(.is-open) .gfolder { opacity: 0.6; }
+.tree-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tree-wrap.is-open { grid-template-rows: 1fr; }
+.tree-wrap > .tree { overflow: hidden; }
+.tree { list-style: none; margin: 0 0 0 1.3rem; padding: 0.35rem 0 0; }
+.tree > li { position: relative; padding-left: 1.5rem; }
+/* the trunk running past this branch, and the branch itself */
+.tree > li::before, .tree > li::after { content: ''; position: absolute; left: 0; background: rgb(var(--c-line)); transition: background 0.2s; }
+.tree > li::before { top: 0; bottom: 0; width: 1px; transform-origin: top; }
+.tree > li:last-child::before { bottom: 50%; }
+.tree > li::after { top: 50%; width: 1.1rem; height: 1px; transform-origin: left; }
+.tree > li.lit::before { background: rgb(var(--c-pop)); }
+.tree > li.lit-end::before { background: linear-gradient(rgb(var(--c-pop)) 50%, rgb(var(--c-line)) 50%); }
+.tree > li.lit-end:last-child::before, .tree > li.lit-end::after { background: rgb(var(--c-pop)); }
+.tree-row { width: 100%; display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.6rem; border-radius: 0.6rem; text-align: left; transition: background 0.2s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.tree-row:hover, .tree-row:focus-visible { background: rgb(var(--c-raised) / 0.7); transform: translateX(4px); }
+.tree-icon { display: flex; width: 1.5rem; height: 1.5rem; align-items: center; justify-content: center; flex-shrink: 0; color: rgb(var(--c-mute)); transition: color 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.tree-row:hover .tree-icon, .tree-row:focus-visible .tree-icon { color: var(--c); transform: rotate(-8deg) scale(1.12); }
+.tree-arrow { display: inline-block; font-size: 13px; color: rgb(var(--c-mute)); transition: transform 0.25s, color 0.2s; }
+.tree-row:hover .tree-arrow { transform: translate(2px, -2px); color: rgb(var(--c-pop)); }
+
+/* the reveal: nothing moves until the list scrolls into view (data-play), then the command
+   types, folders drop in, trunk and branches grow, rows blur into focus, the count types */
+.tree-cmd { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; }
+.tree-caret { display: inline-block; width: 0.5em; height: 1.1em; margin-left: 2px; background: rgb(var(--c-text) / 0.7); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.work-tree[data-play] .tree-cmd { animation: type 0.55s steps(11, end) forwards; }
+@keyframes type { to { width: 11ch; } }
+.work-tree .tree-year .gfolder { animation: folder-drop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(0.55s + var(--g) * 70ms); }
+.work-tree .tree-year-label { animation: label-in 0.5s both; animation-delay: calc(0.65s + var(--g) * 70ms); }
+@keyframes folder-drop { from { opacity: 0; transform: translateY(-10px) scale(0.6) rotate(-10deg); } }
+@keyframes label-in { from { opacity: 0; transform: translateX(-8px) rotate(-6deg); filter: blur(4px); } }
+.tree-wrap.is-open .tree > li::before { animation: tree-grow 0.3s ease-out both; animation-delay: calc(0.75s + var(--g) * 70ms); }
+.tree-wrap.is-open .tree > li::after { animation: tree-grow-x 0.22s ease-out both; animation-delay: calc(0.95s + var(--g) * 70ms); }
+.tree-wrap.is-open .tree-row { animation: tree-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(1s + var(--g) * 70ms); }
+.tree-wrap.is-open .tree-icon svg path { stroke-dasharray: 80; animation: icon-draw 0.9s ease-out both; animation-delay: calc(1.05s + var(--g) * 70ms); }
+.tree-sum { animation: tree-in 0.5s both; animation-delay: calc(1.1s + var(--g) * 70ms); }
+@keyframes tree-grow { from { transform: scaleY(0); } }
+@keyframes tree-grow-x { from { transform: scaleX(0); } }
+@keyframes tree-in { from { opacity: 0; filter: blur(6px); transform: translateX(-10px); } }
+@keyframes icon-draw { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
+.work-tree:not([data-play]) *, .work-tree:not([data-play]) *::before, .work-tree:not([data-play]) *::after { animation-play-state: paused; }
+
+/* the print beside the list while pointing at a project */
+.tree-peek { position: absolute; right: 0.5rem; z-index: 20; width: 260px; pointer-events: none; transform: translateY(-50%); opacity: 0; transition: top 0.45s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.2s; }
+.tree-peek.is-on { opacity: 1; }
+.tree-peek-card { display: block; padding: 8px 8px 10px; border-radius: 10px; border: 1px solid rgb(var(--c-line)); background: rgb(var(--c-paper)); box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.55); transform: rotate(-2.5deg); animation: peek-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes peek-in { from { opacity: 0; transform: rotate(4deg) scale(0.9); filter: blur(5px); } }
+@media (max-width: 767px), (pointer: coarse) { .tree-peek { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .work-tree *, .work-tree *::before, .work-tree *::after { animation: none !important; }
+  .tree-cmd { width: auto; }
+  .tree-peek { transition: opacity 0.2s; }
+}
+
+/* magnetic pull (components/Magnetic.jsx) for anything that isn't a .btn */
+.magnetic { transition: translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s; }
+
+/* the pull request card on the open source list (components/OssPeek.jsx) */
+.oss-peek {
+  position: absolute; top: calc(100% + 6px); z-index: 35; width: 300px; padding: 0.75rem 0.85rem;
+  border-radius: 0.8rem; border: 1px solid rgb(var(--c-line)); background: rgb(var(--c-paper) / 0.92);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.5);
+  pointer-events: none; opacity: 0; filter: blur(4px); transform: translateY(-4px) scale(0.97); transform-origin: 20% 0;
+  transition: opacity 0.18s, filter 0.18s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.12s ease-out;
+}
+.oss-peek.is-on { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .oss-peek { transition: opacity 0.15s; } }
+
+/* dot-matrix clock over the header (components/HeaderClock.jsx) */
+.header-clock { position: absolute; right: 1.5rem; bottom: 1rem; display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; pointer-events: none; filter: drop-shadow(0 0 6px rgb(185 200 242 / 0.35)); }
+.header-clock .clock-on { fill: rgb(255 255 255 / 0.92); }
+.header-clock .clock-off { fill: rgb(255 255 255 / 0.1); }
+
+/* stickers set into text (InlineSticker in components/Sticker.jsx) */
+.inline-sticker { display: inline-block; vertical-align: middle; margin: -0.35em 0.15em -0.25em; line-height: 0; filter: drop-shadow(0 0 0.6px rgb(var(--c-paper))) drop-shadow(0 2px 3px rgb(0 0 0 / 0.2)); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.inline-sticker:hover, li:hover > .inline-sticker { transform: rotate(-10deg) scale(1.18); }
+
+
+/* one heading style for every section, and one note style under it */
+.sec-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.75rem; font-weight: 400; letter-spacing: 0; line-height: 1; color: rgb(var(--c-text)); }
+.sec-note { font-size: 0.8rem; line-height: 1.5; color: rgb(var(--c-mute)); }
