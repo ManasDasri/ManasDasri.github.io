@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
-import { Band } from './Section';
+import DitherSky from './DitherSky';
+import { NoteBox } from './HomeClient';
 import ViewCount from './ViewCount';
 import { projects, socials } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
@@ -24,12 +25,18 @@ export default function Footer() {
 
   return (
     <>
-    <Band />
-    <footer className="px-6 sm:px-9 pt-14 pb-28 dock:pb-12">
-      <p className="font-serif text-2xl sm:text-3xl text-text/90 leading-snug max-w-md text-balance m-0">
-        “You have power over your mind — not outside events.”
-      </p>
-      <p className="font-mono text-xs text-mute mt-2">Marcus Aurelius</p>
+    <footer className="hatch-top px-6 sm:px-9 pt-14 pb-10">
+      <div className="text-center">
+        <p className="font-fancy text-3xl sm:text-[2.1rem] text-text leading-tight max-w-md mx-auto text-balance m-0">
+          “You have power over your mind, not outside events.”
+        </p>
+        <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-mute mt-3">Marcus Aurelius</p>
+      </div>
+
+      <div className="mt-12">
+        <p className="text-sm text-text mb-2">Away from the keyboard? Leave a note.</p>
+        <NoteBox />
+      </div>
 
       <nav aria-label="Pages" className="flex flex-wrap gap-x-5 gap-y-2 mt-10 font-mono text-xs">
         {['projects', 'writing', 'reading'].map((p) => (
@@ -95,12 +102,18 @@ export default function Footer() {
               </>
             )}
           </span>
-          <ViewCount />
           <a href="/feed.xml" className="text-text/80 hover:text-signal">rss feed</a>
           <a href="#top" className="text-text/80 hover:text-signal">back to top ↑</a>
         </p>
       </div>
     </footer>
+    <DitherSky scene="planet" rows={72} className="cursor-crosshair">
+      <p className="absolute inset-x-0 bottom-5 flex justify-center pointer-events-none">
+        <span className="rounded-full border border-line bg-paper/90 backdrop-blur px-3 py-1 font-mono text-[11px] text-mute">
+          thanks for dropping by <ViewCount />
+        </span>
+      </p>
+    </DitherSky>
     </>
   );
 }

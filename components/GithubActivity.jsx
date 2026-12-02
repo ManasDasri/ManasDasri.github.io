@@ -14,7 +14,6 @@ const MONTHS_TO_SHOW = 8;
 
 // Both grids share the look of the cells up top.
 const CALENDAR = {
-  colorScheme: 'dark',
   fontSize: 12,
   blockSize: 11,
   blockMargin: 4,
@@ -35,8 +34,8 @@ function filterToRecentMonths(contributions) {
 
 const LEVELS = [
   ['easy', 'bg-signal'],
-  ['medium', 'bg-mature'],
-  ['hard', 'bg-old'],
+  ['medium', 'bg-sky'],
+  ['hard', 'bg-text'],
 ];
 
 function Stat({ n, label, href }) {
@@ -55,7 +54,7 @@ function Stat({ n, label, href }) {
   );
 }
 
-const panel = 'rounded-xl border border-line bg-paper p-5 sm:p-6';
+const panel = 'rounded-xl border border-line bg-ink/60 p-5 sm:p-6';
 const grid = 'flex justify-center overflow-x-auto mt-6';
 
 function LeetCodePanel({ stats }) {
@@ -86,7 +85,8 @@ function LeetCodePanel({ stats }) {
       <div className={grid}>
         <ActivityCalendar
           {...CALENDAR}
-            theme={theme ?? undefined}
+            theme={theme ? { light: theme.ramp, dark: theme.ramp } : undefined}
+              colorScheme={theme?.scheme ?? 'light'}
           data={stats.days}
           labels={{ ...CALENDAR.labels, totalCount: '{{count}} submissions in the last 8 months' }}
           renderBlock={withTooltip('submission')}
@@ -100,7 +100,11 @@ function LeetCodePanel({ stats }) {
 function useCalendarTheme() {
   const [theme, setTheme] = useState(null);
   useEffect(() => {
-    const read = () => setTheme({ dark: [cssColor('raised'), cssColor('old'), cssColor('mature'), cssColor('signal', 0.7), cssColor('signal')] });
+    // a blue ramp, like the dithered sky; the library picks light or dark by colorScheme
+    const read = () => {
+      const ramp = [cssColor('raised'), cssColor('sky', 0.3), cssColor('sky', 0.55), cssColor('sky', 0.8), cssColor('sky')];
+      setTheme({ ramp, scheme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' });
+    };
     read();
     window.addEventListener('theme-change', read);
     return () => window.removeEventListener('theme-change', read);
@@ -119,7 +123,8 @@ export default function GithubActivity({ leetcode, contributions }) {
           {contributions?.length ? (
             <ActivityCalendar
               {...CALENDAR}
-              theme={theme ?? undefined}
+              theme={theme ? { light: theme.ramp, dark: theme.ramp } : undefined}
+              colorScheme={theme?.scheme ?? 'light'}
               data={filterToRecentMonths(contributions)}
               labels={{ ...CALENDAR.labels, totalCount: '{{count}} contributions in the last 8 months' }}
               renderBlock={withTooltip('contribution')}

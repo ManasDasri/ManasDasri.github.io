@@ -26,7 +26,7 @@ const P = 4; // css px per pixel of the scene
 const CW = 4; // ASCII cell
 const CH = 6;
 const FPS = 20;
-const stamp = typeof document === 'undefined' ? null : makeStamper(`700 ${CH}px "Space Mono", monospace`, CW, CH);
+const stamp = typeof document === 'undefined' ? null : makeStamper(`700 ${CH}px "Geist Mono Variable", monospace`, CW, CH);
 
 const shadeOf = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
 // the theme's accent (--c-signal), read when a scene starts; for the scenes' highlights

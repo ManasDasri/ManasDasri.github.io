@@ -6,7 +6,7 @@ import { useInView } from 'framer-motion';
 // Inside a TabbedSection tab, a Section is just its content: the tab group owns the title.
 export const InTab = createContext(false);
 
-// The break between sections: a hatched strip across the whole window, over the pond.
+// A hatched strip across the whole window (kept for pages that still use it).
 export function Band({ className = '' }) {
   return <div className={`band ${className}`} aria-hidden="true" />;
 }
@@ -19,11 +19,10 @@ export default function Section({ id, title, note, children }) {
   if (useContext(InTab)) return children;
   return (
     <>
-      <Band />
-      <section id={id} className="px-6 sm:px-9 py-12 sm:py-16">
-        <header className="mb-8">
-          <h2 className="font-serif text-4xl text-text leading-none">{title}</h2>
-          {note && <p className="font-mono text-xs text-mute leading-relaxed mt-3">{note}</p>}
+      <section id={id} className="hatch-top px-6 sm:px-9 pt-8 pb-12">
+        <header className="mb-5">
+          <h2 className="text-lg font-semibold tracking-tight text-text leading-none">{title}</h2>
+          {note && <p className="font-mono text-[11px] text-mute leading-relaxed mt-2">{note}</p>}
         </header>
         <div ref={ref} className={`reveal min-w-0 ${seen ? 'in' : ''}`}>
           {children}

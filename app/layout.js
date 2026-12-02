@@ -1,11 +1,9 @@
 import './globals.css';
-// two sibling fonts: Space Grotesk for titles and prose, Space Mono for labels, data and code.
-// Self-hosted, so no render-blocking trip to Google.
-import '@fontsource/space-grotesk/latin-400.css';
-import '@fontsource/space-grotesk/latin-600.css';
-import '@fontsource/space-grotesk/latin-700.css';
-import '@fontsource/space-mono/latin-400.css';
-import '@fontsource/space-mono/latin-700.css';
+// Geist and Geist Mono, plus Instrument Serif for a few display words. Self-hosted, so no
+// render-blocking trip to Google.
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '@fontsource/instrument-serif/latin-400.css';
 import { SITE, socials } from '@/lib/data';
 import { THEME_SCRIPT } from '@/lib/themes';
 import DocViewer from '@/components/DocViewer';

@@ -22,7 +22,7 @@ const GRANITE = [92, 92, 100];
 const MOSS = [[18, 34, 22], [34, 62, 36], [58, 92, 52]];
 const PAD = [52, 110, 60];
 const LOTUS = [244, 168, 186];
-const stamp = typeof document === 'undefined' ? null : makeStamper(`700 8px "Space Mono", monospace`, 5, 8);
+const stamp = typeof document === 'undefined' ? null : makeStamper(`700 8px "Geist Mono Variable", monospace`, 5, 8);
 
 export default function ZenGarden() {
   const ref = useRef(null);

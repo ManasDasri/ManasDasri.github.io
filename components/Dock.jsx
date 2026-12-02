@@ -2,18 +2,17 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
-import { FiActivity, FiDroplet, FiMail, FiCommand, FiCpu, FiFeather, FiHome, FiLayers, FiPause, FiPlay, FiZap } from 'react-icons/fi';
+import { FiActivity, FiDroplet, FiMail, FiCommand, FiCpu, FiFeather, FiHome, FiLayers, FiPause, FiPlay } from 'react-icons/fi';
 import { DEFAULT_THEME, THEMES, readTheme, setTheme } from '@/lib/themes';
 import { motionPaused, toggleMotion } from './KoiPond';
 
 const ITEMS = [
   { id: 'top', label: 'Top', icon: FiHome },
-  { id: 'building', label: 'Building', icon: FiLayers },
-  { id: 'now', label: 'Now', icon: FiZap },
-  { id: 'skills', label: 'Stack', icon: FiCpu },
+  { id: 'about', label: 'About', icon: FiFeather },
+  { id: 'work', label: 'Work', icon: FiLayers },
+  { id: 'socials', label: 'Socials', icon: FiMail },
+  { id: 'stack', label: 'Stack', icon: FiCpu },
   { id: 'activity', label: 'Activity', icon: FiActivity },
-  { id: 'writing', label: 'Writing', icon: FiFeather },
-  { id: 'contact', label: 'Contact', icon: FiMail },
 ];
 
 // Vertical on the left where there's room beside the content column (dock, 960px+), a
@@ -120,11 +119,11 @@ function ThemeItem({ common }) {
 
   return (
     <div ref={ref} className="relative">
-      <DockItem {...common} label={`Accent: ${THEMES[theme].name}`} icon={FiDroplet} onClick={() => setOpen((o) => !o)} />
+      <DockItem {...common} label={`Theme: ${THEMES[theme].name}`} icon={FiDroplet} onClick={() => setOpen((o) => !o)} />
       {open && (
         <div
           role="menu"
-          aria-label="Accent colour"
+          aria-label="Theme"
           className="absolute z-50 w-44 rounded-xl border border-line bg-paper/95 backdrop-blur-md p-1.5 shadow-2xl bottom-full mb-3 right-0 dock:right-auto dock:left-full dock:ml-3 dock:bottom-0 dock:mb-0"
         >
           {Object.entries(THEMES).map(([key, t]) => (
@@ -138,7 +137,7 @@ function ThemeItem({ common }) {
               }}
               className={`w-full flex items-center gap-3 rounded-lg px-2.5 py-1.5 text-left text-sm ${theme === key ? 'bg-raised text-signal' : 'text-text hover:bg-raised'}`}
             >
-              <span className="w-3 h-3 shrink-0 rounded-full ring-1 ring-black/30" style={{ background: t.signal }} aria-hidden="true" />
+              <span className="w-3 h-3 shrink-0 rounded-full ring-1 ring-black/30" style={{ background: t.swatch }} aria-hidden="true" />
               <span className="flex-1">{t.name}</span>
               {theme === key && <span aria-hidden="true">✓</span>}
             </button>
@@ -179,7 +178,7 @@ export default function Dock() {
       // the theme menu lives inside the dock; browsing it shouldn't magnify the icons
       onMouseMove={(e) => mouse.set(e.target.closest('[role=menu]') ? Infinity : vertical ? e.clientY : e.clientX)}
       onMouseLeave={() => mouse.set(Infinity)}
-      className="fixed z-40 flex gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-2xl bg-ink/75 backdrop-blur-md border border-line/80 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] bottom-3 left-1/2 -translate-x-1/2 items-end max-w-[calc(100vw-16px)] dock:bottom-auto dock:left-5 dock:top-1/2 dock:-translate-y-1/2 dock:translate-x-0 dock:flex-col dock:items-start dock:max-w-none"
+      className="fixed z-40 flex gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-2xl bg-ink/75 backdrop-blur-md border border-line/80 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.35)] bottom-3 left-1/2 -translate-x-1/2 items-end max-w-[calc(100vw-16px)] dock:bottom-auto dock:left-5 dock:top-1/2 dock:-translate-y-1/2 dock:translate-x-0 dock:flex-col dock:items-start dock:max-w-none"
     >
       {ITEMS.map((item) => (
         <DockItem key={item.id} {...item} {...common} href={`/#${item.id}`} active={active === item.id} />
