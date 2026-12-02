@@ -23,7 +23,7 @@ export default function Study({ study: s }) {
     <>
       <Section id="question" title="The question">
         <p className="text-text/90 leading-relaxed max-w-[68ch] m-0">{s.question}</p>
-        <h3 className="text-[13px] font-medium text-mute mt-8 mb-3">Data</h3>
+        <h3 className="text-[18px] text-mute mt-8 mb-3">Data</h3>
         <List items={s.data} />
       </Section>
 
@@ -52,7 +52,7 @@ export default function Study({ study: s }) {
             </tbody>
           </table>
         </div>
-        <h3 className="text-[13px] font-medium text-mute mt-10 mb-4">What held, and what didn’t</h3>
+        <h3 className="text-[18px] text-mute mt-10 mb-4">What held, and what didn’t</h3>
         <ul className="list-none p-0 m-0 flex flex-col gap-4 max-w-[68ch]">
           {s.findings.map((f) => (
             <li key={f.text} className="text-sm leading-relaxed text-text/90">

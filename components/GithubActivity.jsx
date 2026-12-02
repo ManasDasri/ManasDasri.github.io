@@ -28,8 +28,11 @@ const withTooltip = (noun) => (block, activity) =>
     'data-tooltip-content': `${activity.count} ${noun}${activity.count === 1 ? '' : 's'} on ${activity.date}`,
   });
 
+// Counted back from the last day in the data, not from today, so the page renders the same
+// text on the build server and in the browser (a mismatch makes React redraw the whole page).
 function filterToRecentMonths(contributions) {
-  const cutoff = new Date();
+  const last = contributions.at(-1)?.date;
+  const cutoff = last ? new Date(last) : new Date();
   cutoff.setMonth(cutoff.getMonth() - MONTHS_TO_SHOW);
   return contributions.filter((day) => new Date(day.date) >= cutoff);
 }

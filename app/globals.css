@@ -371,6 +371,17 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   animation-duration: var(--dur);
   animation-timing-function: var(--ease);
 }
+/* theme switch (lib/themes.js): the new theme is clipped open in a circle over the old one */
+.theme-vt::view-transition-old(root), .theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-vt::view-transition-group(*) { animation-duration: 0s; }
+
+/* every heading is set in Instrument Serif, which has one weight; mono labels stay mono */
+:is(h1, h2, h3):not(.font-mono, .sr-only) {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
 /* a title that morphs in skips its own rise (app/layout.js); the rest of the page still rises */
 
 
@@ -949,3 +960,6 @@ body::after {
 .note-box { transition: border-color 0.25s, box-shadow 0.25s; }
 .note-box textarea:focus-visible { outline: none; }
 .note-box:focus-within { border-color: rgb(var(--c-pop) / 0.55); box-shadow: 0 0 0 3px rgb(var(--c-pop) / 0.12); }
+
+/* jumping to a section leaves room for the sticky nav */
+section[id] { scroll-margin-top: 4.5rem; }

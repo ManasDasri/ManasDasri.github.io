@@ -87,8 +87,8 @@ export default function Lost() {
         <button type="button" onClick={() => setPos(scatter())} className={pill}>Shuffle</button>
         <button
           type="button"
-          onClick={() => {
-            setTheme(dark ? 'light' : 'dark');
+          onClick={(e) => {
+            setTheme(dark ? 'light' : 'dark', e.currentTarget);
             setDark(!dark);
           }}
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
