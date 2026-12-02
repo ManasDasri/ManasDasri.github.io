@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Section, { InTab } from './Section';
+import Goo from './Goo';
 
 // One section holding several smaller ones behind tabs. Each tab's id still works as
 // a link (/#log opens the Log tab and scrolls to it). Panels stay mounted, so a tab's
@@ -9,6 +10,8 @@ import Section, { InTab } from './Section';
 export default function TabbedSection({ id, title, tabs }) {
   const [active, setActive] = useState(tabs[0].id);
   const buttons = useRef({});
+  const [, rerender] = useState(0);
+  useEffect(() => rerender(1), []); // the buttons exist once mounted; measure them then
 
   useEffect(() => {
     const open = () => {
@@ -34,7 +37,7 @@ export default function TabbedSection({ id, title, tabs }) {
 
   return (
     <Section id={id} title={title} note={tabs.find((t) => t.id === active).note}>
-      {/* Forme's segmented switch look: a thumb springs to the chosen tab */}
+      {/* the segmented switch, with a gooey thumb that stretches over to the chosen tab */}
       <div
         role="tablist"
         aria-label={title}
@@ -42,7 +45,7 @@ export default function TabbedSection({ id, title, tabs }) {
         className="segmented mb-8 max-w-full overflow-x-auto"
         style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))`, '--seg-count': tabs.length, '--seg-index': tabs.findIndex((t) => t.id === active) }}
       >
-        <span className="segmented-thumb" aria-hidden="true" />
+        <Goo target={buttons.current[active]} />
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -54,7 +57,7 @@ export default function TabbedSection({ id, title, tabs }) {
             tabIndex={active === t.id ? 0 : -1}
             onClick={() => setActive(t.id)}
           >
-            {t.label}
+            <span className="goo-label">{t.label}</span>
           </button>
         ))}
       </div>

@@ -1,13 +1,11 @@
 import { notFound } from 'next/navigation';
 import { getPost, getPosts } from '@/lib/posts';
-import Dock from '@/components/Dock';
-import MarginArt from '@/components/MarginArt';
-import Footer from '@/components/Footer';
-import CommandPalette from '@/components/CommandPalette';
+import Shell from '@/components/Shell';
 import GradientDescent from '@/components/demos/GradientDescent';
 import KoiSwim from '@/components/demos/KoiSwim';
 import SproutTerminal from '@/components/SproutTerminal';
 import CodeCopy from '@/components/CodeCopy';
+import ReadingPill from '@/components/ReadingPill';
 
 // "::demo <name>" in a post renders the matching component
 const DEMOS = {
@@ -28,7 +26,7 @@ function Toc({ toc }) {
     <ol className="list-none p-0 m-0 mt-2 flex flex-col gap-1.5">
       {toc.map((h) => (
         <li key={h.id} className={h.level === 3 && toc.some((t) => t.level === 2) ? 'pl-3' : ''}>
-          <a href={`#${h.id}`} className="font-mono text-xs text-mute hover:text-signal no-underline leading-snug">
+          <a href={`#${h.id}`} className="font-mono text-xs text-mute hover:text-text no-underline leading-snug">
             {h.text}
           </a>
         </li>
@@ -69,25 +67,22 @@ export default function PostPage({ params }) {
   const showToc = post.toc.length >= 3;
 
   return (
-    <>
-      <MarginArt scene="mountains" />
-      <Dock />
-      <main id="main" className="max-w-2xl mx-auto border-x border-dashed border-line/70 relative">
+    <Shell>
         <article className="px-6 sm:px-9 pt-12 pb-16">
-          <a href="/writing/" className="rise font-mono text-xs text-mute hover:text-signal">
+          <a href="/writing/" className="rise font-mono text-xs text-mute hover:text-text">
             ← all writing
           </a>
           <header className="mt-8 mb-10 max-w-[68ch]">
             <p className="rise font-mono text-xs text-mute" style={{ '--i': 1 }}>
               {fmt(post.date)} · {post.readMins} min read
             </p>
-            <h1 style={{ viewTransitionName: `post-${post.slug}`, '--i': 2 }} className="rise morph font-serif leading-[1.02] text-[clamp(2.6rem,7vw,4rem)] mt-3">
+            <h1 style={{ viewTransitionName: `post-${post.slug}`, '--i': 2 }} className="rise morph font-medium tracking-tight leading-[1.05] text-[clamp(2.2rem,6vw,3.2rem)] mt-3">
               {post.title}
             </h1>
             <p className="rise text-mute leading-relaxed mt-5" style={{ '--i': 3 }}>{post.summary}</p>
             <div className="rise flex flex-wrap gap-2 mt-5" style={{ '--i': 4 }}>
               {post.tags.map((t) => (
-                <span key={t} className="font-mono text-xs text-accent bg-accent/10 rounded px-2 py-1">
+                <span key={t} className="stack-pill">
                   {t}
                 </span>
               ))}
@@ -123,22 +118,20 @@ export default function PostPage({ params }) {
               {older ? (
                 <a href={`/writing/${older.slug}/`} className="group no-underline">
                   <span className="font-mono text-xs text-mute">← older</span>
-                  <span className="block font-head text-lg font-semibold text-text group-hover:text-signal transition-colors mt-1">{older.title}</span>
+                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1">{older.title}</span>
                 </a>
               ) : <span />}
               {newer && (
                 <a href={`/writing/${newer.slug}/`} className="group no-underline sm:text-right">
                   <span className="font-mono text-xs text-mute">newer →</span>
-                  <span className="block font-head text-lg font-semibold text-text group-hover:text-signal transition-colors mt-1">{newer.title}</span>
+                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1">{newer.title}</span>
                 </a>
               )}
             </nav>
           )}
+          <ReadingPill headings="#main article .post-body h3, #main article .post-body h2" />
         </article>
 
-        <Footer />
-        <CommandPalette />
-      </main>
-    </>
+    </Shell>
   );
 }

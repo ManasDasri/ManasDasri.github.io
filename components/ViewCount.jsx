@@ -12,5 +12,5 @@ export default function ViewCount() {
       .catch(() => {});
   }, []);
   if (!count) return null;
-  return <span>{count} views</span>;
+  return <span>· {count.toLocaleString?.() ?? count} views</span>;
 }

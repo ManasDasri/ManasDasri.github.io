@@ -13,7 +13,7 @@ export default function RepoStats({ repo, stats, className = '' }) {
       {items.map(([n, label, href]) => (
         <li key={label}>
           <a href={href} target="_blank" rel="noopener noreferrer" className="no-underline text-mute hover:text-signal">
-            <span className="text-text font-semibold text-sm">{n.toLocaleString('en-US')}</span> {label}
+            <span className="text-text font-medium text-sm">{n.toLocaleString('en-US')}</span> {label}
           </a>
         </li>
       ))}

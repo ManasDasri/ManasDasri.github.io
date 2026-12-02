@@ -1,11 +1,9 @@
 import './globals.css';
-// two sibling fonts: Space Grotesk for titles and prose, Space Mono for labels, data and code.
-// Self-hosted, so no render-blocking trip to Google.
-import '@fontsource/space-grotesk/latin-400.css';
-import '@fontsource/space-grotesk/latin-600.css';
-import '@fontsource/space-grotesk/latin-700.css';
-import '@fontsource/space-mono/latin-400.css';
-import '@fontsource/space-mono/latin-700.css';
+// Mona Sans and Geist Mono, plus Instrument Serif for section titles and a few display words. Self-hosted, so no
+// render-blocking trip to Google.
+import '@fontsource-variable/mona-sans';
+import '@fontsource-variable/geist-mono';
+import '@fontsource/instrument-serif/latin-400.css';
 import { SITE, socials } from '@/lib/data';
 import { THEME_SCRIPT } from '@/lib/themes';
 import DocViewer from '@/components/DocViewer';
@@ -22,7 +20,7 @@ export const metadata = {
   // the home page's title in search results; other pages set their own
   title: 'Manas Dasari · ML research and developer tools',
   description,
-  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Manas Dasari · Writing' }] } },
+  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Manas Dasari · Writing' }], 'text/plain': [{ url: '/llms.txt', title: 'Manas Dasari, as plain text for AI agents' }] } },
   openGraph: { title: 'Manas Dasari', description, url: '/', siteName: 'Manas Dasari', type: 'website' },
   twitter: { card: 'summary_large_image', creator: '@ManasDmg9' },
 };

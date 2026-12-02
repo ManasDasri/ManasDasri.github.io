@@ -1,11 +1,11 @@
 ---
 title: Building a koi pond out of ASCII
 date: 2026-10-31
-summary: How the pond in this site's margins works: dithered water, koi drawn in characters, and the two rules that made them swim like koi instead of folding in half
+summary: How the pond that lived in this site's margins worked: dithered water, koi drawn in characters, and the two rules that made them swim like koi instead of folding in half
 tags: canvas, javascript, generative-art, design
 ---
 
-This site's margins are a pond. The water is dithered pixels, the koi are made of characters, and if you click the water one of them swims over to eat. I saw an ASCII koi pond in the margins of [aetosdios.xyz](https://www.aetosdios.xyz/) and wanted one of my own, so I built it from scratch on a canvas. It is the most fun I've had on this site, and it took more tries to get right than anything else on it.
+For a while, this site's margins were a pond. The water was dithered pixels, the koi were made of characters, and if you clicked the water one of them swam over to eat. I built it from scratch on a canvas. It was the most fun I've had on this site, and it took more tries to get right than anything else on it.
 
 ### The water
 

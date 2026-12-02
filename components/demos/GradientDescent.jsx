@@ -77,7 +77,7 @@ export default function GradientDescent() {
   return (
     <figure className="not-prose my-10 rounded-xl border border-line bg-paper p-5 sm:p-6">
       <figcaption className="font-mono text-xs text-signal mb-1">Interactive · added on this site</figcaption>
-      <p className="font-head text-lg font-semibold text-text m-0">What “learning” looks like with one weight</p>
+      <p className="font-head text-lg font-medium text-text m-0">What “learning” looks like with one weight</p>
       <p className="text-sm text-mute mt-1 mb-4 max-w-[62ch]">
         The curve is the loss for every value of a single weight <em>w</em>. Each step moves <em>w</em> downhill by
         the learning rate times the slope. Click the curve to pick a start, then step or run.

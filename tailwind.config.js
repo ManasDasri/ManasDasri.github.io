@@ -4,6 +4,7 @@ module.exports = {
     './app/**/*.{js,jsx}',
     './components/**/*.{js,jsx}',
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       // every colour comes from the active theme (lib/themes.js) via CSS variables
@@ -18,16 +19,18 @@ module.exports = {
         mature: 'rgb(var(--c-mature) / <alpha-value>)',
         old: 'rgb(var(--c-old) / <alpha-value>)',
         accent: 'rgb(var(--c-accent) / <alpha-value>)',
+        sky: 'rgb(var(--c-sky) / <alpha-value>)',
+        pop: 'rgb(var(--c-pop) / <alpha-value>)',
       },
       fontFamily: {
-        // Space Grotesk and its sibling Space Mono
-        head: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        // display titles: names, section and page headings (the name is historical)
-        serif: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        display: ['"Space Mono"', 'monospace'],
-        mono: ['"Space Mono"', 'monospace'],
-        // prose is set in the grotesk; mono is kept for labels, data and code
-        body: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        // Mona Sans for titles and prose, Geist Mono for labels, data and code, and Instrument Serif
+        // for section titles and a few display words (the greeting, years, the closing quote)
+        head: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
+        serif: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
+        body: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Geist Mono Variable"', 'monospace'],
+        mono: ['"Geist Mono Variable"', 'monospace'],
+        fancy: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       // where the dock moves to the left side: the 42rem column plus room for the dock beside it
       screens: { dock: '960px' },
