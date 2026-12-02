@@ -1,9 +1,10 @@
 import './globals.css';
-// Mona Sans and DM Mono, self-hosted, so there is no
+// Mona Sans, DM Mono and Instrument Serif (section titles), self-hosted, so there is no
 // render-blocking trip to Google.
 import '@fontsource-variable/mona-sans';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
+import '@fontsource/instrument-serif/latin-400.css';
 import { SITE, socials } from '@/lib/data';
 import { THEME_SCRIPT } from '@/lib/themes';
 import DocViewer from '@/components/DocViewer';

@@ -924,5 +924,5 @@ body::after {
 
 
 /* one heading style for every section, and one note style under it */
-.sec-title { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.1; color: rgb(var(--c-text)); }
+.sec-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.75rem; font-weight: 400; letter-spacing: 0; line-height: 1; color: rgb(var(--c-text)); }
 .sec-note { font-size: 0.8rem; line-height: 1.5; color: rgb(var(--c-mute)); }
