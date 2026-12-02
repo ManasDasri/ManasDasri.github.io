@@ -88,7 +88,7 @@ export default async function Home() {
             <img
               src="/pfp_main.jpeg"
               alt="Manas Dasari"
-              className="w-[4.5rem] h-[4.5rem] rounded-xl object-cover border-[5px] border-paper shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)] ring-1 ring-line -rotate-3 hover:rotate-2 hover:scale-105 transition-transform duration-500"
+              className="w-[4.5rem] h-[4.5rem] rounded-xl object-cover border-[5px] border-paper shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)] ring-1 ring-line"
             />
             <div className="pb-1">
               <h1 className="text-[1.7rem] sm:text-[1.9rem] font-medium tracking-tight leading-none">Manas Dasari</h1>
