@@ -1,8 +1,9 @@
 import './globals.css';
-// Mona Sans and Geist Mono, plus Instrument Serif for section titles and a few display words. Self-hosted, so no
+// Mona Sans and DM Mono, plus Instrument Serif for section titles and a few display words. Self-hosted, so no
 // render-blocking trip to Google.
 import '@fontsource-variable/mona-sans';
-import '@fontsource-variable/geist-mono';
+import '@fontsource/dm-mono/400.css';
+import '@fontsource/dm-mono/500.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import { SITE, socials } from '@/lib/data';
 import { THEME_SCRIPT } from '@/lib/themes';

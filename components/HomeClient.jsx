@@ -199,7 +199,7 @@ export function IndexRail({ items }) {
               >
                 {r.head && (
                   <span
-                    className={`font-mono text-[10px] whitespace-nowrap transition-opacity duration-200 ${on ? 'text-text' : 'text-mute'}`}
+                    className={`absolute right-[58px] font-mono text-[10px] whitespace-nowrap transition-opacity duration-200 ${on ? 'text-text' : 'text-mute'}`}
                     style={{ opacity: Math.max(p, on && awake ? 0.9 : 0) }}
                   >
                     {r.label}
@@ -260,7 +260,7 @@ export function ContactPill() {
   return (
     <a
       href={`mailto:${EMAIL}`}
-      className="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-text text-paper pl-3 pr-4 py-2 text-[13px] font-medium no-underline shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] transition-transform hover:-translate-y-0.5"
+      className="magnetic fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-text text-paper pl-3 pr-4 py-2 text-[13px] font-medium no-underline shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] hover:-translate-y-0.5"
     >
       <Mail size={16} />
       Contact

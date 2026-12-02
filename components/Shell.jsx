@@ -4,6 +4,8 @@ import CommandPalette from './CommandPalette';
 import AiMode from './AiMode';
 import Sticker from './Sticker';
 import EdgeBlur from './EdgeBlur';
+import Magnetic from './Magnetic';
+import HeaderClock from './HeaderClock';
 import ViewCount from './ViewCount';
 import { TopNav, IndexRail, ContactPill } from './HomeClient';
 
@@ -19,6 +21,7 @@ export default function Shell({ tall = false, index, children }) {
       <main id="main" className="max-w-[45rem] mx-auto border-x border-dashed border-line relative">
         <TopNav />
         <RisoScene scene="clouds" className={`-mt-[3.25rem] ${tall ? 'h-[170px] sm:h-[190px]' : 'h-[130px] sm:h-[150px]'}`}>
+          {tall && <HeaderClock />}
           <Sticker name="Rocket" size={tall ? 58 : 40} rotate={32} float style={{ left: '7%', top: tall ? '34%' : '40%' }} />
           {tall && <Sticker name="SparkleFour" size={26} rotate={-10} float style={{ left: '62%', top: '30%', '--d': '-2s' }} />}
           {tall && <Sticker name="Earth" size={34} rotate={0} float style={{ left: '24%', bottom: '12%', '--d': '-4s' }} />}
@@ -38,6 +41,7 @@ export default function Shell({ tall = false, index, children }) {
         <CommandPalette />
         <AiMode />
         <EdgeBlur />
+        <Magnetic />
       </main>
       <ContactPill />
     </>
