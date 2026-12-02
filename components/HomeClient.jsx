@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Lightbulb, Mail } from 'jiggicons-react';
+import { Lightbulb, Mail, Folder, Feather, Book } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
 import Goo from './Goo';
 
@@ -19,9 +19,9 @@ export function TopNav() {
   }, []);
 
   const links = [
-    ['/projects/', 'Projects'],
-    ['/writing/', 'Writing'],
-    ['/reading/', 'Reading'],
+    ['/projects/', 'Projects', Folder],
+    ['/writing/', 'Writing', Feather],
+    ['/reading/', 'Reading', Book],
   ];
   const pill = 'relative rounded-full px-3 py-1.5 text-[13.5px] no-underline';
   // the goo rests on the page you're on and follows the pointer across the others
@@ -38,7 +38,7 @@ export function TopNav() {
       </a>
       <div className="relative flex items-center gap-0.5 overflow-x-auto no-scrollbar" onPointerLeave={() => setHover(null)}>
         <Goo target={items.current[on ?? links[0][0]]} show={on != null} />
-        {links.map(([href, label]) => (
+        {links.map(([href, label, Icon]) => (
           <a
             key={href}
             href={href}
@@ -49,7 +49,10 @@ export function TopNav() {
             aria-current={here === href ? 'page' : undefined}
             className={pill}
           >
-            <span className="goo-label">{label}</span>
+            <span className="goo-label inline-flex items-center gap-1.5">
+              <Icon size={15} animate="hover" aria-hidden="true" />
+              {label}
+            </span>
           </a>
         ))}
       </div>
@@ -206,12 +209,115 @@ export function IndexRail({ items }) {
 }
 
 // Type a note and press ⌘/Ctrl + Enter: it opens your mail app with the note already in it.
+// Typing in the note box makes sound, made live with Web Audio (no audio files). "thock" is a
+// mechanical keyboard: a click and a low body on the way down, a lighter tick on the way up,
+// pitched a little differently each time; space and enter sound bigger. "piano" plays each
+// letter as a note of a pentatonic scale, so anything typed sounds pleasant.
+let ctx, noiseBuf;
+const audio = () => {
+  ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+};
+const noise = (c) => {
+  if (!noiseBuf) {
+    noiseBuf = c.createBuffer(1, c.sampleRate * 0.2, c.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  return noiseBuf;
+};
+const env = (c, t, peak, len) => {
+  const g = c.createGain();
+  g.gain.setValueAtTime(peak, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  return g;
+};
+function thock(kind, up = false) {
+  const c = audio();
+  const t = c.currentTime;
+  const r = 1 + (Math.random() - 0.5) * 0.14;
+  const big = kind === 'space' || kind === 'enter';
+  const out = c.createGain();
+  out.gain.value = up ? 0.16 : 0.34;
+  out.connect(c.destination);
+  const n = c.createBufferSource();
+  n.buffer = noise(c);
+  n.playbackRate.value = r;
+  const bp = c.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.value = (up ? 4600 : big ? 2000 : 3200) * r;
+  bp.Q.value = 1.3;
+  n.connect(bp).connect(env(c, t, 0.9, big ? 0.05 : 0.026)).connect(out);
+  n.start(t);
+  n.stop(t + 0.08);
+  if (up) return;
+  const o = c.createOscillator();
+  o.type = 'triangle';
+  const f = (kind === 'space' ? 92 : kind === 'enter' ? 115 : kind === 'back' ? 140 : 165) * r;
+  o.frequency.setValueAtTime(f * 1.7, t);
+  o.frequency.exponentialRampToValueAtTime(f, t + 0.018);
+  o.connect(env(c, t, 0.7, big ? 0.1 : 0.055)).connect(out);
+  o.start(t);
+  o.stop(t + 0.14);
+}
+const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
+function note(semi, when = 0, vol = 0.22) {
+  const c = audio();
+  const t = c.currentTime + when;
+  const f = 261.63 * 2 ** (semi / 12);
+  const out = env(c, t, vol, 1.4);
+  const lp = c.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 2600;
+  lp.connect(out).connect(c.destination);
+  [[1, 'sine', 1], [2, 'triangle', 0.25], [3, 'sine', 0.08]].forEach(([m, type, v]) => {
+    const o = c.createOscillator();
+    o.type = type;
+    o.frequency.value = f * m;
+    const g = c.createGain();
+    g.gain.value = v;
+    o.connect(g).connect(lp);
+    o.start(t);
+    o.stop(t + 1.5);
+  });
+}
+function piano(key) {
+  if (key === 'Enter') return [0, 4, 7, 12].forEach((s, i) => note(s, i * 0.04, 0.14));
+  if (key === ' ') return note(-12, 0, 0.12);
+  if (key === 'Backspace') return note(-5, 0, 0.12);
+  if (key.length !== 1) return;
+  note(SCALE[key.toLowerCase().charCodeAt(0) % SCALE.length]);
+}
+const kindOf = (k) => (k === ' ' ? 'space' : k === 'Enter' ? 'enter' : k === 'Backspace' ? 'back' : 'key');
+const MODES = ['thock', 'piano', 'off'];
+
 export function NoteBox() {
   const [text, setText] = useState('');
+  const [mode, setMode] = useState('thock');
+  useEffect(() => {
+    const m = localStorage.getItem('note-sound');
+    if (MODES.includes(m)) setMode(m);
+  }, []);
+  const cycle = () => {
+    const m = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+    setMode(m);
+    localStorage.setItem('note-sound', m);
+    if (m === 'thock') thock('key');
+    if (m === 'piano') piano('Enter');
+  };
   const send = () => {
     if (!text.trim()) return;
+    if (mode !== 'off') thock('enter');
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Hi from your site')}&body=${encodeURIComponent(text)}`;
   };
+  const down = (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') return send();
+    if (e.repeat || mode === 'off' || ['Shift', 'Meta', 'Control', 'Alt', 'CapsLock'].includes(e.key)) return;
+    mode === 'piano' ? piano(e.key) : thock(kindOf(e.key));
+  };
+  const up = (e) => mode === 'thock' && !['Shift', 'Meta', 'Control', 'Alt', 'CapsLock'].includes(e.key) && thock(kindOf(e.key), true);
+
   return (
     <form
       onSubmit={(e) => {
@@ -226,13 +332,26 @@ export function NoteBox() {
         rows={3}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        onKeyDown={(e) => (e.metaKey || e.ctrlKey) && e.key === 'Enter' && send()}
+        onKeyDown={down}
+        onKeyUp={up}
         placeholder="Start typing a note to me here…"
         className="w-full resize-none bg-transparent text-[14px] text-text placeholder:text-mute/80 outline-none"
       />
       <div className="flex items-center justify-between gap-3 pt-2 border-t border-dashed border-line">
-        <span className="font-mono text-[11px] text-mute">
-          <kbd className="font-mono">⌘</kbd> + <kbd className="font-mono">enter</kbd> opens it in your mail app
+        <span className="flex items-center gap-3 font-mono text-[11px] text-mute min-w-0">
+          <button
+            type="button"
+            onClick={cycle}
+            className="note-sound shrink-0"
+            aria-label={`Typing sound: ${mode}. Click to change.`}
+            title="Typing sound"
+          >
+            <span className={`note-sound-dot ${mode === 'off' ? '' : 'is-on'}`} aria-hidden="true" />
+            sound: {mode}
+          </button>
+          <span className="hidden sm:inline truncate">
+            <kbd className="font-mono">⌘</kbd> + <kbd className="font-mono">enter</kbd> opens it in your mail app
+          </span>
         </span>
         <button type="submit" disabled={!text.trim()} className="rounded-full bg-text text-ink px-3 py-1 text-xs font-medium disabled:opacity-30 transition-opacity">
           Send

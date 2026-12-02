@@ -31,7 +31,6 @@ export default function Shell({ tall = false, index, children }) {
         <RisoScene scene="land" className="h-[210px] sm:h-[240px]">
           <Sticker name="SpikyGrass" size={40} rotate={0} style={{ left: '9%', bottom: '24%' }} />
           <Sticker name="Mushroom" size={44} rotate={-6} style={{ left: '22%', bottom: '22%' }} />
-          <Sticker name="SleepyFox" size={62} rotate={0} style={{ right: '12%', bottom: '19%' }} />
           <p className="absolute inset-x-0 bottom-4 flex justify-center pointer-events-none">
             <span className="rounded-full border border-line bg-paper/90 backdrop-blur px-3 py-1 font-mono text-[11px] text-mute">
               thanks for dropping by <ViewCount />
