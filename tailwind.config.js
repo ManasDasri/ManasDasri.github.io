@@ -23,14 +23,12 @@ module.exports = {
         pop: 'rgb(var(--c-pop) / <alpha-value>)',
       },
       fontFamily: {
-        // Mona Sans for titles and prose, DM Mono for labels, data and code, and Instrument Serif
-        // for section titles and a few display words (the greeting, years, the closing quote)
+        // Mona Sans for titles and prose, DM Mono for labels, data and code
         head: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
         serif: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
         body: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
         display: ['"DM Mono"', 'monospace'],
         mono: ['"DM Mono"', 'monospace'],
-        fancy: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       // where the dock moves to the left side: the 42rem column plus room for the dock beside it
       screens: { dock: '960px' },

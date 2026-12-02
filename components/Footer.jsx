@@ -25,7 +25,7 @@ export default function Footer() {
     <>
     <footer className="hatch-top px-6 sm:px-9 pt-14 pb-10">
       <div className="text-center">
-        <p className="font-fancy text-2xl sm:text-[1.7rem] text-text leading-tight max-w-md mx-auto text-balance m-0">
+        <p className="text-xl sm:text-[1.35rem] font-medium tracking-tight text-text leading-snug max-w-md mx-auto text-balance m-0">
           “You have power over your mind, not outside events.”
         </p>
         <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-mute mt-3">Marcus Aurelius</p>
