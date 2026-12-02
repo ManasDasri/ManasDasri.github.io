@@ -92,7 +92,11 @@ export default async function Home() {
             />
             <div className="pb-1 min-w-0">
               <h1 className="text-[1.7rem] sm:text-[1.9rem] font-medium tracking-tight leading-none">Manas Dasari</h1>
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 font-mono text-[11px] text-mute">
+              <p className="mt-2 text-[14px] leading-snug text-text/80">
+                <a href="#open-source" className="text-text no-underline hover:underline underline-offset-4">Open source contributor</a>
+                <span className="text-mute"> · </span>shipping AI and developer tools
+              </p>
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 font-mono text-[11px] text-mute">
                 <span>CSE, Amrita School of Engineering, class of 2028</span>
               </p>
               <NowPlaying />
