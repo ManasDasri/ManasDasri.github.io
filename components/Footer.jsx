@@ -42,24 +42,15 @@ export default function Footer() {
         ))}
         <a href="/recruiter/" className="text-text/80 hover:text-signal">recruiter view</a>
       </nav>
-
-      {/* a small ad for Forme, my component library; the tab switcher and the counting numbers
-          here (components/SegmentedSwitch.jsx, NumberTicker.jsx) are ported from it. On hover it
-          turns into Forme's own homepage: stars come out, a planet's glowing horizon rises behind
-          the card, and its three screenshots fan out like a hand of cards (app/globals.css) */}
-      <a href={forme.link} target="_blank" rel="noopener noreferrer" className="forme-ad group mt-8 flex items-center pl-5 pr-40 no-underline">
-        <span className="forme-ad-sky" aria-hidden="true" />
-        <span className="forme-ad-horizon" aria-hidden="true" />
-        <span className="forme-ad-deck" aria-hidden="true">
-          {forme.screenshots.slice(0, 3).map((shot, k) => (
-            <img key={shot.src} src={shot.src} alt="" loading="lazy" style={{ '--k': k }} />
-          ))}
+      {/* a small ad for Forme, my component library */}
+      <a href={forme.link} target="_blank" rel="noopener noreferrer" className="group mt-8 flex items-center gap-3 rounded-xl border border-line px-2.5 py-2 no-underline hover:bg-raised/70 transition-colors">
+        <img src={forme.screenshots[0].src} alt="" loading="lazy" className="w-14 aspect-[16/10] rounded-md border border-line object-cover object-top" />
+        <span className="min-w-0 flex-1 text-[13px] leading-snug truncate">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-mute mr-2">also by me</span>
+          <span className="font-medium text-text">Forme</span>
+          <span className="text-mute"> · {forme.tagline}</span>
         </span>
-        <span className="relative min-w-0">
-          <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#a5b4ff]/80">also by me ↗</span>
-          <span className="forme-ad-name block font-fancy text-[1.9rem] leading-none mt-1">Forme</span>
-          <span className="block text-[12.5px] text-[#eef1ff]/65 mt-1 truncate">{forme.tagline}</span>
-        </span>
+        <span aria-hidden="true" className="shrink-0 pr-1 text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text">↗</span>
       </a>
 
       <div className="mt-6 pt-6 border-t border-line/60 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">

@@ -37,10 +37,12 @@ function Chip({ href, icon: Icon, color, children }) {
   );
 }
 
+const MERGED_PRS = 'https://github.com/search?q=author%3AManasDasri+is%3Apr+is%3Amerged+-user%3AManasDasri+-user%3ASprout-DevLabs+-user%3AFieldLensAI&type=pullrequests';
+
 const INDEX = [
   ['about', 'About'],
   ['work', 'Work'],
-  ['open-source', 'Open source'],
+  ['open-source', 'Contributions'],
   ['socials', 'Socials'],
   ['stack', 'Stack'],
   ['activity', 'Activity'],
@@ -52,7 +54,9 @@ const byYear = Object.entries(
     const y = (p.started ?? '').slice(0, 4) || 'earlier';
     // only what the client list needs (tags carry icon components, which can't cross over)
     const { name, slug, link, tagline, status, started, screenshots } = p;
-    (acc[y] ??= []).push({ name, slug, link, tagline, status, started, screenshots: screenshots?.slice(0, 1) });
+    const site = link && !link.includes('github.com') ? link : null;
+    const repo = p.repoUrl ?? (p.repo ? `https://github.com/${p.repo}` : link?.includes('github.com') ? link : null);
+    (acc[y] ??= []).push({ name, slug, site, repo, tagline, status, started, screenshots: screenshots?.slice(0, 1) });
     return acc;
   }, {}),
 )
@@ -129,7 +133,7 @@ export default async function Home() {
             </li>
             {mergedPRs ? (
               <li>
-                Outside my own repos, <a href="https://github.com/search?q=author%3AManasDasri+is%3Apr+is%3Amerged+-user%3AManasDasri+-user%3ASprout-DevLabs+-user%3AFieldLensAI&type=pullrequests" target="_blank" rel="noopener noreferrer" className="ink-link">{mergedPRs} of my pull requests</a> have been merged into open source.
+                Outside my own repos, <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="ink-link">{mergedPRs} of my pull requests</a> have been merged into open source.
               </li>
             ) : null}
           </ul>
@@ -144,23 +148,32 @@ export default async function Home() {
           <Work years={byYear} />
         </section>
 
-        {/* open source, in other people's projects */}
+        {/* notable contributions to other people's projects */}
         <section id="open-source" className="hatch-top pt-8 pb-6">
-          <h2 className="px-6 sm:px-9 text-lg font-medium tracking-tight mb-3">Open source</h2>
+          <div className="px-6 sm:px-9 flex items-baseline justify-between gap-4 mb-3">
+            <h2 className="text-lg font-medium tracking-tight">Notable contributions</h2>
+            <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="font-mono text-[11px] text-mute hover:text-text no-underline">every merged PR ↗</a>
+          </div>
           <ul className="list-none m-0 p-0">
             {oss.map((o) => {
-              const [owner] = o.repo.split('/');
+              const [owner, name] = o.repo.split('/');
               return (
                 <li key={o.repo}>
                   <a href={o.href} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-3.5 px-6 sm:px-9 py-3 no-underline hover:bg-raised/70 transition-colors">
-                    <img src={`https://github.com/${owner}.png?size=64`} alt="" loading="lazy" className="shrink-0 w-8 h-8 rounded-lg border border-line bg-paper" />
+                    <img src={`https://github.com/${owner}.png?size=64`} alt="" loading="lazy" className="shrink-0 w-9 h-9 rounded-lg border border-line bg-paper mt-0.5" />
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-baseline justify-between gap-3">
-                        <span className="text-[15px] font-medium text-text">{o.repo}</span>
-                        <span className="font-mono text-[11px] text-mute whitespace-nowrap">{o.prs}</span>
+                      <span className="flex items-center gap-2 flex-wrap">
+                        <span className="text-[15px] font-medium text-text"><span className="text-mute font-normal">{owner}/</span>{name}</span>
+                        {o.stars ? (
+                          <span className="font-mono text-[10px] rounded-full px-1.5 py-px border border-[#D97706]/30 bg-[#D97706]/10 text-[#D97706]">★ {o.stars}</span>
+                        ) : (
+                          <span className="font-mono text-[10px] rounded-full px-1.5 py-px border border-line text-mute">{o.prs} PRs</span>
+                        )}
+                        <span className="font-mono text-[10px] text-mute">{o.area}</span>
                       </span>
-                      <span className="block text-sm text-mute leading-relaxed mt-0.5">{o.about}</span>
+                      <span className="block text-sm text-text/75 leading-relaxed mt-0.5">{o.about}</span>
                     </span>
+                    <span aria-hidden="true" className="shrink-0 text-mute pt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text">↗</span>
                   </a>
                 </li>
               );

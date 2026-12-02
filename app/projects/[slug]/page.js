@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { projects } from '@/lib/data';
 import Shell from '@/components/Shell';
+import RisoScene from '@/components/RisoScene';
 import Section from '@/components/Section';
 import Diagram from '@/components/Diagram';
 import LiveStatus from '@/components/LiveStatus';
@@ -52,6 +53,8 @@ export default async function ProjectPage({ params }) {
               <a href={`/projects/${next.slug}/`} className="hover:text-text">{next.name} ›</a>
             </span>
           </nav>
+          {/* a small riso print of what the project does (components/RisoScene.jsx) */}
+          <RisoScene scene={p.slug} className="rise mt-7 h-[140px] sm:h-[170px] rounded-xl border border-line" />
           <div className="rise morph flex items-center gap-5 mt-8 mb-4" style={{ '--i': 1 }}>
             {p.statusUrl ? (
               <LiveStatus url={p.statusUrl} label={p.status} />

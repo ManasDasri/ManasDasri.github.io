@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Scale, Brain, Sprout, Component, ChartLine, Video, Cloud, ChartCandlestick, ChartArea } from 'kubai-icons-react';
+import { Scale, Brain, Sprout, Component, ChartLine, Video, Cloud, ChartCandlestick, ChartArea, CircleDot } from 'kubai-icons-react';
+import RisoScene, { hasArt } from './RisoScene';
 
-// one Kubai icon and colour per project, so the list can be scanned by eye
+// one Kubai icon and colour per project; the colour is its folder's
 const ICONS = {
   'clause-risk-review': [Scale, '#7C5CFF'],
   'med-eeg': [Brain, '#EC4899'],
@@ -14,6 +15,7 @@ const ICONS = {
   atmos: [Cloud, '#14B8A6'],
   velora: [ChartCandlestick, '#CA8A04'],
   'Analogue Risk': [ChartArea, '#EF4444'],
+  unclaimed: [CircleDot, '#1A4CF0'],
 };
 
 // status pills: green for anything people can use now, violet for research, amber for in progress
@@ -22,85 +24,93 @@ const STATUS = (s = '') =>
   : /research|results/.test(s) ? 'text-[#7C5CFF] border-[#7C5CFF]/30 bg-[#7C5CFF]/10'
   : 'text-[#D97706] border-[#D97706]/30 bg-[#D97706]/10';
 
-// Projects by the year they started. A row's
-// screenshot floats beside the pointer while it's over the row (pointer devices only).
+// Work as folders: one per year; open a year and its projects are folders too. Opening a
+// project's folder shows its riso print and where to go: the case study, the site, the code.
 export default function Work({ years }) {
-  const [shot, setShot] = useState(null);
-  const card = useRef(null);
-  const pos = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0 });
+  const [year, setYear] = useState(years[0][0]);
+  const [pick, setPick] = useState(null);
+  const dialog = useRef(null);
 
   useEffect(() => {
-    const p = pos.current;
-    const follow = () => {
-      p.x += (p.tx - p.x) * 0.18;
-      p.y += (p.ty - p.y) * 0.18;
-      if (card.current) card.current.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) rotate(${(p.tx - p.x) * 0.04}deg)`;
-      p.raf = Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > 0.3 ? requestAnimationFrame(follow) : 0;
-    };
-    const onMove = (e) => {
-      p.tx = e.clientX + 24;
-      p.ty = e.clientY - 70;
-      if (!p.raf) p.raf = requestAnimationFrame(follow);
-    };
-    window.addEventListener('pointermove', onMove);
-    return () => {
-      window.removeEventListener('pointermove', onMove);
-      cancelAnimationFrame(p.raf);
-    };
-  }, []);
+    if (pick && !dialog.current.open) dialog.current.showModal();
+  }, [pick]);
 
-  const hoverable = () => matchMedia('(hover: hover)').matches;
+  const list = years.find(([y]) => y === year)?.[1] ?? [];
+  const key = (p) => p.slug ?? p.name;
 
   return (
-    <div className="relative">
-      {years.map(([year, list]) => (
-        <div key={year} className="py-3">
-          <div className="flex items-baseline gap-2.5 px-6 sm:px-9 mb-1">
-            <span className="font-fancy text-[1.7rem] leading-none text-text">{year}</span>
-            <span className="font-mono text-[11px] text-mute">{list.length} {list.length === 1 ? 'project' : 'projects'}</span>
-          </div>
-          <ul className="list-none p-0 m-0">
-            {list.map((p) => {
-              const [Icon, color] = ICONS[p.slug ?? p.name] ?? [Component, '#888'];
-              const href = p.slug ? `/projects/${p.slug}/` : p.link;
-              const ext = !p.slug;
-              return (
-                <li key={p.name}>
-                  <a
-                    href={href}
-                    {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    onPointerEnter={() => hoverable() && p.screenshots?.[0] && setShot(p.screenshots[0])}
-                    onPointerLeave={() => setShot(null)}
-                    data-kubai-trigger
-                    className="group flex items-center gap-3 px-6 sm:px-9 py-2.5 no-underline hover:bg-raised/70 transition-colors"
-                  >
-                    <span className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: `${color}1F` }}>
+    <div className="px-6 sm:px-9 pt-1 pb-4">
+      <div className="flex items-end gap-6" role="tablist" aria-label="Years">
+        {years.map(([y, l]) => (
+          <button
+            key={y}
+            type="button"
+            role="tab"
+            aria-selected={year === y}
+            onClick={() => setYear(y)}
+            className={`year-folder ${year === y ? 'is-open' : ''}`}
+          >
+            <span className="folder" aria-hidden="true">
+              <span className="folder-back" />
+              <span className="folder-paper" />
+              <span className="folder-front" />
+            </span>
+            <span className="block mt-1.5 font-fancy text-[1.5rem] leading-none text-text">{y}</span>
+            <span className="block font-mono text-[10px] text-mute mt-0.5">{l.length} {l.length === 1 ? 'project' : 'projects'}</span>
+          </button>
+        ))}
+      </div>
+
+      <p className="font-mono text-[11px] text-mute mt-6 mb-3">~/work/{year}/</p>
+      <ul key={year} className="list-none m-0 p-0 grid grid-cols-3 sm:grid-cols-4 gap-x-3 gap-y-5">
+        {list.map((p, i) => {
+          const [Icon, color] = ICONS[key(p)] ?? [Component, '#888888'];
+          return (
+            <li key={p.name} className="folder-in" style={{ '--i': i }}>
+              <button type="button" onClick={() => setPick(p)} data-kubai-trigger className="proj-folder group w-full" style={{ '--f': color }}>
+                <span className="folder" aria-hidden="true">
+                  <span className="folder-back" />
+                  <span className="folder-paper">{p.screenshots?.[0] && <img src={p.screenshots[0].src} alt="" loading="lazy" />}</span>
+                  <span className="folder-front">
+                    <span className="flex w-8 h-8 items-center justify-center rounded-lg bg-white/95 shadow-sm">
                       <Icon size={19} color={color} trigger="parent" />
                     </span>
-                    <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-3">
-                      <span className="block sm:inline text-[15px] font-medium text-text whitespace-nowrap">{p.name}</span>
-                      <span className="block sm:inline text-sm text-mute truncate">{p.tagline}</span>
-                    </span>
-                    {p.status && (
-                      <span className={`hidden md:inline font-mono text-[10px] border rounded-full px-2 py-0.5 whitespace-nowrap ${STATUS(p.status)}`}>{p.status}</span>
-                    )}
-                    <span aria-hidden="true" className="shrink-0 text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text">↗</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+                  </span>
+                </span>
+                <span className="block mt-2 text-[13px] font-medium text-text leading-tight truncate">{p.name}</span>
+                <span className="flex items-center justify-center gap-1 font-mono text-[10px] text-mute mt-0.5 truncate">
+                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: color }} />
+                  {p.status}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
 
-      {/* the floating screenshot */}
-      <div
-        ref={card}
-        aria-hidden="true"
-        className={`pointer-events-none fixed left-0 top-0 z-40 w-64 rounded-xl border border-line bg-paper p-1.5 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.45)] transition-opacity duration-200 ${shot ? 'opacity-100' : 'opacity-0'}`}
-      >
-        {shot && <img src={shot.src} alt="" className="block w-full aspect-[16/10] object-cover object-top rounded-lg" />}
-      </div>
+      <dialog ref={dialog} onClose={() => setPick(null)} onClick={(e) => e.target === dialog.current && dialog.current.close()} className="proj-dialog">
+        {pick && (
+          <div>
+            {hasArt(key(pick)) && <RisoScene scene={key(pick)} className="h-[150px] sm:h-[170px] border-b border-line" />}
+            <div className="p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="font-mono text-[10px] text-mute">~/work/{year}/{key(pick)}</p>
+                  <h3 className="text-xl font-medium tracking-tight mt-1">{pick.name}</h3>
+                </div>
+                <button type="button" onClick={() => dialog.current.close()} aria-label="Close" className="shrink-0 w-8 h-8 rounded-full border border-line text-mute hover:text-text hover:bg-raised">×</button>
+              </div>
+              <p className="text-[15px] text-text/80 leading-relaxed mt-2">{pick.tagline}</p>
+              {pick.status && <span className={`inline-block mt-3 font-mono text-[10px] border rounded-full px-2 py-0.5 ${STATUS(pick.status)}`}>{pick.status}</span>}
+              <div className="flex flex-wrap gap-2 mt-5">
+                {pick.slug && <a href={`/projects/${pick.slug}/`} className="btn btn-solid">Case study</a>}
+                {pick.site && <a href={pick.site} target="_blank" rel="noopener noreferrer" className="btn">Website ↗</a>}
+                {pick.repo && <a href={pick.repo} target="_blank" rel="noopener noreferrer" className="btn">GitHub ↗</a>}
+              </div>
+            </div>
+          </div>
+        )}
+      </dialog>
     </div>
   );
 }
