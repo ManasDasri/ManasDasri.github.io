@@ -40,7 +40,7 @@ export function ReadingGroups() {
     <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
       {groups.map(([label, items]) => (
         <div key={label}>
-          <h3 className="font-mono text-xs text-signal mb-3">{label}</h3>
+          <h3 className="text-[13px] font-medium text-text mb-3">{label}</h3>
           <ul className="list-none p-0 m-0 flex flex-col gap-4">
             {items.map((r) => (
               <Item key={r.title} r={r} />

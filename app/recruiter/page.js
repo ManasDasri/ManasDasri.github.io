@@ -121,7 +121,7 @@ export default async function Recruiter() {
         <h2 id="oss" className={h2}>Notable open source contributions</h2>
         <ul className="list-none p-0 m-0 flex flex-col gap-3">
           {OSS.map((o) => (
-            <li key={o.repo} className="text-sm leading-relaxed">
+            <li key={o.repo + o.pr} className="text-sm leading-relaxed">
               <a href={o.href} className={`${link} font-mono`}>{o.repo}</a>
               <span className="text-text/85"> · {o.about}{o.stars ? ` (${o.stars} stars)` : ''}</span>
             </li>
