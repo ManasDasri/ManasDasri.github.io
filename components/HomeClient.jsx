@@ -23,7 +23,7 @@ export function TopNav() {
     ['/writing/', 'Writing'],
     ['/reading/', 'Reading'],
   ];
-  const pill = 'relative rounded-full px-3 py-1.5 text-[13.5px] no-underline transition-colors duration-200';
+  const pill = 'relative rounded-full px-3 py-1.5 text-[13.5px] no-underline';
   // the goo rests on the page you're on and follows the pointer across the others
   const [here, setHere] = useState(null);
   const [hover, setHover] = useState(null);
@@ -36,7 +36,7 @@ export function TopNav() {
       <a href="/" aria-label="Home" className="shrink-0">
         <img src="/pfp-112.jpg" alt="" className="w-8 h-8 rounded-full object-cover" />
       </a>
-      <div className="relative isolate flex items-center gap-0.5 overflow-x-auto no-scrollbar" onPointerLeave={() => setHover(null)}>
+      <div className="relative flex items-center gap-0.5 overflow-x-auto no-scrollbar" onPointerLeave={() => setHover(null)}>
         <Goo target={items.current[on ?? links[0][0]]} show={on != null} />
         {links.map(([href, label]) => (
           <a
@@ -47,9 +47,9 @@ export function TopNav() {
             onFocus={() => setHover(href)}
             onBlur={() => setHover(null)}
             aria-current={here === href ? 'page' : undefined}
-            className={`${pill} ${on === href ? 'text-paper' : 'text-text/75'}`}
+            className={pill}
           >
-            {label}
+            <span className="goo-label">{label}</span>
           </a>
         ))}
       </div>

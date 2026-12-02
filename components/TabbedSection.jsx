@@ -57,7 +57,7 @@ export default function TabbedSection({ id, title, tabs }) {
             tabIndex={active === t.id ? 0 : -1}
             onClick={() => setActive(t.id)}
           >
-            {t.label}
+            <span className="goo-label">{t.label}</span>
           </button>
         ))}
       </div>

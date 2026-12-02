@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// A pill at the bottom of a case study: a ring that fills as you read and the section you're
+// A pill at the bottom of a case study or post: a ring that fills as you read and the section you're
 // in. Click it for the list of sections and jump to one; Esc or a click outside closes it.
-export default function ReadingPill() {
+export default function ReadingPill({ headings = '#main section h2' }) {
   const [sections, setSections] = useState([]);
   const [progress, setProgress] = useState(0);
   const [current, setCurrent] = useState(0);
@@ -13,8 +13,8 @@ export default function ReadingPill() {
 
   useEffect(() => {
     // every titled section on the page, top to bottom
-    const heads = [...document.querySelectorAll('#main section h2')];
-    const list = heads.map((h) => ({ el: h.closest('section'), label: h.textContent.trim() }));
+    const heads = [...document.querySelectorAll(headings)];
+    const list = heads.map((h) => ({ el: h.closest('section') ?? h, label: h.textContent.trim() }));
     setSections(list);
     let raf = 0;
     const update = () => {
@@ -34,7 +34,7 @@ export default function ReadingPill() {
       removeEventListener('resize', onScroll);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [headings]);
 
   useEffect(() => {
     if (!open) return;
@@ -48,8 +48,7 @@ export default function ReadingPill() {
     };
   }, [open]);
 
-  if (!sections.length) return null;
-  const label = current >= 0 ? sections[current].label : 'Overview';
+  const label = !sections.length ? `${Math.round(progress * 100)}% read` : current >= 0 ? sections[current].label : 'Overview';
   const C = 2 * Math.PI * 7;
 
   return (
@@ -72,7 +71,7 @@ export default function ReadingPill() {
       )}
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => sections.length && setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={`Reading progress ${Math.round(progress * 100)}%, in ${label}. Show sections`}
         className="flex items-center gap-2 rounded-full border border-line bg-paper/90 backdrop-blur pl-2 pr-3.5 py-1.5 shadow-[0_10px_30px_-14px_rgb(0_0_0/0.45)]"
@@ -81,7 +80,7 @@ export default function ReadingPill() {
           <circle cx="9" cy="9" r="7" fill="none" stroke="rgb(var(--c-line))" strokeWidth="2" />
           <circle cx="9" cy="9" r="7" fill="none" stroke="rgb(var(--c-pop))" strokeWidth="2" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - progress)} style={{ transition: 'stroke-dashoffset 0.25s ease-out' }} />
         </svg>
-        <span key={label} className="reading-label text-[13px] text-text">{label}</span>
+        <span key={sections.length ? label : 'pct'} className="reading-label text-[13px] text-text">{label}</span>
       </button>
     </div>
   );

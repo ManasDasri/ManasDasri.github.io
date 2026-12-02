@@ -5,6 +5,7 @@ import GradientDescent from '@/components/demos/GradientDescent';
 import KoiSwim from '@/components/demos/KoiSwim';
 import SproutTerminal from '@/components/SproutTerminal';
 import CodeCopy from '@/components/CodeCopy';
+import ReadingPill from '@/components/ReadingPill';
 
 // "::demo <name>" in a post renders the matching component
 const DEMOS = {
@@ -128,6 +129,7 @@ export default function PostPage({ params }) {
               )}
             </nav>
           )}
+          <ReadingPill headings="#main article .post-body h3, #main article .post-body h2" />
         </article>
 
     </Shell>
