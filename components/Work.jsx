@@ -38,59 +38,77 @@ function Folder({ open = false, children }) {
   );
 }
 
-// Work as folders: one per year; open a year and its projects are folders too. Opening a
-// project's folder shows its riso print and where to go: the case study, the site, the code.
+// Work as the output of `tree ~/work`: a folder per year, its projects hanging off the
+// trunk as branches. Folders open and close; pointing at a project lights its branch back to
+// the folder. Opening a project shows its riso print and where to go: the case study, the
+// site, the code.
 export default function Work({ years }) {
-  const [year, setYear] = useState(years[0][0]);
+  const [open, setOpen] = useState(() => Object.fromEntries(years.map(([y]) => [y, true])));
+  const [lit, setLit] = useState(null); // [year, index] of the branch being pointed at
   const [pick, setPick] = useState(null);
+  const [pickYear, setPickYear] = useState(null);
   const dialog = useRef(null);
 
   useEffect(() => {
     if (pick && !dialog.current.open) dialog.current.showModal();
   }, [pick]);
 
-  const list = years.find(([y]) => y === year)?.[1] ?? [];
   const key = (p) => p.slug ?? p.name;
+  const total = years.reduce((n, [, l]) => n + l.length, 0);
+  const year = pickYear;
 
   return (
     <div className="px-6 sm:px-9 pt-1 pb-4">
-      <div className="flex items-end gap-6" role="tablist" aria-label="Years">
-        {years.map(([y, l]) => (
-          <button
-            key={y}
-            type="button"
-            role="tab"
-            aria-selected={year === y}
-            onClick={() => setYear(y)}
-            className={`year-folder ${year === y ? 'is-open' : ''}`}
-          >
-            <Folder open={year === y} />
-            <span className="block mt-1.5 font-fancy text-[1.5rem] leading-none text-text">{y}</span>
-            <span className="block font-mono text-[10px] text-mute mt-0.5">{l.length} {l.length === 1 ? 'project' : 'projects'}</span>
-          </button>
-        ))}
-      </div>
+      <p className="font-mono text-[11px] text-mute mb-4"><span className="text-pop">$</span> tree ~/work</p>
 
-      <p className="font-mono text-[11px] text-mute mt-6 mb-3">~/work/{year}/</p>
-      <ul key={year} className="list-none m-0 p-0 grid grid-cols-3 sm:grid-cols-4 gap-x-3 gap-y-5">
-        {list.map((p, i) => {
-          const [Icon, color] = ICONS[key(p)] ?? [Component, '#888888'];
-          return (
-            <li key={p.name} className="folder-in" style={{ '--i': i }}>
-              <button type="button" onClick={() => setPick(p)} data-kubai-trigger className="proj-folder group w-full" style={{ '--f': color }}>
-                <Folder>
-                  <Icon size={20} color={color} trigger="parent" />
-                </Folder>
-                <span className="block mt-2 text-[12.5px] font-medium text-text leading-tight truncate">{p.name}</span>
-                <span className="flex items-center justify-center gap-1 font-mono text-[10px] text-mute mt-0.5 min-w-0">
-                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: color }} />
-                  <span className="truncate">{p.status}</span>
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      {years.map(([y, list]) => (
+        <div key={y} className="mb-3">
+          <button
+            type="button"
+            onClick={() => setOpen((o) => ({ ...o, [y]: !o[y] }))}
+            aria-expanded={open[y]}
+            className={`tree-year group ${open[y] ? 'is-open' : ''}`}
+          >
+            <Folder open={open[y]} />
+            <span className="tree-year-label font-fancy">{y}</span>
+            <span className="font-mono text-[10.5px] text-mute">{list.length} {list.length === 1 ? 'project' : 'projects'}</span>
+          </button>
+
+          <div className={`tree-wrap ${open[y] ? 'is-open' : ''}`}>
+            <ul className="tree" onPointerLeave={() => setLit(null)}>
+              {list.map((p, i) => {
+                const [Icon, color] = ICONS[key(p)] ?? [Component, '#888888'];
+                const on = lit && lit[0] === y && i <= lit[1];
+                const end = lit && lit[0] === y && i === lit[1];
+                return (
+                  <li key={p.name} className={`${on ? 'lit' : ''} ${end ? 'lit-end' : ''}`} style={{ '--i': i }}>
+                    <button
+                      type="button"
+                      onClick={() => { setPickYear(y); setPick(p); }}
+                      onPointerEnter={() => setLit([y, i])}
+                      onFocus={() => setLit([y, i])}
+                      onBlur={() => setLit(null)}
+                      data-kubai-trigger
+                      className="tree-row group"
+                    >
+                      <span className="tree-icon" style={{ color }}><Icon size={15} color={color} trigger="parent" /></span>
+                      <span className="text-[14px] font-medium text-text shrink-0">{p.name}</span>
+                      <span className="text-[13.5px] text-mute truncate min-w-0 hidden sm:block">{p.tagline}</span>
+                      <span className="ml-auto flex items-center gap-1.5 shrink-0 font-mono text-[10px] text-mute">
+                        <span className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />
+                        <span className="hidden sm:inline">{p.status}</span>
+                        <span className="tree-arrow" aria-hidden="true">↗</span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      ))}
+
+      <p className="font-mono text-[10.5px] text-mute mt-4">{years.length} directories, {total} projects</p>
 
       <dialog ref={dialog} onClose={() => setPick(null)} onClick={(e) => e.target === dialog.current && dialog.current.close()} className="proj-dialog">
         {pick && (
