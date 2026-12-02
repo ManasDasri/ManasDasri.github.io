@@ -8,9 +8,9 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 14px; /* two steps under the browser's 16px; every rem size follows */
+  font-size: 15px; /* a step under the browser's 16px; every rem size follows */
 }
-body { letter-spacing: -0.006em; font-feature-settings: 'cv11', 'ss03'; -webkit-font-smoothing: antialiased; }
+body { letter-spacing: -0.004em; -webkit-font-smoothing: antialiased; }
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -209,8 +209,8 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
     rgb(var(--c-ink));
   border-block: 1px dashed rgb(var(--c-line) / 0.7);
   /* solid across the column, fading out over the margins so the pond shows at the ends */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 21rem), #000 calc(50% + 21rem), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 21rem), #000 calc(50% + 21rem), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 22.5rem), #000 calc(50% + 22.5rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 22.5rem), #000 calc(50% + 22.5rem), transparent);
 }
 .band::after {
   content: '';
@@ -325,7 +325,7 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .post-body { color: rgb(var(--c-text) / 0.88); line-height: 1.8; }
 .post-body > * + * { margin-top: 1.25em; }
 .post-body h2, .post-body h3 {
-  font-family: 'Inter Variable', system-ui, sans-serif;
+  font-family: 'Mona Sans Variable', system-ui, sans-serif;
   color: rgb(var(--c-text));
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -418,7 +418,7 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   .recruiter, .recruiter * { color: #000 !important; background: transparent !important; border-color: #ccc !important; box-shadow: none !important; }
   .recruiter a[href^="http"]::after, .recruiter a[href^="mailto"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
 }
-/* titles: Inter, semibold and set tight */
+/* titles: Mona Sans, semibold and set tight */
 .font-serif { font-weight: 600; letter-spacing: -0.03em; }
 
 /* Forme's segmented switch (components/SegmentedSwitch.jsx), in the site's palette; the tab
@@ -829,4 +829,11 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   opacity: 0.16; mix-blend-mode: multiply;
 }
-.dark body::after { opacity: 0.22; mix-blend-mode: screen; filter: invert(1); }
+.dark body::after { opacity: 0.07; mix-blend-mode: screen; filter: invert(1); }
+
+/* gooey switcher thumb (components/Goo.jsx) */
+.goo { position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity 0.25s; }
+.goo-blob { position: absolute; left: 0; top: 0; border-radius: 999px; background: rgb(var(--c-text)); }
+.goo-head { transition: transform 0.18s cubic-bezier(0.3, 0.7, 0.4, 1), width 0.22s; }
+.goo-tail { transition: transform 0.85s cubic-bezier(0.45, 1.6, 0.35, 1), width 0.85s cubic-bezier(0.45, 1.6, 0.35, 1); }
+@media (prefers-reduced-motion: reduce) { .goo-head, .goo-tail { transition: none; } }

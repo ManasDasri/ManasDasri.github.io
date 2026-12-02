@@ -23,11 +23,11 @@ module.exports = {
         pop: 'rgb(var(--c-pop) / <alpha-value>)',
       },
       fontFamily: {
-        // Inter for titles and prose, Geist Mono for labels, data and code, and Instrument Serif
+        // Mona Sans for titles and prose, Geist Mono for labels, data and code, and Instrument Serif
         // for section titles and a few display words (the greeting, years, the closing quote)
-        head: ['"Inter Variable"', 'system-ui', 'sans-serif'],
-        serif: ['"Inter Variable"', 'system-ui', 'sans-serif'],
-        body: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        head: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
+        serif: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
+        body: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
         display: ['"Geist Mono Variable"', 'monospace'],
         mono: ['"Geist Mono Variable"', 'monospace'],
         fancy: ['"Instrument Serif"', 'Georgia', 'serif'],

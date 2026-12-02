@@ -119,7 +119,7 @@ export default async function Home() {
           <h2 className="font-fancy text-[1.75rem] leading-none text-text">
             <Greeting />!
           </h2>
-          <ul className="about-list mt-5 space-y-3 text-[13.5px] leading-[1.8] text-text/85 max-w-[58ch]">
+          <ul className="about-list mt-5 space-y-3 text-[14.5px] leading-[1.8] text-text/85 max-w-[58ch]">
             <li>
               I run machine learning experiments built to be checked: held-out tests, baselines, and the null results reported alongside the rest.
             </li>

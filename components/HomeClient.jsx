@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Lightbulb, Mail } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
+import Goo from './Goo';
 
 const EMAIL = 'dasarimanas049@gmail.com';
 
@@ -22,16 +23,34 @@ export function TopNav() {
     ['/writing/', 'Writing'],
     ['/reading/', 'Reading'],
   ];
-  const pill = 'rounded-full px-3 py-1.5 text-[13px] text-text/75 no-underline hover:bg-raised hover:text-text transition-colors';
+  const pill = 'relative rounded-full px-3 py-1.5 text-[13.5px] no-underline transition-colors duration-200';
+  // the goo rests on the page you're on and follows the pointer across the others
+  const [here, setHere] = useState(null);
+  const [hover, setHover] = useState(null);
+  const items = useRef({});
+  useEffect(() => setHere(links.find(([href]) => location.pathname.startsWith(href))?.[0] ?? null), []);
+  const on = hover ?? here;
 
   return (
     <nav aria-label="Sections" className="sticky top-3 z-30 mx-3 sm:mx-4 mt-3 flex items-center gap-1 rounded-full border border-line bg-paper/85 backdrop-blur-md p-1 shadow-[0_6px_24px_-14px_rgb(0_0_0/0.35)]">
       <a href="/" aria-label="Home" className="shrink-0">
         <img src="/pfp-112.jpg" alt="" className="w-8 h-8 rounded-full object-cover" />
       </a>
-      <div className="flex items-center gap-0.5 overflow-x-auto no-scrollbar">
+      <div className="relative isolate flex items-center gap-0.5 overflow-x-auto no-scrollbar" onPointerLeave={() => setHover(null)}>
+        <Goo target={items.current[on ?? links[0][0]]} show={on != null} />
         {links.map(([href, label]) => (
-          <a key={href} href={href} className={pill}>{label}</a>
+          <a
+            key={href}
+            href={href}
+            ref={(el) => (items.current[href] = el)}
+            onPointerEnter={() => setHover(href)}
+            onFocus={() => setHover(href)}
+            onBlur={() => setHover(null)}
+            aria-current={here === href ? 'page' : undefined}
+            className={`${pill} ${on === href ? 'text-paper' : 'text-text/75'}`}
+          >
+            {label}
+          </a>
         ))}
       </div>
       <div className="ml-auto flex items-center gap-0.5 shrink-0">
@@ -162,7 +181,7 @@ export function IndexRail({ items }) {
       ref={rail}
       onPointerMove={(e) => setNear(e.clientY - rail.current.getBoundingClientRect().top)}
       onPointerLeave={() => setNear(null)}
-      className={`hidden min-[1180px]:block fixed top-1/2 -translate-y-1/2 right-[calc(50%+22.75rem)] w-36 py-3 transition-opacity duration-500 ${awake || near != null ? 'opacity-100' : 'opacity-30'}`}
+      className={`hidden min-[1180px]:block fixed top-1/2 -translate-y-1/2 right-[calc(50%+24.25rem)] w-36 py-3 transition-opacity duration-500 ${awake || near != null ? 'opacity-100' : 'opacity-30'}`}
     >
       <ul className="list-none p-0 m-0">
         {rows.map((r, k) => {

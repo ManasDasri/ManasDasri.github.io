@@ -1,7 +1,7 @@
 import './globals.css';
-// Inter and Geist Mono, plus Instrument Serif for section titles and a few display words. Self-hosted, so no
+// Mona Sans and Geist Mono, plus Instrument Serif for section titles and a few display words. Self-hosted, so no
 // render-blocking trip to Google.
-import '@fontsource-variable/inter';
+import '@fontsource-variable/mona-sans';
 import '@fontsource-variable/geist-mono';
 import '@fontsource/instrument-serif/latin-400.css';
 import { SITE, socials } from '@/lib/data';
