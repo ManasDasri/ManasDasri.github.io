@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Lightbulb, Mail } from 'jiggicons-react';
+import { Lightbulb, Mail, Folder, Feather, Book } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
 import Goo from './Goo';
+import { keySound, loadKeys } from './keysound';
 
 const EMAIL = 'dasarimanas049@gmail.com';
 
@@ -19,9 +20,9 @@ export function TopNav() {
   }, []);
 
   const links = [
-    ['/projects/', 'Projects'],
-    ['/writing/', 'Writing'],
-    ['/reading/', 'Reading'],
+    ['/projects/', 'Projects', Folder],
+    ['/writing/', 'Writing', Feather],
+    ['/reading/', 'Reading', Book],
   ];
   const pill = 'relative rounded-full px-3 py-1.5 text-[13.5px] no-underline';
   // the goo rests on the page you're on and follows the pointer across the others
@@ -38,7 +39,7 @@ export function TopNav() {
       </a>
       <div className="relative flex items-center gap-0.5 overflow-x-auto no-scrollbar" onPointerLeave={() => setHover(null)}>
         <Goo target={items.current[on ?? links[0][0]]} show={on != null} />
-        {links.map(([href, label]) => (
+        {links.map(([href, label, Icon]) => (
           <a
             key={href}
             href={href}
@@ -49,7 +50,10 @@ export function TopNav() {
             aria-current={here === href ? 'page' : undefined}
             className={pill}
           >
-            <span className="goo-label">{label}</span>
+            <span className="goo-label inline-flex items-center gap-1.5">
+              <Icon size={15} animate="hover" aria-hidden="true" />
+              {label}
+            </span>
           </a>
         ))}
       </div>
@@ -206,12 +210,39 @@ export function IndexRail({ items }) {
 }
 
 // Type a note and press ⌘/Ctrl + Enter: it opens your mail app with the note already in it.
+// Typing in the note box sounds like a calm mechanical keyboard (components/keysound.js).
+let ctx;
+const audio = () => {
+  ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+};
+const pop = (key, up = false) => {
+  const c = audio();
+  keySound(c, c.destination, c.currentTime, key, up);
+};
+const QUIET = ['Shift', 'Meta', 'Control', 'Alt', 'CapsLock', 'Tab'];
+
 export function NoteBox() {
   const [text, setText] = useState('');
+  const [sound, setSound] = useState(true);
+  useEffect(() => setSound(localStorage.getItem('note-sound') !== 'off'), []);
+  const toggle = () => {
+    setSound(!sound);
+    localStorage.setItem('note-sound', sound ? 'off' : 'on');
+    if (!sound) loadKeys(audio()).then(() => pop('Enter'));
+  };
   const send = () => {
     if (!text.trim()) return;
+    if (sound) pop('Enter');
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Hi from your site')}&body=${encodeURIComponent(text)}`;
   };
+  const down = (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') return send();
+    if (sound && !e.repeat && !QUIET.includes(e.key)) pop(e.key);
+  };
+  const up = (e) => sound && !QUIET.includes(e.key) && pop(e.key, true);
+
   return (
     <form
       onSubmit={(e) => {
@@ -226,13 +257,27 @@ export function NoteBox() {
         rows={3}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        onKeyDown={(e) => (e.metaKey || e.ctrlKey) && e.key === 'Enter' && send()}
+        onKeyDown={down}
+        onKeyUp={up}
+        onFocus={() => sound && loadKeys(audio())}
         placeholder="Start typing a note to me here…"
         className="w-full resize-none bg-transparent text-[14px] text-text placeholder:text-mute/80 outline-none"
       />
       <div className="flex items-center justify-between gap-3 pt-2 border-t border-dashed border-line">
-        <span className="font-mono text-[11px] text-mute">
-          <kbd className="font-mono">⌘</kbd> + <kbd className="font-mono">enter</kbd> opens it in your mail app
+        <span className="flex items-center gap-3 font-mono text-[11px] text-mute min-w-0">
+          <button
+            type="button"
+            onClick={toggle}
+            className="note-sound shrink-0"
+            aria-pressed={sound}
+            title="Keyboard sounds as you type"
+          >
+            <span className={`note-sound-dot ${sound ? 'is-on' : ''}`} aria-hidden="true" />
+            sound {sound ? 'on' : 'off'}
+          </button>
+          <span className="hidden sm:inline truncate">
+            <kbd className="font-mono">⌘</kbd> + <kbd className="font-mono">enter</kbd> opens it in your mail app
+          </span>
         </span>
         <button type="submit" disabled={!text.trim()} className="rounded-full bg-text text-ink px-3 py-1 text-xs font-medium disabled:opacity-30 transition-opacity">
           Send

@@ -17,6 +17,15 @@ function buildCommit() {
   }
 }
 
+function FooterCol({ title, children }) {
+  return (
+    <div>
+      <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-mute mb-3">{title}</p>
+      <ul className="list-none p-0 m-0 flex flex-col gap-2">{children}</ul>
+    </div>
+  );
+}
+
 export default function Footer() {
   const sha = buildCommit();
   const built = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -36,14 +45,41 @@ export default function Footer() {
         <NoteBox />
       </div>
 
-      <nav aria-label="Pages" className="flex flex-wrap gap-x-5 gap-y-2 mt-10 font-mono text-xs">
-        {['projects', 'writing', 'reading'].map((p) => (
-          <a key={p} href={`/${p}/`} className="text-text/80 hover:text-signal">{p}</a>
-        ))}
-        <a href="/recruiter/" className="text-text/80 hover:text-signal">recruiter view</a>
-      </nav>
+      <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-8">
+        <FooterCol title="Pages">
+          {[['/projects/', 'Projects'], ['/writing/', 'Writing'], ['/reading/', 'Reading'], ['/recruiter/', 'Recruiter view']].map(([href, label]) => (
+            <li key={href}><a href={href} className="foot-link">{label}</a></li>
+          ))}
+        </FooterCol>
+        <FooterCol title="Elsewhere">
+          {socials.map((s) => {
+            const Icon = SOCIAL_ICONS[s.label];
+            return (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="foot-link">
+                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                  {s.label}
+                </a>
+              </li>
+            );
+          })}
+          <li><a href="https://github.com/aeivrix" target="_blank" rel="noopener noreferrer" className="foot-link text-mute">alt: @aeivrix</a></li>
+        </FooterCol>
+        <FooterCol title="This site">
+          <li><a href="/feed.xml" className="foot-link">RSS feed</a></li>
+          <li><a href="/llms.txt" className="foot-link">llms.txt, for AI</a></li>
+          <li><a href={REPO} target="_blank" rel="noopener noreferrer" className="foot-link">Source</a></li>
+          {sha && (
+            <li className="font-mono text-[11px] text-mute pt-1">
+              built {built} from{' '}
+              <a href={`${REPO}/commit/${sha}`} target="_blank" rel="noopener noreferrer" className="text-text/80 hover:text-signal underline decoration-line underline-offset-4">{sha.slice(0, 7)}</a>
+            </li>
+          )}
+        </FooterCol>
+      </div>
+
       {/* a small ad for Forme, my component library */}
-      <a href={forme.link} target="_blank" rel="noopener noreferrer" className="group mt-8 flex items-center gap-3 rounded-xl border border-line px-2.5 py-2 no-underline hover:bg-raised/70 transition-colors">
+      <a href={forme.link} target="_blank" rel="noopener noreferrer" className="group mt-10 flex items-center gap-3 rounded-xl border border-line px-2.5 py-2 no-underline hover:bg-raised/70 transition-colors">
         <img src={forme.screenshots[0].src} alt="" loading="lazy" className="w-14 aspect-[16/10] rounded-md border border-line object-cover object-top" />
         <span className="min-w-0 flex-1 text-[13px] leading-snug truncate">
           <span className="font-mono text-[10px] uppercase tracking-wider text-mute mr-2">also by me</span>
@@ -53,41 +89,9 @@ export default function Footer() {
         <span aria-hidden="true" className="shrink-0 pr-1 text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text">↗</span>
       </a>
 
-      <div className="mt-6 pt-6 border-t border-line/60 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-        <ul className="list-none p-0 m-0 flex gap-1" aria-label="Elsewhere">
-          {socials.map((s) => {
-            const Icon = SOCIAL_ICONS[s.label];
-            return (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="w-9 h-9 flex items-center justify-center rounded-lg text-mute hover:text-signal hover:bg-paper transition-colors"
-                >
-                  <Icon className="w-4 h-4" aria-hidden="true" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="font-mono text-xs text-mute m-0 flex flex-wrap gap-x-4 gap-y-1">
-          <span>
-            built {built}
-            {sha && (
-              <>
-                {' '}from{' '}
-                <a href={`${REPO}/commit/${sha}`} target="_blank" rel="noopener noreferrer" className="text-text/80 hover:text-signal underline decoration-line underline-offset-4">
-                  {sha.slice(0, 7)}
-                </a>
-              </>
-            )}
-          </span>
-          <a href="https://github.com/aeivrix" target="_blank" rel="noopener noreferrer" className="hover:text-signal">alt: @aeivrix</a>
-          <a href="/feed.xml" className="text-text/80 hover:text-signal">rss feed</a>
-          <a href="#top" className="text-text/80 hover:text-signal">back to top ↑</a>
-        </p>
+      <div className="mt-8 flex items-center justify-between gap-4 font-mono text-[11px] text-mute">
+        <span>Manas Dasari · India</span>
+        <a href="#top" className="hover:text-signal no-underline">back to top ↑</a>
       </div>
     </footer>
     </>
