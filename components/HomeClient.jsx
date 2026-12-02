@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Lightbulb, Mail, Folder, Feather, Book } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
 import Goo from './Goo';
-import { keySound } from './keysound';
+import { keySound, loadKeys } from './keysound';
 
 const EMAIL = 'dasarimanas049@gmail.com';
 
@@ -230,7 +230,7 @@ export function NoteBox() {
   const toggle = () => {
     setSound(!sound);
     localStorage.setItem('note-sound', sound ? 'off' : 'on');
-    if (!sound) pop('Enter');
+    if (!sound) loadKeys(audio()).then(() => pop('Enter'));
   };
   const send = () => {
     if (!text.trim()) return;
@@ -259,6 +259,7 @@ export function NoteBox() {
         onChange={(e) => setText(e.target.value)}
         onKeyDown={down}
         onKeyUp={up}
+        onFocus={() => sound && loadKeys(audio())}
         placeholder="Start typing a note to me here…"
         className="w-full resize-none bg-transparent text-[14px] text-text placeholder:text-mute/80 outline-none"
       />

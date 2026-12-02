@@ -1,54 +1,29 @@
-// A calm mechanical keyboard, synthesized: think lubed linear switches on a foam-filled board.
-// Each press is a muted "thock" (a resonant knock low in the mids, a soft thump under it and
-// a short dull tap on top), everything through a gentle low-pass so nothing is sharp. The key
-// coming back up is a faint tick. Space and enter are deeper, like stabilized keys.
-let noiseBuf;
-function noise(c) {
-  if (!noiseBuf || noiseBuf.sampleRate !== c.sampleRate) {
-    noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * 0.25), c.sampleRate);
-    const d = noiseBuf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  }
-  return noiseBuf;
-}
-function env(c, t, peak, len) {
-  const g = c.createGain();
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.linearRampToValueAtTime(peak, t + 0.002);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-  return g;
-}
-function burst(c, out, t, freq, q, peak, len, rate = 1) {
-  const n = c.createBufferSource();
-  n.buffer = noise(c);
-  n.playbackRate.value = rate;
-  const f = c.createBiquadFilter();
-  f.type = 'bandpass';
-  f.frequency.value = freq;
-  f.Q.value = q;
-  n.connect(f).connect(env(c, t, peak, len)).connect(out);
-  n.start(t, Math.random() * 0.15);
-  n.stop(t + len + 0.02);
+// A soft linear mechanical keyboard: real Cherry MX Red presses and releases, recorded by
+// handygaber (freesound.org/s/499773, CC0) and cut into single keys by Mechanify
+// (github.com/abraraltaf92/mechanify). The most even ten presses and six releases are in one
+// file, public/sounds/keys.wav, with the treble rounded off. Each key picks one at random and
+// varies it slightly; space and enter play a touch lower, like stabilized keys.
+const CLIPS = {"down": [[0.0, 0.1138], [0.1437, 0.1246], [0.2984, 0.13], [0.4584, 0.13], [0.6184, 0.1218], [0.7702, 0.0954], [0.8956, 0.1265], [1.0521, 0.1025], [1.1846, 0.0898], [1.3044, 0.1037]], "up": [[1.4381, 0.1135], [1.5816, 0.13], [1.7416, 0.13], [1.9016, 0.0459], [1.9775, 0.0759], [2.0833, 0.1026]]};
+
+let buf, loading;
+export function loadKeys(c) {
+  loading ??= fetch('/sounds/keys.wav')
+    .then((r) => r.arrayBuffer())
+    .then((a) => c.decodeAudioData(a))
+    .then((b) => (buf = b))
+    .catch(() => (loading = null));
+  return loading;
 }
 
 export function keySound(c, dest, t, key, up = false) {
-  const r = 1 + (Math.random() - 0.5) * 0.08;
-  const deep = key === ' ' || key === 'Enter';
-  const out = c.createBiquadFilter();
-  out.type = 'lowpass';
-  out.frequency.value = 2200;
-  const vol = c.createGain();
-  vol.gain.value = up ? 0.12 : deep ? 0.5 : 0.42;
-  out.connect(vol).connect(dest);
-  if (up) return burst(c, out, t, 1500 * r, 1, 0.5, 0.014);
-  burst(c, out, t, (deep ? 750 : 1100) * r, 0.8, 0.35, 0.016);
-  burst(c, out, t, (deep ? 215 : 330) * r, 6, 1.6, deep ? 0.1 : 0.065);
-  const o = c.createOscillator();
-  o.type = 'sine';
-  const f = (deep ? 105 : 150) * r;
-  o.frequency.setValueAtTime(f * 1.4, t);
-  o.frequency.exponentialRampToValueAtTime(f, t + 0.015);
-  o.connect(env(c, t, 0.45, deep ? 0.07 : 0.045)).connect(out);
-  o.start(t);
-  o.stop(t + 0.12);
+  if (!buf) return;
+  const list = up ? CLIPS.up : CLIPS.down;
+  const [start, dur] = list[Math.floor(Math.random() * list.length)];
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.playbackRate.value = (key === ' ' || key === 'Enter' ? 0.88 : 1) * (1 + (Math.random() - 0.5) * 0.06);
+  const g = c.createGain();
+  g.gain.value = up ? 0.3 : 0.55;
+  src.connect(g).connect(dest);
+  src.start(t, start, dur);
 }
