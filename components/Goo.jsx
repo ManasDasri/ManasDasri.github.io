@@ -1,85 +1,87 @@
 'use client';
 
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
-// A gooey thumb for switchers. Two blobs chase the chosen item on springs, a stiff one and
-// a loose, wobbly one, inside an SVG "goo" filter (blur, then a hard alpha cut), so they
-// stretch into a neck and pull back together. Springs keep their momentum when the target
-// changes mid-flight, so nothing restarts or jumps. The thumb also leans toward the pointer
-// and squishes when pressed. Labels sit above it with the .goo-label class, which inverts
-// them where the blob is.
-const SPRING = { head: [700, 0.95], tail: [190, 0.42] }; // stiffness, damping ratio
+// A liquid thumb for switchers, drawn as one crisp SVG shape. Its two ends ride separate
+// springs: the end facing where it's going leaps ahead, the other trails with a little
+// wobble, and while it's stretched the middle pinches into a neck, like a drop pulled
+// across, before it pulls itself back into a pill. Springs keep their momentum, so a new
+// target mid-flight just bends the motion. It leans toward the pointer and squishes when
+// pressed. Labels above it use .goo-label, which inverts them over the shape.
+const LEAD = [900, 0.9]; // stiffness, damping ratio
+const TRAIL = [230, 0.64];
+
+const spring = (e, goal, [K, z], dt) => {
+  e.v += (K * (goal - e.x) - 2 * z * Math.sqrt(K) * e.v) * dt;
+  e.x += e.v * dt;
+  return Math.abs(goal - e.x) > 0.1 || Math.abs(e.v) > 0.2;
+};
 
 export default function Goo({ target, show = true }) {
-  const id = `goo${useId().replace(/:/g, '')}`;
-  const head = useRef(null);
-  const tail = useRef(null);
-  const s = useRef({ goal: null, blobs: null, lean: 0, press: 1, raf: 0, last: 0, show });
+  const path = useRef(null);
+  const s = useRef({ goal: null, L: null, R: null, dir: 1, lean: 0, press: 0, raf: 0, last: 0, show });
   s.current.show = show;
 
   const draw = () => {
-    const { goal, blobs, press } = s.current;
-    [head.current, tail.current].forEach((el, i) => {
-      const b = blobs[i ? 'tail' : 'head'];
-      el.style.transform = `translate(${b.x}px, ${goal.y}px) scale(${press})`;
-      el.style.width = `${Math.max(goal.h * 0.7, b.w)}px`;
-      el.style.height = `${goal.h}px`;
-    });
+    const { goal, L, R, press } = s.current;
+    const l = L.x + press, r = R.x - press;
+    const w = Math.max(r - l, goal.h * 0.6);
+    const stretch = Math.max(0, w - goal.w);
+    const h = (goal.h - press * 2) * (1 - Math.min(0.14, stretch / 500)); // thinner when pulled long
+    const rad = h / 2, top = goal.y + (goal.h - h) / 2, bot = top + h;
+    const pinch = Math.min(rad * 0.62, stretch * 0.09); // the neck
+    const a = l + rad, b = l + w - rad, m = (a + b) / 2;
+    path.current.setAttribute('d',
+      `M${a},${top} Q${m},${top + pinch * 2} ${b},${top} A${rad},${rad} 0 0 1 ${b},${bot} Q${m},${bot - pinch * 2} ${a},${bot} A${rad},${rad} 0 0 1 ${a},${top}Z`);
   };
 
   const step = (now) => {
     const st = s.current;
     const dt = st.last ? Math.min(0.032, (now - st.last) / 1000) : 1 / 60;
     st.last = now;
-    let moving = false;
-    for (const k of ['head', 'tail']) {
-      const [K, z] = SPRING[k];
-      const c = 2 * z * Math.sqrt(K);
-      const b = st.blobs[k];
-      const gx = st.goal.x + st.lean;
-      b.vx += (K * (gx - b.x) - c * b.vx) * dt;
-      b.vw += (K * (st.goal.w - b.w) - c * b.vw) * dt;
-      b.x += b.vx * dt;
-      b.w += b.vw * dt;
-      if (Math.abs(gx - b.x) > 0.15 || Math.abs(b.vx) > 0.3 || Math.abs(st.goal.w - b.w) > 0.15 || Math.abs(b.vw) > 0.3) moving = true;
-    }
+    const gl = st.goal.x + st.lean, gr = gl + st.goal.w;
+    const movingL = spring(st.L, gl, st.dir < 0 ? LEAD : TRAIL, dt);
+    const movingR = spring(st.R, gr, st.dir > 0 ? LEAD : TRAIL, dt);
     draw();
-    if (moving) st.raf = requestAnimationFrame(step);
+    if (movingL || movingR) st.raf = requestAnimationFrame(step);
     else st.raf = st.last = 0;
   };
 
-  const kick = (snap) => {
+  const go = (snap) => {
     const st = s.current;
-    if (!st.goal) return;
-    if (snap || !st.blobs || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const at = () => ({ x: st.goal.x + st.lean, w: st.goal.w, vx: 0, vw: 0 });
-      st.blobs = { head: at(), tail: at() };
+    if (!st.goal || !path.current) return;
+    const gl = st.goal.x + st.lean;
+    if (snap || !st.L || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      st.L = { x: gl, v: 0 };
+      st.R = { x: gl + st.goal.w, v: 0 };
       draw();
       return;
     }
     if (!st.raf) st.raf = requestAnimationFrame(step);
   };
 
-  // follow the target, and its size
   useEffect(() => {
     if (!target) return;
+    const st = s.current;
     const measure = (snap) => {
-      s.current.goal = { x: target.offsetLeft, y: target.offsetTop, w: target.offsetWidth, h: target.offsetHeight };
-      kick(snap);
+      const g = { x: target.offsetLeft, y: target.offsetTop, w: target.offsetWidth, h: target.offsetHeight };
+      if (st.L) st.dir = g.x + g.w / 2 >= (st.L.x + st.R.x) / 2 ? 1 : -1;
+      st.goal = g;
+      go(snap);
     };
-    measure(!s.current.show); // while hidden, jump there; while shown, travel
-    const ro = new ResizeObserver(() => measure(true));
+    measure(!st.show); // while hidden, appear in place; while shown, travel
+    // only a real size change snaps (it also fires once as soon as it starts watching)
+    const ro = new ResizeObserver(() => target.offsetWidth !== st.goal.w && measure(true));
     ro.observe(target);
 
-    // lean toward the pointer inside the target, squish on press
     const lean = (e) => {
       const r = target.getBoundingClientRect();
-      s.current.lean = Math.max(-6, Math.min(6, (e.clientX - (r.left + r.width / 2)) * 0.12));
-      kick();
+      st.lean = Math.max(-5, Math.min(5, (e.clientX - (r.left + r.width / 2)) * 0.1));
+      go();
     };
-    const off = () => { s.current.lean = 0; s.current.press = 1; kick(); };
-    const down = () => { s.current.press = 0.93; draw(); };
-    const up = () => { s.current.press = 1; draw(); };
+    const off = () => { st.lean = 0; st.press = 0; go(); };
+    const down = () => { st.press = 2; draw(); };
+    const up = () => { st.press = 0; draw(); };
     target.addEventListener('pointermove', lean);
     target.addEventListener('pointerleave', off);
     target.addEventListener('pointerdown', down);
@@ -96,15 +98,8 @@ export default function Goo({ target, show = true }) {
   useEffect(() => () => cancelAnimationFrame(s.current.raf), []);
 
   return (
-    <span aria-hidden="true" className={`goo ${show ? '' : 'opacity-0'}`} style={{ filter: `url(#${id})` }}>
-      <svg width="0" height="0" className="absolute">
-        <filter id={id}>
-          <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
-          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" />
-        </filter>
-      </svg>
-      <span ref={head} className="goo-blob" />
-      <span ref={tail} className="goo-blob" />
-    </span>
+    <svg aria-hidden="true" className={`goo ${show ? '' : 'opacity-0'}`} width="100%" height="100%">
+      <path ref={path} className="goo-blob" />
+    </svg>
   );
 }

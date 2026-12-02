@@ -778,7 +778,9 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .year-folder .gfolder { width: 4.6rem; margin: 0; }
 .year-folder:not(.is-open) .gfolder { opacity: 0.45; filter: saturate(0); }
 .year-folder:not(.is-open):hover .gfolder { opacity: 0.8; }
+.dark .gfolder { --fb: #2b2b29; --ff1: #3a3a37; --ff2: #31312f; --fl: rgb(255 255 255 / 0.12); --fs: rgb(0 0 0 / 0.35); }
 .year-folder.is-open .gfolder { --fb: #f2a3cc; --ff1: #ffd3ea; --ff2: #ffbfe0; }
+.dark .year-folder.is-open .gfolder { --fb: #6b2a4c; --ff1: #8f3a66; --ff2: #7d3259; }
 
 .proj-folder { border-radius: 0.75rem; padding: 0.35rem; transition: background 0.2s; }
 .proj-folder:hover { background: rgb(var(--c-raised) / 0.7); }
@@ -831,7 +833,8 @@ body::after {
 
 /* gooey switcher thumb (components/Goo.jsx) */
 .goo { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.25s; }
-.goo-blob { position: absolute; left: 0; top: 0; border-radius: 999px; background: rgb(var(--c-text)); will-change: transform, width; }
+.goo { overflow: visible; }
+.goo-blob { fill: rgb(var(--c-text)); }
 /* white text, difference-blended: dark on the page, light on the blob, in either theme,
    flipping exactly at the blob's edge as it moves */
 .goo-label { position: relative; color: #fff; mix-blend-mode: difference; }
