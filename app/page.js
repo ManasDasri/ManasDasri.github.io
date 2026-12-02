@@ -10,7 +10,9 @@ import { Greeting, LocalTime, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
 import { getContributions, getTickerData, prDetails } from '@/lib/ticker';
 import OssPeek from '@/components/OssPeek';
-import { projects, socials, skills, status, oss } from '@/lib/data';
+import { InlineSticker } from '@/components/Sticker';
+import { SiCoursera, SiDatacamp } from 'react-icons/si';
+import { projects, socials, skills, status, oss, certificates } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
 // only the home page is canonical for '/' (set here, not in the layout, or every page would claim it)
@@ -38,12 +40,18 @@ function Chip({ href, icon: Icon, color, children }) {
   );
 }
 
+const CERT_LOGOS = {
+  Coursera: <SiCoursera className="w-[18px] h-[18px] text-[#0056D2]" aria-hidden="true" />,
+  DataCamp: <SiDatacamp className="w-[18px] h-[18px] text-[#03EF62]" aria-hidden="true" />,
+  IBM: <span className="font-mono text-[11px] font-medium tracking-tight text-[#0F62FE]" aria-hidden="true">IBM</span>,
+};
 const MERGED_PRS = 'https://github.com/search?q=author%3AManasDasri+is%3Apr+is%3Amerged+-user%3AManasDasri+-user%3ASprout-DevLabs+-user%3AFieldLensAI&type=pullrequests';
 
 const INDEX = [
   ['about', 'About'],
   ['work', 'Work'],
   ['open-source', 'Contributions'],
+  ['certificates', 'Certificates'],
   ['socials', 'Socials'],
   ['stack', 'Stack'],
   ['activity', 'Activity'],
@@ -123,19 +131,19 @@ export default async function Home() {
           </h2>
           <ul className="about-list mt-5 space-y-3 text-[14.5px] leading-[1.8] text-text/85 max-w-[58ch]">
             <li>
-              I run machine learning experiments built to be checked: held-out tests, baselines, and the null results reported alongside the rest.
+              I run <strong className="font-medium text-text">machine learning experiments built to be checked</strong> <InlineSticker name="Checkmark" rotate={-8} /> held-out tests, baselines, and the null results reported alongside the rest.
             </li>
             <li>
               Right now that&rsquo;s <Chip href="/projects/clause-risk-review/" icon={Scale} color="#7C5CFF">Clause Risk Review</Chip>, BERT against Legal-BERT on
               contracts, and <Chip href="/projects/med-eeg/" icon={Brain} color="#EC4899">Med-EEG</Chip>, EEG biomarkers tested against non-EEG baselines.
             </li>
             <li>
-              I also build developer tools, like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
+              I also build <strong className="font-medium text-text">developer tools</strong> <InlineSticker name="CraftScissors" rotate={10} /> like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
               {sprout ? <span className="font-mono text-xs text-mute"> (now {sprout})</span> : null}.
             </li>
             {mergedPRs ? (
               <li>
-                Outside my own repos, <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="ink-link">{mergedPRs} of my pull requests</a> have been merged into open source.
+                Outside my own repos, <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="ink-link">{mergedPRs} of my pull requests</a> have been merged into open source <InlineSticker name="PaperPlane" rotate={-12} />
               </li>
             ) : null}
           </ul>
@@ -173,6 +181,26 @@ export default async function Home() {
               );
             })}
           </ul>
+        </section>
+
+        {/* certificates, each linking to where it can be checked */}
+        <section id="certificates" className="hatch-top pt-8">
+          <h2 className="px-6 sm:px-9 font-fancy text-[1.6rem] leading-none tracking-normal mb-4">Certificates</h2>
+          <div className="grid sm:grid-cols-2 border-t border-line">
+            {certificates.map((c) => {
+              const Logo = CERT_LOGOS[c.issuer];
+              return (
+                <a key={c.title} href={c.href} target="_blank" rel="noopener noreferrer" className="cert-cell group" title={[c.expires && `Valid until ${c.expires}`, c.id && `Credential ID ${c.id}`].filter(Boolean).join(' · ') || undefined}>
+                  <span className="cert-logo">{Logo}</span>
+                  <span className="min-w-0">
+                    <span className="block text-[14px] text-text leading-snug">{c.title}</span>
+                    <span className="block font-mono text-[11px] text-mute mt-1">{c.domain} · {c.issued}</span>
+                  </span>
+                  <span className="cert-arrow" aria-hidden="true">↗</span>
+                </a>
+              );
+            })}
+          </div>
         </section>
 
         {/* socials */}
