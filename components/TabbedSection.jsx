@@ -42,7 +42,7 @@ export default function TabbedSection({ id, title, tabs }) {
         role="tablist"
         aria-label={title}
         onKeyDown={onKey}
-        className="segmented mb-8 max-w-full overflow-x-auto"
+        className="segmented mb-6 max-w-full overflow-x-auto"
         style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))`, '--seg-count': tabs.length, '--seg-index': tabs.findIndex((t) => t.id === active) }}
       >
         <Goo target={buttons.current[active]} />

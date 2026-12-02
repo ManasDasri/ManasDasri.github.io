@@ -1,15 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { lastfm } from '@/lib/data';
+import { listenbrainz } from '@/lib/data';
 
-// One line under the name: what's playing now, or the last track, from Last.fm.
-// Last.fm's API allows browser requests, so there's no server in between.
+// One line under the name: what's playing now, or the last track, from ListenBrainz.
+// Its API is public and allows browser requests, so there's no server in between.
+const API = 'https://api.listenbrainz.org/1/user/';
 const POLL_MS = 60_000;
-// Last.fm's grey star, sent when it has no cover for the album
-const PLACEHOLDER = '2a96cbd8b46e442fc41c2b86b821562f';
-// only follow https links from the API (a javascript: URL would run on click)
-const https = (u) => (typeof u === 'string' && /^https:\/\//i.test(u) ? u : null);
 
 const ago = (uts) => {
   const mins = Math.round((Date.now() / 1000 - uts) / 60);
@@ -19,32 +16,34 @@ const ago = (uts) => {
   return rtf.format(-Math.round(mins / 1440), 'day');
 };
 
+const first = (d) => d?.payload?.listens?.[0];
+
 export default function NowPlaying() {
   const [track, setTrack] = useState(null);
 
   useEffect(() => {
-    if (!lastfm.user || !lastfm.apiKey) return;
-    const url = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(lastfm.user)}&api_key=${lastfm.apiKey}&format=json&limit=1`;
+    const user = listenbrainz.user && encodeURIComponent(listenbrainz.user);
+    if (!user) return;
     let alive = true;
-    const load = () =>
-      document.hidden ||
-      fetch(url)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          const t = d?.recenttracks?.track?.[0];
-          if (!alive) return;
-          setTrack(
-            t && {
-              title: t.name,
-              artist: t.artist?.['#text'],
-              url: https(t.url) ?? `https://www.last.fm/user/${encodeURIComponent(lastfm.user)}`,
-              playing: t['@attr']?.nowplaying === 'true',
-              playedAt: t.date?.uts,
-              art: [...(t.image ?? [])].find((i) => i.size === 'medium')?.['#text'] || null,
-            }
-          );
-        })
-        .catch(() => {});
+    const get = (path) => fetch(API + user + path).then((r) => (r.ok ? r.json() : null)).then(first).catch(() => null);
+    const load = async () => {
+      if (document.hidden) return;
+      const now = await get('/playing-now');
+      const l = now ?? (await get('/listens?count=1'));
+      if (!alive) return;
+      const m = l?.track_metadata;
+      const map = m?.mbid_mapping;
+      setTrack(
+        m && {
+          title: m.track_name,
+          artist: m.artist_name,
+          playing: !!now,
+          playedAt: l.listened_at,
+          url: `https://listenbrainz.org/user/${user}/`,
+          art: map?.caa_release_mbid && map?.caa_id ? `https://coverartarchive.org/release/${map.caa_release_mbid}/${map.caa_id}-250.jpg` : null,
+        }
+      );
+    };
     load();
     const t = setInterval(load, POLL_MS);
     const onShow = () => !document.hidden && load();
@@ -64,9 +63,7 @@ export default function NowPlaying() {
       rel="noopener noreferrer"
       className="pointer-events-auto group inline-flex items-center gap-2.5 mt-3 max-w-full font-mono text-xs text-mute no-underline"
     >
-      {https(track.art) && !track.art.includes(PLACEHOLDER) && (
-        <img src={track.art} alt="" width={22} height={22} className="w-[22px] h-[22px] rounded-[3px] ring-1 ring-line object-cover shrink-0" />
-      )}
+      {track.art && <img src={track.art} alt="" width={22} height={22} className="w-[22px] h-[22px] rounded-[3px] ring-1 ring-line object-cover shrink-0" />}
       {track.playing ? (
         <span className="eq" aria-label="playing now">
           <span />
