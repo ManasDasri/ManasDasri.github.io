@@ -1,6 +1,6 @@
 import { execSync } from 'node:child_process';
 import { NoteBox } from './HomeClient';
-import { projects, socials } from '@/lib/data';
+import { bookCall, projects, socials } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
 const forme = projects.find((p) => p.slug === 'forme');
@@ -63,6 +63,7 @@ export default function Footer() {
               </li>
             );
           })}
+          <li><a href={bookCall} target="_blank" rel="noopener noreferrer" className="foot-link">Book a call</a></li>
           <li><a href="https://github.com/aeivrix" target="_blank" rel="noopener noreferrer" className="foot-link text-mute">alt: @aeivrix</a></li>
         </FooterCol>
         <FooterCol title="This site">

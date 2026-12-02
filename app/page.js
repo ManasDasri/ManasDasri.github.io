@@ -13,7 +13,7 @@ import OssPeek from '@/components/OssPeek';
 import NowPlaying from '@/components/NowPlaying';
 import { InlineSticker } from '@/components/Sticker';
 import { SiCoursera, SiDatacamp } from 'react-icons/si';
-import { projects, socials, skills, status, oss, certificates } from '@/lib/data';
+import { projects, socials, skills, status, oss, certificates, bookCall } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
 // only the home page is canonical for '/' (set here, not in the layout, or every page would claim it)
@@ -123,6 +123,7 @@ export default async function Home() {
 
           <div className="rise flex gap-2.5 flex-wrap mt-6" style={{ '--i': 4 }}>
             <a href="mailto:dasarimanas049@gmail.com" className="btn btn-solid">Send an email</a>
+            <a href={bookCall} target="_blank" rel="noopener noreferrer" className="btn">Book a call ↗</a>
             <DocLink doc="resume" className="btn">Resume</DocLink>
             <a href="/recruiter/" className="btn">Recruiter view</a>
           </div>
