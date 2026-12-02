@@ -838,3 +838,52 @@ body::after {
 /* white text, difference-blended: dark on the page, light on the blob, in either theme,
    flipping exactly at the blob's edge as it moves */
 .goo-label { position: relative; color: #fff; mix-blend-mode: difference; }
+
+/* draggable stickers (components/Sticker.jsx) */
+.sticker-drag { cursor: grab; touch-action: none; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s; }
+.sticker-drag.is-held { cursor: grabbing; z-index: 5; transition: filter 0.2s; filter: drop-shadow(0 0 0.6px rgb(var(--c-paper))) drop-shadow(0 0 1.4px rgb(var(--c-paper))) drop-shadow(0 14px 12px rgb(0 0 0 / 0.3)); }
+
+/* progressive blur along the bottom of the window (components/EdgeBlur.jsx) */
+.edge-blur { position: fixed; left: 0; right: 0; bottom: 0; height: 6.5rem; z-index: 25; pointer-events: none; transition: opacity 0.4s; }
+.edge-blur::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, rgb(var(--c-ink) / 0.55)); }
+.edge-blur i {
+  position: absolute; inset: 0;
+  backdrop-filter: blur(var(--b)); -webkit-backdrop-filter: blur(var(--b));
+  --s: calc(var(--k) * 20%);
+  mask-image: linear-gradient(to bottom, transparent var(--s), #000 calc(var(--s) + 20%), #000 calc(var(--s) + 40%), transparent calc(var(--s) + 60%));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--s), #000 calc(var(--s) + 20%), #000 calc(var(--s) + 40%), transparent calc(var(--s) + 60%));
+}
+.edge-blur i:last-child { mask-image: linear-gradient(to bottom, transparent 80%, #000); -webkit-mask-image: linear-gradient(to bottom, transparent 80%, #000); }
+
+/* Work as `tree ~/work` (components/Work.jsx) */
+.tree-year { display: flex; align-items: center; gap: 0.75rem; padding: 0.2rem 0.4rem 0.2rem 0; border-radius: 0.6rem; text-align: left; }
+.tree-year .gfolder { width: 2.6rem; margin: 0; }
+.tree-year-label { font-size: 1.55rem; line-height: 1; padding: 0.15rem 0.55rem 0.2rem; border-radius: 4px; background: rgb(var(--c-raised)); color: rgb(var(--c-text)); transform: rotate(-1.5deg); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.tree-year:hover .tree-year-label { transform: rotate(1deg) scale(1.04); }
+.tree-year:not(.is-open) .gfolder { opacity: 0.6; }
+.tree-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tree-wrap.is-open { grid-template-rows: 1fr; }
+.tree-wrap > .tree { overflow: hidden; }
+.tree { list-style: none; margin: 0 0 0 1.3rem; padding: 0.35rem 0 0; }
+.tree > li { position: relative; padding-left: 1.5rem; }
+/* the trunk running past this branch, and the branch itself */
+.tree > li::before, .tree > li::after { content: ''; position: absolute; left: 0; background: rgb(var(--c-line)); transition: background 0.2s; }
+.tree > li::before { top: 0; bottom: 0; width: 1px; transform-origin: top; }
+.tree > li:last-child::before { bottom: 50%; }
+.tree > li::after { top: 50%; width: 1.1rem; height: 1px; transform-origin: left; }
+.tree > li.lit::before { background: rgb(var(--c-pop)); }
+.tree > li.lit-end::before { background: linear-gradient(rgb(var(--c-pop)) 50%, rgb(var(--c-line)) 50%); }
+.tree > li.lit-end:last-child::before, .tree > li.lit-end::after { background: rgb(var(--c-pop)); }
+.tree-row { width: 100%; display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.6rem; border-radius: 0.6rem; text-align: left; transition: background 0.2s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.tree-row:hover, .tree-row:focus-visible { background: rgb(var(--c-raised) / 0.7); transform: translateX(4px); }
+.tree-icon { display: flex; width: 1.6rem; height: 1.6rem; align-items: center; justify-content: center; border-radius: 0.45rem; background: color-mix(in srgb, currentColor 14%, transparent); flex-shrink: 0; }
+.tree-arrow { display: inline-block; font-size: 13px; transition: transform 0.25s, color 0.2s; }
+.tree-row:hover .tree-arrow { transform: translate(2px, -2px); color: rgb(var(--c-pop)); }
+/* opening a folder grows the branches down, then the rows blur into focus */
+.tree-wrap.is-open .tree > li::before { animation: tree-grow 0.35s both; animation-delay: calc(var(--i) * 55ms); }
+.tree-wrap.is-open .tree > li::after { animation: tree-grow-x 0.25s both; animation-delay: calc(var(--i) * 55ms + 0.2s); }
+.tree-wrap.is-open .tree-row { animation: tree-in 0.45s both; animation-delay: calc(var(--i) * 55ms + 0.15s); }
+@keyframes tree-grow { from { transform: scaleY(0); } }
+@keyframes tree-grow-x { from { transform: scaleX(0); } }
+@keyframes tree-in { from { opacity: 0; filter: blur(6px); transform: translateX(-6px); } }
+@media (prefers-reduced-motion: reduce) { .tree-wrap, .tree-wrap.is-open .tree > li::before, .tree-wrap.is-open .tree > li::after, .tree-wrap.is-open .tree-row { animation: none; transition: none; } }
