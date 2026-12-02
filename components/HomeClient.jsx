@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Briefcase, Cube, Calendar, Feather, Lightbulb, Mail } from 'jiggicons-react';
+import { Lightbulb, Mail } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
 
 const EMAIL = 'dasarimanas049@gmail.com';
 
-// The pill bar that sticks to the top of the column. Jiggicons move on hover; the theme
-// switch also clicks, like a real light switch.
+// The pill bar that sticks to the top of the column, on every page. The theme switch is a
+// Jiggicon lightbulb that clicks, like a real light switch.
 export function TopNav() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
@@ -18,12 +18,11 @@ export function TopNav() {
   }, []);
 
   const links = [
-    ['#work', 'Work', Briefcase],
-    ['#stack', 'Stack', Cube],
-    ['#activity', 'Activity', Calendar],
-    ['/writing/', 'Writing', Feather],
+    ['/projects/', 'Projects'],
+    ['/writing/', 'Writing'],
+    ['/reading/', 'Reading'],
   ];
-  const pill = 'flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] text-text/80 no-underline hover:bg-raised hover:text-text transition-colors';
+  const pill = 'rounded-full px-3 py-1.5 text-[13px] text-text/75 no-underline hover:bg-raised hover:text-text transition-colors';
 
   return (
     <nav aria-label="Sections" className="sticky top-3 z-30 mx-3 sm:mx-4 mt-3 flex items-center gap-1 rounded-full border border-line bg-paper/85 backdrop-blur-md p-1 shadow-[0_6px_24px_-14px_rgb(0_0_0/0.35)]">
@@ -31,11 +30,8 @@ export function TopNav() {
         <img src="/pfp-112.jpg" alt="" className="w-8 h-8 rounded-full object-cover" />
       </a>
       <div className="flex items-center gap-0.5 overflow-x-auto no-scrollbar">
-        {links.map(([href, label, Icon]) => (
-          <a key={href} href={href} className={pill}>
-            <Icon size={16} variant="duotone" />
-            <span className="hidden min-[420px]:inline">{label}</span>
-          </a>
+        {links.map(([href, label]) => (
+          <a key={href} href={href} className={pill}>{label}</a>
         ))}
       </div>
       <div className="ml-auto flex items-center gap-0.5 shrink-0">
@@ -53,7 +49,7 @@ export function TopNav() {
           className="w-8 h-8 flex items-center justify-center rounded-full text-text/80 hover:bg-raised hover:text-text"
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
         >
-          <Lightbulb size={18} variant={dark ? 'outline' : 'duotone'} animate="click" sound volume={0.35} />
+          <Lightbulb size={18} variant={dark ? 'solid' : 'outline'} animate="click" sound volume={0.35} />
         </button>
       </div>
     </nav>
@@ -98,14 +94,14 @@ export function CopyEmail({ className }) {
   return (
     <button type="button" onClick={copy} className={className}>
       <span className="social-chip text-[#EA4335]">
-        <Mail size={18} variant="duotone" />
+        <Mail size={18} />
       </span>
       <span className="min-w-0 text-left">
         <span className="block text-sm text-text">Email</span>
         <span className="block font-mono text-[11px] text-mute truncate">{EMAIL}</span>
       </span>
       <span className="ml-auto font-mono text-[11px] text-mute" aria-live="polite">
-        {copied ? <span className="text-mature">copied ✓</span> : 'copy'}
+        {copied ? <span className="text-text">copied ✓</span> : 'copy'}
       </span>
     </button>
   );

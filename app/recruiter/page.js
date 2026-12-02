@@ -37,7 +37,7 @@ const WRITING = [
   { title: 'Starting AI/ML from zero (again)', href: '/writing/starting-ai-ml-from-zero-again/' },
 ];
 
-const btn = 'inline-flex items-center rounded-md px-3.5 py-2 font-head text-sm font-semibold no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal focus-visible:outline-offset-2';
+const btn = 'inline-flex items-center rounded-md px-3.5 py-2 font-head text-sm font-medium no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal focus-visible:outline-offset-2';
 const primary = `${btn} bg-signal text-ink hover:brightness-110`;
 const secondary = `${btn} border border-line text-text hover:border-signal hover:text-signal`;
 const link = 'text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal';
@@ -108,7 +108,7 @@ export default async function Recruiter() {
         <dl className="m-0 flex flex-col gap-4">
           {SKILLS.map((g) => (
             <div key={g.group} className="sm:grid sm:grid-cols-[180px_1fr] gap-4">
-              <dt className="font-head text-sm font-semibold text-text">{g.group}</dt>
+              <dt className="font-head text-sm font-medium text-text">{g.group}</dt>
               <dd className="m-0 mt-1 sm:mt-0 text-sm text-text/85 leading-relaxed">
                 {g.items.map(([label, slug], i) => (
                   <span key={label}>

@@ -17,34 +17,37 @@ html {
 }
 
 :root {
-  /* Light paper: near-white page, white cards, ink text, a pixel blue for the dithered scenes
-     and the heatmap, and a burnt orange accent (as "R G B" so Tailwind can add alpha).
-     .dark swaps in the night water of the old koi pond. lib/themes.js toggles it. */
-  --c-ink: 250 250 247;
+  /* Black ink on white paper; .dark prints white on black. One ink: links, buttons and
+     highlights are the text colour itself (as "R G B" so Tailwind can add alpha).
+     lib/themes.js toggles .dark. */
+  --c-ink: 255 255 255;
   --c-paper: 255 255 255;
-  --c-raised: 241 241 237;
-  --c-line: 226 226 220;
-  --c-text: 24 24 22;
-  --c-mute: 112 112 106;
-  --c-signal: 214 76 20;
-  --c-sky: 52 92 230;
-  --c-mature: 21 128 110;
-  --c-old: 52 92 230;
-  --c-accent: 14 116 144;
+  --c-raised: 244 244 242;
+  --c-line: 229 229 226;
+  --c-text: 12 12 12;
+  --c-mute: 110 110 106;
+  --c-signal: 12 12 12;
+  --c-sky: 12 12 12;
+  --c-mature: 12 12 12;
+  --c-old: 110 110 106;
+  --c-accent: 12 12 12;
+  /* the one riso colour: fluorescent pink, for highlights */
+  --c-pop: 255 72 176;
   color-scheme: light;
 }
 .dark {
-  --c-ink: 7 11 20;
-  --c-paper: 12 19 34;
-  --c-raised: 18 27 46;
-  --c-line: 31 44 70;
-  --c-text: 236 228 214;
-  --c-mute: 151 160 179;
-  --c-signal: 240 122 74;
-  --c-sky: 92 132 255;
-  --c-mature: 79 163 160;
-  --c-old: 44 79 138;
-  --c-accent: 126 200 214;
+  --c-ink: 10 10 10;
+  --c-paper: 10 10 10;
+  --c-raised: 24 24 23;
+  --c-line: 40 40 38;
+  --c-text: 240 240 236;
+  --c-mute: 146 146 140;
+  --c-signal: 240 240 236;
+  --c-sky: 240 240 236;
+  --c-mature: 240 240 236;
+  --c-old: 146 146 140;
+  --c-accent: 240 240 236;
+  --c-pop: 255 98 190;
   color-scheme: dark;
 }
 
@@ -124,12 +127,12 @@ body::before {
   color: rgb(var(--c-text));
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: rgb(var(--c-signal) / 0.5);
-  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgb(var(--c-pop) / 0.7);
+  text-decoration-thickness: 2px;
   text-underline-offset: 4px;
   transition: text-decoration-color 0.2s;
 }
-.ink-link:hover { text-decoration-color: rgb(var(--c-signal)); }
+.ink-link:hover { text-decoration-color: rgb(var(--c-pop)); background: rgb(var(--c-pop) / 0.1); }
 
 .about-list li { position: relative; padding-left: 1.1rem; }
 .about-list li::before {
@@ -188,8 +191,6 @@ body::before {
 }
 a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky) / 0.6); color: rgb(var(--c-sky)); }
 .pond { z-index: 0; }
-/* the margin scenes are drawn for the night palette; light mode shows the plain page */
-html:not(.dark) .pond { display: none; }
 
 /* between sections: a hatched strip with dashed edges, solid over the column and fading
    out toward the window's edges; the column's dashed sides carry on through it */
@@ -217,8 +218,8 @@ html:not(.dark) .pond { display: none; }
 }
 
 ::selection {
-  background: rgb(var(--c-signal));
-  color: rgb(var(--c-ink));
+  background: rgb(var(--c-pop));
+  color: #fff;
 }
 
 
@@ -322,9 +323,9 @@ html:not(.dark) .pond { display: none; }
 .post-body { color: rgb(var(--c-text) / 0.88); line-height: 1.8; }
 .post-body > * + * { margin-top: 1.25em; }
 .post-body h2, .post-body h3 {
-  font-family: 'Geist Variable', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   color: rgb(var(--c-text));
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.25;
   margin-top: 2.2em;
@@ -415,7 +416,7 @@ html:not(.dark) .pond { display: none; }
   .recruiter, .recruiter * { color: #000 !important; background: transparent !important; border-color: #ccc !important; box-shadow: none !important; }
   .recruiter a[href^="http"]::after, .recruiter a[href^="mailto"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
 }
-/* titles: Geist, semibold and set tight */
+/* titles: Poppins, semibold and set tight */
 .font-serif { font-weight: 600; letter-spacing: -0.03em; }
 
 /* Forme's segmented switch (components/SegmentedSwitch.jsx), in the site's palette; the tab
@@ -424,38 +425,53 @@ html:not(.dark) .pond { display: none; }
   position: relative;
   isolation: isolate;
   display: inline-grid;
-  padding: 3px;
-  border-radius: 10px;
+  padding: 4px;
+  border-radius: 999px;
   border: 1px solid rgb(var(--c-line));
-  background: rgb(var(--c-paper));
-  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
+  background: rgb(var(--c-raised) / 0.6);
   font-family: 'Geist Mono Variable', monospace;
   font-size: 12px;
 }
+/* the thumb: a solid ink pill with a faint halftone, springing to the chosen tab */
 .segmented-thumb {
   position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
   z-index: -1;
-  width: calc((100% - 6px) / var(--seg-count));
-  border-radius: 7px;
-  background: linear-gradient(180deg, rgb(var(--c-raised)), rgb(var(--c-paper)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 6px rgb(0 0 0 / 0.14);
+  width: calc((100% - 8px) / var(--seg-count));
+  border-radius: 999px;
+  background:
+    radial-gradient(rgb(var(--c-paper) / 0.16) 0.9px, transparent 1.2px) 0 0 / 4px 4px,
+    rgb(var(--c-text));
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.5);
   transform: translateX(calc(100% * var(--seg-index)));
-  transition: transform 0.38s cubic-bezier(0.3, 1.3, 0.5, 1);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .segmented > label,
 .segmented > button {
   position: relative;
-  display: grid;
-  place-items: center;
-  height: 30px;
-  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
   color: rgb(var(--c-mute));
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.2s;
+  transition: color 0.25s;
+}
+.segmented > label::before,
+.segmented > button::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.35;
+  transition: background 0.25s, opacity 0.25s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .segmented > label:hover,
 .segmented > button:hover {
@@ -463,7 +479,13 @@ html:not(.dark) .pond { display: none; }
 }
 .segmented > label[data-active],
 .segmented > button[aria-selected='true'] {
-  color: rgb(var(--c-signal));
+  color: rgb(var(--c-paper));
+}
+.segmented > label[data-active]::before,
+.segmented > button[aria-selected='true']::before {
+  background: rgb(var(--c-pop));
+  opacity: 1;
+  transform: scale(1.25);
 }
 .segmented input {
   position: absolute;
@@ -474,7 +496,7 @@ html:not(.dark) .pond { display: none; }
 }
 .segmented > label:has(input:focus-visible),
 .segmented > button:focus-visible {
-  border-radius: 7px;
+  border-radius: 999px;
   outline: 2px solid rgb(var(--c-signal));
   outline-offset: 1px;
 }
@@ -722,13 +744,8 @@ html:not(.dark) .pond { display: none; }
 .forme-ad-deck {
   position: relative;
   flex-shrink: 0;
-  width: 6rem;
+  width: 3.6rem;
   aspect-ratio: 16 / 10;
-}
-@media (min-width: 640px) {
-  .forme-ad-deck {
-    width: 8rem;
-  }
 }
 .forme-ad-deck img {
   position: absolute;
@@ -791,3 +808,37 @@ html:not(.dark) .pond { display: none; }
 
 /* the résumé button's letters are separate spans (components/DocLink.jsx): no gap between them */
 .btn.doc-word { gap: 0; }
+
+/* 404: a dot-grid table, and digits printed in halftone with a crisp outline (components/Lost.jsx) */
+.lost-table {
+  background-color: rgb(var(--c-paper));
+  background-image: radial-gradient(rgb(var(--c-text) / 0.14) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+.lost-piece {
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  background-image: radial-gradient(rgb(var(--c-text)) 42%, transparent 46%);
+  background-size: 6px 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 2px rgb(var(--c-text));
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.12));
+}
+.lost-piece:active { filter: drop-shadow(0 26px 26px rgb(0 0 0 / 0.2)); }
+
+/* projects index: screenshots sit in a paper frame, greyscale until hovered */
+.shot-frame {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid rgb(var(--c-line));
+  background: rgb(var(--c-raised));
+  padding: 6px;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s;
+}
+.shot-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 0.6rem; filter: grayscale(1) contrast(1.05); transition: filter 0.4s; }
+.group:hover .shot-frame { transform: translateY(-3px) rotate(-0.6deg); box-shadow: 0 22px 40px -26px rgb(0 0 0 / 0.5); }
+.group:hover .shot-frame img { filter: none; }

@@ -1,7 +1,9 @@
 import './globals.css';
-// Geist and Geist Mono, plus Instrument Serif for a few display words. Self-hosted, so no
+// Poppins and Geist Mono, plus Instrument Serif for a few display words. Self-hosted, so no
 // render-blocking trip to Google.
-import '@fontsource-variable/geist';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
 import '@fontsource-variable/geist-mono';
 import '@fontsource/instrument-serif/latin-400.css';
 import { SITE, socials } from '@/lib/data';

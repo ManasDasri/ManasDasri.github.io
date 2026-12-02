@@ -1,23 +1,18 @@
 import { notFound } from 'next/navigation';
 import { projects } from '@/lib/data';
-import Dock from '@/components/Dock';
-import Section, { Band } from '@/components/Section';
+import Shell from '@/components/Shell';
+import Section from '@/components/Section';
 import Diagram from '@/components/Diagram';
-import Footer from '@/components/Footer';
 import LiveStatus from '@/components/LiveStatus';
-import CommandPalette from '@/components/CommandPalette';
 import Gallery from '@/components/Gallery';
 import RepoStats from '@/components/RepoStats';
 import SproutTerminal from '@/components/SproutTerminal';
-import MarginArt from '@/components/MarginArt';
 import Study from '@/components/Study';
 import { getTickerData } from '@/lib/ticker';
 
 const detailed = projects.filter((p) => p.slug);
-// each project's margin art (components/MarginArt.jsx)
-const SCENE = { sprout: 'sprout', flow: 'flow', atmos: 'air', velora: 'market', 'gradient-works': 'network', forme: 'horizon', 'med-eeg': 'eeg', 'clause-risk-review': 'contract' };
 const hostOf = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-const linkClass = 'font-mono text-sm text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal';
+const linkClass = 'btn';
 
 export const dynamicParams = false;
 
@@ -46,18 +41,15 @@ export default async function ProjectPage({ params }) {
   const stats = p.repo === 'Sprout-DevLabs/sprout' ? (await getTickerData()).sproutStats : null;
 
   return (
-    <>
-      <MarginArt scene={SCENE[p.slug] ?? 'garden'} />
-      <Dock />
-      <main id="main" className="max-w-2xl mx-auto border-x border-dashed border-line/70 relative">
-        <header className="px-6 sm:px-9 pt-10 pb-14">
+    <Shell>
+        <header className="px-6 sm:px-9 pt-8 pb-14">
           <nav aria-label="Projects" className="rise flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-mute">
-            <a href="/projects/" className="hover:text-signal">
+            <a href="/projects/" className="hover:text-text">
               ← all projects
             </a>
             <span className="ml-auto flex gap-4">
-              <a href={`/projects/${prev.slug}/`} className="hover:text-signal">‹ {prev.name}</a>
-              <a href={`/projects/${next.slug}/`} className="hover:text-signal">{next.name} ›</a>
+              <a href={`/projects/${prev.slug}/`} className="hover:text-text">‹ {prev.name}</a>
+              <a href={`/projects/${next.slug}/`} className="hover:text-text">{next.name} ›</a>
             </span>
           </nav>
           <div className="rise morph flex items-center gap-5 mt-8 mb-4" style={{ '--i': 1 }}>
@@ -68,7 +60,7 @@ export default async function ProjectPage({ params }) {
             )}
           </div>
           <h1
-            className="rise morph font-serif leading-[0.95] text-[clamp(2.75rem,8vw,4.5rem)] w-fit"
+            className="rise morph font-medium tracking-tight leading-[0.95] text-[clamp(2.6rem,8vw,4rem)] w-fit"
             style={{ viewTransitionName: `project-${p.slug}`, '--i': 2 }}
           >
             {p.name}
@@ -100,7 +92,7 @@ export default async function ProjectPage({ params }) {
               ['the problem', p.problem],
               ['what I built', p.built],
             ].map(([k, v]) => (
-              <div key={k} className="border-l-2 border-signal/40 pl-4">
+              <div key={k} className="border-l border-text pl-4">
                 <dt className="font-mono text-[11px] text-mute">{k}</dt>
                 <dd className="m-0 mt-1.5 text-sm leading-relaxed text-text/90">{v}</dd>
               </div>
@@ -139,7 +131,7 @@ export default async function ProjectPage({ params }) {
             {p.tags.map((t) => {
               const Icon = t.icon;
               return (
-                <span key={t.label} className="font-mono text-xs text-accent bg-accent/10 rounded px-2 py-1 flex items-center gap-1.5">
+                <span key={t.label} className="stack-pill">
                   {Icon && <Icon className="w-3 h-3" aria-hidden="true" />}
                   {t.label}
                 </span>
@@ -148,23 +140,19 @@ export default async function ProjectPage({ params }) {
           </div>
         </Section>
 
-        <Band />
         <a
           href={`/projects/${next.slug}/`}
-          className="group block px-6 sm:px-9 py-14 no-underline"
+          className="hatch-top group block px-6 sm:px-9 py-14 no-underline"
         >
           <span className="font-mono text-xs text-mute">next project</span>
           <span
-            className="block w-fit mt-2 font-serif text-5xl leading-none text-text group-hover:text-signal transition-colors"
+            className="block w-fit mt-2 font-fancy text-5xl leading-none text-text group-hover:translate-x-1 transition-transform"
             style={{ viewTransitionName: `project-${next.slug}` }}
           >
             {next.name}
           </span>
         </a>
 
-        <Footer />
-        <CommandPalette />
-      </main>
-    </>
+    </Shell>
   );
 }

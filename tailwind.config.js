@@ -20,13 +20,15 @@ module.exports = {
         old: 'rgb(var(--c-old) / <alpha-value>)',
         accent: 'rgb(var(--c-accent) / <alpha-value>)',
         sky: 'rgb(var(--c-sky) / <alpha-value>)',
+        pop: 'rgb(var(--c-pop) / <alpha-value>)',
       },
       fontFamily: {
-        // Geist for titles and prose, Geist Mono for labels, data and code, and Instrument
+        // Poppins for titles and prose (500 for headings and UI, 400 for reading), Geist Mono for
+        // labels, data and code, and Instrument
         // Serif for a few display words (the greeting, years, the closing quote)
-        head: ['"Geist Variable"', 'system-ui', 'sans-serif'],
-        serif: ['"Geist Variable"', 'system-ui', 'sans-serif'],
-        body: ['"Geist Variable"', 'system-ui', 'sans-serif'],
+        head: ['Poppins', 'system-ui', 'sans-serif'],
+        serif: ['Poppins', 'system-ui', 'sans-serif'],
+        body: ['Poppins', 'system-ui', 'sans-serif'],
         display: ['"Geist Mono Variable"', 'monospace'],
         mono: ['"Geist Mono Variable"', 'monospace'],
         fancy: ['"Instrument Serif"', 'Georgia', 'serif'],

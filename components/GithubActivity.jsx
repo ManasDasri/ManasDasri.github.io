@@ -1,7 +1,6 @@
 'use client';
 
 import { cloneElement, useEffect, useState } from 'react';
-import { cssColor } from '@/lib/themes';
 import dynamic from 'next/dynamic';
 import Section from './Section';
 import GithubStats from './GithubStats';
@@ -20,6 +19,10 @@ const CALENDAR = {
   labels: { legend: { less: 'Less active', more: 'More active' } },
 };
 
+// GitHub's own greens for contributions, LeetCode's orange for submissions
+const GREENS = { light: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'], dark: ['#1c1c1b', '#0e4429', '#006d32', '#26a641', '#39d353'] };
+const ORANGES = { light: ['#ebedf0', '#ffd8a8', '#ffa94d', '#f76707', '#c2410c'], dark: ['#1c1c1b', '#5c2b06', '#a8460a', '#f76707', '#ffa94d'] };
+
 const withTooltip = (noun) => (block, activity) =>
   cloneElement(block, {
     'data-tooltip-id': 'activity-tooltip',
@@ -33,9 +36,9 @@ function filterToRecentMonths(contributions) {
 }
 
 const LEVELS = [
-  ['easy', 'bg-signal'],
-  ['medium', 'bg-sky'],
-  ['hard', 'bg-text'],
+  ['easy', 'bg-[#00B8A3]'],
+  ['medium', 'bg-[#FFC01E]'],
+  ['hard', 'bg-[#EF4743]'],
 ];
 
 function Stat({ n, label, href }) {
@@ -58,7 +61,7 @@ const panel = 'rounded-xl border border-line bg-ink/60 p-5 sm:p-6';
 const grid = 'flex justify-center overflow-x-auto mt-6';
 
 function LeetCodePanel({ stats }) {
-  const theme = useCalendarTheme(); // before any early return (rules of hooks)
+  const scheme = useScheme(); // before any early return (rules of hooks)
   if (!stats?.all && stats?.all !== 0) return null;
   return (
     <div className={`${panel} mt-5`}>
@@ -85,8 +88,8 @@ function LeetCodePanel({ stats }) {
       <div className={grid}>
         <ActivityCalendar
           {...CALENDAR}
-            theme={theme ? { light: theme.ramp, dark: theme.ramp } : undefined}
-              colorScheme={theme?.scheme ?? 'light'}
+            theme={ORANGES}
+            colorScheme={scheme}
           data={stats.days}
           labels={{ ...CALENDAR.labels, totalCount: '{{count}} submissions in the last 8 months' }}
           renderBlock={withTooltip('submission')}
@@ -96,24 +99,20 @@ function LeetCodePanel({ stats }) {
   );
 }
 
-// the calendar library needs real colour values, read once mounted
-function useCalendarTheme() {
-  const [theme, setTheme] = useState(null);
+// the calendar library picks its light or dark ramp by colorScheme; follow the site's theme
+function useScheme() {
+  const [scheme, setScheme] = useState('light');
   useEffect(() => {
-    // a blue ramp, like the dithered sky; the library picks light or dark by colorScheme
-    const read = () => {
-      const ramp = [cssColor('raised'), cssColor('sky', 0.3), cssColor('sky', 0.55), cssColor('sky', 0.8), cssColor('sky')];
-      setTheme({ ramp, scheme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' });
-    };
+    const read = () => setScheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
     read();
     window.addEventListener('theme-change', read);
     return () => window.removeEventListener('theme-change', read);
   }, []);
-  return theme;
+  return scheme;
 }
 
 export default function GithubActivity({ leetcode, contributions }) {
-  const theme = useCalendarTheme();
+  const scheme = useScheme();
   return (
     <Section id="activity" title="Activity" note="GitHub numbers live; calendars as of the last build">
       <div className={panel}>
@@ -123,8 +122,8 @@ export default function GithubActivity({ leetcode, contributions }) {
           {contributions?.length ? (
             <ActivityCalendar
               {...CALENDAR}
-              theme={theme ? { light: theme.ramp, dark: theme.ramp } : undefined}
-              colorScheme={theme?.scheme ?? 'light'}
+              theme={GREENS}
+              colorScheme={scheme}
               data={filterToRecentMonths(contributions)}
               labels={{ ...CALENDAR.labels, totalCount: '{{count}} contributions in the last 8 months' }}
               renderBlock={withTooltip('contribution')}

@@ -1,22 +1,28 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Folder, Scale, Brain, Sprout, Component, ChartLine, Video, Cloud, ChartCandlestick, ChartArea, ArrowUpRight } from 'kubai-icons-react';
+import { Scale, Brain, Sprout, Component, ChartLine, Video, Cloud, ChartCandlestick, ChartArea } from 'kubai-icons-react';
 
-// one Kubai icon and colour per project, by slug (or name when there's no page)
+// one Kubai icon and colour per project, so the list can be scanned by eye
 const ICONS = {
   'clause-risk-review': [Scale, '#7C5CFF'],
   'med-eeg': [Brain, '#EC4899'],
-  sprout: [Sprout, '#22A55B'],
+  sprout: [Sprout, '#16A34A'],
   forme: [Component, '#3B6CF6'],
   'gradient-works': [ChartLine, '#F97316'],
   flow: [Video, '#0EA5E9'],
   atmos: [Cloud, '#14B8A6'],
-  velora: [ChartCandlestick, '#EAB308'],
+  velora: [ChartCandlestick, '#CA8A04'],
   'Analogue Risk': [ChartArea, '#EF4444'],
 };
 
-// Projects by the year they started, each year behind a folder that opens on hover. A row's
+// status pills: green for anything people can use now, violet for research, amber for in progress
+const STATUS = (s = '') =>
+  /live|shipped|taking/.test(s) ? 'text-[#16A34A] border-[#16A34A]/30 bg-[#16A34A]/10'
+  : /research|results/.test(s) ? 'text-[#7C5CFF] border-[#7C5CFF]/30 bg-[#7C5CFF]/10'
+  : 'text-[#D97706] border-[#D97706]/30 bg-[#D97706]/10';
+
+// Projects by the year they started. A row's
 // screenshot floats beside the pointer while it's over the row (pointer devices only).
 export default function Work({ years }) {
   const [shot, setShot] = useState(null);
@@ -48,15 +54,14 @@ export default function Work({ years }) {
   return (
     <div className="relative">
       {years.map(([year, list]) => (
-        <div key={year} data-kubai-trigger className="group/year py-3">
-          <div className="flex items-center gap-2.5 px-6 sm:px-9 mb-1">
-            <Folder size={30} trigger="parent" color="#F5A524" />
-            <span className="font-fancy text-2xl text-text/90">{year}</span>
+        <div key={year} className="py-3">
+          <div className="flex items-baseline gap-2.5 px-6 sm:px-9 mb-1">
+            <span className="font-fancy text-[1.7rem] leading-none text-text">{year}</span>
             <span className="font-mono text-[11px] text-mute">{list.length} {list.length === 1 ? 'project' : 'projects'}</span>
           </div>
           <ul className="list-none p-0 m-0">
             {list.map((p) => {
-              const [Icon, color] = ICONS[p.slug ?? p.name] ?? [Folder, '#888'];
+              const [Icon, color] = ICONS[p.slug ?? p.name] ?? [Component, '#888'];
               const href = p.slug ? `/projects/${p.slug}/` : p.link;
               const ext = !p.slug;
               return (
@@ -64,22 +69,22 @@ export default function Work({ years }) {
                   <a
                     href={href}
                     {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    data-kubai-trigger
                     onPointerEnter={() => hoverable() && p.screenshots?.[0] && setShot(p.screenshots[0])}
                     onPointerLeave={() => setShot(null)}
+                    data-kubai-trigger
                     className="group flex items-center gap-3 px-6 sm:px-9 py-2.5 no-underline hover:bg-raised/70 transition-colors"
                   >
-                    <span className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: `${color}1A` }}>
-                      <Icon size={20} color={color} trigger="parent" />
+                    <span className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: `${color}1F` }}>
+                      <Icon size={19} color={color} trigger="parent" />
                     </span>
                     <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-3">
                       <span className="block sm:inline text-[15px] font-medium text-text whitespace-nowrap">{p.name}</span>
                       <span className="block sm:inline text-sm text-mute truncate">{p.tagline}</span>
                     </span>
                     {p.status && (
-                      <span className="hidden md:inline font-mono text-[10px] text-mute border border-line rounded-full px-2 py-0.5 whitespace-nowrap">{p.status}</span>
+                      <span className={`hidden md:inline font-mono text-[10px] border rounded-full px-2 py-0.5 whitespace-nowrap ${STATUS(p.status)}`}>{p.status}</span>
                     )}
-                    <ArrowUpRight size={16} trigger="parent" className="shrink-0 text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text" />
+                    <span aria-hidden="true" className="shrink-0 text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text">↗</span>
                   </a>
                 </li>
               );

@@ -1,14 +1,11 @@
-import { Brain, Terminal, Beaker, GraduationCap, MapPin, Clock } from 'kubai-icons-react';
-import DitherSky from '@/components/DitherSky';
+import Shell from '@/components/Shell';
 import Work from '@/components/Work';
 import DocLink from '@/components/DocLink';
 import GithubActivity from '@/components/GithubActivity';
 import ProofOfWork from '@/components/ProofOfWork';
 import TabbedSection from '@/components/TabbedSection';
 import Section from '@/components/Section';
-import Footer from '@/components/Footer';
-import CommandPalette from '@/components/CommandPalette';
-import { TopNav, Greeting, LocalTime, CopyEmail, IndexRail } from '@/components/HomeClient';
+import { Greeting, LocalTime, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
 import { getContributions, getTickerData } from '@/lib/ticker';
 import { projects, socials, skills, status } from '@/lib/data';
@@ -19,8 +16,14 @@ export const metadata = {
   alternates: { canonical: '/', types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Manas Dasari · Writing' }] } },
 };
 
-// brand colours for the socials grid chips
-const BRAND = { GitHub: '#181717', X: '#000000', LinkedIn: '#0A66C2', LeetCode: '#F89F1B', Reddit: '#FF4500' };
+// brand colours, used only on the logos; GitHub and X follow the ink so they flip with the theme
+const BRAND = { LinkedIn: '#0A66C2', LeetCode: '#FFA116', Reddit: '#FF4500' };
+const STACK_COLOUR = {
+  Python: '#3776AB', Go: '#00ADD8', TypeScript: '#3178C6', JavaScript: '#E8C21A', 'VB.NET': '#512BD4', Java: '#E76F00', C: '#5C6BC0',
+  PyTorch: '#EE4C2C', Transformers: '#FFB000', 'scikit-learn': '#F7931E', NumPy: '#4D77CF', Pandas: '#7A62D3',
+  React: '#149ECA', 'Express.js': null, FastAPI: '#009688', Supabase: '#3ECF8E', PostgreSQL: '#4169E1',
+  Git: '#F05032', Linux: '#E8A317', Docker: '#2496ED',
+};
 const HANDLE = { GitHub: '@ManasDasri', LinkedIn: 'manas-dasari' };
 
 const INDEX = [
@@ -44,7 +47,6 @@ const byYear = Object.entries(
   .sort(([a], [b]) => b.localeCompare(a))
   .map(([y, list]) => [y, list.sort((a, b) => (b.started ?? '').localeCompare(a.started ?? ''))]);
 
-const inline = 'inline-flex align-[-0.3em] mx-1';
 
 export default async function Home() {
   const leetcode = await getLeetCodeStats('ManasDasari');
@@ -52,17 +54,7 @@ export default async function Home() {
   const { sprout, mergedPRs } = await getTickerData();
 
   return (
-    <>
-      <IndexRail items={INDEX} />
-      <main id="main" className="max-w-2xl mx-auto border-x border-dashed border-line relative">
-        <span id="top" />
-        <TopNav />
-        <DitherSky rows={76} className="cursor-crosshair -mt-[3.25rem]">
-          <p className="hidden sm:block absolute right-3 bottom-2 font-mono text-[10px] text-mute/90 bg-ink/80 px-1.5 rounded pointer-events-none">
-            move to steer the sun · click for ripples
-          </p>
-        </DitherSky>
-
+    <Shell tall index={INDEX}>
         {/* hero */}
         <section className="px-6 sm:px-9 pt-8 pb-10">
           <div className="rise flex items-end gap-5" style={{ '--i': 1 }}>
@@ -72,14 +64,11 @@ export default async function Home() {
               className="w-24 h-24 rounded-2xl object-cover border-[5px] border-paper shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)] ring-1 ring-line -rotate-3 hover:rotate-2 hover:scale-105 transition-transform duration-500"
             />
             <div className="pb-1">
-              <h1 className="text-[2rem] sm:text-[2.4rem] font-semibold tracking-tight leading-none">Manas Dasari</h1>
+              <h1 className="text-[2rem] sm:text-[2.4rem] font-medium tracking-tight leading-none">Manas Dasari</h1>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 font-mono text-[11px] text-mute">
-                <span className="flex items-center gap-1">
-                  <GraduationCap size={14} color="#3B6CF6" /> CSE, Amrita School of Engineering, class of 2028
-                </span>
-                <span className="flex items-center gap-1">
-                  <Clock size={14} color="#F97316" /> <LocalTime /> in India
-                </span>
+                <span>CSE, Amrita School of Engineering, class of 2028</span>
+                <span aria-hidden="true">·</span>
+                <span><LocalTime /> in India</span>
               </p>
             </div>
           </div>
@@ -91,12 +80,12 @@ export default async function Home() {
           {status && (
             <a
               href="mailto:dasarimanas049@gmail.com"
-              className="rise mt-5 inline-flex items-center gap-2 rounded-full border border-mature/30 bg-mature/10 px-3 py-1 font-mono text-[11px] text-mature no-underline hover:border-mature/60"
+              className="rise mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-raised/60 px-3 py-1 font-mono text-[11px] text-text no-underline hover:border-text/40"
               style={{ '--i': 3 }}
             >
               <span className="relative flex w-1.5 h-1.5" aria-hidden="true">
-                <span className="absolute inset-0 rounded-full bg-mature animate-ping opacity-60 motion-reduce:hidden" />
-                <span className="relative w-1.5 h-1.5 rounded-full bg-mature" />
+                <span className="absolute inset-0 rounded-full bg-text animate-ping opacity-60 motion-reduce:hidden" />
+                <span className="relative w-1.5 h-1.5 rounded-full bg-text" />
               </span>
               {status}
             </a>
@@ -116,20 +105,14 @@ export default async function Home() {
           </h2>
           <ul className="about-list mt-6 space-y-4 text-[15px] leading-[1.9] text-text/85 max-w-[58ch]">
             <li>
-              I run machine learning experiments
-              <span className={inline}><Beaker size={22} color="#7C5CFF" /></span>
-              built to be checked: held-out tests, baselines, and the null results reported alongside the rest.
+              I run machine learning experiments built to be checked: held-out tests, baselines, and the null results reported alongside the rest.
             </li>
             <li>
               Right now that&rsquo;s <a href="/projects/clause-risk-review/" className="ink-link">Clause Risk Review</a>, BERT against Legal-BERT on
-              contracts, and <a href="/projects/med-eeg/" className="ink-link">Med-EEG</a>
-              <span className={inline}><Brain size={22} color="#EC4899" /></span>
-              EEG biomarkers tested against non-EEG baselines.
+              contracts, and <a href="/projects/med-eeg/" className="ink-link">Med-EEG</a>, EEG biomarkers tested against non-EEG baselines.
             </li>
             <li>
-              I also build developer tools
-              <span className={inline}><Terminal size={22} color="#22A55B" /></span>
-              like <a href="/projects/sprout/" className="ink-link">Sprout</a>, a codebase mapper for developers and AI agents
+              I also build developer tools, like <a href="/projects/sprout/" className="ink-link">Sprout</a>, a codebase mapper for developers and AI agents
               {sprout ? <span className="font-mono text-xs text-mute"> (now {sprout})</span> : null}.
             </li>
             {mergedPRs ? (
@@ -143,7 +126,7 @@ export default async function Home() {
         {/* work */}
         <section id="work" className="hatch-top pt-8 pb-8">
           <header className="px-6 sm:px-9 mb-2 flex items-baseline justify-between">
-            <h2 className="text-lg font-semibold tracking-tight">Work</h2>
+            <h2 className="text-lg font-medium tracking-tight">Work</h2>
             <a href="/projects/" className="font-mono text-[11px] text-mute hover:text-text no-underline">every project, with what it does →</a>
           </header>
           <Work years={byYear} />
@@ -151,14 +134,14 @@ export default async function Home() {
 
         {/* socials */}
         <section id="socials" className="hatch-top pt-8">
-          <h2 className="px-6 sm:px-9 text-lg font-semibold tracking-tight mb-4">Socials</h2>
+          <h2 className="px-6 sm:px-9 text-lg font-medium tracking-tight mb-4">Socials</h2>
           <div className="grid sm:grid-cols-2 border-t border-line">
             {socials.map((s) => {
               const Icon = SOCIAL_ICONS[s.label];
               return (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-cell group">
                   <span className="social-chip" style={{ color: BRAND[s.label] }}>
-                    <Icon className="w-[18px] h-[18px] dark:text-text" aria-hidden="true" />
+                    <Icon className="w-[17px] h-[17px]" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-sm text-text">{s.label}</span>
@@ -174,7 +157,7 @@ export default async function Home() {
 
         {/* stack */}
         <section id="stack" className="hatch-top pt-8 pb-4">
-          <h2 className="px-6 sm:px-9 text-lg font-semibold tracking-tight mb-3">Stack</h2>
+          <h2 className="px-6 sm:px-9 text-lg font-medium tracking-tight mb-3">Stack</h2>
           {skills.map((group, i) => (
             <div key={group.group} className="sm:grid sm:grid-cols-[9.5rem_1fr] gap-3 px-6 sm:px-9 py-3.5 border-t border-dashed border-line">
               <h3 className="font-mono text-[11px] text-mute mb-2 sm:mb-0 sm:pt-1.5">
@@ -186,7 +169,7 @@ export default async function Home() {
                   const Tag = item.href ? 'a' : 'span';
                   return (
                     <Tag key={item.label} href={item.href} className="stack-pill">
-                      {Icon && <Icon className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />}
+                      {Icon && <Icon className="w-3.5 h-3.5" style={{ color: STACK_COLOUR[item.label] ?? undefined }} aria-hidden="true" />}
                       {item.label}
                     </Tag>
                   );
@@ -205,9 +188,6 @@ export default async function Home() {
           ]}
         />
 
-        <Footer />
-        <CommandPalette />
-      </main>
-    </>
+    </Shell>
   );
 }
