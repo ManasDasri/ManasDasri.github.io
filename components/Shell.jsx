@@ -14,7 +14,7 @@ function Stuck({ as: S, size, rotate, style }) {
   );
 }
 
-// Every page: the nav bar riding over a riso-printed night sky, the column with hatched sides,
+// Every page: the nav bar riding over a drifting night-cloud sky, the column with hatched sides,
 // the footer, and a print of hills at the bottom of the column. `tall` is the home page's
 // bigger sky; `index` lists sections for the side rail.
 export default function Shell({ tall = false, index, children }) {
@@ -24,7 +24,7 @@ export default function Shell({ tall = false, index, children }) {
       <span id="top" />
       <main id="main" className="max-w-2xl mx-auto border-x border-dashed border-line relative">
         <TopNav />
-        <RisoScene className={`-mt-[3.25rem] ${tall ? 'h-[230px] sm:h-[270px]' : 'h-[130px] sm:h-[150px]'}`}>
+        <RisoScene scene="clouds" className={`-mt-[3.25rem] ${tall ? 'h-[230px] sm:h-[270px]' : 'h-[130px] sm:h-[150px]'}`}>
           <Stuck as={Rocket} size={tall ? 58 : 40} rotate={32} style={{ left: '7%', top: tall ? '34%' : '40%' }} />
           {tall && <Stuck as={SparkleFour} size={26} rotate={-10} style={{ left: '62%', top: '30%' }} />}
           {tall && <Stuck as={Earth} size={34} rotate={0} style={{ left: '24%', bottom: '12%' }} />}

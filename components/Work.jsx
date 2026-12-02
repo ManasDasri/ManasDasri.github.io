@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Scale, Brain, Sprout, Component, ChartLine, Video, Cloud, ChartCandlestick, ChartArea, CircleDot } from 'kubai-icons-react';
 import RisoScene, { hasArt } from './RisoScene';
+import RareFolder from './RareFolder';
 
 // one Kubai icon and colour per project; the colour is its folder's
 const ICONS = {
@@ -15,7 +16,7 @@ const ICONS = {
   atmos: [Cloud, '#14B8A6'],
   velora: [ChartCandlestick, '#CA8A04'],
   'Analogue Risk': [ChartArea, '#EF4444'],
-  unclaimed: [CircleDot, '#1A4CF0'],
+  unclaimed: [CircleDot, '#0D9488'],
 };
 
 // status pills: green for anything people can use now, violet for research, amber for in progress
@@ -50,10 +51,8 @@ export default function Work({ years }) {
             onClick={() => setYear(y)}
             className={`year-folder ${year === y ? 'is-open' : ''}`}
           >
-            <span className="folder" aria-hidden="true">
-              <span className="folder-back" />
-              <span className="folder-paper" />
-              <span className="folder-front" />
+            <span className="block pt-4" aria-hidden="true">
+              <RareFolder color={year === y ? '#FF48B0' : '#9A9A94'} scale={0.3} lifted={year === y} />
             </span>
             <span className="block mt-1.5 font-fancy text-[1.5rem] leading-none text-text">{y}</span>
             <span className="block font-mono text-[10px] text-mute mt-0.5">{l.length} {l.length === 1 ? 'project' : 'projects'}</span>
@@ -68,14 +67,12 @@ export default function Work({ years }) {
           return (
             <li key={p.name} className="folder-in" style={{ '--i': i }}>
               <button type="button" onClick={() => setPick(p)} data-kubai-trigger className="proj-folder group w-full" style={{ '--f': color }}>
-                <span className="folder" aria-hidden="true">
-                  <span className="folder-back" />
-                  <span className="folder-paper">{p.screenshots?.[0] && <img src={p.screenshots[0].src} alt="" loading="lazy" />}</span>
-                  <span className="folder-front">
-                    <span className="flex w-8 h-8 items-center justify-center rounded-lg bg-white/95 shadow-sm">
-                      <Icon size={19} color={color} trigger="parent" />
+                <span className="block pt-5" aria-hidden="true">
+                  <RareFolder color={color} scale={0.36}>
+                    <span className="flex w-[72px] h-[72px] items-center justify-center rounded-[18px] bg-white/95 shadow">
+                      <Icon size={44} color={color} trigger="parent" />
                     </span>
-                  </span>
+                  </RareFolder>
                 </span>
                 <span className="block mt-2 text-[13px] font-medium text-text leading-tight truncate">{p.name}</span>
                 <span className="flex items-center justify-center gap-1 font-mono text-[10px] text-mute mt-0.5 truncate">

@@ -2,10 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 
-// A static picture printed like a two-colour risograph: the page's ink (black, or white in dark
+// A picture printed like a two-colour risograph: the page's ink (black, or white in dark
 // mode) and a fluorescent pink, each laid down as its own rotated halftone screen, a hair out
-// of register, with paper grain. Drawn once per size and theme by one WebGL fragment shader.
-// scene="sky": a night sky with a spiral galaxy and a ringed planet (the header).
+// of register, with paper grain. One WebGL fragment shader; prints are drawn once per size and theme.
+// scene="clouds": the header, drifting night cloud in four blues (not a print; see clouds()).
+// scene="sky": a night sky with a spiral galaxy and a ringed planet.
 // scene="land": hills drawn in contour lines under a setting pink planet (the footer).
 // Any project's slug: a small print of what that project does (see SCENES).
 // Stickers and labels go on top as children.
@@ -16,6 +17,7 @@ const FRAG = `
 precision highp float;
 uniform vec2 res;
 uniform float dpr;
+uniform float t;
 uniform int scene;     // see SCENES below
 uniform vec3 ink;
 uniform vec3 pop;
@@ -301,6 +303,21 @@ vec2 issues(vec2 p, vec2 size){
   return vec2(inkC, popC);
 }
 
+// the header: a night sky of drifting cloud in four blues, after feralui.dev's "Night sky"
+// gradient (Ice Hanada #B9C8F2, Glazed Azure #6E7FBF, Clear Hanada #4A5AA0, Storm Blue #33406E)
+vec3 clouds(vec2 p, vec2 size){
+  vec2 uv = p / size.y;
+  vec2 q = uv * 2.2 + vec2(t * .018, t * .004);
+  vec2 w = vec2(fbm(q + vec2(0., t * .01)), fbm(q + vec2(5.2, 1.3) - t * .008));
+  float v = fbm(q + 1.8 * w) * 1.35 - (p.y / size.y) * .55 + .02;
+  vec3 col = vec3(.039, .043, .2);
+  col = mix(col, vec3(.2, .251, .431), smoothstep(.05, .3, v));
+  col = mix(col, vec3(.29, .353, .627), smoothstep(.28, .5, v));
+  col = mix(col, vec3(.431, .498, .749), smoothstep(.48, .7, v));
+  col = mix(col, vec3(.725, .784, .949), smoothstep(.68, .95, v));
+  return col;
+}
+
 float screen(vec2 px, float ang, float cell, float cov){
   vec2 q = rot(ang) * px;
   vec2 g = (fract(q / cell) - .5) * cell;
@@ -326,6 +343,7 @@ vec2 pick(vec2 p, vec2 size){
 void main(){
   vec2 px = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y);
   vec2 p = px / dpr, size = res / dpr;
+  if (scene == 12){ gl_FragColor = vec4(clouds(p, size) + (hash(px) - .5) * .08, 1.); return; }
   vec2 o = vec2(1.1, .8);                       // the pink drum sits slightly off register
   vec2 a = pick(p, size), b = pick(p + o, size);
   float cell = 3. * dpr;
@@ -339,7 +357,7 @@ void main(){
 }`;
 
 // the header and footer, then one print per project (by slug, or name when it has no page)
-const SCENES = { sky: 0, land: 1, 'med-eeg': 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11 };
+const SCENES = { sky: 0, land: 1, 'med-eeg': 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11, clouds: 12 };
 export const hasArt = (key) => key in SCENES;
 
 export default function RisoScene({ scene = 'sky', className = '', children }) {
@@ -366,34 +384,54 @@ export default function RisoScene({ scene = 'sky', className = '', children }) {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(['res', 'dpr', 'scene', 'ink', 'pop', 'paper'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+    const u = Object.fromEntries(['res', 'dpr', 't', 'scene', 'ink', 'pop', 'paper'].map((n) => [n, gl.getUniformLocation(prog, n)]));
     gl.uniform1i(u.scene, SCENES[scene] ?? 0);
 
     const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
-    let raf = 0;
+    // the clouds drift (about 30 frames a second, only on screen); everything else is drawn once
+    const moving = scene === 'clouds' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = performance.now() - 20000;
+    let raf = 0, last = 0, visible = true;
+    const frame = (now) => {
+      raf = 0;
+      if (moving && now - last < 33) return schedule();
+      last = now;
+      gl.uniform1f(u.t, moving ? (now - start) / 1000 : 20);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (moving) schedule();
+    };
+    function schedule() {
+      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    }
     const draw = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        el.width = Math.round(el.clientWidth * dpr);
-        el.height = Math.round(el.clientHeight * dpr);
-        gl.viewport(0, 0, el.width, el.height);
-        gl.uniform2f(u.res, el.width, el.height);
-        gl.uniform1f(u.dpr, dpr);
-        gl.uniform3fv(u.ink, token('text'));
-        gl.uniform3fv(u.pop, token('pop'));
-        gl.uniform3fv(u.paper, token('paper'));
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      });
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      el.width = Math.round(el.clientWidth * dpr);
+      el.height = Math.round(el.clientHeight * dpr);
+      gl.viewport(0, 0, el.width, el.height);
+      gl.uniform2f(u.res, el.width, el.height);
+      gl.uniform1f(u.dpr, dpr);
+      gl.uniform3fv(u.ink, token('text'));
+      gl.uniform3fv(u.pop, token('pop'));
+      gl.uniform3fv(u.paper, token('paper'));
+      last = 0;
+      schedule();
     };
 
     const ro = new ResizeObserver(draw);
     ro.observe(el);
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      schedule();
+    });
+    io.observe(el);
     window.addEventListener('theme-change', draw);
+    document.addEventListener('visibilitychange', schedule);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
       window.removeEventListener('theme-change', draw);
+      document.removeEventListener('visibilitychange', schedule);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [scene]);
