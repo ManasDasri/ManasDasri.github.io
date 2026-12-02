@@ -13,9 +13,9 @@ const MONTHS_TO_SHOW = 8;
 
 // Both grids share the look of the cells up top.
 const CALENDAR = {
-  fontSize: 11.5,
-  blockSize: 14,
-  blockMargin: 3.5,
+  fontSize: 11,
+  blockSize: 12.5,
+  blockMargin: 3,
   labels: { legend: { less: 'Less active', more: 'More active' } },
 };
 
