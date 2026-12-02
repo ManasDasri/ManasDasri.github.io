@@ -18,7 +18,7 @@ export default function Shell({ tall = false, index, children }) {
     <>
       {index && <IndexRail items={index} />}
       <span id="top" />
-      <main id="main" className="max-w-[45rem] mx-auto border-x border-dashed border-line relative">
+      <main id="main" className="max-w-[47rem] mx-auto border-x border-dashed border-line relative">
         <TopNav />
         <RisoScene scene="clouds" className={`-mt-[3.25rem] ${tall ? 'h-[170px] sm:h-[190px]' : 'h-[130px] sm:h-[150px]'}`}>
           {tall && <HeaderClock />}

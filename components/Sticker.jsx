@@ -37,3 +37,13 @@ export default function Sticker({ name, size, rotate, style, float }) {
     </span>
   );
 }
+
+// A small sticker set into a line of text, after a phrase it goes with; it wiggles on hover.
+export function InlineSticker({ name, size = 24, rotate = 0 }) {
+  const S = Trazo[name];
+  return (
+    <span className="inline-sticker" aria-hidden="true">
+      <S size={size} rotate={rotate} />
+    </span>
+  );
+}

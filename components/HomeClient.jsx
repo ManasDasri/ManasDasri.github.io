@@ -181,7 +181,7 @@ export function IndexRail({ items }) {
       ref={rail}
       onPointerMove={(e) => setNear(e.clientY - rail.current.getBoundingClientRect().top)}
       onPointerLeave={() => setNear(null)}
-      className={`hidden min-[1180px]:block fixed top-1/2 -translate-y-1/2 right-[calc(50%+24.25rem)] w-36 py-3 transition-opacity duration-500 ${awake || near != null ? 'opacity-100' : 'opacity-30'}`}
+      className={`hidden min-[1180px]:block fixed top-1/2 -translate-y-1/2 right-[calc(50%+25.25rem)] w-36 py-3 transition-opacity duration-500 ${awake || near != null ? 'opacity-100' : 'opacity-30'}`}
     >
       <ul className="list-none p-0 m-0">
         {rows.map((r, k) => {

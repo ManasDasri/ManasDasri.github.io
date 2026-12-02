@@ -1,4 +1,4 @@
-import { SITE, projects, socials, status, oss } from '@/lib/data';
+import { SITE, projects, socials, status, oss, certificates } from '@/lib/data';
 import { getPosts } from '@/lib/posts';
 
 // The site as plain markdown, for AI agents and crawlers (the llms.txt convention), built
@@ -26,6 +26,10 @@ export function GET() {
     '## Notable open source contributions',
     '',
     ...oss.map((o) => `- [${o.repo}](${o.href})${o.stars ? ` (${o.stars} stars)` : ''}: ${o.about}`),
+    '',
+    '## Certificates',
+    '',
+    ...certificates.map((c) => `- [${c.title}](${c.href}), ${c.issuer}, issued ${c.issued}${c.expires ? `, expires ${c.expires}` : ''}`),
     '',
     '## Writing',
     '',
