@@ -307,8 +307,8 @@ vec2 issues(vec2 p, vec2 size){
 // gradient (Ice Hanada #B9C8F2, Glazed Azure #6E7FBF, Clear Hanada #4A5AA0, Storm Blue #33406E)
 vec3 clouds(vec2 p, vec2 size){
   vec2 uv = p / size.y;
-  vec2 q = uv * 2.2 + vec2(t * .018, t * .004);
-  vec2 w = vec2(fbm(q + vec2(0., t * .01)), fbm(q + vec2(5.2, 1.3) - t * .008));
+  vec2 q = uv * 2.2 + vec2(t * .075, t * .012);                        // the wind
+  vec2 w = vec2(fbm(q + vec2(0., t * .045)), fbm(q + vec2(5.2, 1.3) - t * .035)); // the churn
   float v = fbm(q + 1.8 * w) * 1.35 - (p.y / size.y) * .55 + .02;
   vec3 col = vec3(.039, .043, .2);
   col = mix(col, vec3(.2, .251, .431), smoothstep(.05, .3, v));

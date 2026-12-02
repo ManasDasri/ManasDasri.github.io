@@ -6,9 +6,9 @@ import ViewCount from './ViewCount';
 import { TopNav, IndexRail, ContactPill } from './HomeClient';
 
 // a Trazo sticker stuck onto a print (trazo-stickers, MIT)
-function Stuck({ as: S, size, rotate, style }) {
+function Stuck({ as: S, size, rotate, style, float }) {
   return (
-    <span className="sticker absolute" style={style} aria-hidden="true">
+    <span className={`sticker absolute ${float ? 'sticker-float' : ''}`} style={style} aria-hidden="true">
       <S size={size} rotate={rotate} />
     </span>
   );
@@ -25,9 +25,9 @@ export default function Shell({ tall = false, index, children }) {
       <main id="main" className="max-w-2xl mx-auto border-x border-dashed border-line relative">
         <TopNav />
         <RisoScene scene="clouds" className={`-mt-[3.25rem] ${tall ? 'h-[230px] sm:h-[270px]' : 'h-[130px] sm:h-[150px]'}`}>
-          <Stuck as={Rocket} size={tall ? 58 : 40} rotate={32} style={{ left: '7%', top: tall ? '34%' : '40%' }} />
-          {tall && <Stuck as={SparkleFour} size={26} rotate={-10} style={{ left: '62%', top: '30%' }} />}
-          {tall && <Stuck as={Earth} size={34} rotate={0} style={{ left: '24%', bottom: '12%' }} />}
+          <Stuck as={Rocket} size={tall ? 58 : 40} rotate={32} float style={{ left: '7%', top: tall ? '34%' : '40%' }} />
+          {tall && <Stuck as={SparkleFour} size={26} rotate={-10} float style={{ left: '62%', top: '30%', '--d': '-2s' }} />}
+          {tall && <Stuck as={Earth} size={34} rotate={0} float style={{ left: '24%', bottom: '12%', '--d': '-4s' }} />}
         </RisoScene>
         {children}
         <Footer />

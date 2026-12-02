@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Scale, Brain, Sprout, Component, ChartLine, Video, Cloud, ChartCandlestick, ChartArea, CircleDot } from 'kubai-icons-react';
 import RisoScene, { hasArt } from './RisoScene';
-import RareFolder from './RareFolder';
 
 // one Kubai icon and colour per project; the colour is its folder's
 const ICONS = {
@@ -24,6 +23,16 @@ const STATUS = (s = '') =>
   /live|shipped|taking/.test(s) ? 'text-[#16A34A] border-[#16A34A]/30 bg-[#16A34A]/10'
   : /research|results/.test(s) ? 'text-[#7C5CFF] border-[#7C5CFF]/30 bg-[#7C5CFF]/10'
   : 'text-[#D97706] border-[#D97706]/30 bg-[#D97706]/10';
+
+// A folder: a coloured back with a tab, and a frosted-glass front that tips open on hover.
+function Folder({ color, open = false, children }) {
+  return (
+    <span className={`gfolder ${open ? 'is-open' : ''}`} style={{ '--f': color }} aria-hidden="true">
+      <span className="gfolder-back" />
+      <span className="gfolder-front">{children}</span>
+    </span>
+  );
+}
 
 // Work as folders: one per year; open a year and its projects are folders too. Opening a
 // project's folder shows its riso print and where to go: the case study, the site, the code.
@@ -51,9 +60,7 @@ export default function Work({ years }) {
             onClick={() => setYear(y)}
             className={`year-folder ${year === y ? 'is-open' : ''}`}
           >
-            <span className="block pt-4" aria-hidden="true">
-              <RareFolder color={year === y ? '#FF48B0' : '#9A9A94'} scale={0.3} lifted={year === y} />
-            </span>
+            <Folder color={year === y ? '#FF48B0' : '#9A9A94'} open={year === y} />
             <span className="block mt-1.5 font-fancy text-[1.5rem] leading-none text-text">{y}</span>
             <span className="block font-mono text-[10px] text-mute mt-0.5">{l.length} {l.length === 1 ? 'project' : 'projects'}</span>
           </button>
@@ -67,13 +74,11 @@ export default function Work({ years }) {
           return (
             <li key={p.name} className="folder-in" style={{ '--i': i }}>
               <button type="button" onClick={() => setPick(p)} data-kubai-trigger className="proj-folder group w-full" style={{ '--f': color }}>
-                <span className="block pt-5" aria-hidden="true">
-                  <RareFolder color={color} scale={0.36}>
-                    <span className="flex w-[72px] h-[72px] items-center justify-center rounded-[18px] bg-white/95 shadow">
-                      <Icon size={44} color={color} trigger="parent" />
-                    </span>
-                  </RareFolder>
-                </span>
+                <Folder color={color}>
+                  <span className="flex w-8 h-8 items-center justify-center rounded-[10px] bg-white/90 shadow-sm">
+                    <Icon size={19} color={color} trigger="parent" />
+                  </span>
+                </Folder>
                 <span className="block mt-2 text-[13px] font-medium text-text leading-tight truncate">{p.name}</span>
                 <span className="flex items-center justify-center gap-1 font-mono text-[10px] text-mute mt-0.5 truncate">
                   <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: color }} />

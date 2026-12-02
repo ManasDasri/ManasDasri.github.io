@@ -86,8 +86,6 @@ export default function Footer() {
           </span>
           <a href="/feed.xml" className="text-text/80 hover:text-signal">rss feed</a>
           <a href="#top" className="text-text/80 hover:text-signal">back to top ↑</a>
-          {/* credit required by Rare UI's licence for the folders (components/RareFolder.jsx) */}
-          <a href="https://rareui.com" target="_blank" rel="noopener noreferrer" className="text-text/80 hover:text-signal">folders by Rare UI ↗</a>
         </p>
       </div>
     </footer>
