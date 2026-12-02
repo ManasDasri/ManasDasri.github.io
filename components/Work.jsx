@@ -24,11 +24,15 @@ const STATUS = (s = '') =>
   : /research|results/.test(s) ? 'text-[#7C5CFF] border-[#7C5CFF]/30 bg-[#7C5CFF]/10'
   : 'text-[#D97706] border-[#D97706]/30 bg-[#D97706]/10';
 
-// A folder: a coloured back with a tab, and a frosted-glass front that tips open on hover.
-function Folder({ color, open = false, children }) {
+// A folder, drawn like the system's: a back with a tab (SVG, so the tab's curve stays crisp)
+// and a flat front flap that tips open on hover. Neutral paper tones; colour only on the icon.
+function Folder({ open = false, children }) {
   return (
-    <span className={`gfolder ${open ? 'is-open' : ''}`} style={{ '--f': color }} aria-hidden="true">
-      <span className="gfolder-back" />
+    <span className={`gfolder ${open ? 'is-open' : ''}`} aria-hidden="true">
+      <svg className="gfolder-back" viewBox="0 0 120 96" preserveAspectRatio="none">
+        <path d="M7 4h30.5a5 5 0 0 1 4 2l5 6.5H113a7 7 0 0 1 7 7V89a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7z" />
+      </svg>
+      <span className="gfolder-sheet" />
       <span className="gfolder-front">{children}</span>
     </span>
   );
@@ -60,7 +64,7 @@ export default function Work({ years }) {
             onClick={() => setYear(y)}
             className={`year-folder ${year === y ? 'is-open' : ''}`}
           >
-            <Folder color={year === y ? '#FF48B0' : '#9A9A94'} open={year === y} />
+            <Folder open={year === y} />
             <span className="block mt-1.5 font-fancy text-[1.5rem] leading-none text-text">{y}</span>
             <span className="block font-mono text-[10px] text-mute mt-0.5">{l.length} {l.length === 1 ? 'project' : 'projects'}</span>
           </button>
@@ -74,15 +78,13 @@ export default function Work({ years }) {
           return (
             <li key={p.name} className="folder-in" style={{ '--i': i }}>
               <button type="button" onClick={() => setPick(p)} data-kubai-trigger className="proj-folder group w-full" style={{ '--f': color }}>
-                <Folder color={color}>
-                  <span className="flex w-8 h-8 items-center justify-center rounded-[10px] bg-white/90 shadow-sm">
-                    <Icon size={19} color={color} trigger="parent" />
-                  </span>
+                <Folder>
+                  <Icon size={20} color={color} trigger="parent" />
                 </Folder>
-                <span className="block mt-2 text-[13px] font-medium text-text leading-tight truncate">{p.name}</span>
-                <span className="flex items-center justify-center gap-1 font-mono text-[10px] text-mute mt-0.5 truncate">
+                <span className="block mt-2 text-[12.5px] font-medium text-text leading-tight truncate">{p.name}</span>
+                <span className="flex items-center justify-center gap-1 font-mono text-[10px] text-mute mt-0.5 min-w-0">
                   <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: color }} />
-                  {p.status}
+                  <span className="truncate">{p.status}</span>
                 </span>
               </button>
             </li>
@@ -102,7 +104,7 @@ export default function Work({ years }) {
                 </div>
                 <button type="button" onClick={() => dialog.current.close()} aria-label="Close" className="shrink-0 w-8 h-8 rounded-full border border-line text-mute hover:text-text hover:bg-raised">×</button>
               </div>
-              <p className="text-[15px] text-text/80 leading-relaxed mt-2">{pick.tagline}</p>
+              <p className="text-[14px] text-text/80 leading-relaxed mt-2">{pick.tagline}</p>
               {pick.status && <span className={`inline-block mt-3 font-mono text-[10px] border rounded-full px-2 py-0.5 ${STATUS(pick.status)}`}>{pick.status}</span>}
               <div className="flex flex-wrap gap-2 mt-5">
                 {pick.slug && <a href={`/projects/${pick.slug}/`} className="btn btn-solid">Case study</a>}

@@ -77,10 +77,10 @@ export default async function Home() {
             <img
               src="/pfp_main.jpeg"
               alt="Manas Dasari"
-              className="w-24 h-24 rounded-2xl object-cover border-[5px] border-paper shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)] ring-1 ring-line -rotate-3 hover:rotate-2 hover:scale-105 transition-transform duration-500"
+              className="w-[4.5rem] h-[4.5rem] rounded-xl object-cover border-[5px] border-paper shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)] ring-1 ring-line -rotate-3 hover:rotate-2 hover:scale-105 transition-transform duration-500"
             />
             <div className="pb-1">
-              <h1 className="text-[2rem] sm:text-[2.4rem] font-medium tracking-tight leading-none">Manas Dasari</h1>
+              <h1 className="text-[1.7rem] sm:text-[1.9rem] font-medium tracking-tight leading-none">Manas Dasari</h1>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 font-mono text-[11px] text-mute">
                 <span>CSE, Amrita School of Engineering, class of 2028</span>
                 <span aria-hidden="true">·</span>
@@ -89,7 +89,7 @@ export default async function Home() {
             </div>
           </div>
 
-          <p className="rise mt-7 text-xl sm:text-2xl leading-snug tracking-tight text-text max-w-[30ch]" style={{ '--i': 2 }}>
+          <p className="rise mt-6 text-base sm:text-[1.1rem] leading-snug tracking-tight text-text max-w-[42ch]" style={{ '--i': 2 }}>
             I run machine learning experiments <span className="text-mute">built to be checked, and build developer tools.</span>
           </p>
 
@@ -116,10 +116,10 @@ export default async function Home() {
 
         {/* about, as a greeting */}
         <section id="about" className="hatch-top px-6 sm:px-9 pt-10 pb-12">
-          <h2 className="font-fancy text-[2.2rem] leading-none text-text">
+          <h2 className="font-fancy text-[1.75rem] leading-none text-text">
             <Greeting />!
           </h2>
-          <ul className="about-list mt-6 space-y-4 text-[15px] leading-[1.9] text-text/85 max-w-[58ch]">
+          <ul className="about-list mt-5 space-y-3 text-[13.5px] leading-[1.8] text-text/85 max-w-[58ch]">
             <li>
               I run machine learning experiments built to be checked: held-out tests, baselines, and the null results reported alongside the rest.
             </li>
@@ -151,29 +151,21 @@ export default async function Home() {
         {/* notable contributions to other people's projects */}
         <section id="open-source" className="hatch-top pt-8 pb-6">
           <div className="px-6 sm:px-9 flex items-baseline justify-between gap-4 mb-3">
-            <h2 className="text-lg font-medium tracking-tight">Notable contributions</h2>
+            <h2 className="font-fancy text-[1.6rem] leading-none tracking-normal">Open source</h2>
             <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="font-mono text-[11px] text-mute hover:text-text no-underline">every merged PR ↗</a>
           </div>
-          <ul className="list-none m-0 p-0">
+          <ul className="list-none m-0 px-6 sm:px-9">
             {oss.map((o) => {
-              const [owner, name] = o.repo.split('/');
+              const [owner] = o.repo.split('/');
               return (
                 <li key={o.repo}>
-                  <a href={o.href} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-3.5 px-6 sm:px-9 py-3 no-underline hover:bg-raised/70 transition-colors">
-                    <img src={`https://github.com/${owner}.png?size=64`} alt="" loading="lazy" className="shrink-0 w-9 h-9 rounded-lg border border-line bg-paper mt-0.5" />
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2 flex-wrap">
-                        <span className="text-[15px] font-medium text-text"><span className="text-mute font-normal">{owner}/</span>{name}</span>
-                        {o.stars ? (
-                          <span className="font-mono text-[10px] rounded-full px-1.5 py-px border border-[#D97706]/30 bg-[#D97706]/10 text-[#D97706]">★ {o.stars}</span>
-                        ) : (
-                          <span className="font-mono text-[10px] rounded-full px-1.5 py-px border border-line text-mute">{o.prs} PRs</span>
-                        )}
-                        <span className="font-mono text-[10px] text-mute">{o.area}</span>
-                      </span>
-                      <span className="block text-sm text-text/75 leading-relaxed mt-0.5">{o.about}</span>
+                  <a href={o.href} target="_blank" rel="noopener noreferrer" title={`${o.repo}: ${o.about}`} className="group flex items-center gap-3 py-1.5 no-underline">
+                    <img src={`https://github.com/${owner}.png?size=40`} alt="" loading="lazy" className="shrink-0 w-5 h-5 rounded-[5px]" />
+                    <span className="text-[13.5px] text-text border-b border-dashed border-text/35 group-hover:border-text transition-colors">{o.name}</span>
+                    {o.stars && <span className="font-mono text-[10px] text-mute">★ {o.stars}</span>}
+                    <span className="ml-auto font-mono text-[12px] text-mute whitespace-nowrap group-hover:text-text transition-colors">
+                      {o.pr} · <span className="text-[#8957E5]">Merged</span>
                     </span>
-                    <span aria-hidden="true" className="shrink-0 text-mute pt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text">↗</span>
                   </a>
                 </li>
               );

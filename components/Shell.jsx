@@ -2,6 +2,7 @@ import { Rocket, SparkleFour, Earth, Mushroom, SleepyFox, SpikyGrass } from 'tra
 import RisoScene from './RisoScene';
 import Footer from './Footer';
 import CommandPalette from './CommandPalette';
+import AiMode from './AiMode';
 import ViewCount from './ViewCount';
 import { TopNav, IndexRail, ContactPill } from './HomeClient';
 
@@ -24,7 +25,7 @@ export default function Shell({ tall = false, index, children }) {
       <span id="top" />
       <main id="main" className="max-w-2xl mx-auto border-x border-dashed border-line relative">
         <TopNav />
-        <RisoScene scene="clouds" className={`-mt-[3.25rem] ${tall ? 'h-[230px] sm:h-[270px]' : 'h-[130px] sm:h-[150px]'}`}>
+        <RisoScene scene="clouds" className={`-mt-[3.25rem] ${tall ? 'h-[170px] sm:h-[190px]' : 'h-[130px] sm:h-[150px]'}`}>
           <Stuck as={Rocket} size={tall ? 58 : 40} rotate={32} float style={{ left: '7%', top: tall ? '34%' : '40%' }} />
           {tall && <Stuck as={SparkleFour} size={26} rotate={-10} float style={{ left: '62%', top: '30%', '--d': '-2s' }} />}
           {tall && <Stuck as={Earth} size={34} rotate={0} float style={{ left: '24%', bottom: '12%', '--d': '-4s' }} />}
@@ -42,6 +43,7 @@ export default function Shell({ tall = false, index, children }) {
           </p>
         </RisoScene>
         <CommandPalette />
+        <AiMode />
       </main>
       <ContactPill />
     </>

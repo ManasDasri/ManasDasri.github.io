@@ -29,13 +29,13 @@ export default function GithubStats() {
   if (!stats) return null;
 
   return (
-    <dl className="flex flex-wrap gap-x-10 gap-y-4 m-0">
+    <dl className="flex flex-wrap gap-x-8 gap-y-3 m-0">
       {stats.map(([n, label]) => (
         <div key={label}>
           <dt className="sr-only">{label}</dt>
           <dd className="m-0">
-            <NumberTicker value={n} className="font-serif text-4xl leading-none text-text" />
-            <span className="block font-mono text-xs text-mute mt-0.5">{label}</span>
+            <NumberTicker value={n} className="font-serif text-2xl font-medium leading-none text-text" />
+            <span className="block font-mono text-[10.5px] text-mute mt-1">{label}</span>
           </dd>
         </div>
       ))}

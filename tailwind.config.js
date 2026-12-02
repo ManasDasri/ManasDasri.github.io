@@ -23,12 +23,11 @@ module.exports = {
         pop: 'rgb(var(--c-pop) / <alpha-value>)',
       },
       fontFamily: {
-        // Poppins for titles and prose (500 for headings and UI, 400 for reading), Geist Mono for
-        // labels, data and code, and Instrument
-        // Serif for a few display words (the greeting, years, the closing quote)
-        head: ['Poppins', 'system-ui', 'sans-serif'],
-        serif: ['Poppins', 'system-ui', 'sans-serif'],
-        body: ['Poppins', 'system-ui', 'sans-serif'],
+        // Inter for titles and prose, Geist Mono for labels, data and code, and Instrument Serif
+        // for section titles and a few display words (the greeting, years, the closing quote)
+        head: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        serif: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        body: ['"Inter Variable"', 'system-ui', 'sans-serif'],
         display: ['"Geist Mono Variable"', 'monospace'],
         mono: ['"Geist Mono Variable"', 'monospace'],
         fancy: ['"Instrument Serif"', 'Georgia', 'serif'],

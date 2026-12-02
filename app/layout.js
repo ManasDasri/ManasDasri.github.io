@@ -1,9 +1,7 @@
 import './globals.css';
-// Poppins and Geist Mono, plus Instrument Serif for a few display words. Self-hosted, so no
+// Inter and Geist Mono, plus Instrument Serif for section titles and a few display words. Self-hosted, so no
 // render-blocking trip to Google.
-import '@fontsource/poppins/latin-400.css';
-import '@fontsource/poppins/latin-500.css';
-import '@fontsource/poppins/latin-600.css';
+import '@fontsource-variable/inter';
 import '@fontsource-variable/geist-mono';
 import '@fontsource/instrument-serif/latin-400.css';
 import { SITE, socials } from '@/lib/data';
@@ -22,7 +20,7 @@ export const metadata = {
   // the home page's title in search results; other pages set their own
   title: 'Manas Dasari · ML research and developer tools',
   description,
-  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Manas Dasari · Writing' }] } },
+  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Manas Dasari · Writing' }], 'text/plain': [{ url: '/llms.txt', title: 'Manas Dasari, as plain text for AI agents' }] } },
   openGraph: { title: 'Manas Dasari', description, url: '/', siteName: 'Manas Dasari', type: 'website' },
   twitter: { card: 'summary_large_image', creator: '@ManasDmg9' },
 };

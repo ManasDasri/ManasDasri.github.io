@@ -13,9 +13,9 @@ const MONTHS_TO_SHOW = 8;
 
 // Both grids share the look of the cells up top.
 const CALENDAR = {
-  fontSize: 12,
-  blockSize: 11,
-  blockMargin: 4,
+  fontSize: 10.5,
+  blockSize: 9,
+  blockMargin: 3,
   labels: { legend: { less: 'Less active', more: 'More active' } },
 };
 
@@ -44,8 +44,8 @@ const LEVELS = [
 function Stat({ n, label, href }) {
   const body = (
     <>
-      <span className="font-serif text-4xl leading-none text-text">{n}</span>
-      <span className="block font-mono text-xs text-mute mt-0.5">{label}</span>
+      <span className="font-serif text-2xl font-medium leading-none text-text">{n}</span>
+      <span className="block font-mono text-[10.5px] text-mute mt-1">{label}</span>
     </>
   );
   return href ? (
@@ -57,7 +57,7 @@ function Stat({ n, label, href }) {
   );
 }
 
-const panel = 'rounded-xl border border-line bg-ink/60 p-5 sm:p-6';
+const panel = 'rounded-lg border border-line/70 bg-ink/40 p-4';
 const grid = 'flex justify-center overflow-x-auto mt-6';
 
 function LeetCodePanel({ stats }) {
@@ -65,7 +65,7 @@ function LeetCodePanel({ stats }) {
   if (!stats?.all && stats?.all !== 0) return null;
   return (
     <div className={`${panel} mt-5`}>
-      <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
+      <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
         <h3 className="sr-only">LeetCode</h3>
         <Stat n={stats.all} label="LeetCode problems solved" href="https://leetcode.com/u/ManasDasari/" />
         <Stat n={stats.activeDays} label="days with submissions" />
@@ -75,7 +75,7 @@ function LeetCodePanel({ stats }) {
               <span key={k} className={bg} style={{ width: `${(100 * stats[k]) / Math.max(stats.all, 1)}%` }} />
             ))}
           </div>
-          <div className="flex gap-4 mt-2 font-mono text-xs text-mute">
+          <div className="flex gap-4 mt-2 font-mono text-[10.5px] text-mute">
             {LEVELS.map(([k, bg]) => (
               <span key={k} className="flex items-center gap-1.5">
                 <span className={`w-2 h-2 rounded-[1px] ${bg}`} aria-hidden="true" />
@@ -139,7 +139,7 @@ export default function GithubActivity({ leetcode, contributions }) {
           color: 'rgb(var(--c-text))',
           border: '1px solid rgb(var(--c-line))',
           borderRadius: '8px',
-          fontSize: '12px',
+          fontSize: '11px',
           padding: '6px 10px',
         }}
       />
