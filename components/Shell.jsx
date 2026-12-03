@@ -8,6 +8,9 @@ import Magnetic from './Magnetic';
 import HeaderClock from './HeaderClock';
 import ViewCount from './ViewCount';
 import { TopNav, IndexRail, ContactPill } from './HomeClient';
+import { Mail, Calendar } from 'jiggicons-react';
+import { bookCall, socials } from '@/lib/data';
+import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
 
 // Every page: the nav bar riding over a drifting night-cloud sky, the column with hatched sides,
@@ -42,7 +45,26 @@ export default function Shell({ tall = false, index, children }) {
         <EdgeBlur />
         <Magnetic />
       </main>
-      <ContactPill />
+      <ContactPill>
+        <a href="mailto:dasarimanas049@gmail.com" className="contact-item">
+          <Mail size={16} className="text-[#EA4335]" />
+          <span>Email <span className="contact-sub">dasarimanas049@gmail.com</span></span>
+        </a>
+        <a href={bookCall} target="_blank" rel="noopener noreferrer" className="contact-item">
+          <Calendar size={16} className="text-pop" />
+          <span>Book a call <span className="contact-sub">15 min, cal.com</span></span>
+        </a>
+        <span className="contact-rule" aria-hidden="true" />
+        {socials.map((s) => {
+          const Icon = SOCIAL_ICONS[s.label];
+          return (
+            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="contact-item">
+              <Icon className="w-4 h-4" aria-hidden="true" />
+              <span>{s.label}</span>
+            </a>
+          );
+        })}
+      </ContactPill>
     </>
   );
 }

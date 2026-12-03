@@ -57,7 +57,7 @@ export function TopNav() {
             className={pill}
           >
             <span className="goo-label inline-flex items-center gap-1.5">
-              <Icon size={15} animate="hover" aria-hidden="true" />
+              <span className="nav-ico"><Icon size={15} animate="hover" aria-hidden="true" /></span>
               {label}
             </span>
           </a>
@@ -98,7 +98,7 @@ export function TopNav() {
           className="w-8 h-8 flex items-center justify-center rounded-full text-text/80 hover:bg-raised hover:text-text"
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
         >
-          <Lightbulb size={18} variant={dark ? 'solid' : 'outline'} animate="click" sound volume={0.35} />
+          <Lightbulb size={18} variant={dark ? 'solid' : 'outline'} animate="click" />
         </button>
       </div>
     </nav>
@@ -332,15 +332,28 @@ export function NoteBox() {
   );
 }
 
-// A small "Contact" pill that stays in the corner of the window.
-export function ContactPill() {
+// A small "Contact" pill that stays in the corner of the window. It opens a little menu
+// (a native popover, so Esc and clicking away close it) with the ways to reach me, which
+// Shell renders and passes in.
+export function ContactPill({ children }) {
   return (
-    <a
-      href={`mailto:${EMAIL}`}
-      className="magnetic fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-text text-paper pl-3 pr-4 py-2 text-[13px] font-medium no-underline shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] hover:-translate-y-0.5"
-    >
-      <Mail size={16} />
-      Contact
-    </a>
+    <>
+      <button
+        type="button"
+        popovertarget="contact-menu"
+        className="magnetic fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-text text-paper pl-3 pr-4 py-2 text-[13px] font-medium shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] hover:-translate-y-0.5"
+      >
+        <Mail size={16} />
+        Contact
+      </button>
+      <div
+        id="contact-menu"
+        popover="auto"
+        className="contact-menu"
+        onClick={(e) => e.target.closest('a') && e.currentTarget.hidePopover()}
+      >
+        {children}
+      </div>
+    </>
   );
 }

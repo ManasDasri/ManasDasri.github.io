@@ -27,3 +27,25 @@ export function keySound(c, dest, t, key, up = false) {
   src.connect(g).connect(dest);
   src.start(t, start, dur);
 }
+
+// A small bubble pop for the theme switch: a sine that slides up and fades, higher for
+// light than for dark. Made on the fly, so there's nothing to load.
+let pop;
+export function bubble(up = true) {
+  try {
+    pop ??= new AudioContext();
+    pop.resume();
+    const t = pop.currentTime + 0.005;
+    const o = pop.createOscillator();
+    const g = pop.createGain();
+    const f = up ? 520 : 360;
+    o.frequency.setValueAtTime(f, t);
+    o.frequency.exponentialRampToValueAtTime(f * 2.4, t + 0.06);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.16, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+    o.connect(g).connect(pop.destination);
+    o.start(t);
+    o.stop(t + 0.13);
+  } catch {}
+}

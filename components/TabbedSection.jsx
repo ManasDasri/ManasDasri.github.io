@@ -9,6 +9,7 @@ import Goo from './Goo';
 // live data loads once and switching is instant.
 export default function TabbedSection({ id, title, tabs }) {
   const [active, setActive] = useState(tabs[0].id);
+  const [hover, setHover] = useState(null); // the goo follows the pointer, like the nav's
   const buttons = useRef({});
   const [, rerender] = useState(0);
   useEffect(() => rerender(1), []); // the buttons exist once mounted; measure them then
@@ -42,10 +43,11 @@ export default function TabbedSection({ id, title, tabs }) {
         role="tablist"
         aria-label={title}
         onKeyDown={onKey}
+        onPointerLeave={() => setHover(null)}
         className="segmented mb-6 max-w-full overflow-x-auto"
         style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))`, '--seg-count': tabs.length, '--seg-index': tabs.findIndex((t) => t.id === active) }}
       >
-        <Goo target={buttons.current[active]} />
+        <Goo target={buttons.current[hover ?? active]} />
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -56,6 +58,7 @@ export default function TabbedSection({ id, title, tabs }) {
             aria-controls={`panel-${t.id}`}
             tabIndex={active === t.id ? 0 : -1}
             onClick={() => setActive(t.id)}
+            onPointerEnter={() => setHover(t.id)}
           >
             <span className="goo-label">{t.label}</span>
           </button>
