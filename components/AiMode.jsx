@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { pixelWave, clearWave } from './pixelWave';
+import { pixelWave, clearWave, fadeWave } from './pixelWave';
 
 // AI mode: the page becomes what an agent reads, the site as plain markdown (/llms.txt), with
 // a button to copy it into a chat. Opened from the nav; Esc or the button closes it. Going in
-// and out, a wave of pixels rolls out from the nav's AI button and covers the window, and
-// the other side is revealed as the pixels clear in the same order.
+// and out, one wave of pixels rolls out from the nav's AI button and covers the window, then
+// the ink fades to the other side.
 export default function AiMode() {
   const dialog = useRef(null);
   const [text, setText] = useState('');
@@ -29,10 +29,7 @@ export default function AiMode() {
     if (!still()) await pixelWave(veil.current, { mode: 'in', from });
     dialog.current.showModal();
     clearWave(veil.current);
-    if (!still()) {
-      await pixelWave(inner.current, { mode: 'out', from });
-      clearWave(inner.current);
-    }
+    if (!still()) await fadeWave(inner.current);
     busy.current = false;
   };
   const close = async () => {
@@ -42,10 +39,7 @@ export default function AiMode() {
     if (!still()) await pixelWave(inner.current, { mode: 'in', from });
     dialog.current.close();
     clearWave(inner.current);
-    if (!still()) {
-      await pixelWave(veil.current, { mode: 'out', from });
-      clearWave(veil.current);
-    }
+    if (!still()) await fadeWave(veil.current);
     busy.current = false;
   };
   useEffect(() => {
