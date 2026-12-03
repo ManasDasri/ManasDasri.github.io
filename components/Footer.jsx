@@ -5,6 +5,46 @@ import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
 const forme = projects.find((p) => p.slug === 'forme');
 
+// Everything outside this repo the site is made with, each linking to its source.
+const CREDITS = [
+  ['Icons & art', [
+    ['Jiggicons', 'https://jiggicons.com'],
+    ['Trazo stickers', 'https://trazo.akoder.xyz'],
+    ['Kubai icons', 'https://icons.kubai.design'],
+    ['Simple Icons', 'https://simpleicons.org'],
+    ['react-icons', 'https://react-icons.github.io/react-icons/'],
+  ]],
+  ['Type', [
+    ['Instrument Serif', 'https://fonts.google.com/specimen/Instrument+Serif'],
+    ['Mona Sans', 'https://github.com/github/mona-sans'],
+    ['DM Mono', 'https://fonts.google.com/specimen/DM+Mono'],
+    ['Shadows Into Light', 'https://fonts.google.com/specimen/Shadows+Into+Light'],
+  ]],
+  ['Sound', [
+    ['Cherry MX Red keys by handygaber (CC0)', 'https://freesound.org/s/499773/'],
+    ['cut by Mechanify', 'https://github.com/abraraltaf92/mechanify'],
+  ]],
+  ['Data', [
+    ['GitHub API', 'https://docs.github.com/en/rest'],
+    ['GitHub Contributions API', 'https://github.com/grubersjoe/github-contributions-api'],
+    ['LeetCode', 'https://leetcode.com'],
+    ['ListenBrainz', 'https://listenbrainz.org'],
+    ['Cover Art Archive', 'https://coverartarchive.org'],
+    ['cal.com', 'https://cal.com'],
+  ]],
+  ['Built with', [
+    ['Next.js', 'https://nextjs.org'],
+    ['Tailwind CSS', 'https://tailwindcss.com'],
+    ['cmdk', 'https://github.com/pacocoursey/cmdk'],
+    ['Framer Motion', 'https://motion.dev'],
+    ['React Activity Calendar', 'https://grubersjoe.github.io/react-activity-calendar/'],
+    ['PDF.js', 'https://mozilla.github.io/pdf.js/'],
+    ['marked', 'https://marked.js.org'],
+    ['Fontsource', 'https://fontsource.org'],
+  ]],
+];
+const CREDIT_COUNT = CREDITS.reduce((n, [, l]) => n + l.length, 0);
+
 const REPO = 'https://github.com/ManasDasri/ManasDasri.github.io';
 
 // Rendered at build time: CI provides GITHUB_SHA; local builds ask git.
@@ -79,8 +119,31 @@ export default function Footer() {
         </FooterCol>
       </div>
 
+      {/* credits: the outside work this site stands on, folded away until asked for */}
+      <details className="credits mt-10">
+        <summary>
+          <span className="credits-plus" aria-hidden="true" />
+          Credits
+          <span className="text-mute"> · {CREDIT_COUNT} things this site is made with</span>
+        </summary>
+        <div className="credits-body">
+          {CREDITS.map(([group, list]) => (
+            <div key={group} className="credits-row">
+              <p className="credits-group">{group}</p>
+              <ul>
+                {list.map(([name, href], i) => (
+                  <li key={name} style={{ '--i': i }}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="credit-chip">{name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </details>
+
       {/* a small ad for Forme, my component library */}
-      <a href={forme.link} target="_blank" rel="noopener noreferrer" className="group mt-10 flex items-center gap-3 rounded-xl border border-line px-2.5 py-2 no-underline hover:bg-raised/70 transition-colors">
+      <a href={forme.link} target="_blank" rel="noopener noreferrer" className="group mt-4 flex items-center gap-3 rounded-xl border border-line px-2.5 py-2 no-underline hover:bg-raised/70 transition-colors">
         <img src={forme.screenshots[0].src} alt="" loading="lazy" className="w-14 aspect-[16/10] rounded-md border border-line object-cover object-top" />
         <span className="min-w-0 flex-1 text-[13px] leading-snug truncate">
           <span className="font-mono text-[10px] uppercase tracking-wider text-mute mr-2">also by me</span>

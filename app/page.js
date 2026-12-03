@@ -46,6 +46,11 @@ const CERT_LOGOS = {
   DataCamp: <SiDatacamp className="w-[18px] h-[18px] text-[#03EF62]" aria-hidden="true" />,
   IBM: <span className="font-mono text-[11px] font-medium tracking-tight text-[#0F62FE]" aria-hidden="true">IBM</span>,
 };
+const CERT_BRAND = { Coursera: '#0056D2', DataCamp: '#03EF62', IBM: '#0F62FE' };
+// the corner arrow of a socials or certificates cell: on hover it flies out and a twin flies in
+const CellArrow = () => (
+  <span className="cell-arrow ml-auto" aria-hidden="true"><span>↗</span><span>↗</span></span>
+);
 const MERGED_PRS = 'https://github.com/search?q=author%3AManasDasri+is%3Apr+is%3Amerged+-user%3AManasDasri+-user%3ASprout-DevLabs+-user%3AFieldLensAI&type=pullrequests';
 
 const INDEX = [
@@ -195,15 +200,18 @@ export default async function Home() {
             {socials.map((s) => {
               const Icon = SOCIAL_ICONS[s.label];
               return (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-cell group">
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-cell" style={BRAND[s.label] ? { '--brand': BRAND[s.label] } : undefined}>
                   <span className="social-chip" style={{ color: BRAND[s.label] }}>
                     <Icon className="w-[17px] h-[17px]" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm text-text">{s.label}</span>
-                    <span className="block font-mono text-[11px] text-mute truncate">{HANDLE[s.label] ?? s.handle}</span>
+                    <span className="cell-title block text-sm text-text">{s.label}</span>
+                    <span className="cell-roll font-mono text-[11px] text-mute">
+                      <span>{HANDLE[s.label] ?? s.handle}</span>
+                      <span>{s.href.replace(/^https?:\/\/(www\.)?/, '')}</span>
+                    </span>
                   </span>
-                  <span className="ml-auto text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text" aria-hidden="true">↗</span>
+                  <CellArrow />
                 </a>
               );
             })}
@@ -218,13 +226,16 @@ export default async function Home() {
             {certificates.map((c) => {
               const Logo = CERT_LOGOS[c.issuer];
               return (
-                <a key={c.title} href={c.href} target="_blank" rel="noopener noreferrer" className="social-cell group" title={[c.expires && `Valid until ${c.expires}`, c.id && `Credential ID ${c.id}`].filter(Boolean).join(' · ') || undefined}>
+                <a key={c.title} href={c.href} target="_blank" rel="noopener noreferrer" className="social-cell" style={{ '--brand': CERT_BRAND[c.issuer] }}>
                   <span className="social-chip">{Logo}</span>
                   <span className="min-w-0">
-                    <span className="block text-[14px] text-text leading-snug truncate">{c.title}</span>
-                    <span className="block font-mono text-[11px] text-mute mt-1">{c.domain} · {c.issued}</span>
+                    <span className="cell-title block text-[14px] text-text leading-snug truncate">{c.title}</span>
+                    <span className="cell-roll font-mono text-[11px] text-mute mt-1">
+                      <span>{c.domain} · {c.issued}</span>
+                      <span>{c.expires ? `valid until ${c.expires}` : c.id ? `credential ${c.id}` : 'verify on ' + c.domain}</span>
+                    </span>
                   </span>
-                  <span className="ml-auto text-mute group-hover:text-text transition-colors" aria-hidden="true">↗</span>
+                  <CellArrow />
                 </a>
               );
             })}

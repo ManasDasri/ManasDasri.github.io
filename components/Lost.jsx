@@ -94,7 +94,7 @@ export default function Lost() {
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
           className="w-9 h-9 flex items-center justify-center rounded-full bg-text text-paper"
         >
-          <Lightbulb size={17} variant={dark ? 'solid' : 'outline'} animate="click" sound volume={0.35} />
+          <Lightbulb size={17} variant={dark ? 'solid' : 'outline'} animate="click" />
         </button>
       </nav>
     </main>
