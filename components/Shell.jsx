@@ -46,21 +46,22 @@ export default function Shell({ tall = false, index, children }) {
         <Magnetic />
       </main>
       <ContactPill>
-        <a href="mailto:dasarimanas049@gmail.com" className="contact-item">
+        <a href="mailto:dasarimanas049@gmail.com" className="contact-item contact-big" style={{ '--i': 0 }}>
           <Mail size={16} className="text-[#EA4335]" />
           <span>Email <span className="contact-sub">dasarimanas049@gmail.com</span></span>
         </a>
-        <a href={bookCall} target="_blank" rel="noopener noreferrer" className="contact-item">
+        <a href={bookCall} target="_blank" rel="noopener noreferrer" className="contact-item contact-big" style={{ '--i': 1 }}>
           <Calendar size={16} className="text-pop" />
           <span>Book a call <span className="contact-sub">15 min, cal.com</span></span>
         </a>
         <span className="contact-rule" aria-hidden="true" />
-        {socials.map((s) => {
+        {socials.map((s, i) => {
           const Icon = SOCIAL_ICONS[s.label];
           return (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="contact-item">
+            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="contact-item" style={{ '--i': i + 2 }}>
               <Icon className="w-4 h-4" aria-hidden="true" />
               <span>{s.label}</span>
+              <span className="contact-go" aria-hidden="true">↗</span>
             </a>
           );
         })}

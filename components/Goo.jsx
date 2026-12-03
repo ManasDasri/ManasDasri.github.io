@@ -8,8 +8,10 @@ import { useEffect, useRef } from 'react';
 // across, before it pulls itself back into a pill. Springs keep their momentum, so a new
 // target mid-flight just bends the motion. It leans toward the pointer and squishes when
 // pressed. Labels above it use .goo-label, which inverts them over the shape.
-const LEAD = [900, 0.9]; // stiffness, damping ratio
-const TRAIL = [230, 0.64];
+// tuned so a move settles in about half a second
+const LEAD = [260, 0.85]; // stiffness, damping ratio
+const TRAIL = [140, 0.66];
+const LAG = 50; // ms before it sets off after the pointer
 
 const spring = (e, goal, [K, z], dt) => {
   e.v += (K * (goal - e.x) - 2 * z * Math.sqrt(K) * e.v) * dt;
@@ -69,9 +71,10 @@ export default function Goo({ target, show = true }) {
       st.goal = g;
       go(snap);
     };
-    measure(!st.show); // while hidden, appear in place; while shown, travel
+    // while hidden, appear in place; while shown, travel, a beat behind the pointer
+    const wait = setTimeout(() => measure(!st.show), st.show && st.L ? LAG : 0);
     // only a real size change snaps (it also fires once as soon as it starts watching)
-    const ro = new ResizeObserver(() => target.offsetWidth !== st.goal.w && measure(true));
+    const ro = new ResizeObserver(() => st.goal && target.offsetWidth !== st.goal.w && measure(true));
     ro.observe(target);
 
     const lean = (e) => {
@@ -87,6 +90,7 @@ export default function Goo({ target, show = true }) {
     target.addEventListener('pointerdown', down);
     target.addEventListener('pointerup', up);
     return () => {
+      clearTimeout(wait);
       ro.disconnect();
       target.removeEventListener('pointermove', lean);
       target.removeEventListener('pointerleave', off);

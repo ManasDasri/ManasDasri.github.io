@@ -15,6 +15,13 @@ export default function Magnetic() {
     const release = () => { if (el) el.style.translate = ''; el = box = null; };
     const move = (e) => {
       const { clientX: x, clientY: y } = e;
+      // socials and certificates cells light up around the pointer (app/globals.css .social-cell)
+      const cell = e.target.closest?.('.social-cell');
+      if (cell) {
+        const r = cell.getBoundingClientRect();
+        cell.style.setProperty('--mx', `${x - r.left}px`);
+        cell.style.setProperty('--my', `${y - r.top}px`);
+      }
       if (el && (x < box.left - PAD || x > box.right + PAD || y < box.top - PAD || y > box.bottom + PAD)) release();
       if (!el) {
         el = e.target.closest?.('.btn, .magnetic') ?? null;

@@ -57,7 +57,7 @@ export function TopNav() {
             className={pill}
           >
             <span className="goo-label inline-flex items-center gap-1.5">
-              <span className="nav-ico"><Icon size={15} animate="hover" aria-hidden="true" /></span>
+              <span className="nav-ico"><Icon size={17} aria-hidden="true" /></span>
               {label}
             </span>
           </a>
@@ -128,7 +128,7 @@ export function CopyEmail({ className }) {
     }
   };
   return (
-    <button type="button" onClick={copy} className={className}>
+    <button type="button" onClick={copy} className={className} style={{ '--brand': '#EA4335' }}>
       <span className="social-chip text-[#EA4335]">
         <Mail size={18} />
       </span>
@@ -341,7 +341,7 @@ export function ContactPill({ children }) {
       <button
         type="button"
         popovertarget="contact-menu"
-        className="magnetic fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-text text-paper pl-3 pr-4 py-2 text-[13px] font-medium shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] hover:-translate-y-0.5"
+        className="contact-pill magnetic fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-text text-paper pl-3 pr-4 py-2 text-[13px] font-medium shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] hover:-translate-y-0.5"
       >
         <Mail size={16} />
         Contact
@@ -352,6 +352,10 @@ export function ContactPill({ children }) {
         className="contact-menu"
         onClick={(e) => e.target.closest('a') && e.currentTarget.hidePopover()}
       >
+        <div className="contact-head">
+          <p className="contact-hello">say hello!</p>
+          <span className="contact-stamp" aria-hidden="true"><img src="/pfp-112.jpg" alt="" /></span>
+        </div>
         {children}
       </div>
     </>
