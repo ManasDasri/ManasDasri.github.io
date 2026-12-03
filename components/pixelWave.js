@@ -51,3 +51,13 @@ export function clearWave(canvas) {
   canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
   canvas.style.display = 'none';
 }
+
+// After a wave has covered the window: fill solid ink and fade it away to what's beneath.
+export function fadeWave(canvas, duration = 320) {
+  const c = canvas.getContext('2d');
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.fillStyle = cssColor('text');
+  c.fillRect(0, 0, canvas.width, canvas.height);
+  canvas.style.display = 'block';
+  return canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration, easing: 'ease-out' }).finished.then(() => clearWave(canvas));
+}
