@@ -1111,7 +1111,14 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 
 /* footer credits (components/Footer.jsx): a fold that opens into small chips, row by row */
-.credits { border: 1px solid rgb(var(--c-line)); border-radius: 12px; }
+.credits { border: 1px solid rgb(var(--c-line)); border-radius: 12px; interpolate-size: allow-keywords; }
+/* the fold glides open and shut instead of snapping (browsers without ::details-content snap) */
+.credits::details-content {
+  height: 0; opacity: 0; overflow: clip;
+  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, content-visibility 0.5s allow-discrete;
+}
+.credits[open]::details-content { height: auto; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .credits::details-content { transition: none; } }
 .credits summary {
   display: flex; align-items: center; gap: 0.6rem;
   padding: 0.65rem 0.9rem; cursor: pointer; list-style: none;
