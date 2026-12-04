@@ -1,16 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Lightbulb, Mail, Folder, Feather, Book } from 'jiggicons-react';
+import Popcon from './Popcon';
+import { Mail } from 'jiggicons-react'; // the Contact pill keeps its Jiggicon
 import { readTheme, setTheme } from '@/lib/themes';
-import { SiGithub } from 'react-icons/si';
 import Goo from './Goo';
 import { keySound, loadKeys } from './keysound';
 
 const EMAIL = 'dasarimanas049@gmail.com';
 
 // The pill bar that sticks to the top of the column, on every page. The theme switch is a
-// Jiggicon lightbulb that clicks, like a real light switch.
+// lightbulb, lit in dark mode.
 export function TopNav() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
@@ -26,9 +26,9 @@ export function TopNav() {
   }, []);
 
   const links = [
-    ['/projects/', 'Projects', Folder],
-    ['/writing/', 'Writing', Feather],
-    ['/reading/', 'Reading', Book],
+    ['/projects/', 'Projects', 'folder'],
+    ['/writing/', 'Writing', 'pen'],
+    ['/reading/', 'Reading', 'book'],
   ];
   const pill = 'relative rounded-full px-3 py-1.5 text-[13.5px] no-underline';
   // the goo rests on the page you're on and follows the pointer across the others
@@ -45,7 +45,7 @@ export function TopNav() {
       </a>
       <div className="relative flex items-center gap-0.5 overflow-x-auto no-scrollbar" onPointerLeave={() => setHover(null)}>
         <Goo target={items.current[on ?? links[0][0]]} show={on != null} />
-        {links.map(([href, label, Icon]) => (
+        {links.map(([href, label, icon]) => (
           <a
             key={href}
             href={href}
@@ -57,7 +57,7 @@ export function TopNav() {
             className={pill}
           >
             <span className="goo-label inline-flex items-center gap-1.5">
-              <span className="nav-ico"><Icon size={17} aria-hidden="true" /></span>
+              <Popcon name={icon} />
               {label}
             </span>
           </a>
@@ -90,7 +90,7 @@ export function TopNav() {
           aria-label="Source code for this site on GitHub"
           title="Source code for this site"
         >
-          <SiGithub size={15} aria-hidden="true" />
+          <Popcon name="github" size={16} />
         </a>
         <button
           type="button"
@@ -98,7 +98,7 @@ export function TopNav() {
           className="w-8 h-8 flex items-center justify-center rounded-full text-text/80 hover:bg-raised hover:text-text"
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
         >
-          <Lightbulb size={18} variant={dark ? 'solid' : 'outline'} animate="click" />
+          <Popcon name="bulb" size={18} filled={dark} />
         </button>
       </div>
     </nav>
@@ -130,7 +130,7 @@ export function CopyEmail({ className }) {
   return (
     <button type="button" onClick={copy} className={className} style={{ '--brand': '#EA4335' }}>
       <span className="social-chip text-[#EA4335]">
-        <Mail size={18} />
+        <Popcon name="mail" size={18} />
       </span>
       <span className="min-w-0 text-left">
         <span className="block text-sm text-text">Email</span>

@@ -15,6 +15,7 @@ import { InlineSticker } from '@/components/Sticker';
 import { SiCoursera, SiDatacamp } from 'react-icons/si';
 import { projects, socials, skills, status, oss, certificates, bookCall } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
+import Popcon from '@/components/Popcon';
 
 // only the home page is canonical for '/' (set here, not in the layout, or every page would claim it)
 export const metadata = {
@@ -199,11 +200,10 @@ export default async function Home() {
           <h2 className="sec-title px-6 sm:px-9 mb-4">Socials</h2>
           <div className="grid sm:grid-cols-2 border-t border-line">
             {socials.map((s) => {
-              const Icon = SOCIAL_ICONS[s.label];
               return (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-cell" style={BRAND[s.label] ? { '--brand': BRAND[s.label] } : undefined}>
                   <span className="social-chip" style={{ color: BRAND[s.label] }}>
-                    <Icon className="w-[17px] h-[17px]" aria-hidden="true" />
+                    <Popcon name={SOCIAL_ICONS[s.label]} />
                   </span>
                   <span className="min-w-0">
                     <span className="cell-title block text-sm text-text">{s.label}</span>

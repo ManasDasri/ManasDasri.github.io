@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { DOCS } from '@/lib/docs';
+import Popcon from './Popcon';
 
 // The site's document viewer. A link with data-doc="id" (lib/docs.js) opens it in place of a
 // new tab, as a print job: a printer's slot sits at the top of a dotted desk and the pages
@@ -251,15 +252,15 @@ export default function DocViewer() {
               <span className="text-mute">{pdf ? ` · page ${page} of ${pdf.numPages}` : error ? '' : ' · printing…'}</span>
             </span>
             <span className="flex items-center gap-0.5">
-              <button type="button" className={btn} onClick={() => setZoom((z) => Math.max(0.5, z - 0.25))} aria-label="Zoom out">−</button>
+              <button type="button" className={btn} onClick={() => setZoom((z) => Math.max(0.5, z - 0.25))} aria-label="Zoom out"><Popcon name="zoomOut" /></button>
               <button type="button" className={`${btn} !w-auto px-2 font-mono text-[11px]`} onClick={() => setZoom(1)} aria-label="Fit to width">
                 {Math.round(zoom * 100)}%
               </button>
-              <button type="button" className={btn} onClick={() => setZoom((z) => Math.min(2.5, z + 0.25))} aria-label="Zoom in">+</button>
+              <button type="button" className={btn} onClick={() => setZoom((z) => Math.min(2.5, z + 0.25))} aria-label="Zoom in"><Popcon name="zoomIn" /></button>
               <span className="w-px h-5 bg-line mx-1" aria-hidden="true" />
-              <a href={doc.file} download={doc.download} className={btn} aria-label="Download">↓</a>
-              <a href={doc.file} target="_blank" rel="noopener noreferrer" className={btn} aria-label="Open in a new tab">↗</a>
-              <button type="button" className={btn} onClick={close} aria-label="Close">✕</button>
+              <a href={doc.file} download={doc.download} className={btn} aria-label="Download"><Popcon name="download" /></a>
+              <a href={doc.file} target="_blank" rel="noopener noreferrer" className={btn} aria-label="Open in a new tab"><Popcon name="arrowUpRight" /></a>
+              <button type="button" className={btn} onClick={close} aria-label="Close"><Popcon name="x" /></button>
             </span>
           </div>
           <div className="doc-pages" onClick={(e) => e.target === e.currentTarget && close()} onPointerMove={tilt}>
