@@ -342,6 +342,7 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 }
 @media (prefers-reduced-motion: no-preference) {
   [cmdk-item][data-selected="true"] .cmd-ico { animation: ico-hop 0.7s; }
+  [cmdk-item][data-selected="true"] .popcon .pc { animation: var(--pc-anim, popcon-part) 0.7s; }
 }
 .cmd-label { flex-shrink: 0; }
 .cmd-hint { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: rgb(var(--c-mute)); }
@@ -1092,12 +1093,8 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 @keyframes contact-ring { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.5, 2.1); } }
 
-/* nav icons hop when their link is pointed at: a jump, a squashed landing, the impact
-   rippling through the shape, then still. The Jiggicon's own motion plays inside it. */
-.nav-ico { display: inline-flex; transform-origin: 50% 100%; }
-@media (prefers-reduced-motion: no-preference) {
-  a:hover .nav-ico, a:focus-visible .nav-ico { animation: ico-hop 0.7s; }
-}
+/* the hop for things popconui's CSS doesn't trigger (a social chip, a ⌘K row's box): a jump,
+   a squashed landing, the impact rippling through the shape, then still */
 @keyframes ico-hop {
   0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
   24% { transform: translateY(-1.75px) scale(0.96, 1.045); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }

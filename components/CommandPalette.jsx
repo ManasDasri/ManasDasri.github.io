@@ -3,17 +3,16 @@
 import { openDoc } from '@/lib/docs';
 import { Command } from 'cmdk';
 import { useEffect, useState } from 'react';
-import { Folder, Feather, Book, Briefcase, Receipt, Download, Lightbulb, WeatherMoon, ToggleLeft, Mail, Calendar } from 'jiggicons-react';
+import Popcon from './Popcon';
 import { SiGithub } from 'react-icons/si';
 import { commands } from '@/lib/data';
 import { MARKS } from '@/lib/marks';
 import { toggleMotion } from './KoiPond';
 import { setTheme } from '@/lib/themes';
 
-const ICONS = { folder: Folder, feather: Feather, book: Book, briefcase: Briefcase, receipt: Receipt, download: Download, bulb: Lightbulb, moon: WeatherMoon, toggle: ToggleLeft, mail: Mail, calendar: Calendar };
 const GROUPS = [...new Set(commands.map((c) => c.group))];
 
-// Each row's mark: a project's own line drawing in its colour, a Jiggicon, or a glyph.
+// Each row's mark: a project's own line drawing in its colour, a popconui icon, or a glyph.
 function Mark({ cmd }) {
   if (cmd.project) {
     const [color, d] = MARKS[cmd.project] ?? ['currentColor', 'M4 4h16v16H4z'];
@@ -24,8 +23,7 @@ function Mark({ cmd }) {
   if (cmd.icon === 'github') return <SiGithub size={14} aria-hidden="true" />;
   if (cmd.icon === 'hash') return <span className="font-mono text-[13px]">#</span>;
   if (cmd.icon === 'prompt') return <span className="font-mono text-[13px] text-pop">❯</span>;
-  const Icon = ICONS[cmd.icon];
-  return Icon ? <Icon size={16} aria-hidden="true" /> : null;
+  return cmd.icon ? <Popcon name={cmd.icon} size={16} /> : null;
 }
 
 // ⌘K: every page, section, project and setting in one search. Rows are grouped, each with

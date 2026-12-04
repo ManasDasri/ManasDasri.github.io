@@ -8,7 +8,6 @@ const forme = projects.find((p) => p.slug === 'forme');
 // Everything outside this repo the site is made with, each linking to its source.
 const CREDITS = [
   ['Icons & art', [
-    ['Jiggicons', 'https://jiggicons.com'],
     ['popconui', 'https://github.com/aeivrix/popconui'],
     ['Trazo stickers', 'https://trazo.akoder.xyz'],
     ['Kubai icons', 'https://icons.kubai.design'],

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Lightbulb } from 'jiggicons-react';
+import Popcon from './Popcon';
 import { readTheme, setTheme } from '@/lib/themes';
 
 // The 404: a dot-grid table with the page's pieces scattered on it. The digits are printed in
@@ -94,7 +94,7 @@ export default function Lost() {
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
           className="w-9 h-9 flex items-center justify-center rounded-full bg-text text-paper"
         >
-          <Lightbulb size={17} variant={dark ? 'solid' : 'outline'} animate="click" />
+          <Popcon name="bulb" filled={dark} />
         </button>
       </nav>
     </main>

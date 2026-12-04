@@ -8,7 +8,7 @@ import Magnetic from './Magnetic';
 import HeaderClock from './HeaderClock';
 import ViewCount from './ViewCount';
 import { TopNav, IndexRail, ContactPill } from './HomeClient';
-import { Mail, Calendar } from 'jiggicons-react';
+import Popcon from './Popcon';
 import { bookCall, socials } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
@@ -47,11 +47,11 @@ export default function Shell({ tall = false, index, children }) {
       </main>
       <ContactPill>
         <a href="mailto:dasarimanas049@gmail.com" className="contact-item contact-big" style={{ '--i': 0 }}>
-          <Mail size={16} className="text-[#EA4335]" />
+          <Popcon name="mail" size={16} className="text-[#EA4335]" />
           <span>Email <span className="contact-sub">dasarimanas049@gmail.com</span></span>
         </a>
         <a href={bookCall} target="_blank" rel="noopener noreferrer" className="contact-item contact-big" style={{ '--i': 1 }}>
-          <Calendar size={16} className="text-pop" />
+          <Popcon name="calendar" size={16} className="text-pop" />
           <span>Book a call <span className="contact-sub">15 min, cal.com</span></span>
         </a>
         <span className="contact-rule" aria-hidden="true" />
