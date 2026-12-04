@@ -890,6 +890,7 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 /* AI mode (components/AiMode.jsx): the whole window, plain text */
 .ai-mode { margin: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; background: rgb(var(--c-paper)); color: rgb(var(--c-text)); overflow: auto; }
 .ai-mode::backdrop { background: rgb(var(--c-paper)); }
+.ai-mode.sweeping::backdrop { background: transparent; } /* the site shows through the wave */
 .pixel-veil { position: fixed; inset: 0; z-index: 70; width: 100vw; height: 100dvh; pointer-events: none; display: none; }
 @media (prefers-reduced-motion: reduce) { .reading-label, .reading-menu { animation: none; } }
 
