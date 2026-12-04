@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 // The footer: pixel art of a lake at the edge of the mountains, at night (dusk in light mode).
 // A milky way and a ringed planet over four ridges, pine forest mirrored in the lake, a dock
@@ -387,13 +387,34 @@ export default function Campfire({ talk = [], children }) {
   const [inView, setInView] = useState(false); // the chat runs while the scene is mostly in view
   const [said, setSaid] = useState(0); // how many lines have been said; the last three show
 
-  // a new line every few seconds; after the last one, a pause, then the chat starts over
+  const [tabShown, setTabShown] = useState(true); // the tab is the one in front; in the background the chat waits
+  const chat = useRef(null), tops = useRef(new Map());
+
+  // each line comes after a beat as long as it takes to read the last one, give or take; after
+  // the last line, a pause, then the chat starts over
   useEffect(() => {
-    if (!inView || !talk.length) return;
-    const id = setInterval(() => setSaid((n) => (n >= talk.length + 2 ? 1 : n + 1)), said ? 3400 : 1200);
-    return () => clearInterval(id);
-  }, [inView, said, talk.length]);
-  const shown = talk.slice(0, Math.min(said, talk.length)).map((line, i) => [line, i]).slice(-3);
+    if (!inView || !tabShown || !talk.length) return;
+    const last = talk[said - 1] ?? '';
+    const beat = said >= talk.length ? 6000 : said ? 1400 + last.length * 45 + Math.random() * 1200 : 900;
+    const id = setTimeout(() => setSaid((n) => (n >= talk.length ? 0 : n + 1)), beat);
+    return () => clearTimeout(id);
+  }, [inView, tabShown, said, talk]);
+  useEffect(() => {
+    const on = () => setTabShown(!document.hidden);
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, []);
+  const shown = talk.slice(0, said).map((line, i) => [line, i]).slice(-3);
+
+  // the bubbles that stay glide up to their new places rather than jumping (FLIP)
+  useLayoutEffect(() => {
+    const els = [...(chat.current?.children ?? [])];
+    for (const el of els) {
+      const was = tops.current.get(el.dataset.k), now = el.offsetTop;
+      if (was != null && was !== now) el.animate([{ transform: `translateY(${was - now}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
+    tops.current = new Map(els.map((el) => [el.dataset.k, el.offsetTop]));
+  });
 
   useEffect(() => {
     const el = canvas.current, ctx = el.getContext('2d');
@@ -440,9 +461,9 @@ export default function Campfire({ talk = [], children }) {
       {spots && (
         <>
           <a className="camp-who" style={spots.her} href={HER_SITE} target="_blank" rel="noopener noreferrer" aria-label="My friend’s site, in a new tab" />
-          <div className="camp-chat" style={spots.chat}>
+          <div className="camp-chat" style={spots.chat} ref={chat}>
             {shown.map(([line, i], k) => (
-              <p key={i} className={`camp-line ${i % 2 ? 'her' : 'me'}${k === 0 && shown.length === 3 ? ' old' : ''}`}>{line}</p>
+              <p key={i} data-k={i} className={`camp-line ${i % 2 ? 'her' : 'me'}${k === 0 && shown.length === 3 ? ' old' : ''}`}>{line}</p>
             ))}
           </div>
         </>
