@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 // The footer: pixel art of a lake at the edge of the mountains, at night (dusk in light mode).
 // A milky way and a ringed planet over four ridges, pine forest mirrored in the lake, a dock
@@ -387,13 +387,39 @@ export default function Campfire({ talk = [], children }) {
   const [inView, setInView] = useState(false); // the chat runs while the scene is mostly in view
   const [said, setSaid] = useState(0); // how many lines have been said; the last three show
 
-  // a new line every few seconds; after the last one, a pause, then the chat starts over
+  const [typing, setTyping] = useState(false); // the next speaker's "…" bubble
+  const [tabShown, setTabShown] = useState(true); // the tab is the one in front; in the background the chat waits
+  const chat = useRef(null), tops = useRef(new Map());
+
+  // every few seconds the next speaker types for a moment, then says their line; after the last
+  // line, a pause, then the chat starts over
   useEffect(() => {
-    if (!inView || !talk.length) return;
-    const id = setInterval(() => setSaid((n) => (n >= talk.length + 2 ? 1 : n + 1)), said ? 3400 : 1200);
-    return () => clearInterval(id);
-  }, [inView, said, talk.length]);
-  const shown = talk.slice(0, Math.min(said, talk.length)).map((line, i) => [line, i]).slice(-3);
+    if (!inView || !tabShown || !talk.length) return;
+    const done = said >= talk.length;
+    let t2;
+    const t1 = setTimeout(() => {
+      if (done) return setSaid(0);
+      setTyping(true);
+      t2 = setTimeout(() => { setTyping(false); setSaid((n) => n + 1); }, 1200);
+    }, done ? 6000 : said ? 2200 : 900);
+    return () => { clearTimeout(t1); clearTimeout(t2); setTyping(false); };
+  }, [inView, tabShown, said, talk.length]);
+  useEffect(() => {
+    const on = () => setTabShown(!document.hidden);
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, []);
+  const shown = talk.slice(0, said).map((line, i) => [line, i]).slice(typing ? -2 : -3);
+
+  // the bubbles that stay glide up to their new places rather than jumping (FLIP)
+  useLayoutEffect(() => {
+    const els = [...(chat.current?.children ?? [])];
+    for (const el of els) {
+      const was = tops.current.get(el.dataset.k), now = el.offsetTop;
+      if (was != null && was !== now) el.animate([{ transform: `translateY(${was - now}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
+    tops.current = new Map(els.map((el) => [el.dataset.k, el.offsetTop]));
+  });
 
   useEffect(() => {
     const el = canvas.current, ctx = el.getContext('2d');
@@ -440,10 +466,13 @@ export default function Campfire({ talk = [], children }) {
       {spots && (
         <>
           <a className="camp-who" style={spots.her} href={HER_SITE} target="_blank" rel="noopener noreferrer" aria-label="My friend’s site, in a new tab" />
-          <div className="camp-chat" style={spots.chat}>
+          <div className="camp-chat" style={spots.chat} ref={chat}>
             {shown.map(([line, i], k) => (
-              <p key={i} className={`camp-line ${i % 2 ? 'her' : 'me'}${k === 0 && shown.length === 3 ? ' old' : ''}`}>{line}</p>
+              <p key={i} data-k={i} className={`camp-line ${i % 2 ? 'her' : 'me'}${k === 0 && shown.length + (typing ? 1 : 0) === 3 ? ' old' : ''}`}>{line}</p>
             ))}
+            {typing && (
+              <p key="typing" data-k="typing" className={`camp-line camp-typing ${said % 2 ? 'her' : 'me'}`} aria-hidden="true"><i /><i /><i /></p>
+            )}
           </div>
         </>
       )}

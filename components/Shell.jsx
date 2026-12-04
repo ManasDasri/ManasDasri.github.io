@@ -1,5 +1,6 @@
 import RisoScene from './RisoScene';
 import Campfire from './Campfire';
+import TabTitle from './TabTitle';
 import talk from '@/lib/campTalk.json'; // written before each build by scripts/camp-talk.mjs
 import Footer from './Footer';
 import CommandPalette from './CommandPalette';
@@ -40,6 +41,7 @@ export default function Shell({ tall = false, index, children }) {
             <ViewCount />
           </p>
         </Campfire>
+        <TabTitle />
         <CommandPalette />
         <AiMode />
         <EdgeBlur />
