@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
 // of register, with paper grain. One WebGL fragment shader; prints are drawn once per size and theme.
 // scene="clouds": the header, drifting night cloud in four blues (not a print; see clouds()).
 // scene="sky": a night sky with a spiral galaxy and a ringed planet.
-// scene="land": hills drawn in contour lines under a setting pink planet (the footer).
+// scene="deep": the footer, the sea cut open with a leviathan drifting below a paper boat.
 // Any project's slug: a small print of what that project does (see SCENES).
 // Stickers and labels go on top as children.
 
@@ -79,39 +79,119 @@ vec2 sky(vec2 p, vec2 size){
   return vec2(clamp(inkC, 0., 1.), popC);
 }
 
-vec2 land(vec2 p, vec2 size){
-  float inkC = stars(p, 18., .12);
-  float popC = 0.;
+float seg(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.); return length(pa - ba * h); }
+float box(vec2 p, vec2 h, float r){ vec2 d = abs(p) - h + r; return length(max(d, 0.)) + min(max(d.x, d.y), 0.) - r; }
 
-  // the planet setting behind the hills, its glow in pink
-  vec2 c = size * vec2(.68, .66);
-  float R = size.y * .42;
-  float r = length(p - c);
-  if (r < R){
-    vec2 d = (p - c) / R;
-    inkC = .06 + .4 * smoothstep(.2, -.9, d.x + d.y);
-    popC = .35 + .55 * smoothstep(.45, .62, fbm(vec2(d.x * 2., d.y * 9.)));
-  } else {
-    popC = exp(-pow((r - R) / 7., 2.)) * .7;
+// the footer: the sea cut open. Above, a paper boat under a setting planet; below, contour
+// lines going down into the dark, and a leviathan drifting through, too big for the frame,
+// a wake of bioluminescent pink behind it. It drifts slowly (t).
+const float PI = 3.14159;
+float wcy(float x){ return .025 * sin(x * 3.1 + .4) + .02 * x * x * sin(x * 5. - t * .7); }  // whale's spine
+float wh(float x){                                                                          // its half-height
+  float head = sqrt(clamp(x / .13, 0., 1.));
+  return .14 * head * (1. - .86 * smoothstep(.2, .88, x)) * (1. - .12 * smoothstep(.0, .2, x) * smoothstep(.3, .1, x));
+}
+vec2 whale(vec2 q, float px){                     // q: whale units, x 0 head → 1 tail, y down; px: one css px
+  float cy = wcy(q.x), h = wh(q.x), y = q.y - cy;
+  float inkC = -1., popC = 0.;
+  // flippers first, so the body overlaps their root: a long humpback pectoral, swept back
+  float fl = seg(q, vec2(.25, cy + .05), vec2(.43, wcy(.43) + .2 + .012 * sin(t * .5)));
+  float fw = mix(.026, .007, clamp((q.x - .25) / .18, 0., 1.));
+  if (fl < fw) inkC = fl > fw - 1.6 * px ? 1. : .62 + .2 * step(.6, fract(q.x * 60.)) * step(.5, (q.y - cy) / .2);
+  // the flukes: two lobes spreading from a thin stock, a notch in the trailing edge
+  if (q.x > .84 && q.x < 1.){
+    float s = (q.x - .84) / .16, w = .012 + .17 * pow(s, 1.7);
+    float tip = 1. - .07 * (1. - abs(y) / max(w, 1e-3)) - .04 * smoothstep(.0, .02, abs(y));
+    if (abs(y) < w && q.x < tip) inkC = abs(abs(y) - w) < 1.6 * px || tip - q.x < 1.6 * px ? 1. : .62;
   }
-
-  // two ridges; each hill is shaded with contour lines of its own height
-  for (int i = 0; i < 2; i++){
-    float k = float(i);
-    float top = size.y * (.6 + .16 * k) - size.y * (.12 - k * .04) * fbm(vec2(p.x * .007 + k * 4., k));
-    if (p.y > top){
-      float h = fbm(p * vec2(.006, .02) + k * 9.) * 9. + p.y * .06;
-      float line = step(.82, fract(h));
-      float edge = step(p.y - top, 1.6);
-      return vec2(max(max(edge, line * .9), .05 + .05 * k), 0.);
-    }
+  // a small dorsal fin
+  if (q.x > .66 && q.x < .74){
+    float top = -h - .025 * sin((q.x - .66) / .08 * PI) * smoothstep(.74, .69, q.x);
+    if (y < -h + .5 * px && y > top) inkC = y < top + 1.6 * px ? 1. : .62;
+  }
+  if (q.x > 0. && q.x < .9 && abs(y) < h){
+    float v = y / h;                              // -1 back, 1 belly
+    float edge = h - abs(y) < 1.6 * px || q.x < 1.6 * px / max(h, .01) * .02 ? 1. : 0.;
+    float back = .58 + .22 * smoothstep(.4, .75, fbm(q * vec2(30., 60.)));          // mottled skin
+    float belly = .14 + .7 * step(.82, fract(v * 9.)) * step(.05, q.x) * step(q.x, .5); // throat pleats
+    inkC = max(edge, mix(back, belly, smoothstep(.05, .35, v)));
+    if (abs(v - .12 - .1 * smoothstep(.0, .25, q.x)) < .03 && q.x < .27 && q.x > .015) inkC = 1.; // the jaw
+    float eye = length((q - vec2(.2, cy + .015)) / px);
+    if (eye < 3.2) inkC = eye < 1.8 ? 1. : .05;
+    float sc = step(.975, hash(floor(q * vec2(260., 260.)))) * step(v, -.35) * step(.04, q.x) * step(q.x, .3); // barnacles
+    inkC = max(inkC - sc * .5, 0.);
+    popC = .2 * smoothstep(.3, .9, v) * step(q.x, .55);                             // a pale pink belly
   }
   return vec2(inkC, popC);
 }
 
+vec2 deep(vec2 p, vec2 size){
+  float Y0 = size.y * .34 + 1.6 * sin(p.x * .045 + t * .9) + 1.1 * sin(p.x * .11 - t * 1.3); // the surface
+  float inkC = 0., popC = 0.;
 
-float seg(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.); return length(pa - ba * h); }
-float box(vec2 p, vec2 h, float r){ vec2 d = abs(p) - h + r; return length(max(d, 0.)) + min(max(d.x, d.y), 0.) - r; }
+  // the planet, setting into the sea, and its glow
+  vec2 c = vec2(size.x * .76, size.y * .34);
+  float R = size.y * .25, r = length(p - c);
+
+  if (p.y < Y0){
+    inkC = stars(p, 17., .13);
+    if (r < R){
+      vec2 d = (p - c) / R;
+      inkC = .06 + .42 * smoothstep(.15, -.9, d.x + d.y);
+      popC = .35 + .55 * smoothstep(.45, .62, fbm(vec2(d.x * 2., d.y * 9.)));
+    } else popC = exp(-pow((r - R) / 8., 2.)) * .75;
+    // a paper boat on the swell
+    vec2 b = (p - vec2(size.x * .27, Y0 - 1.)) / 1.5;
+    float tilt = .06 * sin(t * .9);
+    b = rot(tilt) * b;
+    float hull = step(b.y, 0.) * step(-9., b.y) * step(abs(b.x), 17. + b.y * .9);
+    float sail = step(b.y, -9.) * step(-27., b.y) * step(abs(b.x - 2.), (b.y + 27.) * .55);
+    if (hull + sail > 0.){
+      inkC = .12; popC = 0.;
+      bool rim = abs(b.y) < 1.4 || abs(b.y + 9.) < 1.2 || abs(abs(b.x) - (17. + b.y * .9)) < 1.4 * step(-9., b.y)
+              || abs(abs(b.x - 2.) - (b.y + 27.) * .55) < 1.3 * step(b.y, -9.) || abs(b.x - 2.) < .8 * step(b.y, -9.);
+      if (rim) inkC = 1.;
+    }
+    return vec2(inkC, popC);
+  }
+
+  float depth = (p.y - Y0) / (size.y - Y0);       // 0 at the surface, 1 at the bottom
+  if (abs(p.y - Y0) < 1.5) return vec2(1., 0.);    // the waterline
+
+  // the planet's broken reflection, then light shafts falling through the water
+  float refl = step(abs(p.x - c.x), R * (1. - depth * 3.)) * step(.55, noise(vec2(p.x * .09, p.y * .5 + t * .6)));
+  popC = refl * .7 * (1. - depth * 3.);
+  float shaft = smoothstep(.5, .85, noise(vec2((p.x + p.y * .7) * .02 + t * .03, 2.))) * smoothstep(.0, .15, depth);
+  popC = max(popC, shaft * .16 * (1. - depth));
+  // contour lines, closer and darker the deeper it goes
+  float h = fbm(p * vec2(.005, .02) + vec2(t * .01, 0.)) * 4. + depth * (8. + 10. * depth);
+  inkC = .03 + .14 * depth * depth + step(.86 - .1 * depth, fract(h)) * (.28 + .5 * depth);
+
+  // the leviathan
+  float L = max(size.x * .84, 360.);
+  vec2 o = vec2(size.x * .05 + 14. * sin(t * .06), Y0 + (size.y - Y0) * .4 + 4. * sin(t * .11));
+  vec2 w = whale(rot(.09) * (p - o) / L, 1. / L);   // nosing up a little
+  if (w.x >= 0.){ inkC = w.x; popC = w.y; }
+
+  // its wake: rising bubbles and pinpricks of bioluminescence trailing off the tail
+  vec2 tail = o + vec2(L * .98, wcy(.98) * L + L * .09);
+  vec2 cell = floor(p / 9.), f = p - cell * 9. - 4.5;
+  float hh = hash(cell);
+  float wake = exp(-pow((p.y - tail.y + (p.x - tail.x) * .25) / 46., 2.)) * smoothstep(tail.x - L * .35, tail.x, p.x);
+  float glow = .5 + .5 * sin(t * 1.7 + hh * 40.);
+  if (hh > .965 - .2 * wake && length(f) < 1.1 + 1.6 * hh * wake) popC = max(popC, .6 + .4 * glow);
+  // plankton, faint and everywhere
+  if (hh > .985 && length(f) < 1.) popC = max(popC, .45 * glow);
+  // bubbles from the blowhole, rising
+  vec2 bh = o + vec2(L * .12, (wcy(.12) - wh(.12)) * L - L * .01);
+  for (int i = 0; i < 6; i++){
+    float k = float(i), ph = fract(t * .09 + k / 6.);
+    vec2 bp = bh + vec2(8. * sin(k * 2.3 + t * .8) + k * 3., -ph * (bh.y - Y0));
+    float br = 1.5 + 2.5 * fract(k * .37);
+    if (abs(length(p - bp) - br) < .8) inkC = 1.;
+  }
+  return vec2(clamp(inkC, 0., 1.), popC);
+}
 
 // ---------- one small print per project ----------
 // med-eeg: seven channels of EEG, a gamma burst in pink
@@ -327,7 +407,7 @@ float screen(vec2 px, float ang, float cell, float cov){
 
 vec2 pick(vec2 p, vec2 size){
   if (scene == 0) return sky(p, size);
-  if (scene == 1) return land(p, size);
+  if (scene == 1) return deep(p, size);
   if (scene == 2) return eeg(p, size);
   if (scene == 3) return planet(p, size);
   if (scene == 4) return clause(p, size);
@@ -357,7 +437,7 @@ void main(){
 }`;
 
 // the header and footer, then one print per project (by slug, or name when it has no page)
-const SCENES = { sky: 0, land: 1, 'med-eeg': 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11, clouds: 12 };
+const SCENES = { sky: 0, deep: 1, 'med-eeg': 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11, clouds: 12 };
 export const hasArt = (key) => key in SCENES;
 
 export default function RisoScene({ scene = 'sky', className = '', children }) {
@@ -388,8 +468,8 @@ export default function RisoScene({ scene = 'sky', className = '', children }) {
     gl.uniform1i(u.scene, SCENES[scene] ?? 0);
 
     const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
-    // the clouds drift (about 30 frames a second, only on screen); everything else is drawn once
-    const moving = scene === 'clouds' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // the clouds and the deep drift (about 30 frames a second, only on screen); everything else is drawn once
+    const moving = (scene === 'clouds' || scene === 'deep') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const start = performance.now() - 20000;
     let raf = 0, last = 0, visible = true;
     const frame = (now) => {
