@@ -1,4 +1,6 @@
 import RisoScene from './RisoScene';
+import Campfire from './Campfire';
+import talk from '@/lib/campTalk.json'; // written before each build by scripts/camp-talk.mjs
 import Footer from './Footer';
 import CommandPalette from './CommandPalette';
 import AiMode from './AiMode';
@@ -31,15 +33,13 @@ export default function Shell({ tall = false, index, children }) {
         </RisoScene>
         {children}
         <Footer />
-        <RisoScene scene="land" className="h-[210px] sm:h-[240px]">
-          <Sticker name="SpikyGrass" size={40} rotate={0} style={{ left: '9%', bottom: '24%' }} />
-          <Sticker name="Mushroom" size={44} rotate={-6} style={{ left: '22%', bottom: '22%' }} />
-          <p className="absolute inset-x-0 bottom-4 flex justify-center pointer-events-none">
-            <span className="rounded-full border border-line bg-paper/90 backdrop-blur px-3 py-1 font-mono text-[11px] text-mute">
-              thanks for dropping by <ViewCount />
-            </span>
+        <Campfire talk={talk}>
+          <p className="camp-pill">
+            <span className="camp-pill-fire" aria-hidden="true" />
+            thanks for dropping by
+            <ViewCount />
           </p>
-        </RisoScene>
+        </Campfire>
         <CommandPalette />
         <AiMode />
         <EdgeBlur />

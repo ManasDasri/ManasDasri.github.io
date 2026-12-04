@@ -32,6 +32,7 @@ jobs:
         run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # build-time API calls only; never shipped to the browser
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }} # the footer's campfire chat, written at build time
       - name: Add .nojekyll
         run: touch ./out/.nojekyll
       - name: Setup Pages

@@ -61,6 +61,7 @@ const INDEX = [
   ['certificates', 'Certificates'],
   ['stack', 'Stack'],
   ['activity', 'Activity'],
+  ['footer', 'Footer'],
 ];
 
 // newest year first; inside a year, newest project first

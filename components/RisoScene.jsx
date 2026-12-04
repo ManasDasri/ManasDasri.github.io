@@ -7,7 +7,6 @@ import { useEffect, useRef } from 'react';
 // of register, with paper grain. One WebGL fragment shader; prints are drawn once per size and theme.
 // scene="clouds": the header, drifting night cloud in four blues (not a print; see clouds()).
 // scene="sky": a night sky with a spiral galaxy and a ringed planet.
-// scene="land": hills drawn in contour lines under a setting pink planet (the footer).
 // Any project's slug: a small print of what that project does (see SCENES).
 // Stickers and labels go on top as children.
 
@@ -78,37 +77,6 @@ vec2 sky(vec2 p, vec2 size){
   }
   return vec2(clamp(inkC, 0., 1.), popC);
 }
-
-vec2 land(vec2 p, vec2 size){
-  float inkC = stars(p, 18., .12);
-  float popC = 0.;
-
-  // the planet setting behind the hills, its glow in pink
-  vec2 c = size * vec2(.68, .66);
-  float R = size.y * .42;
-  float r = length(p - c);
-  if (r < R){
-    vec2 d = (p - c) / R;
-    inkC = .06 + .4 * smoothstep(.2, -.9, d.x + d.y);
-    popC = .35 + .55 * smoothstep(.45, .62, fbm(vec2(d.x * 2., d.y * 9.)));
-  } else {
-    popC = exp(-pow((r - R) / 7., 2.)) * .7;
-  }
-
-  // two ridges; each hill is shaded with contour lines of its own height
-  for (int i = 0; i < 2; i++){
-    float k = float(i);
-    float top = size.y * (.6 + .16 * k) - size.y * (.12 - k * .04) * fbm(vec2(p.x * .007 + k * 4., k));
-    if (p.y > top){
-      float h = fbm(p * vec2(.006, .02) + k * 9.) * 9. + p.y * .06;
-      float line = step(.82, fract(h));
-      float edge = step(p.y - top, 1.6);
-      return vec2(max(max(edge, line * .9), .05 + .05 * k), 0.);
-    }
-  }
-  return vec2(inkC, popC);
-}
-
 
 float seg(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.); return length(pa - ba * h); }
 float box(vec2 p, vec2 h, float r){ vec2 d = abs(p) - h + r; return length(max(d, 0.)) + min(max(d.x, d.y), 0.) - r; }
@@ -327,7 +295,6 @@ float screen(vec2 px, float ang, float cell, float cov){
 
 vec2 pick(vec2 p, vec2 size){
   if (scene == 0) return sky(p, size);
-  if (scene == 1) return land(p, size);
   if (scene == 2) return eeg(p, size);
   if (scene == 3) return planet(p, size);
   if (scene == 4) return clause(p, size);
@@ -357,7 +324,7 @@ void main(){
 }`;
 
 // the header and footer, then one print per project (by slug, or name when it has no page)
-const SCENES = { sky: 0, land: 1, 'med-eeg': 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11, clouds: 12 };
+const SCENES = { sky: 0, 'med-eeg': 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11, clouds: 12 };
 export const hasArt = (key) => key in SCENES;
 
 export default function RisoScene({ scene = 'sky', className = '', children }) {
