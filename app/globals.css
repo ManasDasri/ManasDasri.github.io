@@ -1142,3 +1142,59 @@ section[id] { scroll-margin-top: 4.5rem; }
   .credits[open] .credits-row li { animation: chip-in 0.4s backwards cubic-bezier(0.34, 1.56, 0.64, 1); animation-delay: calc(var(--i) * 30ms); }
 }
 @keyframes chip-in { from { opacity: 0; transform: translateY(5px) scale(0.92); } }
+
+/* the footer campfire (components/Campfire.jsx): the two people by the fire are hover targets;
+   while the scene is in view their chat rolls above the fire, a line at a time, mine on the left */
+.camp-who { position: absolute; display: block; cursor: default; border-radius: 3px; outline-offset: 3px; }
+a.camp-who { cursor: pointer; }
+.camp-chat { position: absolute; transform: translateX(-50%); width: min(16rem, 72%); display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.camp-line {
+  margin: 0; width: max-content; max-width: 88%; padding: 0.22rem 0.5rem;
+  background: rgb(var(--c-paper)); color: rgb(var(--c-text)); border: 1px solid rgb(var(--c-line));
+  font: 400 10px/1.35 'DM Mono', monospace; box-shadow: 0 8px 20px -12px rgb(0 0 0 / 0.5);
+  animation: camp-say 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; transition: opacity 0.4s;
+}
+.camp-line.old { opacity: 0.55; }
+@keyframes camp-say { from { opacity: 0; transform: translateY(6px) scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .camp-line { animation: none; } }
+.camp-line.me { align-self: flex-start; border-radius: 10px 10px 10px 2px; transform-origin: 0 100%; }
+.camp-line.her { align-self: flex-end; border-radius: 10px 10px 2px 10px; transform-origin: 100% 100%; }
+
+/* the view count: a glass pill in the sky with a tiny pixel campfire flickering in it, the digits
+   rolling up like an odometer, and a slow shine passing over now and then */
+.camp-pill {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%); margin: 0; overflow: hidden;
+  display: flex; align-items: center; gap: 8px; white-space: nowrap; pointer-events: none;
+  padding: 6px 14px 6px 12px; border-radius: 999px;
+  font: 500 12px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+  color: rgb(var(--c-text) / 0.85); background: rgb(var(--c-paper) / 0.55); backdrop-filter: blur(10px) saturate(1.4);
+  border: 1px solid rgb(var(--c-text) / 0.14); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 10px 30px -14px rgb(0 0 0 / 0.6);
+}
+.camp-pill::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  animation: pill-shine 7s ease-in-out 1.5s infinite;
+}
+@keyframes pill-shine { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+/* a 5x6 pixel flame, two frames */
+.camp-pill-fire { position: relative; width: 10px; height: 12px; flex-shrink: 0; }
+.camp-pill-fire::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 2px;
+  box-shadow: 4px 0 #ffd65a, 2px 2px #ff7a1a, 4px 2px #ffd65a, 6px 4px #ff7a1a, 2px 4px #ff7a1a, 4px 4px #fff6d6,
+    0 6px #d64028, 2px 6px #ff7a1a, 4px 6px #ffd65a, 6px 6px #ff7a1a, 8px 6px #d64028,
+    2px 8px #d64028, 4px 8px #ff7a1a, 6px 8px #d64028, 0 10px #5a3a26, 2px 10px #8a5c3c, 6px 10px #8a5c3c, 8px 10px #5a3a26;
+  animation: pill-flicker 0.5s steps(1) infinite;
+}
+@keyframes pill-flicker { 50% { box-shadow: 2px 0 #ffd65a, 4px 2px #ff7a1a, 2px 2px #ffd65a, 2px 4px #ff7a1a, 6px 4px #ff7a1a, 4px 4px #fff6d6,
+    0 6px #d64028, 2px 6px #ffd65a, 4px 6px #ff7a1a, 6px 6px #ffd65a, 8px 6px #d64028,
+    2px 8px #ff7a1a, 4px 8px #d64028, 6px 8px #ff7a1a, 0 10px #5a3a26, 2px 10px #8a5c3c, 6px 10px #8a5c3c, 8px 10px #5a3a26; } }
+.views { display: inline-flex; align-items: center; color: rgb(var(--c-text) / 0.6); }
+.views::before { content: '·'; margin: 0 6px 0 0; }
+.odo { margin-right: 0.3em; display: inline-flex; font-variant-numeric: tabular-nums; color: rgb(var(--c-text)); font-weight: 600; }
+.odo-d { display: inline-block; height: 1em; overflow: hidden; line-height: 1; }
+.odo-d > span { display: block; width: 1ch; white-space: normal; word-break: break-all; transform: translateY(calc(var(--d) * -1em)); transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.12s); }
+@media (prefers-reduced-motion: reduce) { .camp-pill::after, .camp-pill-fire::before { animation: none; } .odo-d > span { transition: none; } }
+@media (max-width: 639px) {
+  .camp-chat { left: 50% !important; width: 88%; }          /* centred, so it stays on screen */
+  .camp-pill { font-size: 11px; }
+}
