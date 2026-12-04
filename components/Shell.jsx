@@ -56,10 +56,9 @@ export default function Shell({ tall = false, index, children }) {
         </a>
         <span className="contact-rule" aria-hidden="true" />
         {socials.map((s, i) => {
-          const Icon = SOCIAL_ICONS[s.label];
           return (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="contact-item" style={{ '--i': i + 2 }}>
-              <Icon className="w-4 h-4" aria-hidden="true" />
+              <Popcon name={SOCIAL_ICONS[s.label]} size={16} />
               <span>{s.label}</span>
               <span className="contact-go" aria-hidden="true">↗</span>
             </a>

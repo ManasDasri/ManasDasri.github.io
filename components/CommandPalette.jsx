@@ -4,7 +4,6 @@ import { openDoc } from '@/lib/docs';
 import { Command } from 'cmdk';
 import { useEffect, useState } from 'react';
 import Popcon from './Popcon';
-import { SiGithub } from 'react-icons/si';
 import { commands } from '@/lib/data';
 import { MARKS } from '@/lib/marks';
 import { toggleMotion } from './KoiPond';
@@ -20,7 +19,6 @@ function Mark({ cmd }) {
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
     );
   }
-  if (cmd.icon === 'github') return <SiGithub size={14} aria-hidden="true" />;
   if (cmd.icon === 'hash') return <span className="font-mono text-[13px]">#</span>;
   if (cmd.icon === 'prompt') return <span className="font-mono text-[13px] text-pop">❯</span>;
   return cmd.icon ? <Popcon name={cmd.icon} size={16} /> : null;

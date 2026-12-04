@@ -1,4 +1,4 @@
-import { SiGithub } from 'react-icons/si';
+import Popcon from '@/components/Popcon';
 import { byRank, projects } from '@/lib/data';
 import PageShell from '@/components/PageShell';
 import KoiShot from '@/components/KoiShot';
@@ -35,7 +35,7 @@ export default function Projects() {
                 <span className="shot-frame block">
                     {/* nothing to show yet: the GitHub mark on a dotted tile, since the source is what there is */}
                     <span className="flex w-full h-full items-center justify-center bg-[radial-gradient(rgb(var(--c-text)/0.18)_1.2px,transparent_1.3px)] [background-size:10px_10px]">
-                      <SiGithub className="w-12 h-12 text-text/80" aria-hidden="true" />
+                      <span className="text-text/80"><Popcon name="github" size={48} /></span>
                     </span>
                 </span>
                 )}

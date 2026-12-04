@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Popcon from './Popcon';
 import { readTheme, setTheme } from '@/lib/themes';
-import { SiGithub } from 'react-icons/si';
 import Goo from './Goo';
 import { keySound, loadKeys } from './keysound';
 
@@ -27,7 +26,7 @@ export function TopNav() {
 
   const links = [
     ['/projects/', 'Projects', 'folder'],
-    ['/writing/', 'Writing', 'feather'],
+    ['/writing/', 'Writing', 'pen'],
     ['/reading/', 'Reading', 'book'],
   ];
   const pill = 'relative rounded-full px-3 py-1.5 text-[13.5px] no-underline';
@@ -90,7 +89,7 @@ export function TopNav() {
           aria-label="Source code for this site on GitHub"
           title="Source code for this site"
         >
-          <SiGithub size={15} aria-hidden="true" />
+          <Popcon name="github" size={16} />
         </a>
         <button
           type="button"

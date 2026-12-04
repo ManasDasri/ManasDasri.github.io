@@ -2,6 +2,7 @@ import { execSync } from 'node:child_process';
 import { NoteBox } from './HomeClient';
 import { bookCall, projects, socials } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
+import Popcon from './Popcon';
 
 const forme = projects.find((p) => p.slug === 'forme');
 
@@ -93,11 +94,10 @@ export default function Footer() {
         </FooterCol>
         <FooterCol title="Elsewhere">
           {socials.map((s) => {
-            const Icon = SOCIAL_ICONS[s.label];
             return (
               <li key={s.label}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer" className="foot-link">
-                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Popcon name={SOCIAL_ICONS[s.label]} size={15} />
                   {s.label}
                 </a>
               </li>
