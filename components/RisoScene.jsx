@@ -286,6 +286,41 @@ vec3 clouds(vec2 p, vec2 size){
   return col;
 }
 
+// linklab: a long address on the left squeezed through two chain links into a short code
+vec2 links(vec2 p, vec2 size){
+  vec2 c = size * vec2(.47, .5);
+  float s = size.y * .21;
+  float inkC = .04 * step(.5, hash(floor(p / 3.))), popC = 0.;
+  // rows of a long URL, fading as they reach the links
+  float row = floor(p.y / 12.), fy = fract(p.y / 12.);
+  float left = c.x - s * 2.4;
+  if (p.x < left && fy < .38 && abs(p.y - c.y) < s * 2.2)
+    inkC = max(inkC, .55 * step(.22, fract(p.x / 6.5 + hash(vec2(row, 1.)))) * smoothstep(left, left - size.x * .35, p.x) * step(.25, hash(vec2(row, 4.))));
+  // the short code: a pill with four characters, in pink
+  vec2 k = p - vec2(c.x + s * 3.3, c.y);
+  float pill = box(k, vec2(s * 1.05, s * .36), s * .36);
+  if (pill < 0.){
+    inkC = pill > -1.5 ? 1. : 0.;
+    popC = .85;
+    float ch = fract((k.x + s * .8) / (s * .42));
+    if (abs(k.y) < s * .14 && k.x > -s * .8 && k.x < s * .85 && ch < .62) { inkC = .9; popC = 0.; }
+  }
+  // the arrow from the links to the code
+  if (abs(p.y - c.y) < 1. && p.x > c.x + s * 1.75 && p.x < c.x + s * 2.15) inkC = 1.;
+  if (abs(p.x - c.x - s * 2.15) + abs(p.y - c.y) < 5. && p.x < c.x + s * 2.2) inkC = 1.;
+  // two links, interlocked: the pink one passes over the ink one at the top, under it at the bottom
+  vec2 q1 = rot(.785) * (p - c + vec2(s * .62, 0.)), q2 = rot(.785) * (p - c - vec2(s * .62, 0.));
+  float r1 = abs(box(q1, vec2(s * 1.05, s * .55), s * .5)) - s * .13;
+  float r2 = abs(box(q2, vec2(s * 1.05, s * .55), s * .5)) - s * .13;
+  vec2 a = r1 < 0. ? vec2(r1 > -1.4 ? 1. : .72, 0.) : vec2(-1.);
+  vec2 b = r2 < 0. ? vec2(r2 > -1.4 ? 1. : 0., r2 > -1.4 ? 0. : .9) : vec2(-1.);
+  bool pinkOnTop = p.y < c.y;
+  if (a.x >= 0. && b.x >= 0.) return pinkOnTop ? b : a;
+  if (b.x >= 0.) return b;
+  if (a.x >= 0.) return a;
+  return vec2(inkC, popC);
+}
+
 float screen(vec2 px, float ang, float cell, float cov){
   vec2 q = rot(ang) * px;
   vec2 g = (fract(q / cell) - .5) * cell;
@@ -304,6 +339,7 @@ vec2 pick(vec2 p, vec2 size){
   if (scene == 8) return aqi(p, size);
   if (scene == 9) return cone(p, size);
   if (scene == 10) return candles(p, size);
+  if (scene == 13) return links(p, size);
   return issues(p, size);
 }
 
@@ -324,7 +360,7 @@ void main(){
 }`;
 
 // the header and footer, then one print per project (by slug, or name when it has no page)
-const SCENES = { sky: 0, 'med-eeg': 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11, clouds: 12 };
+const SCENES = { sky: 0, 'med-eeg': 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11, clouds: 12, linklab: 13 };
 export const hasArt = (key) => key in SCENES;
 
 export default function RisoScene({ scene = 'sky', className = '', children }) {
