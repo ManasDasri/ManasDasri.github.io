@@ -387,29 +387,24 @@ export default function Campfire({ talk = [], children }) {
   const [inView, setInView] = useState(false); // the chat runs while the scene is mostly in view
   const [said, setSaid] = useState(0); // how many lines have been said; the last three show
 
-  const [typing, setTyping] = useState(false); // the next speaker's "…" bubble
   const [tabShown, setTabShown] = useState(true); // the tab is the one in front; in the background the chat waits
   const chat = useRef(null), tops = useRef(new Map());
 
-  // every few seconds the next speaker types for a moment, then says their line; after the last
-  // line, a pause, then the chat starts over
+  // each line comes after a beat as long as it takes to read the last one, give or take; after
+  // the last line, a pause, then the chat starts over
   useEffect(() => {
     if (!inView || !tabShown || !talk.length) return;
-    const done = said >= talk.length;
-    let t2;
-    const t1 = setTimeout(() => {
-      if (done) return setSaid(0);
-      setTyping(true);
-      t2 = setTimeout(() => { setTyping(false); setSaid((n) => n + 1); }, 1200);
-    }, done ? 6000 : said ? 2200 : 900);
-    return () => { clearTimeout(t1); clearTimeout(t2); setTyping(false); };
-  }, [inView, tabShown, said, talk.length]);
+    const last = talk[said - 1] ?? '';
+    const beat = said >= talk.length ? 6000 : said ? 1400 + last.length * 45 + Math.random() * 1200 : 900;
+    const id = setTimeout(() => setSaid((n) => (n >= talk.length ? 0 : n + 1)), beat);
+    return () => clearTimeout(id);
+  }, [inView, tabShown, said, talk]);
   useEffect(() => {
     const on = () => setTabShown(!document.hidden);
     document.addEventListener('visibilitychange', on);
     return () => document.removeEventListener('visibilitychange', on);
   }, []);
-  const shown = talk.slice(0, said).map((line, i) => [line, i]).slice(typing ? -2 : -3);
+  const shown = talk.slice(0, said).map((line, i) => [line, i]).slice(-3);
 
   // the bubbles that stay glide up to their new places rather than jumping (FLIP)
   useLayoutEffect(() => {
@@ -468,11 +463,8 @@ export default function Campfire({ talk = [], children }) {
           <a className="camp-who" style={spots.her} href={HER_SITE} target="_blank" rel="noopener noreferrer" aria-label="My friend’s site, in a new tab" />
           <div className="camp-chat" style={spots.chat} ref={chat}>
             {shown.map(([line, i], k) => (
-              <p key={i} data-k={i} className={`camp-line ${i % 2 ? 'her' : 'me'}${k === 0 && shown.length + (typing ? 1 : 0) === 3 ? ' old' : ''}`}>{line}</p>
+              <p key={i} data-k={i} className={`camp-line ${i % 2 ? 'her' : 'me'}${k === 0 && shown.length === 3 ? ' old' : ''}`}>{line}</p>
             ))}
-            {typing && (
-              <p key="typing" data-k="typing" className={`camp-line camp-typing ${said % 2 ? 'her' : 'me'}`} aria-hidden="true"><i /><i /><i /></p>
-            )}
           </div>
         </>
       )}
