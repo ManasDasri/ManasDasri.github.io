@@ -6,6 +6,7 @@ import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/shadows-into-light/latin-400.css';
+import './popconui.css';
 import { SITE, socials } from '@/lib/data';
 import { THEME_SCRIPT } from '@/lib/themes';
 import DocViewer from '@/components/DocViewer';

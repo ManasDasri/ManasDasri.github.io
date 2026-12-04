@@ -9,6 +9,7 @@ const forme = projects.find((p) => p.slug === 'forme');
 const CREDITS = [
   ['Icons & art', [
     ['Jiggicons', 'https://jiggicons.com'],
+    ['popconui', 'https://github.com/aeivrix/popconui'],
     ['Trazo stickers', 'https://trazo.akoder.xyz'],
     ['Kubai icons', 'https://icons.kubai.design'],
     ['Simple Icons', 'https://simpleicons.org'],
