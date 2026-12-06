@@ -10,5 +10,11 @@
     "url": "https://thealgorithms.github.io/Python/index.html",
     "note": "All algorithms implemented in Python",
     "category": "learning"
+  },
+  {
+    "title": "Developer Roadmaps",
+    "url": "https://roadmap.sh/",
+    "note": "Developer roadmaps for any stream, complete guides.",
+    "category": "learning"
   }
 ]
