@@ -33,7 +33,7 @@ export function shareCard({ kicker, title, subtitle, meta, path, badge }) {
         {subtitle && <div style={{ fontSize: 34, color: C.text, marginTop: 40, lineHeight: 1.35, maxWidth: 1000 }}>{subtitle}</div>}
         <div style={{ display: 'flex', marginTop: 'auto', justifyContent: 'space-between', alignItems: 'flex-end', fontSize: 24, color: C.mute }}>
           <span>{meta}</span>
-          <span style={{ color: C.signal, flexShrink: 0, whiteSpace: 'nowrap', marginLeft: 32 }}>algorithmicbit.tech{path}</span>
+          <span style={{ color: C.signal, flexShrink: 0, whiteSpace: 'nowrap', marginLeft: 32 }}>nyxenn.xyz{path}</span>
         </div>
         <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 10, background: C.signal }} />
       </div>

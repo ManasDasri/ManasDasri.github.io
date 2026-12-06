@@ -103,7 +103,7 @@ export default function CommandPalette() {
       <div className="cmd-foot" aria-hidden="true">
         <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
         <span><kbd>↵</kbd> open</span>
-        <span className="cmd-sign">algorithmicbit</span>
+        <span className="cmd-sign">nyxenn</span>
       </div>
     </Command.Dialog>
   );
