@@ -1,0 +1,64 @@
+# Pages CMS (app.pagescms.org): sign in with GitHub, open this repo, write.
+# Saving commits to the branch you have open; on main that deploys the site.
+media:
+  input: public/blog
+  output: /blog
+
+content:
+  - name: posts
+    label: Writing
+    type: collection
+    path: content/posts
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: summary
+        type: text
+        required: true
+      - name: tags
+        type: string
+        list: true
+      - name: original
+        label: Originally posted at (optional URL)
+        type: string
+      - name: draft
+        description: Drafts stay off the live site
+        type: boolean
+        default: false
+      - name: body
+        type: rich-text
+        options:
+          format: markdown
+
+  - name: resources
+    label: Resources
+    type: file
+    path: content/resources.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: url
+        type: string
+        required: true
+        pattern: '^https?://\S+$'
+      - name: note
+        type: text
+      - name: category
+        description: Groups the page, e.g. tools, learning, design
+        type: string

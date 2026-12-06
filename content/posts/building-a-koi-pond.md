@@ -1,7 +1,7 @@
 ---
 title: Building a koi pond out of ASCII
 date: 2026-10-31
-summary: How the pond that lived in this site's margins worked: dithered water, koi drawn in characters, and the two rules that made them swim like koi instead of folding in half
+summary: "How the pond that lived in this site's margins worked: dithered water, koi drawn in characters, and the two rules that made them swim like koi instead of folding in half"
 tags: canvas, javascript, generative-art, design
 ---
 

@@ -89,7 +89,7 @@ export default function Footer() {
 
       <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-8">
         <FooterCol title="Pages">
-          {[['/projects/', 'Projects'], ['/writing/', 'Writing'], ['/reading/', 'Reading'], ['/recruiter/', 'Recruiter view']].map(([href, label]) => (
+          {[['/projects/', 'Projects'], ['/writing/', 'Writing'], ['/reading/', 'Reading'], ['/resources/', 'Resources'], ['/recruiter/', 'Recruiter view']].map(([href, label]) => (
             <li key={href}><a href={href} className="foot-link">{label}</a></li>
           ))}
         </FooterCol>
