@@ -34,7 +34,7 @@ const PERSON = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Person', '@id': `${SITE}/#me`, name: 'Manas Dasari', url: SITE, description, sameAs: socials.map((s) => s.href) },
-    { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Manas Dasari', alternateName: ['Manas', 'algorithmicbit'], url: `${SITE}/`, author: { '@id': `${SITE}/#me` } },
+    { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Manas Dasari', alternateName: ['Manas', 'nyxenn', 'algorithmicbit'], url: `${SITE}/`, author: { '@id': `${SITE}/#me` } },
   ],
 });
 
