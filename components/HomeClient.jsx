@@ -29,6 +29,7 @@ export function TopNav() {
     ['/projects/', 'Projects', 'folder'],
     ['/writing/', 'Writing', 'pen'],
     ['/reading/', 'Reading', 'book'],
+    ['/resources/', 'Resources', 'bookmark'],
   ];
   const pill = 'relative rounded-full px-3 py-1.5 text-[13.5px] no-underline';
   // the goo rests on the page you're on and follows the pointer across the others

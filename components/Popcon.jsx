@@ -10,6 +10,7 @@ const ICONS = {
   folder: '<path d="M3.5 18V6.5a1 1 0 0 1 1-1h4.3l2 2h7.7a1 1 0 0 1 1 1V10"/><path class="pc pc-open" d="M3.5 19h15.3l2.2-8.5H5.7z"/>',
   pen: '<g class="pc pc-sway"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="m13.5 6.5 4 4"/></g>',
   book: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5V6.5z"/><path class="pc pc-flip" d="M12 6.5c2-1.5 5-2 8.5-1.5v13.5c-3.5-.5-6.5 0-8.5 1.5z"/>',
+  bookmark: '<path class="pc pc-up" d="M7.5 4h9a1 1 0 0 1 1 1v15l-5.5-3.5L6.5 20V5a1 1 0 0 1 1-1z"/>',
   briefcase: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path class="pc pc-up" d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3.5 12.5h17"/>',
   receipt: '<path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"/>',
   bulb: '<path d="M9 17.5h6M10 20.5h4"/><path class="pc pc-beat" d="M9 17.5c0-2-2.5-3.5-2.5-7a5.5 5.5 0 0 1 11 0c0 3.5-2.5 5-2.5 7"/>',

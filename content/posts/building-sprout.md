@@ -1,5 +1,5 @@
 ---
-title: Building Sprout: a map of your codebase, for you and your AI agent
+title: "Building Sprout: a map of your codebase, for you and your AI agent"
 date: 2026-10-07
 summary: What Sprout does, what changed between v0.1 and v0.3, and what I learned making a codebase legible to people and coding agents alike
 tags: go, cli, developer-tools, mcp
