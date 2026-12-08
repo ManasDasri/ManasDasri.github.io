@@ -69,10 +69,12 @@ export default function Goo({ target, show = true }) {
       const g = { x: target.offsetLeft, y: target.offsetTop, w: target.offsetWidth, h: target.offsetHeight };
       if (st.L) st.dir = g.x + g.w / 2 >= (st.L.x + st.R.x) / 2 ? 1 : -1;
       st.goal = g;
+      st.shown = st.show;
       go(snap);
     };
-    // while hidden, appear in place; while shown, travel, a beat behind the pointer
-    const wait = setTimeout(() => measure(!st.show), st.show && st.L ? LAG : 0);
+    // while hidden, or just appearing, snap into place; while shown, travel a beat behind the pointer
+    const appearing = !st.shown;
+    const wait = setTimeout(() => measure(appearing || !st.show), st.show && !appearing ? LAG : 0);
     // only a real size change snaps (it also fires once as soon as it starts watching)
     const ro = new ResizeObserver(() => st.goal && target.offsetWidth !== st.goal.w && measure(true));
     ro.observe(target);

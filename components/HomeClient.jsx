@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import PullCord from './PullCord';
 import Popcon from './Popcon';
 import { Mail } from 'jiggicons-react'; // the Contact pill keeps its Jiggicon
 import { readTheme, setTheme } from '@/lib/themes';
@@ -38,6 +39,9 @@ export function TopNav() {
   const items = useRef({});
   useEffect(() => setHere(links.find(([href]) => location.pathname.startsWith(href))?.[0] ?? null), []);
   const on = hover ?? here;
+  // when the goo fades out it stays where it was, instead of jumping back to the first item
+  const last = useRef(links[0][0]);
+  if (on) last.current = on;
 
   return (
     <nav aria-label="Sections" className="sticky top-3 z-30 mx-3 sm:mx-4 mt-3 flex items-center gap-1 rounded-full border border-line bg-paper/85 backdrop-blur-md p-1 shadow-[0_6px_24px_-14px_rgb(0_0_0/0.35)]">
@@ -45,7 +49,7 @@ export function TopNav() {
         <img src="/pfp-112.jpg" alt="" className="w-8 h-8 rounded-full object-cover" />
       </a>
       <div className="relative flex items-center gap-0.5 overflow-x-auto no-scrollbar" onPointerLeave={() => setHover(null)}>
-        <Goo target={items.current[on ?? links[0][0]]} show={on != null} />
+        <Goo target={items.current[last.current]} show={on != null} />
         {links.map(([href, label, icon]) => (
           <a
             key={href}
@@ -59,7 +63,8 @@ export function TopNav() {
           >
             <span className="goo-label inline-flex items-center gap-1.5">
               <Popcon name={icon} />
-              {label}
+              {/* on narrow screens the other pages are icons only, so all four fit */}
+              <span className={here === href ? undefined : 'max-sm:sr-only'}>{label}</span>
             </span>
           </a>
         ))}
@@ -93,14 +98,17 @@ export function TopNav() {
         >
           <Popcon name="github" size={16} />
         </a>
-        <button
-          type="button"
-          onClick={(e) => setTheme(dark ? 'light' : 'dark', e.currentTarget)}
-          className="w-8 h-8 flex items-center justify-center rounded-full text-text/80 hover:bg-raised hover:text-text"
-          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-        >
-          <Popcon name="bulb" size={18} filled={dark} />
-        </button>
+        <span className="relative">
+          <button
+            type="button"
+            onClick={(e) => setTheme(dark ? 'light' : 'dark', e.currentTarget)}
+            className="w-8 h-8 flex items-center justify-center rounded-full text-text/80 hover:bg-raised hover:text-text"
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            <Popcon name="bulb" size={18} filled={dark} />
+          </button>
+          <PullCord onPull={(el) => setTheme(dark ? 'light' : 'dark', el)} label={dark ? 'Pull the cord for light mode' : 'Pull the cord for dark mode'} />
+        </span>
       </div>
     </nav>
   );

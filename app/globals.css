@@ -1199,3 +1199,11 @@ a.camp-who { cursor: pointer; }
   .camp-chat { left: 50% !important; width: 88%; }          /* centred, so it stays on screen */
   .camp-pill { font-size: 11px; }
 }
+
+/* the lamp's pull-cord under the nav's bulb (components/PullCord.jsx): a thread and a pink bead,
+   the bead's ink printed a hair off register like the riso prints */
+.pull-cord { position: absolute; left: 50%; top: calc(100% - 4px); width: 0; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; pointer-events: none; }
+.pull-cord-line { width: 1.5px; background: rgb(var(--c-text) / 0.55); }
+.pull-cord-bead { pointer-events: auto; width: 9px; height: 14px; margin-top: -1px; border-radius: 5px; background: rgb(var(--c-pop)); box-shadow: 1.5px 1px 0 rgb(var(--c-text) / 0.7); cursor: grab; touch-action: none; }
+.pull-cord-bead:active { cursor: grabbing; }
+.pull-cord-bead:focus-visible { outline: 2px solid rgb(var(--c-pop)); outline-offset: 3px; }

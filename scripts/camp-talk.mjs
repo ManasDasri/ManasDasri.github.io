@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const PROJECTS = [...readFileSync(new URL('../lib/data.js', import.meta.url), 'utf8')
   .matchAll(/name: '([^']+)',(?:(?!name: ')[\s\S]){0,4000}?tagline: '([^']+)'/g)].map(([, name, tagline]) => ({ name, tagline }));
 
-const TURNS = 30; // about two minutes of chat at a line every few seconds
+const TURNS = 40; // about three minutes of chat at a line every few seconds, then it loops
 const PERSONAS = {
   me: 'Manas, a CS student in India who builds things and runs experiments; laptop on his knees, half closed. Gets quietly philosophical at night (time, growing up, what lasts, the stars), but in plain words. Deadpan, overthinks, sometimes mentions what he is building. His projects: ' + PROJECTS.map((p) => `${p.name} (${p.tagline})`).join('; ') + '.',
   her: 'his close friend, a CS student from Bengaluru who does hackathons and tech quizzes; holding a mug of chai. Never poetic. Grounded and funny, "life isn\'t that deep" energy: when he gets deep she deflates it with a joke, a practical point or a tease. Strong opinions about chai, music, food and people; talks about her own life and plans too.',
@@ -36,6 +36,10 @@ const FALLBACK = [
   'barely. drink it fast',
   'this is nice. why don’t we do this more',
   'because you keep saying one more commit',
+  'okay that’s fair',
+  'so are you actually done or',
+  'wait. one thing is still red',
+  'of course it is',
 ];
 
 // one call writes the whole chat, both voices (it used to be a call per line: 30 a build)
@@ -56,8 +60,9 @@ async function talk() {
         content: `${SCENE} Write the chat between two friends sitting there.
 A: ${PERSONAS.me}
 B: ${PERSONAS.her}
-They talk like close friends texting: casual, simple, everyday words, not poetic, all lowercase. Each line answers the one before and adds something new: opinions, disagreeing, jokes, questions, wandering to whatever comes to mind. Never finish each other's sentences, never echo a line. A little tech talk now and then in plain words, mostly life. It starts on ${a}, drifts to how his project ${project?.name} is going (she teases him), then to ${b}, then ${c}.
-${TURNS} lines, alternating, A first. Each line one short sentence under 60 characters, no names or labels, no emoji.
+It should read like a real conversation between close friends, the way people actually talk: casual, all lowercase, everyday words. Mix line lengths: quick reactions ("wait what", "no way", "lol fair", "hmm"), real questions that the next line actually answers, follow-ups, small stories, disagreeing and teasing, coming back to something said earlier. Each line replies to the one right before it. No metaphors or similes, nothing poetic or deep-sounding, no describing the scenery; never finish each other's sentences or echo a line. A little tech talk in plain words, mostly life. It starts on ${a}, drifts to how his project ${project?.name} is going (she teases him), then to ${b}, then ${c}.
+The chat plays on a loop, so the last line (hers) must lead naturally back into the first line (his), as if he is replying to it.
+${TURNS} lines, alternating, A first. Each line under 70 characters, no names or labels, no emoji.
 Reply as JSON: {"lines": ["...", ...]}`,
       }],
     }),

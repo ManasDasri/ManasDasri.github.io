@@ -1,5 +1,6 @@
 import PageShell from '@/components/PageShell';
 import resources from '@/content/resources.json';
+import { RisoPrint } from '@/components/RisoScene';
 
 export const metadata = {
   title: 'Resources · Manas Dasari',
@@ -21,10 +22,14 @@ export default function Resources() {
             <h3 className="text-[18px] text-text mb-3">{label}</h3>
             <ul className="list-none p-0 m-0 flex flex-col gap-4">
               {items.map((r) => (
-                <li key={r.url} className="text-sm leading-relaxed">
-                  <a href={r.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{r.title}</a>
-                  <span className="block font-mono text-[11px] text-mute mt-0.5">{new URL(r.url).hostname.replace(/^www\./, '')}</span>
-                  {r.note && <span className="block text-mute mt-1">{r.note}</span>}
+                <li key={r.url} className="flex gap-4 text-sm leading-relaxed">
+                  {/* a riso print of what it's about, generated from its words (components/RisoScene.jsx) */}
+                  <RisoPrint seed={r.url} about={r} className="shrink-0 w-[88px] h-[66px] rounded-md border border-line" />
+                  <span className="min-w-0">
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{r.title}</a>
+                    <span className="block font-mono text-[11px] text-mute mt-0.5">{new URL(r.url).hostname.replace(/^www\./, '')}</span>
+                    {r.note && <span className="block text-mute mt-1">{r.note}</span>}
+                  </span>
                 </li>
               ))}
             </ul>
