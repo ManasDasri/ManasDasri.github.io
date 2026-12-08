@@ -5,7 +5,6 @@ import DocLink from '@/components/DocLink';
 import GithubActivity from '@/components/GithubActivity';
 import ProofOfWork from '@/components/ProofOfWork';
 import TabbedSection from '@/components/TabbedSection';
-import Section from '@/components/Section';
 import { Greeting, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
 import { getContributions, getTickerData, prDetails } from '@/lib/ticker';
