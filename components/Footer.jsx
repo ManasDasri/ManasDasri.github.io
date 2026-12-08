@@ -4,7 +4,13 @@ import { bookCall, projects, socials } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 import Popcon from './Popcon';
 
-const forme = projects.find((p) => p.slug === 'forme');
+const site = (slug) => projects.find((p) => p.slug === slug);
+const products = [
+  ['Forme', site('forme').link, site('forme').tagline],
+  ['popconui', 'https://aeivrix.github.io/popconui', 'Outline icons that hop when you hover them'],
+  ['Sprout', site('sprout').link, site('sprout').tagline],
+  ['unclaimed', 'https://unclaimed.nyxenn.xyz/', 'Open source issues nobody has claimed yet'],
+];
 
 // Everything outside this repo the site is made with, each linking to its source.
 const CREDITS = [
@@ -143,16 +149,15 @@ export default function Footer() {
         </div>
       </details>
 
-      {/* a small ad for Forme, my component library */}
-      <a href={forme.link} target="_blank" rel="noopener noreferrer" className="group mt-4 flex items-center gap-3 rounded-xl border border-line px-2.5 py-2 no-underline hover:bg-raised/70 transition-colors">
-        <img src={forme.screenshots[0].src} alt="" loading="lazy" className="w-14 aspect-[16/10] rounded-md border border-line object-cover object-top" />
-        <span className="min-w-0 flex-1 text-[13px] leading-snug truncate">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-mute mr-2">also by me</span>
-          <span className="font-medium text-text">Forme</span>
-          <span className="text-mute"> · {forme.tagline}</span>
-        </span>
-        <span aria-hidden="true" className="shrink-0 pr-1 text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text">↗</span>
-      </a>
+      {/* the products I've built, in one line */}
+      <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[11px] text-mute">
+        <span className="uppercase tracking-wider text-[10px]">also by me</span>
+        {products.map(([name, href, what]) => (
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer" title={what} className="text-text/80 hover:text-text no-underline">
+            {name} <span aria-hidden="true" className="text-mute">↗</span>
+          </a>
+        ))}
+      </p>
 
       <div className="mt-8 flex items-center justify-between gap-4 font-mono text-[11px] text-mute">
         <span>Manas Dasari · India</span>
