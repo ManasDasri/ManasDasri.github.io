@@ -1127,6 +1127,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 .camp-who { position: absolute; display: block; cursor: default; border-radius: 3px; outline-offset: 3px; }
 a.camp-who { cursor: pointer; }
 .camp-chat { position: absolute; transform: translateX(-50%); width: min(16rem, 72%); display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.camp-hush { opacity: 0.55; font-style: italic; }
 .camp-line {
   margin: 0; width: max-content; max-width: 88%; padding: 0.22rem 0.5rem;
   background: rgb(var(--c-paper)); color: rgb(var(--c-text)); border: 1px solid rgb(var(--c-line));

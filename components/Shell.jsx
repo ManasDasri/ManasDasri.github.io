@@ -34,7 +34,7 @@ export default function Shell({ tall = false, index, children }) {
         </RisoScene>
         {children}
         <Footer />
-        <Campfire talk={talk}>
+        <Campfire sessions={talk.sessions}>
           <p className="camp-pill">
             <span className="camp-pill-fire" aria-hidden="true" />
             thanks for dropping by

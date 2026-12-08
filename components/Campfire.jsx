@@ -8,7 +8,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 // campfire two people on logs: me with a laptop, and a friend with a mug, whose figure links
 // to her site. A cat sleeps by the fire; fireflies drift over the grass.
 // While the scene is in view, the two of them chat, a line every few seconds, the last three showing.
-// The chat is written to loop (its last line leads back into its first), so it never clears and restarts (`talk`: two AI personas' chat, written before each build by scripts/camp-talk.mjs).
+// The chat comes in conversations (`sessions`, written before each build by scripts/camp-talk.mjs): one plays, they go quiet for a while, then the next starts.
 // Everything is drawn into a canvas at one art pixel per PX css px and scaled up crisp; the
 // still parts are drawn once per size and theme, and the fire, smoke, sparks, water, windmill,
 // fireflies and stars move at about ten frames a second, only on screen, and hold still with
@@ -381,30 +381,40 @@ function paint(ctx, W, H, t, still, dark) {
   ctx.putImageData(out.img, 0, 0);
 }
 
-export default function Campfire({ talk = [], children }) {
+const QUIET = 15 * 60 * 1000; // after a conversation they sit quietly this long before the next
+
+export default function Campfire({ sessions = [], children }) {
   const canvas = useRef(null);
   const [spots, setSpots] = useState(null); // where the two of us are, in % of the scene
   const [inView, setInView] = useState(false); // the chat runs while the scene is mostly in view
-  const [said, setSaid] = useState(0); // how many lines have been said, counting on past the end; the last three show
+  const [said, setSaid] = useState(0); // lines said so far in this conversation; the last three show
+  const [session, setSession] = useState(-1); // which conversation; picked at random on arrival
+  const [quiet, setQuiet] = useState(false); // between conversations, just the night
+  const talk = sessions[session] ?? [];
 
   const [tabShown, setTabShown] = useState(true); // the tab is the one in front; in the background the chat waits
   const chat = useRef(null), tops = useRef(new Map());
 
-  // each line comes after a beat as long as it takes to read the last one, give or take;
-  // past the last line it carries on into the first again, without clearing the bubbles
+  useEffect(() => { if (sessions.length) setSession(Math.floor(Math.random() * sessions.length)); }, [sessions]);
+  // each line comes after a beat as long as it takes to read the last one, give or take. After
+  // the last line they go quiet (the bubbles fade a little later), then start the next conversation
   useEffect(() => {
+    if (quiet) {
+      const id = setTimeout(() => { setQuiet(false); setSaid(0); setSession((i) => (i + 1) % sessions.length); }, QUIET);
+      return () => clearTimeout(id);
+    }
     if (!inView || !tabShown || !talk.length) return;
-    const last = said ? talk[(said - 1) % talk.length] : '';
+    const last = said ? talk[said - 1] : '';
     const beat = said ? 1400 + last.length * 45 + Math.random() * 1200 : 900;
-    const id = setTimeout(() => setSaid((n) => n + 1), beat);
+    const id = setTimeout(() => (said < talk.length ? setSaid((n) => n + 1) : setQuiet(true)), said < talk.length ? beat : beat + 6000);
     return () => clearTimeout(id);
-  }, [inView, tabShown, said, talk]);
+  }, [inView, tabShown, said, talk, quiet, sessions.length]);
   useEffect(() => {
     const on = () => setTabShown(!document.hidden);
     document.addEventListener('visibilitychange', on);
     return () => document.removeEventListener('visibilitychange', on);
   }, []);
-  const shown = talk.length ? Array.from({ length: Math.min(3, said) }, (_, k) => said - Math.min(3, said) + k).map((i) => [talk[i % talk.length], i]) : [];
+  const shown = quiet ? [] : Array.from({ length: Math.min(3, said) }, (_, k) => said - Math.min(3, said) + k).map((i) => [talk[i], `${session}-${i}`, i]);
 
   // the bubbles that stay glide up to their new places rather than jumping (FLIP)
   useLayoutEffect(() => {
@@ -462,9 +472,10 @@ export default function Campfire({ talk = [], children }) {
         <>
           <a className="camp-who" style={spots.her} href={HER_SITE} target="_blank" rel="noopener noreferrer" aria-label="My friend’s site, in a new tab" />
           <div className="camp-chat" style={spots.chat} ref={chat}>
-            {shown.map(([line, i], k) => (
-              <p key={i} data-k={i} className={`camp-line ${i % 2 ? 'her' : 'me'}${k === 0 && shown.length === 3 ? ' old' : ''}`}>{line}</p>
+            {shown.map(([line, key, i], k) => (
+              <p key={key} data-k={key} className={`camp-line ${i % 2 ? 'her' : 'me'}${k === 0 && shown.length === 3 ? ' old' : ''}`}>{line}</p>
             ))}
+            {quiet && <p className="camp-line camp-hush">they’re quiet for a while, just enjoying the night</p>}
           </div>
         </>
       )}
