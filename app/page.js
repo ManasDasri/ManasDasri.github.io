@@ -10,7 +10,6 @@ import { Greeting, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
 import { getContributions, getTickerData, prDetails } from '@/lib/ticker';
 import OssPeek from '@/components/OssPeek';
-import NowPlaying from '@/components/NowPlaying';
 import { InlineSticker } from '@/components/Sticker';
 import { SiCoursera, SiDatacamp } from 'react-icons/si';
 import { projects, socials, skills, status, oss, certificates, bookCall } from '@/lib/data';
@@ -106,7 +105,6 @@ export default async function Home() {
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 font-mono text-[11px] text-mute">
                 <span>CSE, Amrita School of Engineering, class of 2028</span>
               </p>
-              <NowPlaying />
             </div>
           </div>
 

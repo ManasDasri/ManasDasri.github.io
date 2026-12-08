@@ -30,8 +30,6 @@ const CREDITS = [
     ['GitHub API', 'https://docs.github.com/en/rest'],
     ['GitHub Contributions API', 'https://github.com/grubersjoe/github-contributions-api'],
     ['LeetCode', 'https://leetcode.com'],
-    ['ListenBrainz', 'https://listenbrainz.org'],
-    ['Cover Art Archive', 'https://coverartarchive.org'],
     ['cal.com', 'https://cal.com'],
   ]],
   ['Built with', [
