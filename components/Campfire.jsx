@@ -7,8 +7,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 // and a rowboat, a wooden farmhouse with a windmill turning beside it, and by a stone-ringed
 // campfire two people on logs: me with a laptop, and a friend with a mug, whose figure links
 // to her site. A cat sleeps by the fire; fireflies drift over the grass.
-// While the scene is in view, the two of them chat, a line every few seconds, the last three showing,
-// then it starts over (`talk`: two AI personas' chat, written before each build by scripts/camp-talk.mjs).
+// While the scene is in view, the two of them chat, a line every few seconds, the last three showing.
+// The chat is written to loop (its last line leads back into its first), so it never clears and restarts (`talk`: two AI personas' chat, written before each build by scripts/camp-talk.mjs).
 // Everything is drawn into a canvas at one art pixel per PX css px and scaled up crisp; the
 // still parts are drawn once per size and theme, and the fire, smoke, sparks, water, windmill,
 // fireflies and stars move at about ten frames a second, only on screen, and hold still with
@@ -385,18 +385,18 @@ export default function Campfire({ talk = [], children }) {
   const canvas = useRef(null);
   const [spots, setSpots] = useState(null); // where the two of us are, in % of the scene
   const [inView, setInView] = useState(false); // the chat runs while the scene is mostly in view
-  const [said, setSaid] = useState(0); // how many lines have been said; the last three show
+  const [said, setSaid] = useState(0); // how many lines have been said, counting on past the end; the last three show
 
   const [tabShown, setTabShown] = useState(true); // the tab is the one in front; in the background the chat waits
   const chat = useRef(null), tops = useRef(new Map());
 
-  // each line comes after a beat as long as it takes to read the last one, give or take; after
-  // the last line, a pause, then the chat starts over
+  // each line comes after a beat as long as it takes to read the last one, give or take;
+  // past the last line it carries on into the first again, without clearing the bubbles
   useEffect(() => {
     if (!inView || !tabShown || !talk.length) return;
-    const last = talk[said - 1] ?? '';
-    const beat = said >= talk.length ? 6000 : said ? 1400 + last.length * 45 + Math.random() * 1200 : 900;
-    const id = setTimeout(() => setSaid((n) => (n >= talk.length ? 0 : n + 1)), beat);
+    const last = said ? talk[(said - 1) % talk.length] : '';
+    const beat = said ? 1400 + last.length * 45 + Math.random() * 1200 : 900;
+    const id = setTimeout(() => setSaid((n) => n + 1), beat);
     return () => clearTimeout(id);
   }, [inView, tabShown, said, talk]);
   useEffect(() => {
@@ -404,7 +404,7 @@ export default function Campfire({ talk = [], children }) {
     document.addEventListener('visibilitychange', on);
     return () => document.removeEventListener('visibilitychange', on);
   }, []);
-  const shown = talk.slice(0, said).map((line, i) => [line, i]).slice(-3);
+  const shown = talk.length ? Array.from({ length: Math.min(3, said) }, (_, k) => said - Math.min(3, said) + k).map((i) => [talk[i % talk.length], i]) : [];
 
   // the bubbles that stay glide up to their new places rather than jumping (FLIP)
   useLayoutEffect(() => {

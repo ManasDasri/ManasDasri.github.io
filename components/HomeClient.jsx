@@ -38,6 +38,9 @@ export function TopNav() {
   const items = useRef({});
   useEffect(() => setHere(links.find(([href]) => location.pathname.startsWith(href))?.[0] ?? null), []);
   const on = hover ?? here;
+  // when the goo fades out it stays where it was, instead of jumping back to the first item
+  const last = useRef(links[0][0]);
+  if (on) last.current = on;
 
   return (
     <nav aria-label="Sections" className="sticky top-3 z-30 mx-3 sm:mx-4 mt-3 flex items-center gap-1 rounded-full border border-line bg-paper/85 backdrop-blur-md p-1 shadow-[0_6px_24px_-14px_rgb(0_0_0/0.35)]">
@@ -45,7 +48,7 @@ export function TopNav() {
         <img src="/pfp-112.jpg" alt="" className="w-8 h-8 rounded-full object-cover" />
       </a>
       <div className="relative flex items-center gap-0.5 overflow-x-auto no-scrollbar" onPointerLeave={() => setHover(null)}>
-        <Goo target={items.current[on ?? links[0][0]]} show={on != null} />
+        <Goo target={items.current[last.current]} show={on != null} />
         {links.map(([href, label, icon]) => (
           <a
             key={href}

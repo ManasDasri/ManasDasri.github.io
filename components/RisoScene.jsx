@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // A picture printed like a two-colour risograph: the page's ink (black, or white in dark
 // mode) and a fluorescent pink, each laid down as its own rotated halftone screen, a hair out
@@ -21,6 +21,7 @@ uniform int scene;     // see SCENES below
 uniform vec3 ink;
 uniform vec3 pop;
 uniform vec3 paper;
+uniform float seed;    // scene 14: which of the generated prints
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){
@@ -321,6 +322,39 @@ vec2 links(vec2 p, vec2 size){
   return vec2(inkC, popC);
 }
 
+// a generated print for anything without its own scene (resources): the seed picks one of four
+// layouts (a sun over hills, overlapping discs, bands of waves, a field of dots) and places it
+float rnd(float k){ return hash(vec2(seed * 91.7 + 3.1, k)); }
+vec2 gen(vec2 p, vec2 size){
+  vec2 uv = p / size.y;
+  float ar = size.x / size.y, m = floor(rnd(1.) * 4.);
+  float inkC = .05 * step(.5, hash(floor(p / 3.))), popC = 0.;
+  if (m < 1.){
+    vec2 c = vec2(ar * (.25 + .5 * rnd(2.)), .3 + .2 * rnd(3.));
+    float r = .2 + .12 * rnd(4.), d = length(uv - c);
+    if (d < r && !(uv.y > c.y && fract(uv.y * 16.) < .35)) popC = .9;
+    float hill = .62 + .1 * rnd(5.) + .07 * sin(uv.x * (3. + 4. * rnd(6.)) + rnd(7.) * 6.);
+    if (uv.y > hill) inkC = .5 + .45 * (uv.y - hill) / (1. - hill);
+  } else if (m < 2.){
+    for (int i = 0; i < 4; i++){
+      float fi = float(i);
+      vec2 c = vec2(ar * rnd(10. + fi), .15 + .7 * rnd(20. + fi));
+      float r = .14 + .22 * rnd(30. + fi), d = length(uv - c);
+      if (d < r){ if (mod(fi, 2.) < 1.) popC = max(popC, .85); else inkC = max(inkC, .3 + .6 * (1. - d / r)); }
+    }
+  } else if (m < 3.){
+    float f = 5. + 7. * rnd(2.);
+    float band = uv.y * f + .5 * sin(uv.x * (3. + 5. * rnd(4.)) + rnd(5.) * 6.);
+    if (fract(band) < .5){ if (mod(floor(band), 2.) < 1.) popC = .85; else inkC = .65; }
+  } else {
+    float cell = .08 + .05 * rnd(4.);
+    vec2 g = floor(uv / cell), f = fract(uv / cell) - .5;
+    float v = fbm(g * .3 + rnd(2.) * 40.);
+    if (length(f) < .48 * smoothstep(.3, .72, v)){ if (v > .5 + .1 * rnd(3.)) popC = .9; else inkC = .85; }
+  }
+  return vec2(inkC, popC);
+}
+
 float screen(vec2 px, float ang, float cell, float cov){
   vec2 q = rot(ang) * px;
   vec2 g = (fract(q / cell) - .5) * cell;
@@ -340,6 +374,7 @@ vec2 pick(vec2 p, vec2 size){
   if (scene == 9) return cone(p, size);
   if (scene == 10) return candles(p, size);
   if (scene == 13) return links(p, size);
+  if (scene == 14) return gen(p, size);
   return issues(p, size);
 }
 
@@ -363,6 +398,70 @@ void main(){
 const SCENES = { sky: 0, 'med-eeg': 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11, clouds: 12, linklab: 13 };
 export const hasArt = (key) => key in SCENES;
 
+function setup(gl) {
+  const compile = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  return Object.fromEntries(['res', 'dpr', 't', 'scene', 'ink', 'pop', 'paper', 'seed'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+}
+const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
+
+// Small generated prints (a resource's thumbnail), seeded by any string such as its URL. They all
+// share one hidden canvas and come out as images, since a page can only hold a few WebGL contexts.
+let shared;
+function print(seed, w, h) {
+  if (!shared) {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
+    if (!gl) return null;
+    shared = { c, gl, u: setup(gl) };
+  }
+  const { c, gl, u } = shared;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  c.width = Math.round(w * dpr);
+  c.height = Math.round(h * dpr);
+  gl.viewport(0, 0, c.width, c.height);
+  gl.uniform2f(u.res, c.width, c.height);
+  gl.uniform1f(u.dpr, dpr);
+  gl.uniform1f(u.t, 20);
+  gl.uniform1i(u.scene, 14);
+  gl.uniform1f(u.seed, [...seed].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) / 4294967296);
+  gl.uniform3fv(u.ink, token('text'));
+  gl.uniform3fv(u.pop, token('pop'));
+  gl.uniform3fv(u.paper, token('paper'));
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  return c.toDataURL();
+}
+
+export function RisoPrint({ seed, className = '' }) {
+  const box = useRef(null);
+  const [src, setSrc] = useState(null);
+  useEffect(() => {
+    const draw = () => box.current && setSrc(print(seed, box.current.clientWidth, box.current.clientHeight));
+    draw();
+    window.addEventListener('theme-change', draw);
+    return () => window.removeEventListener('theme-change', draw);
+  }, [seed]);
+  return (
+    <span ref={box} aria-hidden="true" className={`block overflow-hidden bg-paper ${className}`}>
+      {src && <img src={src} alt="" className="block w-full h-full" />}
+    </span>
+  );
+}
+
 export default function RisoScene({ scene = 'sky', className = '', children }) {
   const canvas = useRef(null);
 
@@ -371,26 +470,9 @@ export default function RisoScene({ scene = 'sky', className = '', children }) {
     const gl = el.getContext('webgl', { antialias: false });
     if (!gl) return; // no WebGL: the paper-coloured box stays
 
-    const compile = (type, src) => {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
-      return s;
-    };
-    const prog = gl.createProgram();
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(prog);
-    gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(['res', 'dpr', 't', 'scene', 'ink', 'pop', 'paper'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+    const u = setup(gl);
     gl.uniform1i(u.scene, SCENES[scene] ?? 0);
 
-    const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
     // the clouds drift (about 30 frames a second, only on screen); everything else is drawn once
     const moving = scene === 'clouds' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const start = performance.now() - 20000;
