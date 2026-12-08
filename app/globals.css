@@ -443,6 +443,11 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 /* theme switch (lib/themes.js): the new theme is clipped open in a circle over the old one */
 .theme-vt::view-transition-old(root), .theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .theme-vt::view-transition-group(*) { animation-duration: 0s; }
+/* the bulb's light: the new theme grows from the bulb with a soft edge (lib/themes.js animates --vt-r) */
+@property --vt-r { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.theme-vt::view-transition-new(root) {
+  mask: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-r) - 140px), transparent var(--vt-r));
+}
 
 /* every heading is set in Instrument Serif, which has one weight; mono labels stay mono */
 :is(h1, h2, h3):not(.font-mono, .sr-only) {
