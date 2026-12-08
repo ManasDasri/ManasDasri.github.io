@@ -147,7 +147,7 @@ export default async function Home() {
             </li>
             <li>
               Right now that&rsquo;s <Chip href="/projects/clause-risk-review/" icon={Scale} color="#7C5CFF">Clause Risk Review</Chip>, BERT against Legal-BERT on
-              contracts, and <Chip href="/projects/med-eeg/" icon={Brain} color="#EC4899">Med-EEG</Chip>, EEG biomarkers tested against non-EEG baselines.
+              contracts, and <Chip href="/projects/nerv/" icon={Brain} color="#EC4899">NERV</Chip>, re-testing meditation EEG biomarkers with corrected labels.
             </li>
             <li>
               I also build <strong className="font-medium text-text">developer tools</strong> <InlineSticker name="CraftScissors" rotate={10} /> like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents

@@ -21,10 +21,10 @@ export const metadata = {
 
 const EMAIL = 'dasarimanas049@gmail.com';
 const REVIEWED = '2026-11-08';
-const FEATURED = ['clause-risk-review', 'med-eeg', 'sprout'];
+const FEATURED = ['clause-risk-review', 'nerv', 'sprout'];
 const SKILLS = [
-  { group: 'Machine learning', items: [['Python'], ['PyTorch', 'clause-risk-review'], ['Transformers', 'clause-risk-review'], ['scikit-learn', 'med-eeg'], ['held-out and cross-subject evaluation', 'med-eeg'], ['leakage prevention', 'clause-risk-review']] },
-  { group: 'Research and signals', items: [['MNE (EEG)', 'med-eeg'], ['spectral analysis', 'med-eeg'], ['mixed-effects models (statsmodels)', 'med-eeg'], ['permutation tests', 'med-eeg'], ['pre-registration', 'med-eeg']] },
+  { group: 'Machine learning', items: [['Python'], ['PyTorch', 'clause-risk-review'], ['Transformers', 'clause-risk-review'], ['scikit-learn', 'nerv'], ['held-out and cross-subject evaluation', 'nerv'], ['leakage prevention', 'clause-risk-review']] },
+  { group: 'Research and signals', items: [['MNE (EEG)', 'nerv'], ['spectral analysis', 'nerv'], ['mixed-effects models (statsmodels)', 'nerv'], ['permutation tests', 'nerv'], ['pre-registration', 'nerv']] },
   { group: 'Engineering', items: [['Go', 'sprout'], ['JavaScript / TypeScript', 'forme'], ['React', 'forme'], ['FastAPI', 'atmos'], ['Git, Linux, CI'], ['MCP', 'sprout']] },
 ];
 const WRITING = [

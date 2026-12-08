@@ -16,7 +16,7 @@ import DocViewer from '@/components/DocViewer';
 const NO_RISE_AFTER_MORPH = `addEventListener('pagereveal',function(e){if(e.viewTransition){var s=new CSSStyleSheet();s.replaceSync('.morph{animation:none}');document.adoptedStyleSheets=document.adoptedStyleSheets.concat(s)}})`;
 
 const description =
-  'CS undergrad at Amrita running reproducible machine learning experiments (Clause Risk Review, Med-EEG) and building developer tools (Sprout).';
+  'CS undergrad at Amrita running reproducible machine learning experiments (Clause Risk Review, NERV) and building developer tools (Sprout).';
 
 export const metadata = {
   metadataBase: new URL(SITE),
