@@ -62,7 +62,8 @@ export function TopNav() {
           >
             <span className="goo-label inline-flex items-center gap-1.5">
               <Popcon name={icon} />
-              {label}
+              {/* on narrow screens the other pages are icons only, so all four fit */}
+              <span className={here === href ? undefined : 'max-sm:sr-only'}>{label}</span>
             </span>
           </a>
         ))}
