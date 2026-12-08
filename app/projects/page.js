@@ -1,7 +1,7 @@
-import Popcon from '@/components/Popcon';
 import { byRank, projects } from '@/lib/data';
 import PageShell from '@/components/PageShell';
 import KoiShot from '@/components/KoiShot';
+import OctoTile from '@/components/OctoTile';
 
 export const metadata = {
   title: 'Projects · Manas Dasari',
@@ -33,10 +33,8 @@ export default function Projects() {
                   </KoiShot>
                 ) : (
                 <span className="shot-frame block">
-                    {/* nothing to show yet: the GitHub mark on a dotted tile, since the source is what there is */}
-                    <span className="flex w-full h-full items-center justify-center bg-[radial-gradient(rgb(var(--c-text)/0.18)_1.2px,transparent_1.3px)] [background-size:10px_10px]">
-                      <span className="text-text/80"><Popcon name="github" size={48} /></span>
-                    </span>
+                    {/* nothing to show yet: the octocat on a dotted tile, which gets to work on hover */}
+                    <OctoTile />
                 </span>
                 )}
               </a>
