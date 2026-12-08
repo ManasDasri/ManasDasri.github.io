@@ -32,7 +32,7 @@ export default function Projects() {
                     <img src={p.screenshots[0].src} alt="" loading="lazy" />
                   </KoiShot>
                 ) : (
-                <span className="shot-frame block">
+                <span className="shot">
                     {/* nothing to show yet: the octocat on a dotted tile, which gets to work on hover */}
                     <OctoTile />
                 </span>
