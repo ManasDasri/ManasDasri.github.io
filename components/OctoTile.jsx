@@ -33,7 +33,7 @@ export default function OctoTile() {
     const MARK = new Path2D(MARK_D); // Path2D only exists in the browser
     let W = 0, H = 0, raf = 0, last = 0, t = 0, on = 0, goal = 0;
     let px = -1e3, py = -1e3, ink, faint, pink;
-    let dots = []; // every grid dot: where it lives, where it's going, where it is
+    let dots = [], sprite = null; // every grid dot: where it lives, where it's going, where it is
 
     const colours = () => { ink = cssColor('text', 0.9); faint = cssColor('text', 0.18); pink = cssColor('pop'); };
 
@@ -76,7 +76,13 @@ export default function OctoTile() {
       // the small mascot sits in the middle at rest and fades as the dots arrive
       if (on < 0.6) {
         ctx.globalAlpha = 1 - on / 0.6;
-        ctx.save(); ctx.translate(cx - 24, cy - 24); drawCat(ctx, MARK, ink, 48); ctx.restore();
+        if (!sprite || sprite.ink !== ink) {
+          sprite = document.createElement('canvas');
+          sprite.width = sprite.height = 96;
+          sprite.ink = ink;
+          drawCat(sprite.getContext('2d'), MARK, ink, 96);
+        }
+        ctx.drawImage(sprite, cx - 24, cy - 24, 48, 48);
         ctx.globalAlpha = 1;
       }
       const sweep = (t * 0.45) % 2.4 - 0.7; // the shimmer's position across the cat, now and then
@@ -160,5 +166,5 @@ export default function OctoTile() {
   }, []);
 
   // the canvas draws the dot grid itself, so the dots can move
-  return <canvas ref={canvas} aria-hidden="true" className="block w-full h-full" />;
+  return <canvas ref={canvas} aria-hidden="true" className="on block w-full h-full" />;
 }
