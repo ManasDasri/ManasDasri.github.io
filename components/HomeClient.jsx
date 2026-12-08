@@ -47,7 +47,7 @@ export function TopNav() {
       <a href="/" aria-label="Home" className="shrink-0">
         <img src="/pfp-112.jpg" alt="" className="w-8 h-8 rounded-full object-cover" />
       </a>
-      <div className="relative flex items-center gap-0.5 overflow-x-auto no-scrollbar" onPointerLeave={() => setHover(null)}>
+      <div className="relative flex items-center gap-1.5 sm:gap-2.5 min-w-0" onPointerLeave={() => setHover(null)}>
         <Goo target={items.current[last.current]} show={on != null} />
         {links.map(([href, label, icon]) => (
           <a
