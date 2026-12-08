@@ -20,7 +20,7 @@ export function GET(_req, { params }) {
       kicker: 'Recruiter view',
       title: 'Manas Dasari',
       subtitle: 'AI/ML engineering, research and applied AI internships',
-      meta: 'Clause Risk Review · Med-EEG · Sprout',
+      meta: 'Clause Risk Review · NERV · Sprout',
       path: '/recruiter/',
     });
   const [, kind, slug] = params.card.match(/^(project|post)-(.+)\.png$/);

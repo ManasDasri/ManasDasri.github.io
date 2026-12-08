@@ -82,7 +82,7 @@ float seg(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; float h = clamp(
 float box(vec2 p, vec2 h, float r){ vec2 d = abs(p) - h + r; return length(max(d, 0.)) + min(max(d.x, d.y), 0.) - r; }
 
 // ---------- one small print per project ----------
-// med-eeg: seven channels of EEG, a gamma burst in pink
+// nerv: seven channels of EEG, a gamma burst in pink
 float burstAt(float x){ return exp(-pow((x - .62) / .06, 2.)); }
 float eegSignal(float x, float k){
   float alpha = sin(x * 58. + k * 1.7) * .22 + sin(x * 23. + k * 2.9) * .18;
@@ -360,7 +360,7 @@ void main(){
 }`;
 
 // the header and footer, then one print per project (by slug, or name when it has no page)
-const SCENES = { sky: 0, 'med-eeg': 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11, clouds: 12, linklab: 13 };
+const SCENES = { sky: 0, nerv: 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11, clouds: 12, linklab: 13 };
 export const hasArt = (key) => key in SCENES;
 
 export default function RisoScene({ scene = 'sky', className = '', children }) {
