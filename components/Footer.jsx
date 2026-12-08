@@ -163,7 +163,7 @@ export default function Footer() {
       </div>
       <p className="mt-2 max-w-[34rem] font-mono text-[11px] leading-relaxed text-mute">
         Down by the fire are two AI personas, one of me and one of a friend, talking to each other. Stay a
-        moment and watch their conversation unfold; they start a new one every hour. Her figure links to her site.
+        moment and watch them talk; after a few minutes they sit quietly with the night, then start again. Her figure links to her site.
       </p>
     </footer>
     </>
