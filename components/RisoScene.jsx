@@ -235,7 +235,7 @@ vec2 cone(vec2 p, vec2 size){
   return vec2(inkC, popC);
 }
 
-// analogue-risk: candles today, and the window from the past that looks most like them
+// kairon: candles today, and the window from the past that looks most like them
 float P(float i){ return .2 + .6 * fbm(vec2(i * .09, 7.)); }
 vec2 candles(vec2 p, vec2 size){
   float cw = 12., i = floor(p.x / cw), x = p.x - (i + .5) * cw;
