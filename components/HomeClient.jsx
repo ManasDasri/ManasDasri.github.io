@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import PullCord from './PullCord';
 import Popcon from './Popcon';
 import { Mail } from 'jiggicons-react'; // the Contact pill keeps its Jiggicon
 import { readTheme, setTheme } from '@/lib/themes';
@@ -97,14 +98,17 @@ export function TopNav() {
         >
           <Popcon name="github" size={16} />
         </a>
-        <button
-          type="button"
-          onClick={(e) => setTheme(dark ? 'light' : 'dark', e.currentTarget)}
-          className="w-8 h-8 flex items-center justify-center rounded-full text-text/80 hover:bg-raised hover:text-text"
-          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-        >
-          <Popcon name="bulb" size={18} filled={dark} />
-        </button>
+        <span className="relative">
+          <button
+            type="button"
+            onClick={(e) => setTheme(dark ? 'light' : 'dark', e.currentTarget)}
+            className="w-8 h-8 flex items-center justify-center rounded-full text-text/80 hover:bg-raised hover:text-text"
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            <Popcon name="bulb" size={18} filled={dark} />
+          </button>
+          <PullCord onPull={(el) => setTheme(dark ? 'light' : 'dark', el)} label={dark ? 'Pull the cord for light mode' : 'Pull the cord for dark mode'} />
+        </span>
       </div>
     </nav>
   );
