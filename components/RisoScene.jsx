@@ -21,7 +21,8 @@ uniform int scene;     // see SCENES below
 uniform vec3 ink;
 uniform vec3 pop;
 uniform vec3 paper;
-uniform float seed;    // scene 14: which of the generated prints
+uniform float seed;    // scene 14: varies a generated print's details
+uniform float motif;   // scene 14: what it shows
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){
@@ -322,35 +323,109 @@ vec2 links(vec2 p, vec2 size){
   return vec2(inkC, popC);
 }
 
-// a generated print for anything without its own scene (resources): the seed picks one of four
-// layouts (a sun over hills, overlapping discs, bands of waves, a field of dots) and places it
+// a generated print for a resource: the motif says what it's about (picked from its words, see
+// MOTIFS below) and the seed varies the details, so two links on one subject still differ
 float rnd(float k){ return hash(vec2(seed * 91.7 + 3.1, k)); }
 vec2 gen(vec2 p, vec2 size){
   vec2 uv = p / size.y;
-  float ar = size.x / size.y, m = floor(rnd(1.) * 4.);
+  float ar = size.x / size.y, m = motif;
   float inkC = .05 * step(.5, hash(floor(p / 3.))), popC = 0.;
-  if (m < 1.){
-    vec2 c = vec2(ar * (.25 + .5 * rnd(2.)), .3 + .2 * rnd(3.));
-    float r = .2 + .12 * rnd(4.), d = length(uv - c);
-    if (d < r && !(uv.y > c.y && fract(uv.y * 16.) < .35)) popC = .9;
-    float hill = .62 + .1 * rnd(5.) + .07 * sin(uv.x * (3. + 4. * rnd(6.)) + rnd(7.) * 6.);
-    if (uv.y > hill) inkC = .5 + .45 * (uv.y - hill) / (1. - hill);
-  } else if (m < 2.){
+  if (m < .5){
+    // nature: a leaf with its veins, and seeds drifting round it
+    inkC = max(inkC, stars(p, 13., .12) * .8);
+    vec2 q = rot(-.5 + .5 * rnd(2.)) * (uv - vec2(ar * (.42 + .16 * rnd(3.)), .5));
+    float off = .27, R = .4;
+    bool in_ = length(q - vec2(0., off)) < R && length(q + vec2(0., off)) < R;
+    if (in_){
+      popC = .85;
+      if (abs(q.y) < .01 || (abs(q.y) > .02 && abs(fract((q.x + abs(q.y) * 1.3) * 11.) - .5) < .07)) inkC = .95;
+    }
+    if (q.x < -.27 && q.x > -.42 && abs(q.y - (q.x + .27) * .4) < .012) inkC = 1.;
+  } else if (m < 1.5){
+    // algorithms: bars half sorted, the two being swapped in pink
+    float n = 9., x0 = ar * .12, w = ar * .76 / n;
+    float i = floor((uv.x - x0) / w), f = fract((uv.x - x0) / w);
+    if (i >= 0. && i < n && f > .18 && f < .82){
+      float a = floor(rnd(2.) * 7.), h = .12 + .66 * (i / (n - 1.));
+      if (i == a) h = .12 + .66 * ((a + 2.) / (n - 1.));
+      if (i == a + 2.) h = .12 + .66 * (a / (n - 1.));
+      if (uv.y > .86 - h && uv.y < .86){ if (i == a || i == a + 2.) popC = .95; else inkC = .75; }
+    }
+    if (abs(uv.y - .875) < .008 && uv.x > x0 - .02 && uv.x < ar * .9) inkC = 1.;
+  } else if (m < 2.5){
+    // a roadmap: a dashed road winding past milestones to a pink flag
+    float k = 4. + 2. * rnd(2.), ph = rnd(3.) * 6.28;
+    float y = .62 + .14 * sin(uv.x * k + ph), dy = .14 * k * cos(uv.x * k + ph);
+    float d = abs(uv.y - y) / sqrt(1. + dy * dy);
+    if (d < .05) inkC = max(inkC, .3);
+    if (d < .012 && fract(uv.x * 9.) < .55) inkC = 1.;
+    for (int j = 0; j < 5; j++){
+      float x = ar * (.1 + .72 * float(j) / 4.), yy = .62 + .14 * sin(x * k + ph);
+      float r = length(uv - vec2(x, yy));
+      if (j == 4){
+        if (seg(uv, vec2(x, yy), vec2(x, yy - .32)) < .01) inkC = 1.;
+        vec2 fq = uv - vec2(x, yy - .32);
+        if (fq.y > 0. && fq.y < .12 && fq.x > -.18 * (1. - abs(fq.y - .06) / .06 * .5) && fq.x < 0.) popC = .95;
+      } else if (r < .055){ popC = r > .03 ? 0. : .95; inkC = r > .03 ? 1. : 0.; }
+    }
+  } else if (m < 3.5){
+    // reading: an open book, lines of text, a pink ribbon
+    vec2 c = vec2(ar * .5, .52);
+    float side = sign(uv.x - c.x), dx = abs(uv.x - c.x);
+    float top = .2 + .06 * sin(dx / .42 * 3.14);
+    if (dx < .42 && uv.y > top && uv.y < .84){
+      inkC = max(inkC, .12);
+      if (dx > .06 && dx < .36 && uv.y > top + .07 && fract((uv.y - top) * 15.) < .3 && hash(vec2(floor((uv.y - top) * 15.), side)) > .12) inkC = .7;
+      if (dx < .006) inkC = 1.;
+    }
+    if (abs(uv.x - c.x - .2) < .025 && uv.y > .2 && uv.y < .95 && !(uv.y > .9 && abs(uv.x - c.x - .2) > .025 - (uv.y - .9))) popC = .95;
+  } else if (m < 4.5){
+    // data: points scattered round a curve, the fitted line in pink
+    vec2 o = vec2(ar * .12, .86);
+    if ((abs(uv.x - o.x) < .006 && uv.y > .12 && uv.y < o.y) || (abs(uv.y - o.y) < .006 && uv.x > o.x && uv.x < ar * .9)) inkC = 1.;
+    float x = (uv.x - o.x) / (ar * .76), fy = o.y - .1 - .6 * smoothstep(0., 1., x);
+    if (x > 0. && x < 1. && abs(uv.y - fy) < .012) popC = .95;
+    for (int j = 0; j < 22; j++){
+      float px = rnd(40. + float(j)), py = o.y - .1 - .6 * smoothstep(0., 1., px) + (rnd(80. + float(j)) - .5) * .22;
+      if (length(uv - vec2(o.x + px * ar * .76, py)) < .022) inkC = 1.;
+    }
+  } else if (m < 5.5){
+    // tools: a terminal window, a prompt, a pink cursor
+    vec2 c = vec2(ar * .5, .5), hs = vec2(min(ar * .4, .75), .34);
+    float b = box(uv - c, hs, .04);
+    if (b < 0.){
+      inkC = max(inkC, b > -.012 ? 1. : .1);
+      float tb = c.y - hs.y + .1;
+      if (uv.y < tb) inkC = .85;
+      for (int j = 0; j < 3; j++) if (length(uv - vec2(c.x - hs.x + .07 + float(j) * .06, tb - .05)) < .018) { inkC = 0.; popC = j == 0 ? .95 : 0.; }
+      float row = floor((uv.y - tb - .05) / .09), fy = fract((uv.y - tb - .05) / .09);
+      float x = uv.x - (c.x - hs.x + .08), len = (.3 + .6 * hash(vec2(row, seed))) * hs.x * 1.6;
+      if (row >= 0. && row < 4. && fy < .4 && x > 0.){
+        if (x < .04) popC = .9;
+        else if (x > .07 && x < len && fract(x * 18.) < .75) inkC = .8;
+        if (row == 3. && x > .07 && x < .11) { popC = .95; inkC = 0.; }
+      }
+    }
+  } else if (m < 6.5){
+    // design: overlapping discs
     for (int i = 0; i < 4; i++){
       float fi = float(i);
       vec2 c = vec2(ar * rnd(10. + fi), .15 + .7 * rnd(20. + fi));
       float r = .14 + .22 * rnd(30. + fi), d = length(uv - c);
       if (d < r){ if (mod(fi, 2.) < 1.) popC = max(popC, .85); else inkC = max(inkC, .3 + .6 * (1. - d / r)); }
     }
-  } else if (m < 3.){
+  } else if (m < 7.5){
+    // media: bands of waves
     float f = 5. + 7. * rnd(2.);
     float band = uv.y * f + .5 * sin(uv.x * (3. + 5. * rnd(4.)) + rnd(5.) * 6.);
     if (fract(band) < .5){ if (mod(floor(band), 2.) < 1.) popC = .85; else inkC = .65; }
   } else {
-    float cell = .08 + .05 * rnd(4.);
-    vec2 g = floor(uv / cell), f = fract(uv / cell) - .5;
-    float v = fbm(g * .3 + rnd(2.) * 40.);
-    if (length(f) < .48 * smoothstep(.3, .72, v)){ if (v > .5 + .1 * rnd(3.)) popC = .9; else inkC = .85; }
+    // anything else: a sun over hills
+    vec2 c = vec2(ar * (.25 + .5 * rnd(2.)), .3 + .2 * rnd(3.));
+    float r = .2 + .12 * rnd(4.), d = length(uv - c);
+    if (d < r && !(uv.y > c.y && fract(uv.y * 16.) < .35)) popC = .9;
+    float hill = .62 + .1 * rnd(5.) + .07 * sin(uv.x * (3. + 4. * rnd(6.)) + rnd(7.) * 6.);
+    if (uv.y > hill) inkC = .5 + .45 * (uv.y - hill) / (1. - hill);
   }
   return vec2(inkC, popC);
 }
@@ -415,14 +490,31 @@ function setup(gl) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  return Object.fromEntries(['res', 'dpr', 't', 'scene', 'ink', 'pop', 'paper', 'seed'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  return Object.fromEntries(['res', 'dpr', 't', 'scene', 'ink', 'pop', 'paper', 'seed', 'motif'].map((n) => [n, gl.getUniformLocation(prog, n)]));
 }
 const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
+
+// What a resource's print shows, from the words in its title, note and category (first match
+// wins; anything else gets a sun over hills). A resource's `art` field, set in the CMS, overrides it.
+const MOTIFS = [
+  ['nature', /nature|organic|evolution|biolog|plant|ecolog|emergen|garden|forest/],
+  ['algorithms', /algorithm|sorting|data structure|leetcode|\bdsa\b|competitive|interview/],
+  ['roadmap', /roadmap|path|journey|career|route|curriculum|step.by.step/],
+  ['reading', /book|reading|paper|article|blog|newsletter|handbook|\bwiki/],
+  ['data', /machine learning|\bml\b|\bai\b|\bdata\b|statistic|\bmath|neural|probab|kaggle|model/],
+  ['tools', /terminal|\bcli\b|shell|linux|\btools?\b|editor|\bvim|\bgit\b|devops|command/],
+  ['design', /design|\bui\b|\bux\b|font|typograph|colou?r|figma|\bcss\b|\bart\b|illustrat/],
+  ['media', /video|music|audio|sound|podcast|youtube|film/],
+];
+const motifFor = (r) => {
+  const i = MOTIFS.findIndex(([name, re]) => r.art ? name === r.art : re.test(`${r.title} ${r.note ?? ''} ${r.category ?? ''}`.toLowerCase()));
+  return i < 0 ? MOTIFS.length : i;
+};
 
 // Small generated prints (a resource's thumbnail), seeded by any string such as its URL. They all
 // share one hidden canvas and come out as images, since a page can only hold a few WebGL contexts.
 let shared;
-function print(seed, w, h) {
+function print(seed, motif, w, h) {
   if (!shared) {
     const c = document.createElement('canvas');
     const gl = c.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
@@ -438,6 +530,7 @@ function print(seed, w, h) {
   gl.uniform1f(u.dpr, dpr);
   gl.uniform1f(u.t, 20);
   gl.uniform1i(u.scene, 14);
+  gl.uniform1f(u.motif, motif);
   gl.uniform1f(u.seed, [...seed].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) / 4294967296);
   gl.uniform3fv(u.ink, token('text'));
   gl.uniform3fv(u.pop, token('pop'));
@@ -446,15 +539,16 @@ function print(seed, w, h) {
   return c.toDataURL();
 }
 
-export function RisoPrint({ seed, className = '' }) {
+export function RisoPrint({ seed, about, className = '' }) {
+  const motif = motifFor(about);
   const box = useRef(null);
   const [src, setSrc] = useState(null);
   useEffect(() => {
-    const draw = () => box.current && setSrc(print(seed, box.current.clientWidth, box.current.clientHeight));
+    const draw = () => box.current && setSrc(print(seed, motif, box.current.clientWidth, box.current.clientHeight));
     draw();
     window.addEventListener('theme-change', draw);
     return () => window.removeEventListener('theme-change', draw);
-  }, [seed]);
+  }, [seed, motif]);
   return (
     <span ref={box} aria-hidden="true" className={`block overflow-hidden bg-paper ${className}`}>
       {src && <img src={src} alt="" className="block w-full h-full" />}

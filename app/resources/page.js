@@ -23,8 +23,8 @@ export default function Resources() {
             <ul className="list-none p-0 m-0 flex flex-col gap-4">
               {items.map((r) => (
                 <li key={r.url} className="flex gap-4 text-sm leading-relaxed">
-                  {/* a riso print generated from the link, so every resource gets its own */}
-                  <RisoPrint seed={r.url} className="shrink-0 w-[88px] h-[66px] rounded-md border border-line" />
+                  {/* a riso print of what it's about, generated from its words (components/RisoScene.jsx) */}
+                  <RisoPrint seed={r.url} about={r} className="shrink-0 w-[88px] h-[66px] rounded-md border border-line" />
                   <span className="min-w-0">
                     <a href={r.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{r.title}</a>
                     <span className="block font-mono text-[11px] text-mute mt-0.5">{new URL(r.url).hostname.replace(/^www\./, '')}</span>

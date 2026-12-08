@@ -62,3 +62,9 @@ content:
       - name: category
         description: Groups the page, e.g. tools, learning, design
         type: string
+      - name: art
+        label: Picture
+        description: Leave empty to pick one from the title and note
+        type: select
+        options:
+          values: [nature, algorithms, roadmap, reading, data, tools, design, media]
