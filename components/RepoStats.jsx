@@ -1,5 +1,3 @@
-// A repo's traction, fetched at build time: stars, release downloads and commits,
-// each linking to where GitHub shows it. Missing numbers are left out.
 export default function RepoStats({ repo, stats, className = '' }) {
   if (!stats) return null;
   const base = `https://github.com/${repo}`;

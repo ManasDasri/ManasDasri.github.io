@@ -7,7 +7,6 @@ import SproutTerminal from '@/components/SproutTerminal';
 import CodeCopy from '@/components/CodeCopy';
 import ReadingPill from '@/components/ReadingPill';
 
-// "::demo <name>" in a post renders the matching component
 const DEMOS = {
   'koi-swim': KoiSwim,
   'gradient-descent': GradientDescent,
@@ -20,7 +19,6 @@ const DEMOS = {
 
 const fmt = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-// the post's headings, h3s indented under h2s
 function Toc({ toc }) {
   return (
     <ol className="list-none p-0 m-0 mt-2 flex flex-col gap-1.5">
@@ -61,7 +59,6 @@ export function generateMetadata({ params }) {
 export default function PostPage({ params }) {
   const post = getPost(params.slug);
   if (!post) notFound();
-  // posts are newest first: the previous one is newer, the next one older
   const all = getPosts(), i = all.findIndex((p) => p.slug === post.slug);
   const newer = all[i - 1], older = all[i + 1];
   const showToc = post.toc.length >= 3;

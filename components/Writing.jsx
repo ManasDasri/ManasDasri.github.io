@@ -3,7 +3,6 @@ import Section from './Section';
 
 const fmt = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-// every post, newest first: title, date, reading time and summary
 export function PostList() {
   return (
     <ul className="list-none p-0 m-0">

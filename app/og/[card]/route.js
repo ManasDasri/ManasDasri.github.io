@@ -2,9 +2,6 @@ import { projects } from '@/lib/data';
 import { getPost, getPosts } from '@/lib/posts';
 import { shareCard } from '@/lib/og/card';
 
-// Share cards, built once per project and post: /og/project-<slug>.png, /og/post-<slug>.png.
-// A route (not opengraph-image.js) so each file ends in .png: GitHub Pages picks the
-// content type from the extension, and link previews ignore images it can't type.
 export const dynamic = 'force-static';
 
 const detailed = projects.filter((p) => p.slug);

@@ -8,13 +8,11 @@ const Mark = ({ d }) => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
 );
 
-// status pills: green for anything people can use now, violet for research, amber for in progress
 const STATUS = (s = '') =>
   /live|shipped|taking/.test(s) ? 'text-[#16A34A] border-[#16A34A]/30 bg-[#16A34A]/10'
   : /research|results/.test(s) ? 'text-[#7C5CFF] border-[#7C5CFF]/30 bg-[#7C5CFF]/10'
   : 'text-[#D97706] border-[#D97706]/30 bg-[#D97706]/10';
 
-// A folder, drawn like the system's: a back with a tab and a front flap that tips open.
 function Folder({ open = false }) {
   return (
     <span className={`gfolder ${open ? 'is-open' : ''}`} aria-hidden="true">
@@ -27,14 +25,10 @@ function Folder({ open = false }) {
   );
 }
 
-// Work as the output of `tree ~/work`. When it scrolls into view the command types itself,
-// the folders drop in, the trunk and branches grow and the rows blur into focus, one after
-// another. Folders open and close. Pointing at a project lights its branch back to the
-// folder and raises a print of it beside the list; clicking opens where to go next.
 export default function Work({ years }) {
   const [open, setOpen] = useState(() => Object.fromEntries(years.map(([y]) => [y, true])));
-  const [lit, setLit] = useState(null); // [year, index]
-  const [peek, setPeek] = useState(null); // { p, year, top }
+  const [lit, setLit] = useState(null);
+  const [peek, setPeek] = useState(null);
   const [play, setPlay] = useState(false);
   const [pick, setPick] = useState(null);
   const [year, setYear] = useState(null);
@@ -53,7 +47,7 @@ export default function Work({ years }) {
 
   const key = (p) => p.slug ?? p.name;
   const total = years.reduce((n, [, l]) => n + l.length, 0);
-  let g = 0; // running row number across years, for the stagger
+  let g = 0;
 
   const hover = (p, y, e) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -118,7 +112,6 @@ export default function Work({ years }) {
 
       <p className="tree-sum font-mono text-[10.5px] text-mute mt-4" style={{ '--g': total + years.length }}>{years.length} directories, {total} projects</p>
 
-      {/* the print that rides beside the list */}
       <div aria-hidden="true" className={`tree-peek ${peek ? 'is-on' : ''}`} style={{ top: peek?.top ?? 0 }}>
         {peek && (
           <div key={key(peek.p)} className="tree-peek-card">

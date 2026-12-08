@@ -10,7 +10,6 @@ export const metadata = {
 
 const linkClass = 'text-text underline decoration-line underline-offset-4 hover:decoration-signal hover:text-signal transition-colors';
 
-// Edited at app.pagescms.org (see .pages.yml), or by hand in content/resources.json.
 export default function Resources() {
   const groups = Object.entries(Object.groupBy(resources, (r) => r.category || 'misc'));
   return (
@@ -23,7 +22,6 @@ export default function Resources() {
             <ul className="list-none p-0 m-0 flex flex-col gap-4">
               {items.map((r) => (
                 <li key={r.url} className="flex gap-4 text-sm leading-relaxed">
-                  {/* a riso print of what it's about, generated from its words (components/RisoScene.jsx) */}
                   <RisoPrint seed={r.url} about={r} className="shrink-0 w-[88px] h-[66px] rounded-md border border-line" />
                   <span className="min-w-0">
                     <a href={r.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{r.title}</a>

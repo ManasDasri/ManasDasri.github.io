@@ -1,8 +1,6 @@
 import { SITE, projects, socials, status, oss, certificates } from '@/lib/data';
 import { getPosts } from '@/lib/posts';
 
-// The site as plain markdown, for AI agents and crawlers (the llms.txt convention), built
-// once at export time. The nav's AI mode shows this same text.
 export const dynamic = 'force-static';
 
 const repoOf = (p) => p.repoUrl ?? (p.repo ? `https://github.com/${p.repo}` : p.link?.includes('github.com') ? p.link : null);

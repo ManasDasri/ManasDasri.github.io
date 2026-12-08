@@ -3,9 +3,6 @@ import { projects, socials, oss as OSS } from '@/lib/data';
 import { getTickerData } from '@/lib/ticker';
 import PrintButton from '@/components/PrintButton';
 
-// The one-page summary for someone with a minute: who, what for, the evidence, and how to
-// reach me. Static, no canvas, no motion, nothing fetched in the browser; every project
-// line comes from lib/data.js, so it can't drift from the full case studies.
 export const metadata = {
   title: 'Recruiter view · Manas Dasari',
   description: 'Manas Dasari in one page: AI/ML and research internships, three projects with their results, open-source work, resume and contact.',

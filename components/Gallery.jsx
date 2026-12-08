@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// A project's screenshots: the first spans the width, the rest sit two by two. Clicking
-// one opens it full size in a native <dialog> (Esc closes, arrow keys step through).
 export default function Gallery({ shots }) {
   const dialog = useRef(null);
   const [open, setOpen] = useState(null);
@@ -12,7 +10,7 @@ export default function Gallery({ shots }) {
     const d = dialog.current;
     if (open == null) {
       if (d.open) d.close();
-      return; // an effect may only return a clean-up function (or nothing)
+      return;
     }
     if (!d.open) d.showModal();
     const onKey = (e) => {

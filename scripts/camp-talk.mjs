@@ -1,20 +1,14 @@
-// Writes lib/campTalk.json, the footer campfire's chat: two AI personas, written by one Groq call.
-// Runs before every build (the site rebuilds hourly, so the sessions are new each hour). Done here so
-// the API key stays a CI secret, and once per build rather than once per page. Without a key,
-// or if Groq fails, it writes FALLBACK.
 import { readFileSync, writeFileSync } from 'node:fs';
 
-// my projects, as the site lists them (name and tagline from lib/data.js), so the chat can be about them
 const PROJECTS = [...readFileSync(new URL('../lib/data.js', import.meta.url), 'utf8')
   .matchAll(/name: '([^']+)',(?:(?!name: ')[\s\S]){0,4000}?tagline: '([^']+)'/g)].map(([, name, tagline]) => ({ name, tagline }));
 
-const SESSIONS = 3; // separate conversations; the footer plays one, they go quiet for a while, then the next
-const TURNS = 36; // three or four minutes of chat at a line every few seconds
+const SESSIONS = 3;
+const TURNS = 36;
 const PERSONAS = {
   me: 'Manas, a CS student in India who builds things and runs experiments. Curious about everything, asks a lot of "but why" questions, deadpan humour, overthinks, gets philosophical at night in plain words. His projects: ' + PROJECTS.map((p) => `${p.name} (${p.tagline})`).join('; ') + '.',
   her: 'his close friend, a CS student from Bengaluru who does hackathons and tech quizzes. Sharp, funny, teases him, loves gossip and stories about people, has strong opinions, asks him questions back, and pokes holes in his big ideas with jokes or practical points. Talks about her own life, plans and what she is building too.',
 };
-// what a conversation opens on and drifts to: shuffled each build, so every session goes somewhere new
 const TOPICS = [
   'whether free will is real or we just think it is', 'what they would ask a future version of themselves', 'the weirdest bug either of them has fixed',
   'gossip about a classmate who suddenly started a startup', 'whether AI will make programming more fun or less', 'what makes someone actually interesting',
@@ -68,7 +62,6 @@ const FALLBACK = [
   ],
 ];
 
-// one call writes a whole conversation, both voices
 async function talk([a, b, c]) {
   const project = PROJECTS[Math.floor(Math.random() * PROJECTS.length)];
   const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -97,7 +90,7 @@ Reply as JSON: {"lines": ["...", ...]}`,
     ?.map((l) => String(l).trim().replace(/^[ab]\s*:\s*/i, '').toLowerCase())
     .filter((l) => l && l.length <= 80 && !/^(…|\.\.\.)|(…|\.\.\.)$/.test(l));
   if (!lines || lines.length < 16) throw new Error('groq: odd chat');
-  return lines.slice(0, lines.length - (lines.length % 2)); // end on her line
+  return lines.slice(0, lines.length - (lines.length % 2));
 }
 
 const topics = [...TOPICS].sort(() => Math.random() - 0.5);

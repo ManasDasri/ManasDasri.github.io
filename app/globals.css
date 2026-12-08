@@ -8,7 +8,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px; /* the browser's own size; every rem size follows */
+  font-size: 16px;
 }
 body { letter-spacing: -0.004em; -webkit-font-smoothing: antialiased; }
 
@@ -19,9 +19,6 @@ body { letter-spacing: -0.004em; -webkit-font-smoothing: antialiased; }
 }
 
 :root {
-  /* Black ink on white paper; .dark prints white on black. One ink: links, buttons and
-     highlights are the text colour itself (as "R G B" so Tailwind can add alpha).
-     lib/themes.js toggles .dark. */
   --c-ink: 255 255 255;
   --c-paper: 255 255 255;
   --c-raised: 244 244 242;
@@ -33,7 +30,6 @@ body { letter-spacing: -0.004em; -webkit-font-smoothing: antialiased; }
   --c-mature: 12 12 12;
   --c-old: 110 110 106;
   --c-accent: 12 12 12;
-  /* the one riso colour: cobalt blue, the header's night sky, for highlights */
   --c-pop: 46 84 214;
   color-scheme: light;
 }
@@ -56,11 +52,9 @@ body { letter-spacing: -0.004em; -webkit-font-smoothing: antialiased; }
 body {
   background: rgb(var(--c-ink));
   color: rgb(var(--c-text));
-  /* section bands are as wide as the window; don't let them add a sideways scroll */
   overflow-x: clip;
 }
 
-/* the page around the column: a faint dot grid that fades out down the page */
 body::before {
   content: '';
   position: absolute;
@@ -74,7 +68,6 @@ body::before {
   mask-image: linear-gradient(transparent, #000 10%, #000 30%, transparent);
 }
 
-/* the column: solid paper, with a hatched rail down each side */
 #main { position: relative; z-index: 2; background: rgb(var(--c-paper)); }
 #main::before, #main::after {
   content: '';
@@ -90,7 +83,6 @@ body::before {
 #main::after { left: 100%; }
 @media (max-width: 720px) { #main::before, #main::after { display: none; } }
 
-/* between home sections: a dashed line that runs out across the window and fades */
 .hatch-top { position: relative; }
 .hatch-top::before {
   content: '';
@@ -105,7 +97,6 @@ body::before {
   pointer-events: none;
 }
 
-/* home: buttons, links, socials grid, stack pills */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -160,7 +151,6 @@ body::before {
   border-bottom: 1px solid rgb(var(--c-line));
   text-decoration: none;
 }
-/* hover: a wash of the brand's colour around the pointer (Magnetic.jsx sets --mx/--my) */
 .social-cell::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(240px circle at var(--mx, 30%) var(--my, 50%), color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%);
@@ -169,12 +159,10 @@ body::before {
 .social-cell:hover::before { opacity: 1; }
 .cell-title { transition: translate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .social-cell:hover .cell-title { translate: 3px 0; }
-/* the second line rolls up to show more */
 .cell-roll { display: block; height: 1.45em; line-height: 1.45em; overflow: hidden; }
 .cell-roll > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1); }
 .social-cell:hover .cell-roll > span { transform: translateY(-100%); }
 .social-cell:hover .cell-roll > span:last-child { color: rgb(var(--c-text) / 0.8); }
-/* the arrow flies out of its corner as a twin flies in */
 .cell-arrow { position: relative; display: block; width: 1em; height: 1.2em; overflow: hidden; color: rgb(var(--c-mute)); flex-shrink: 0; }
 .cell-arrow > span { position: absolute; inset: 0; text-align: center; transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1); }
 .cell-arrow > span:last-child { transform: translate(-110%, 110%); }
@@ -202,7 +190,7 @@ body::before {
 .social-cell:hover .social-chip { border-color: color-mix(in srgb, var(--brand) 45%, transparent); background: color-mix(in srgb, var(--brand) 9%, rgb(var(--c-paper))); }
 @media (prefers-reduced-motion: no-preference) {
   .social-cell:hover .social-chip { animation: ico-hop 0.7s; }
-  .social-cell .social-chip .popcon { animation: none; } /* the chip hops; don't hop twice */
+  .social-cell .social-chip .popcon { animation: none; }
 }
 
 .stack-pill {
@@ -222,8 +210,6 @@ body::before {
 a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky) / 0.6); color: rgb(var(--c-sky)); }
 .pond { z-index: 0; }
 
-/* between sections: a hatched strip with dashed edges, solid over the column and fading
-   out toward the window's edges; the column's dashed sides carry on through it */
 .band { position: relative; height: 4.5rem; }
 .band::before {
   content: '';
@@ -236,7 +222,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
     repeating-linear-gradient(135deg, rgb(var(--c-line) / 0.32) 0 1px, transparent 1px 9px),
     rgb(var(--c-ink));
   border-block: 1px dashed rgb(var(--c-line) / 0.7);
-  /* solid across the column, fading out over the margins so the pond shows at the ends */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 23.5rem), #000 calc(50% + 23.5rem), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 23.5rem), #000 calc(50% + 23.5rem), transparent);
 }
@@ -253,8 +238,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 }
 
 
-/* ⌘K (components/CommandPalette.jsx): a sheet of paper over a blurred page, rows grouped
-   under serif headings, the chosen row lit with a cobalt edge and its icon hopping */
 [cmdk-overlay] {
   position: fixed;
   inset: 0;
@@ -288,7 +271,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   gap: 10px;
   padding: 14px 16px;
   border-bottom: 1px dashed rgb(var(--c-line));
-  /* a riso halftone fading in from the right */
   background: radial-gradient(rgb(var(--c-pop) / 0.35) 1px, transparent 1.3px) 0 0 / 6px 6px;
 }
 .cmd-head::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--c-paper)) 45%, rgb(var(--c-paper) / 0.55)); pointer-events: none; }
@@ -359,7 +341,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .cmd-foot kbd { margin-right: 3px; padding: 2px 5px; }
 .cmd-sign { margin-left: auto; font-family: 'Shadows Into Light', cursive; font-size: 15px; }
 
-/* ---------- motion layer ---------- */
 
 @keyframes blink { 50% { opacity: 0; } }
 .caret {
@@ -373,12 +354,9 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 }
 
 
-/* one motion for the whole site: page entrances, scroll reveals and cross-page morphs
-   share this curve and duration. --i staggers a page's entrance, one step per item. */
 :root { --ease: cubic-bezier(0.2, 0.8, 0.2, 1); --dur: 0.6s; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 .rise { animation: rise var(--dur) var(--ease) calc(var(--i, 0) * 90ms) backwards; }
-/* sections rise the same way when scrolled to (components/Section.jsx) */
 .reveal:not(.in) { opacity: 0; }
 .reveal.in { animation: rise var(--dur) var(--ease) backwards; }
 
@@ -390,7 +368,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   .reveal:not(.in) { opacity: 1; }
 }
 
-/* blog post body (Markdown rendered at build time) */
 .post-body { color: rgb(var(--c-text) / 0.88); line-height: 1.8; }
 .post-body > * + * { margin-top: 1.25em; }
 .post-body h2, .post-body h3 {
@@ -422,17 +399,12 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .post-body code { font-size: 0.9em; background: rgb(var(--c-raised)); border: 1px solid rgb(var(--c-line)); border-radius: 4px; padding: 0.1em 0.35em; }
 .post-body pre { background: rgb(var(--c-paper)); border: 1px solid rgb(var(--c-line)); border-radius: 8px; padding: 1rem 1.25rem; overflow-x: auto; }
 .post-body pre code { background: none; border: 0; padding: 0; }
-/* code blocks: a language label and copy button (components/CodeCopy.jsx) */
 .post-body pre { position: relative; }
 .post-body .code-tools { display: flex; justify-content: flex-end; gap: 0.75rem; margin: -0.35rem -0.4rem 0.5rem 0; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: rgb(var(--c-mute)); }
 .post-body .code-tools button { color: rgb(var(--c-mute)); border: 1px solid rgb(var(--c-line)); border-radius: 4px; padding: 0 0.4rem; }
 .post-body .code-tools button:hover { color: rgb(var(--c-signal)); border-color: rgb(var(--c-signal)); }
-/* headings land below the top of the screen when jumped to */
 .post-body h2, .post-body h3 { scroll-margin-top: 1.5rem; }
 
-/* cross-page transitions: matching view-transition-names morph between pages
-   (project names and badges, post titles, the dock). Browsers without support
-   just navigate normally. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
@@ -440,29 +412,23 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   animation-duration: var(--dur);
   animation-timing-function: var(--ease);
 }
-/* theme switch (lib/themes.js): the new theme is clipped open in a circle over the old one */
 .theme-vt::view-transition-old(root), .theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .theme-vt::view-transition-group(*) { animation-duration: 0s; }
-/* named elements (post and project titles) would snap to the new theme on their own: keep them in the page's snapshot */
 .theme-vt * { view-transition-name: none !important; }
-/* the bulb's light: the new theme grows from the bulb with a soft edge (lib/themes.js animates --vt-r) */
 @property --vt-r { syntax: '<length>'; inherits: true; initial-value: 0px; }
 .theme-vt::view-transition-new(root) {
   mask: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-r) - 140px), transparent var(--vt-r));
 }
 
-/* every heading is set in Instrument Serif, which has one weight; mono labels stay mono */
 :is(h1, h2, h3):not(.font-mono, .sr-only) {
   font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.005em;
 }
 
-/* a title that morphs in skips its own rise (app/layout.js); the rest of the page still rises */
 
 
 
-/* keyboard focus: visible ring for keyboard users only (not on mouse clicks) */
 :focus-visible {
   outline: 2px solid rgb(var(--c-signal));
   outline-offset: 3px;
@@ -471,13 +437,11 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 :focus:not(:focus-visible) { outline: none; }
 
 
-/* activity calendars scroll sideways on narrow screens: start at the newest weeks (right end) */
 .react-activity-calendar__scroll-container { direction: rtl; }
 .react-activity-calendar__scroll-container > * { direction: ltr; }
 
 
 
-/* titles: a light sweep across the letters on hover */
 .shimmer:hover {
   color: transparent;
   background-image: linear-gradient(100deg, rgb(var(--c-text)) 0%, rgb(var(--c-text)) 40%, rgb(var(--c-signal)) 50%, rgb(var(--c-text)) 60%, rgb(var(--c-text)) 100%);
@@ -492,17 +456,13 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   .shimmer:hover { animation: none; }
 }
 
-/* The recruiter view, printed: black on white, links spelled out, no page chrome */
 @media print {
   body { background: #fff !important; color: #000 !important; }
   .recruiter, .recruiter * { color: #000 !important; background: transparent !important; border-color: #ccc !important; box-shadow: none !important; }
   .recruiter a[href^="http"]::after, .recruiter a[href^="mailto"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
 }
-/* titles: Mona Sans, semibold and set tight */
 .font-serif { font-weight: 600; letter-spacing: -0.03em; }
 
-/* Forme's segmented switch (components/SegmentedSwitch.jsx), in the site's palette; the tab
-   bars (components/TabbedSection.jsx) use the same look with buttons in place of radios */
 .segmented {
   position: relative;
   isolation: isolate;
@@ -514,7 +474,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   font-family: 'DM Mono', monospace;
   font-size: 11px;
 }
-/* the thumb: a solid ink pill with a faint halftone, springing to the chosen tab */
 .segmented-thumb {
   position: absolute;
   top: 3px;
@@ -590,8 +549,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   }
 }
 
-/* project cards' pictures (components/KoiShot.jsx): under the pointer a koi swims across
-   them under the water; the card lifts as it does */
 .shot {
   position: relative;
   display: block;
@@ -639,9 +596,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   }
 }
 
-/* the document viewer (components/DocViewer.jsx): a print job. A printer's slot at the top
-   of a dotted desk; pages feed out of it with an ink roller running down them, rest a little
-   askew, and lean toward the pointer. Closing feeds them back in. */
 .doc-viewer {
   position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; background: transparent; color: rgb(var(--c-text)); overflow: hidden;
@@ -651,7 +605,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .doc-viewer[open]::backdrop { animation: doc-fade 0.3s ease-out; }
 .doc-viewer.closing::backdrop { animation: doc-fade 0.6s ease-in reverse forwards; }
 
-/* the controls float at the bottom */
 .doc-bar {
   position: fixed; z-index: 3; left: 50%; bottom: 16px; translate: -50% 0;
   display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px);
@@ -662,14 +615,12 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 }
 .doc-viewer.closing .doc-bar { animation: doc-rise 0.3s ease-in reverse forwards; }
 
-/* the desk */
 .doc-pages {
   flex: 1; overflow: auto; display: flex; flex-direction: column; align-items: center;
   padding: 0 12px 96px; overscroll-behavior: contain; perspective: 1400px;
   background-image: radial-gradient(rgb(var(--c-text) / 0.09) 1px, transparent 1.2px); background-size: 18px 18px;
 }
 
-/* the printer's slot, pinned to the top; the pages come out from under it */
 .doc-slot {
   position: sticky; top: 0; z-index: 2; flex-shrink: 0;
   width: min(920px, calc(100vw - 16px)); height: 34px; margin-bottom: 18px;
@@ -678,7 +629,7 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 14px 24px -12px rgb(0 0 0 / 0.9);
   animation: doc-slot-in 0.4s cubic-bezier(0.3, 1.3, 0.5, 1) both;
 }
-.doc-slot::after { /* the slit */
+.doc-slot::after {
   content: ''; position: absolute; left: 3%; right: 3%; bottom: 5px; height: 3px; border-radius: 3px;
   background: #000; box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
 }
@@ -690,7 +641,7 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 @keyframes doc-rise { from { opacity: 0; transform: translateY(18px); } }
 
 .doc-stack { display: flex; flex-direction: column; align-items: center; gap: 26px; }
-.doc-stack.opening { visibility: hidden; } /* laid out and drawn, waiting to print */
+.doc-stack.opening { visibility: hidden; }
 
 .doc-sheet {
   position: relative; flex-shrink: 0; background: #fbf8f1; border-radius: 3px; overflow: hidden;
@@ -701,7 +652,7 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .doc-sheet:nth-child(even) { rotate: 0.45deg; }
 .doc-sheet:not(.is-tilted) { --rx: 0deg; --ry: 0deg; }
 .doc-sheet.is-tilted { transition-duration: 0.15s; box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(0 0 0 / 0.25); }
-.doc-sheet::after { /* the glare */
+.doc-sheet::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.35), transparent 45%);
   mix-blend-mode: soft-light;
@@ -709,8 +660,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .doc-sheet.is-tilted::after { opacity: 1; }
 .doc-sheet canvas { display: block; }
 
-/* printing: each page slides out of the slot as its print is revealed top to bottom, the
-   ink roller (a cobalt band) riding the edge */
 .doc-stack.feeding .doc-sheet { animation: doc-feed 1.05s cubic-bezier(0.45, 0, 0.2, 1) both; animation-delay: calc(var(--n) * 140ms); }
 .doc-stack.feeding .doc-sheet::before {
   content: ''; position: absolute; z-index: 1; left: 0; right: 0; height: 28px; translate: 0 -100%;
@@ -729,8 +678,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 @keyframes doc-fade { from { opacity: 0; } }
 @keyframes doc-drop { from { opacity: 0; transform: translateY(-16px); } }
 @media (prefers-reduced-motion: reduce) { .doc-sheet, .doc-slot, .doc-bar { animation: none !important; transition: none; } }
-/* the link's letters (components/DocLink.jsx): they lift away into the sheet as it opens,
-   and drop back in, decoding, when it floats home */
 .doc-word .doc-ch {
   display: inline-block;
   white-space: pre;
@@ -759,10 +706,8 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   }
 }
 
-/* the résumé button's letters are separate spans (components/DocLink.jsx): no gap between them */
 .btn.doc-word { gap: 0; }
 
-/* 404: a dot-grid table, and digits printed in halftone with a crisp outline (components/Lost.jsx) */
 .lost-table {
   background-color: rgb(var(--c-paper));
   background-image: radial-gradient(rgb(var(--c-text) / 0.14) 1px, transparent 1.3px);
@@ -782,9 +727,7 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 }
 .lost-piece:active { filter: drop-shadow(0 26px 26px rgb(0 0 0 / 0.2)); }
 
-/* projects index: screenshots sit in a paper frame, greyscale until hovered */
 
-/* a project named in a sentence: a small pill with its icon (app/page.js) */
 .chip-link {
   display: inline-flex;
   align-items: center;
@@ -802,11 +745,8 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 }
 .chip-link:hover { border-color: rgb(var(--c-text) / 0.35); background: rgb(var(--c-raised)); }
 
-/* Trazo stickers stuck on the prints: a paper-coloured edge and a small lift */
 .sticker { line-height: 0; filter: drop-shadow(0 0 0.6px rgb(var(--c-paper))) drop-shadow(0 0 1.4px rgb(var(--c-paper))) drop-shadow(0 4px 5px rgb(0 0 0 / 0.22)); }
 
-/* Work as folders (components/Work.jsx): a system-style folder in paper tones. The back is
-   an SVG with the tab; inside it, a sheet's edge; the front flap tips open on hover */
 .gfolder {
   --fb: #dcdcd7; --ff1: #f1f1ed; --ff2: #e7e7e2; --fl: rgb(255 255 255 / 0.9); --fs: rgb(0 0 0 / 0.07);
   position: relative; display: block; width: 100%; max-width: 5.6rem; margin: 0 auto; aspect-ratio: 120 / 96; perspective: 400px;
@@ -840,7 +780,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .folder-in { animation: folder-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 45ms) both; }
 @keyframes folder-in { from { opacity: 0; transform: translateY(10px) scale(0.92); } }
 
-/* a project's popup: its riso print, then where to go */
 .proj-dialog {
   padding: 0; overflow: hidden;
   width: min(30rem, calc(100vw - 2rem));
@@ -856,25 +795,21 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
   .folder-in, .proj-dialog[open] { transition: none; animation: none; }
 }
 
-/* the header's stickers drift with the clouds (components/Shell.jsx) */
 .sticker-float { animation: sticker-float 6s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
 @keyframes sticker-float { to { translate: 6px -7px; rotate: 4deg; } }
 @media (prefers-reduced-motion: reduce) { .sticker-float { animation: none; } }
 
-/* the case study's reading pill (components/ReadingPill.jsx) */
 .reading-label { animation: reading-in 0.3s ease-out; }
 @keyframes reading-in { from { opacity: 0; transform: translateY(3px); filter: blur(2px); } }
 .reading-menu { animation: reading-menu-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: 50% 100%; }
 @keyframes reading-menu-in { from { opacity: 0; transform: translate(-50%, 6px) scale(0.96); } to { transform: translate(-50%, 0); } }
 
-/* AI mode (components/AiMode.jsx): the whole window, plain text */
 .ai-mode { margin: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; background: rgb(var(--c-paper)); color: rgb(var(--c-text)); overflow: auto; }
 .ai-mode::backdrop { background: rgb(var(--c-paper)); }
-.ai-mode.sweeping::backdrop { background: transparent; } /* the site shows through the wave */
+.ai-mode.sweeping::backdrop { background: transparent; }
 .pixel-veil { position: fixed; inset: 0; z-index: 70; width: 100vw; height: 100dvh; pointer-events: none; display: none; }
 @media (prefers-reduced-motion: reduce) { .reading-label, .reading-menu { animation: none; } }
 
-/* paper grain over the whole page, in both themes: SVG noise, fixed so it doesn't scroll */
 body::after {
   content: ''; position: fixed; inset: 0; z-index: 60; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -882,19 +817,14 @@ body::after {
 }
 .dark body::after { opacity: 0.07; mix-blend-mode: screen; filter: invert(1); }
 
-/* gooey switcher thumb (components/Goo.jsx) */
 .goo { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.25s; }
 .goo { overflow: visible; }
 .goo-blob { fill: rgb(var(--c-text)); }
-/* white text, difference-blended: dark on the page, light on the blob, in either theme,
-   flipping exactly at the blob's edge as it moves */
 .goo-label { position: relative; color: #fff; mix-blend-mode: difference; }
 
-/* draggable stickers (components/Sticker.jsx) */
 .sticker-drag { cursor: grab; touch-action: none; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s; }
 .sticker-drag.is-held { cursor: grabbing; z-index: 5; transition: filter 0.2s; filter: drop-shadow(0 0 0.6px rgb(var(--c-paper))) drop-shadow(0 0 1.4px rgb(var(--c-paper))) drop-shadow(0 14px 12px rgb(0 0 0 / 0.3)); }
 
-/* progressive blur along the bottom of the window (components/EdgeBlur.jsx) */
 .edge-blur { position: fixed; left: 0; right: 0; bottom: 0; height: 6.5rem; z-index: 25; pointer-events: none; transition: opacity 0.4s; }
 .edge-blur::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, rgb(var(--c-ink) / 0.55)); }
 .edge-blur i {
@@ -906,7 +836,6 @@ body::after {
 }
 .edge-blur i:last-child { mask-image: linear-gradient(to bottom, transparent 80%, #000); -webkit-mask-image: linear-gradient(to bottom, transparent 80%, #000); }
 
-/* Work as `tree ~/work` (components/Work.jsx) */
 .tree-year { display: flex; align-items: center; gap: 0.75rem; padding: 0.2rem 0.4rem 0.2rem 0; border-radius: 0.6rem; text-align: left; }
 .tree-year .gfolder { width: 2.6rem; margin: 0; }
 .tree-year-label { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1; padding: 0.3rem 0.55rem; border-radius: 4px; background: rgb(var(--c-raised)); color: rgb(var(--c-text)); transform: rotate(-1.5deg); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -917,7 +846,6 @@ body::after {
 .tree-wrap > .tree { overflow: hidden; }
 .tree { list-style: none; margin: 0 0 0 1.3rem; padding: 0.35rem 0 0; }
 .tree > li { position: relative; padding-left: 1.5rem; }
-/* the trunk running past this branch, and the branch itself */
 .tree > li::before, .tree > li::after { content: ''; position: absolute; left: 0; background: rgb(var(--c-line)); transition: background 0.2s; }
 .tree > li::before { top: 0; bottom: 0; width: 1px; transform-origin: top; }
 .tree > li:last-child::before { bottom: 50%; }
@@ -932,8 +860,6 @@ body::after {
 .tree-arrow { display: inline-block; font-size: 13px; color: rgb(var(--c-mute)); transition: transform 0.25s, color 0.2s; }
 .tree-row:hover .tree-arrow { transform: translate(2px, -2px); color: rgb(var(--c-pop)); }
 
-/* the reveal: nothing moves until the list scrolls into view (data-play), then the command
-   types, folders drop in, trunk and branches grow, rows blur into focus, the count types */
 .tree-cmd { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; }
 .tree-caret { display: inline-block; width: 0.5em; height: 1.1em; margin-left: 2px; background: rgb(var(--c-text) / 0.7); animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
@@ -954,7 +880,6 @@ body::after {
 @keyframes icon-draw { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
 .work-tree:not([data-play]) *, .work-tree:not([data-play]) *::before, .work-tree:not([data-play]) *::after { animation-play-state: paused; }
 
-/* the print beside the list while pointing at a project */
 .tree-peek { position: absolute; right: 0.5rem; z-index: 20; width: 260px; pointer-events: none; transform: translateY(-50%); opacity: 0; transition: top 0.45s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.2s; }
 .tree-peek.is-on { opacity: 1; }
 .tree-peek-card { display: block; padding: 8px 8px 10px; border-radius: 10px; border: 1px solid rgb(var(--c-line)); background: rgb(var(--c-paper)); box-shadow: 0 16px 36px -20px rgb(0 0 0 / 0.45); animation: peek-in 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -966,10 +891,8 @@ body::after {
   .tree-peek { transition: opacity 0.2s; }
 }
 
-/* magnetic pull (components/Magnetic.jsx) for anything that isn't a .btn */
 .magnetic { transition: translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s; }
 
-/* the pull request card on the open source list (components/OssPeek.jsx) */
 .oss-peek {
   position: absolute; top: calc(100% + 6px); z-index: 35; width: 300px; padding: 0.75rem 0.85rem;
   border-radius: 0.8rem; border: 1px solid rgb(var(--c-line)); background: rgb(var(--c-paper) / 0.92);
@@ -981,25 +904,20 @@ body::after {
 .oss-peek.is-on { opacity: 1; filter: none; transform: none; }
 @media (prefers-reduced-motion: reduce) { .oss-peek { transition: opacity 0.15s; } }
 
-/* dot-matrix clock over the header (components/HeaderClock.jsx) */
 .header-clock { position: absolute; right: 1.5rem; bottom: 1rem; display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; pointer-events: none; filter: drop-shadow(0 0 6px rgb(185 200 242 / 0.35)); }
 .header-clock .clock-on { fill: rgb(255 255 255 / 0.92); }
 .header-clock .clock-off { fill: rgb(255 255 255 / 0.1); }
 
-/* stickers set into text (InlineSticker in components/Sticker.jsx) */
 .inline-sticker { display: inline-block; vertical-align: middle; margin: -0.35em 0.15em -0.25em; line-height: 0; filter: drop-shadow(0 0 0.6px rgb(var(--c-paper))) drop-shadow(0 2px 3px rgb(0 0 0 / 0.2)); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .inline-sticker:hover, li:hover > .inline-sticker { transform: rotate(-10deg) scale(1.18); }
 
 
-/* one heading style for every section, and one note style under it */
 .sec-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.75rem; font-weight: 400; letter-spacing: 0; line-height: 1; color: rgb(var(--c-text)); }
 .sec-note { font-size: 0.8rem; line-height: 1.5; color: rgb(var(--c-mute)); }
 
-/* footer columns */
 .foot-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 13.5px; color: rgb(var(--c-text) / 0.85); text-decoration: none; transition: color 0.2s, transform 0.2s; }
 .foot-link:hover { color: rgb(var(--c-pop)); transform: translateX(2px); }
 
-/* the note box's sound switch */
 .note-sound { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid rgb(var(--c-line)); border-radius: 999px; padding: 0.15rem 0.55rem; color: rgb(var(--c-mute)); transition: color 0.2s, background 0.2s; }
 .note-sound:hover { color: rgb(var(--c-text)); background: rgb(var(--c-raised)); }
 .note-sound-dot { width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--c-mute) / 0.4); }
@@ -1008,12 +926,8 @@ body::after {
 .note-box textarea:focus-visible { outline: none; }
 .note-box:focus-within { border-color: rgb(var(--c-pop) / 0.55); box-shadow: 0 0 0 3px rgb(var(--c-pop) / 0.12); }
 
-/* jumping to a section leaves room for the sticky nav */
 section[id] { scroll-margin-top: 4.5rem; }
 
-/* the Contact pill's menu (components/HomeClient.jsx ContactPill), a native popover: a little
-   note that rises out of the pill, stamped with my picture, its lines arriving one after
-   another */
 .contact-menu {
   inset: auto 1rem 4.2rem auto;
   margin: 0;
@@ -1064,7 +978,6 @@ section[id] { scroll-margin-top: 4.5rem; }
   .contact-menu, .contact-item { transition-duration: 0s !important; transition-delay: 0s !important; }
 }
 
-/* while the menu is open, a ring sits around the Contact pill, and a ripple rolls out of it as it opens */
 .contact-pill { transition: box-shadow 0.25s, translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s; }
 .contact-pill:has(+ .contact-menu:popover-open) { box-shadow: 0 0 0 3px rgb(var(--c-paper)), 0 0 0 4.5px rgb(var(--c-pop)), 0 12px 30px -12px rgb(0 0 0 / 0.5); }
 .contact-pill::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid rgb(var(--c-pop)); opacity: 0; pointer-events: none; }
@@ -1073,8 +986,6 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 @keyframes contact-ring { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.5, 2.1); } }
 
-/* the hop for things popconui's CSS doesn't trigger (a social chip, a ⌘K row's box): a jump,
-   a squashed landing, the impact rippling through the shape, then still */
 @keyframes ico-hop {
   0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
   24% { transform: translateY(-1.75px) scale(0.96, 1.045); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
@@ -1086,9 +997,7 @@ section[id] { scroll-margin-top: 4.5rem; }
   100% { transform: none; }
 }
 
-/* footer credits (components/Footer.jsx): a fold that opens into small chips, row by row */
 .credits { border: 1px solid rgb(var(--c-line)); border-radius: 12px; interpolate-size: allow-keywords; }
-/* the fold glides open and shut instead of snapping (browsers without ::details-content snap) */
 .credits::details-content {
   height: 0; opacity: 0; overflow: clip;
   transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, content-visibility 0.5s allow-discrete;
@@ -1122,8 +1031,6 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 @keyframes chip-in { from { opacity: 0; transform: translateY(5px) scale(0.92); } }
 
-/* the footer campfire (components/Campfire.jsx): the two people by the fire are hover targets;
-   while the scene is in view their chat rolls above the fire, a line at a time, mine on the left */
 .camp-who { position: absolute; display: block; cursor: default; border-radius: 3px; outline-offset: 3px; }
 a.camp-who { cursor: pointer; }
 .camp-chat { position: absolute; transform: translateX(-50%); width: min(16rem, 72%); display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
@@ -1140,8 +1047,6 @@ a.camp-who { cursor: pointer; }
 .camp-line.me { align-self: flex-start; border-radius: 10px 10px 10px 2px; transform-origin: 0 100%; }
 .camp-line.her { align-self: flex-end; border-radius: 10px 10px 2px 10px; transform-origin: 100% 100%; }
 
-/* the view count: a glass pill in the sky with a tiny pixel campfire flickering in it, the digits
-   rolling up like an odometer, and a slow shine passing over now and then */
 .camp-pill {
   position: absolute; left: 50%; top: 14px; transform: translateX(-50%); margin: 0; overflow: hidden;
   display: flex; align-items: center; gap: 8px; white-space: nowrap; pointer-events: none;
@@ -1156,7 +1061,6 @@ a.camp-who { cursor: pointer; }
   animation: pill-shine 7s ease-in-out 1.5s infinite;
 }
 @keyframes pill-shine { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-/* a 5x6 pixel flame, two frames */
 .camp-pill-fire { position: relative; width: 10px; height: 12px; flex-shrink: 0; }
 .camp-pill-fire::before {
   content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 2px;
@@ -1175,7 +1079,7 @@ a.camp-who { cursor: pointer; }
 .odo-d > span { display: block; width: 1ch; white-space: normal; word-break: break-all; transform: translateY(calc(var(--d) * -1em)); transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.12s); }
 @media (prefers-reduced-motion: reduce) { .camp-pill::after, .camp-pill-fire::before { animation: none; } .odo-d > span { transition: none; } }
 @media (max-width: 639px) {
-  .camp-chat { left: 50% !important; width: 88%; }          /* centred, so it stays on screen */
+  .camp-chat { left: 50% !important; width: 88%; }
   .camp-pill { font-size: 11px; }
 }
 

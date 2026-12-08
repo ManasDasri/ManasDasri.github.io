@@ -4,15 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import Section, { InTab } from './Section';
 import Goo from './Goo';
 
-// One section holding several smaller ones behind tabs. Each tab's id still works as
-// a link (/#log opens the Log tab and scrolls to it). Panels stay mounted, so a tab's
-// live data loads once and switching is instant.
 export default function TabbedSection({ id, title, tabs }) {
   const [active, setActive] = useState(tabs[0].id);
-  const [hover, setHover] = useState(null); // the goo follows the pointer, like the nav's
+  const [hover, setHover] = useState(null);
   const buttons = useRef({});
   const [, rerender] = useState(0);
-  useEffect(() => rerender(1), []); // the buttons exist once mounted; measure them then
+  useEffect(() => rerender(1), []);
 
   useEffect(() => {
     const open = () => {
@@ -26,7 +23,6 @@ export default function TabbedSection({ id, title, tabs }) {
     return () => window.removeEventListener('hashchange', open);
   }, [id, tabs]);
 
-  // arrow keys move between tabs, as screen-reader users expect
   const onKey = (e) => {
     const i = tabs.findIndex((t) => t.id === active);
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -38,7 +34,6 @@ export default function TabbedSection({ id, title, tabs }) {
 
   return (
     <Section id={id} title={title} note={tabs.find((t) => t.id === active).note}>
-      {/* the segmented switch, with a gooey thumb that stretches over to the chosen tab */}
       <div
         role="tablist"
         aria-label={title}

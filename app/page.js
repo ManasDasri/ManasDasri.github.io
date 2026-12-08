@@ -16,12 +16,10 @@ import { projects, socials, skills, status, oss, certificates, bookCall } from '
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 import Popcon from '@/components/Popcon';
 
-// only the home page is canonical for '/' (set here, not in the layout, or every page would claim it)
 export const metadata = {
   alternates: { canonical: '/', types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Manas Dasari · Writing' }] } },
 };
 
-// brand colours, used only on the logos; GitHub and X follow the ink so they flip with the theme
 const BRAND = { LinkedIn: '#0A66C2', LeetCode: '#FFA116', Reddit: '#FF4500' };
 const STACK_COLOUR = {
   Python: '#3776AB', Go: '#00ADD8', TypeScript: '#3178C6', JavaScript: '#E8C21A', 'VB.NET': '#512BD4', Java: '#E76F00', C: '#5C6BC0',
@@ -31,7 +29,6 @@ const STACK_COLOUR = {
 };
 const HANDLE = { GitHub: '@ManasDasri', LinkedIn: 'manas-dasari' };
 
-// a project name in a sentence: a small pill with its icon
 function Chip({ href, icon: Icon, color, children }) {
   return (
     <a href={href} data-kubai-trigger className="chip-link">
@@ -47,7 +44,6 @@ const CERT_LOGOS = {
   IBM: <span className="font-mono text-[11px] font-medium tracking-tight text-[#0F62FE]" aria-hidden="true">IBM</span>,
 };
 const CERT_BRAND = { Coursera: '#0056D2', DataCamp: '#03EF62', IBM: '#0F62FE' };
-// the corner arrow of a socials or certificates cell: on hover it flies out and a twin flies in
 const CellArrow = () => (
   <span className="cell-arrow ml-auto" aria-hidden="true"><span>↗</span><span>↗</span></span>
 );
@@ -64,11 +60,9 @@ const INDEX = [
   ['footer', 'Footer'],
 ];
 
-// newest year first; inside a year, newest project first
 const byYear = Object.entries(
   projects.reduce((acc, p) => {
     const y = (p.started ?? '').slice(0, 4) || 'earlier';
-    // only what the client list needs (tags carry icon components, which can't cross over)
     const { name, slug, link, tagline, status, started, screenshots } = p;
     const site = link && !link.includes('github.com') ? link : null;
     const repo = p.repoUrl ?? (p.repo ? `https://github.com/${p.repo}` : link?.includes('github.com') ? link : null);
@@ -88,7 +82,6 @@ export default async function Home() {
 
   return (
     <Shell tall index={INDEX}>
-        {/* hero */}
         <section className="px-6 sm:px-9 pt-8 pb-10">
           <div className="rise flex items-end gap-5" style={{ '--i': 1 }}>
             <img
@@ -134,7 +127,6 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* about, as a greeting */}
         <section id="about" className="hatch-top px-6 sm:px-9 pt-10 pb-12">
           <h2 className="sec-title">
             <Greeting />!
@@ -159,7 +151,6 @@ export default async function Home() {
           </ul>
         </section>
 
-        {/* work */}
         <section id="work" className="hatch-top pt-8 pb-8">
           <header className="px-6 sm:px-9 mb-2 flex items-baseline justify-between">
             <h2 className="sec-title">Work</h2>
@@ -168,7 +159,6 @@ export default async function Home() {
           <Work years={byYear} />
         </section>
 
-        {/* notable contributions to other people's projects */}
         <section id="open-source" className="hatch-top pt-8 pb-6">
           <div className="px-6 sm:px-9 flex items-baseline justify-between gap-4 mb-3">
             <h2 className="sec-title">Open source</h2>
@@ -193,7 +183,6 @@ export default async function Home() {
           </ul>
         </section>
 
-        {/* socials */}
         <section id="socials" className="hatch-top pt-8">
           <h2 className="sec-title px-6 sm:px-9 mb-4">Socials</h2>
           <div className="grid sm:grid-cols-2 border-t border-line">
@@ -218,7 +207,6 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* certificates, each linking to where it can be checked */}
         <section id="certificates" className="hatch-top pt-8">
           <h2 className="sec-title px-6 sm:px-9 mb-4">Certificates</h2>
           <div className="grid sm:grid-cols-2 border-t border-line">
@@ -242,7 +230,6 @@ export default async function Home() {
         </section>
 
 
-        {/* stack */}
         <section id="stack" className="hatch-top pt-8 pb-4">
           <h2 className="sec-title px-6 sm:px-9 mb-3">Stack</h2>
           {skills.map((group, i) => (

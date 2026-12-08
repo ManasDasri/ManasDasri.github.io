@@ -3,8 +3,6 @@
 import { useRef, useState } from 'react';
 import * as Trazo from 'trazo-stickers';
 
-// A Trazo sticker you can peel off and move: it lifts and tilts while held, and stays
-// where it's dropped. Double-click puts it back.
 export default function Sticker({ name, size, rotate, style, float }) {
   const S = Trazo[name];
   const [at, setAt] = useState({ x: 0, y: 0 });
@@ -23,7 +21,7 @@ export default function Sticker({ name, size, rotate, style, float }) {
       onPointerMove={(e) => {
         const d = drag.current;
         if (!held || !d) return;
-        d.tilt = Math.max(-18, Math.min(18, (e.clientX - d.lx) * 1.5)); // swings with the motion
+        d.tilt = Math.max(-18, Math.min(18, (e.clientX - d.lx) * 1.5));
         d.lx = e.clientX;
         setAt({ x: e.clientX - d.sx, y: e.clientY - d.sy });
       }}
@@ -38,7 +36,6 @@ export default function Sticker({ name, size, rotate, style, float }) {
   );
 }
 
-// A small sticker set into a line of text, after a phrase it goes with; it wiggles on hover.
 export function InlineSticker({ name, size = 24, rotate = 0 }) {
   const S = Trazo[name];
   return (

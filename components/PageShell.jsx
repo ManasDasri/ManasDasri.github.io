@@ -1,6 +1,5 @@
 import Shell from './Shell';
 
-// An index page (projects, writing, reading): a way home, a title, then the page's content.
 export default function PageShell({ title, intro, children }) {
   return (
     <Shell>

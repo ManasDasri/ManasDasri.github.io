@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { body, drawKoi, makeFish, swim } from '../KoiPond';
 import SegmentedSwitch from '../SegmentedSwitch';
 
-// One koi, with the two rules that make it swim like one switchable: how far each joint of
-// its spine may bend, and how wide it has to turn. Take either away and it misbehaves.
 const W = 600, H = 300;
 const MODES = [
   { id: 'koi', label: 'both rules', bend: 0.11, turning: 0.45, note: 'Wide, unhurried arcs; the body curves but never folds.' },
@@ -40,7 +38,6 @@ export default function KoiSwim() {
       swim(koi.current, t, dt);
       draw();
     };
-    // only swim while it's on screen
     const io = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
       if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

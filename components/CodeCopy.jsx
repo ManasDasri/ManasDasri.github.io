@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react';
 
-// Adds a language label and a copy button to every code block in a post.
 export default function CodeCopy() {
   useEffect(() => {
     const blocks = [...document.querySelectorAll('.post-body pre')];

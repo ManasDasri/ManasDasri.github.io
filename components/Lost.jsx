@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import Popcon from './Popcon';
 import { readTheme, setTheme } from '@/lib/themes';
 
-// The 404: a dot-grid table with the page's pieces scattered on it. The digits are printed in
-// halftone; drag them anywhere, or shuffle them.
 const PIECES = [
   { id: 'a', text: '4', x: -0.27, y: -0.06, r: -8 },
   { id: 'b', text: '0', x: 0, y: 0.02, r: 5 },

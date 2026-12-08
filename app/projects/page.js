@@ -11,9 +11,6 @@ export const metadata = {
 
 const textLink = 'font-mono text-[11px] text-mute hover:text-text no-underline';
 
-// Every project as a card, the featured ones first, then newest first: a picture (or, for one
-// with nothing to show yet, the GitHub mark on a dotted tile), what it is, what it does, a line of evidence where
-// there is one, and links to the site and the source.
 export default function Projects() {
   const list = [...projects].sort(byRank);
   return (
@@ -33,7 +30,6 @@ export default function Projects() {
                   </KoiShot>
                 ) : (
                 <span className="shot">
-                    {/* nothing to show yet: the octocat on a dotted tile, which gets to work on hover */}
                     <OctoTile />
                 </span>
                 )}

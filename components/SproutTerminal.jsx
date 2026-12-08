@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import DEMO from '@/lib/sproutDemo.json';
 
-// Real output: sprout run on this site's own repo, captured by scripts/sprout-demo.mjs.
-// Typing a captured command (or the start of one, like `sprout tour`) prints it.
 const INSTALL = [
   '# this terminal is a demo; run these in yours',
   'brew install sprout-devlabs/tap/sprout',
@@ -35,7 +33,6 @@ const HELP = [
 ];
 const SUGGESTIONS = ['sprout tour', 'sprout impact components/Section.jsx', 'sprout --diff HEAD~3 -L 1', 'sprout --ai', 'help'];
 
-// the captured command this input asks for: the same, or the one it starts
 function captured(input) {
   if (input === 'sprout') input = 'sprout -L 1';
   if (DEMO[input]) return DEMO[input];
@@ -62,17 +59,15 @@ function lineClass(l) {
   return 'text-mute';
 }
 
-// greet: the command it types when it first comes into view
 export default function SproutTerminal({ greet = 'sprout' }) {
   const ref = useRef(null);
   const bodyRef = useRef(null);
   const inputRef = useRef(null);
-  const [history, setHistory] = useState([]); // [{ cmd, out }]
+  const [history, setHistory] = useState([]);
   const [input, setInput] = useState('');
-  const [typing, setTyping] = useState(null); // command being auto-typed
+  const [typing, setTyping] = useState(null);
   const [recall, setRecall] = useState(-1);
 
-  // animate a command being typed, then run it
   function type(cmd) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return submit(cmd);
     setTyping(cmd);
@@ -98,7 +93,6 @@ export default function SproutTerminal({ greet = 'sprout' }) {
     return () => clearTimeout(t);
   }, [typing, input]);
 
-  // first time on screen: run the tree so it looks alive
   useEffect(() => {
     const io = new IntersectionObserver(
       ([e]) => {
@@ -118,7 +112,6 @@ export default function SproutTerminal({ greet = 'sprout' }) {
     };
   }, []);
 
-  // keep the newest output in view by scrolling the terminal, never the page
   useEffect(() => {
     bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
   }, [history, input]);

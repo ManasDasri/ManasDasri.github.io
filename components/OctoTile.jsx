@@ -3,14 +3,9 @@
 import { useEffect, useRef } from 'react';
 import { cssColor } from '@/lib/themes';
 
-// The tile for a project that's only its source: GitHub's octocat on a dot grid. Hover and the
-// grid comes to it: the nearest dots lift off and stream in, gathering into a big octocat made
-// of dots, which holds still, catches a pink shimmer now and then, and parts round the pointer.
-// Leave and every dot flies home.
 
-// GitHub's mark; the cat is the hole in it, cut out by drawing the mark over a disc
 const MARK_D = 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z';
-const GRID = 10, GAP = 5.6; // the tile's dot spacing; the spacing of the dots in the big cat
+const GRID = 10, GAP = 5.6;
 
 function drawCat(c, mark, colour, size) {
   c.save();
@@ -30,14 +25,13 @@ export default function OctoTile() {
     const el = canvas.current, ctx = el.getContext('2d');
     const card = el.closest('a') ?? el;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const MARK = new Path2D(MARK_D); // Path2D only exists in the browser
+    const MARK = new Path2D(MARK_D);
     let W = 0, H = 0, raf = 0, last = 0, t = 0, on = 0, goal = 0;
     let px = -1e3, py = -1e3, ink, faint, pink;
-    let dots = [], sprite = null; // every grid dot: where it lives, where it's going, where it is
+    let dots = [], sprite = null;
 
     const colours = () => { ink = cssColor('text', 0.9); faint = cssColor('text', 0.18); pink = cssColor('pop'); };
 
-    // the big cat's dots: sample the mascot's shape on a fine grid
     const catPoints = (size) => {
       const c = document.createElement('canvas');
       c.width = c.height = Math.ceil(size);
@@ -59,8 +53,6 @@ export default function OctoTile() {
       const cx = W / 2, cy = H / 2;
       dots = [];
       for (let y = GRID / 2; y < H; y += GRID) for (let x = GRID / 2; x < W; x += GRID) dots.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, tx: null, ty: 0, delay: 0 });
-      // pair the cat's points with the grid dots nearest the middle, both in angle order, so the
-      // dots flow inward without crossing much
       const pts = catPoints(Math.min(H * 0.8, W * 0.55));
       const ang = (x, y) => Math.atan2(y, x);
       const near = [...dots].sort((a, b) => Math.hypot(a.hx - cx, a.hy - cy) - Math.hypot(b.hx - cx, b.hy - cy)).slice(0, pts.length);
@@ -73,7 +65,6 @@ export default function OctoTile() {
     function draw() {
       ctx.clearRect(0, 0, W, H);
       const cx = W / 2, cy = H / 2;
-      // the small mascot sits in the middle at rest and fades as the dots arrive
       if (on < 0.6) {
         ctx.globalAlpha = 1 - on / 0.6;
         if (!sprite || sprite.ink !== ink) {
@@ -85,12 +76,12 @@ export default function OctoTile() {
         ctx.drawImage(sprite, cx - 24, cy - 24, 48, 48);
         ctx.globalAlpha = 1;
       }
-      const sweep = (t * 0.45) % 2.4 - 0.7; // the shimmer's position across the cat, now and then
+      const sweep = (t * 0.45) % 2.4 - 0.7;
       for (const d of dots) {
         const cat = d.tx !== null;
         const k = cat ? Math.max(0, Math.min(1, (on - d.delay) / (1 - d.delay))) : 0;
         if (cat && k > 0.02) {
-          const glow = Math.max(0, 1 - Math.abs((d.tx + d.ty * 0.4) / (H * 0.8) + 0.5 - sweep) * 5); // a diagonal band across the cat
+          const glow = Math.max(0, 1 - Math.abs((d.tx + d.ty * 0.4) / (H * 0.8) + 0.5 - sweep) * 5);
           ctx.fillStyle = glow > 0.3 ? pink : ink;
           ctx.globalAlpha = 0.35 + 0.65 * k;
           ctx.beginPath(); ctx.arc(d.x, d.y, 1 + 0.9 * k + glow * 0.6, 0, Math.PI * 2); ctx.fill();
@@ -119,15 +110,12 @@ export default function OctoTile() {
           const e = k * k * (3 - 2 * k);
           gx = d.hx + (cx + d.tx - d.hx) * e;
           gy = d.hy + (cy + d.ty - d.hy) * e;
-          // a swirl on the way in, gone once it lands
           const sw = Math.sin(e * Math.PI) * 14;
           gx += -(d.hy - cy) / H * sw; gy += (d.hx - cx) / W * sw;
         } else if (on > 0.01) {
-          // the dots left behind are nudged outward, making room
           const dx = d.hx - cx, dy = d.hy - cy, r = Math.hypot(dx, dy) || 1;
           gx += (dx / r) * 4 * on; gy += (dy / r) * 4 * on;
         }
-        // the pointer parts them
         const qx = d.x - px, qy = d.y - py, q = qx * qx + qy * qy;
         if (q < 900) { const f = (1 - Math.sqrt(q) / 30) * 9; gx += (qx / (Math.sqrt(q) || 1)) * f; gy += (qy / (Math.sqrt(q) || 1)) * f; }
         d.vx += ((gx - d.x) * 140 - d.vx * 16) * dt;
@@ -165,6 +153,5 @@ export default function OctoTile() {
     };
   }, []);
 
-  // the canvas draws the dot grid itself, so the dots can move
   return <canvas ref={canvas} aria-hidden="true" className="on block w-full h-full" />;
 }

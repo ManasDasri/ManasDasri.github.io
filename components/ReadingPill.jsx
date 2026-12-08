@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// A pill at the bottom of a case study or post: a ring that fills as you read and the section you're
-// in. Click it for the list of sections and jump to one; Esc or a click outside closes it.
 export default function ReadingPill({ headings = '#main section h2' }) {
   const [sections, setSections] = useState([]);
   const [progress, setProgress] = useState(0);
@@ -12,7 +10,6 @@ export default function ReadingPill({ headings = '#main section h2' }) {
   const root = useRef(null);
 
   useEffect(() => {
-    // every titled section on the page, top to bottom
     const heads = [...document.querySelectorAll(headings)];
     const list = heads.map((h) => ({ el: h.closest('section') ?? h, label: h.textContent.trim() }));
     setSections(list);

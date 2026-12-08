@@ -1,4 +1,3 @@
-/** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
     './app/**/*.{js,jsx}',
@@ -7,7 +6,6 @@ module.exports = {
   darkMode: 'class',
   theme: {
     extend: {
-      // every colour comes from the active theme (lib/themes.js) via CSS variables
       colors: {
         ink: 'rgb(var(--c-ink) / <alpha-value>)',
         paper: 'rgb(var(--c-paper) / <alpha-value>)',
@@ -23,7 +21,6 @@ module.exports = {
         pop: 'rgb(var(--c-pop) / <alpha-value>)',
       },
       fontFamily: {
-        // Mona Sans for titles and prose, DM Mono for labels, data and code
         head: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
         serif: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
         body: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
@@ -31,7 +28,6 @@ module.exports = {
         mono: ['"DM Mono"', 'monospace'],
         fancy: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
-      // where the dock moves to the left side: the 42rem column plus room for the dock beside it
       screens: { dock: '960px' },
     },
   },

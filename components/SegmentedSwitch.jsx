@@ -2,9 +2,6 @@
 
 import { useId, useState } from 'react';
 
-// Forme's segmented switch (github.com/ManasDasri/forme, src/registry/segmented-switch):
-// native radios behind a spring-eased thumb, so arrow keys and forms just work. Styled in
-// app/globals.css (.segmented) with the site's palette.
 export default function SegmentedSwitch({ options, label, value, defaultValue, onChange, name, className = '' }) {
   const auto = useId();
   const [own, setOwn] = useState(defaultValue ?? options[0]);

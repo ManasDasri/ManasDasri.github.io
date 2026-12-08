@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-// The time where I am, printed over the header like a dot-matrix sign: every dot of each
-// 5×7 cell is there, faintly, and the lit ones spell the digits. Ticks every second.
 const GLYPHS = {
   0: ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
   1: ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
@@ -18,7 +16,7 @@ const GLYPHS = {
   ':': ['0', '0', '1', '0', '1', '0', '0'],
   '-': ['00000', '00000', '00000', '01110', '00000', '00000', '00000'],
 };
-const P = 4.2; // dot pitch
+const P = 4.2;
 const fmt = () => new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false });
 
 export default function HeaderClock({ className = '' }) {

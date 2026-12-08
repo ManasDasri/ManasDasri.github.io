@@ -2,8 +2,6 @@
 
 import { useEffect } from 'react';
 
-// While the tab is in the background, its title becomes a slideshow of what I do; coming back
-// puts the page's own title back.
 const TITLES = ['Manas Dasari', 'Open source contributor', 'Developer', 'ML experiments', 'Come back soon'];
 
 export default function TabTitle() {

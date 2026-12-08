@@ -1,4 +1,3 @@
-// Web app manifest: the name and the larger icons phones and search engines use.
 export const dynamic = 'force-static';
 
 export default function manifest() {

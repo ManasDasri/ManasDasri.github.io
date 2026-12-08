@@ -11,7 +11,6 @@ const Tooltip = dynamic(() => import('react-tooltip').then((mod) => mod.Tooltip)
 
 const MONTHS_TO_SHOW = 8;
 
-// Both grids share the look of the cells up top.
 const CALENDAR = {
   fontSize: 10.5,
   blockSize: 10.5,
@@ -19,7 +18,6 @@ const CALENDAR = {
   labels: { legend: { less: 'Less active', more: 'More active' } },
 };
 
-// GitHub's own greens, for contributions and LeetCode submissions alike
 const GREENS = { light: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'], dark: ['#1c1c1b', '#0e4429', '#006d32', '#26a641', '#39d353'] };
 
 const withTooltip = (noun) => (block, activity) =>
@@ -28,8 +26,6 @@ const withTooltip = (noun) => (block, activity) =>
     'data-tooltip-content': `${activity.count} ${noun}${activity.count === 1 ? '' : 's'} on ${activity.date}`,
   });
 
-// Counted back from the last day in the data, not from today, so the page renders the same
-// text on the build server and in the browser (a mismatch makes React redraw the whole page).
 function filterToRecentMonths(contributions) {
   const last = contributions.at(-1)?.date;
   const cutoff = last ? new Date(last) : new Date();
@@ -63,7 +59,7 @@ const panel = 'rounded-lg border border-line/70 bg-ink/40 p-4';
 const grid = 'flex justify-center overflow-x-auto mt-6';
 
 function LeetCodePanel({ stats }) {
-  const scheme = useScheme(); // before any early return (rules of hooks)
+  const scheme = useScheme();
   if (!stats?.all && stats?.all !== 0) return null;
   return (
     <div className={`${panel} mt-5`}>
@@ -101,7 +97,6 @@ function LeetCodePanel({ stats }) {
   );
 }
 
-// the calendar library picks its light or dark ramp by colorScheme; follow the site's theme
 function useScheme() {
   const [scheme, setScheme] = useState('light');
   useEffect(() => {

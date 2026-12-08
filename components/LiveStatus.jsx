@@ -2,11 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-// Pings a project's site from the visitor's browser and shows how it answered.
-// A no-cors request can't read the response, but it resolves when the server
-// answers and rejects when it can't be reached — enough for up / slow / down.
-// Side effect worth having: it wakes sleeping free-tier hosts (Flow on Render)
-// before the visitor clicks through.
 const SLOW_MS = 4000;
 const TIMEOUT_MS = 20000;
 

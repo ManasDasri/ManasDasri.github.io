@@ -1,6 +1,3 @@
-// The site's UI icons, from popconui (github.com/aeivrix/popconui, MIT; some drawn from
-// Tabler Icons, MIT). Its CSS (app/popconui.css) makes them hop when the closest link or
-// button is hovered or focused. `filled` fills the outline (the lit bulb in dark mode).
 const ICONS = {
   zoomOut: '<g class="pc pc-look"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m14.5 14.5 5 5M8.5 10.5h4"/></g>',
   zoomIn: '<g class="pc pc-look"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m14.5 14.5 5 5M10.5 8.5v4M8.5 10.5h4"/></g>',

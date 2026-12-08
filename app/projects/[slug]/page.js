@@ -56,7 +56,6 @@ export default async function ProjectPage({ params }) {
               <a href={`/projects/${next.slug}/`} className="hover:text-text">{next.name} ›</a>
             </span>
           </nav>
-          {/* a small riso print of what the project does (components/RisoScene.jsx) */}
           <RisoScene scene={p.slug} className="rise mt-7 h-[140px] sm:h-[170px] rounded-xl border border-line" />
           <div className="rise morph flex items-center gap-5 mt-8 mb-4" style={{ '--i': 1 }}>
             {p.statusUrl ? (
@@ -146,7 +145,6 @@ export default async function ProjectPage({ params }) {
           </div>
         </Section>
 
-        {/* the repo's latest commits, as of the last build */}
         {commits?.length > 0 && (
           <section className="hatch-top px-6 sm:px-9 pt-10 pb-12" aria-labelledby="activity">
             <h2 id="activity" className="sec-title mb-4">Activity</h2>

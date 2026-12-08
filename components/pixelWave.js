@@ -1,13 +1,8 @@
 import { cssColor } from '@/lib/themes';
 
-// A wave of square pixels rippling out from a point, that builds one screen out of another.
-// It masks `el` (AI mode's dialog) cell by cell: show grows each cell of it in from a dot, hide
-// punches each cell out, so whatever is beneath (the site) shows through. Each cell flashes
-// cobalt on `front` (a canvas under `el`) as the wave passes. A little noise in the timing keeps
-// the front ragged, like a dissolve. Resolves with el fully shown or hidden; call unmask(el) after.
-const CELL = 26; // css px
-const SUB = 8; // mask px per cell: the mask is drawn small and scaled up, pixelated
-const SPREAD = 0.7; // how much of the run the wave takes to cross; the rest is each pixel's pop
+const CELL = 26;
+const SUB = 8;
+const SPREAD = 0.7;
 const NOISE = 0.16;
 
 export function pixelReveal(el, { show, from, front, duration = 700 }) {
@@ -34,20 +29,20 @@ export function pixelReveal(el, { show, from, front, duration = 700 }) {
     const d = Math.hypot((q + 0.5) * CELL - ox, (r + 0.5) * CELL - oy) / far;
     cells.push([q, r, d * SPREAD + Math.random() * NOISE]);
   }
-  const grow = 1 - SPREAD - NOISE * 0.5; // time a pixel takes to turn over
+  const grow = 1 - SPREAD - NOISE * 0.5;
 
   const paint = (t) => {
     m.clearRect(0, 0, mask.width, mask.height);
     if (!show) m.fillRect(0, 0, mask.width, mask.height);
     f.clearRect(0, 0, w, h);
     for (const [q, r, at] of cells) {
-      const k = Math.max(0, Math.min(1, (t - at) / grow)); // 0 → 1 as the wave turns this cell over
+      const k = Math.max(0, Math.min(1, (t - at) / grow));
       if (k <= 0) continue;
-      const s = k < 1 ? SUB * (0.25 + 0.75 * k) : SUB; // a dot that grows into the full square
+      const s = k < 1 ? SUB * (0.25 + 0.75 * k) : SUB;
       const x = q * SUB + (SUB - s) / 2, y = r * SUB + (SUB - s) / 2;
       show ? m.fillRect(x, y, s, s) : m.clearRect(x, y, s, s);
       if (k < 1) {
-        f.globalAlpha = 1 - k; // cobalt as it turns over, fading to what's there
+        f.globalAlpha = 1 - k;
         f.fillRect(q * CELL, r * CELL, CELL, CELL);
       }
     }
@@ -60,7 +55,7 @@ export function pixelReveal(el, { show, from, front, duration = 700 }) {
   el.style.webkitMaskSize = el.style.maskSize;
   el.style.webkitMaskRepeat = 'no-repeat';
   el.classList.add('sweeping');
-  paint(0); // before the first frame, so a dialog opening starts hidden
+  paint(0);
 
   return new Promise((done) => {
     const t0 = performance.now();

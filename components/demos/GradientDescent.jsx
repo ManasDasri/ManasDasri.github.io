@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// One weight, one loss curve with two valleys. Gradient descent repeats
-// w ← w − rate · f′(w): step downhill, by an amount set by the learning rate.
 const f = (w) => 0.05 * w ** 4 - 0.6 * w ** 2 + 0.35 * w + 2;
 const df = (w) => 0.2 * w ** 3 - 1.2 * w + 0.35;
 
-const W_MIN = -3.7, W_MAX = 3.7, L_MIN = -1, L_MAX = 4.7; // fits the whole curve without clipping
+const W_MIN = -3.7, W_MAX = 3.7, L_MIN = -1, L_MAX = 4.7;
 const VW = 600, VH = 260, PAD = 24;
 const x = (w) => PAD + ((w - W_MIN) / (W_MAX - W_MIN)) * (VW - 2 * PAD);
 const y = (l) => VH - PAD - ((Math.min(Math.max(l, L_MIN), L_MAX) - L_MIN) / (L_MAX - L_MIN)) * (VH - 2 * PAD);
@@ -18,8 +16,6 @@ const CURVE = Array.from({ length: 161 }, (_, i) => {
   return `${i ? 'L' : 'M'}${x(w).toFixed(1)},${y(f(w)).toFixed(1)}`;
 }).join(' ');
 
-// From w = 3.2: 0.03 needs ~97 steps; 0.3 settles in 7 but in the nearer,
-// shallower valley; 1.1 leaps into the deeper valley and bounces there; 1.6 diverges.
 const PRESETS = [
   { rate: 0.03, label: 'too small: crawls' },
   { rate: 0.3, label: 'quick, but stuck in the near valley' },
@@ -94,7 +90,7 @@ export default function GradientDescent() {
         <path d={CURVE} fill="none" style={{ stroke: 'rgb(var(--c-line))' }} strokeWidth="2" />
         {path.map((p, i) => {
           if (!Number.isFinite(p) || Math.abs(p) > 6) return null;
-          const age = path.length - 1 - i; // newest cell is brightest, like the grid up top
+          const age = path.length - 1 - i;
           const fill = `rgb(var(--c-${age === 0 ? 'signal' : age < 6 ? 'mature' : 'old'}))`;
           return <rect key={i} x={x(p) - 5} y={y(f(p)) - 5} width="10" height="10" rx="1.5" style={{ fill }} opacity={age === 0 ? 1 : 0.8} />;
         })}

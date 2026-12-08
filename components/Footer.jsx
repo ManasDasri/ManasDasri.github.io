@@ -12,7 +12,6 @@ const products = [
   ['unclaimed', 'https://unclaimed.nyxenn.xyz/', 'Open source issues nobody has claimed yet'],
 ];
 
-// Everything outside this repo the site is made with, each linking to its source.
 const CREDITS = [
   ['Icons & art', [
     ['popconui', 'https://github.com/aeivrix/popconui'],
@@ -53,7 +52,6 @@ const CREDIT_COUNT = CREDITS.reduce((n, [, l]) => n + l.length, 0);
 
 const REPO = 'https://github.com/ManasDasri/ManasDasri.github.io';
 
-// Rendered at build time: CI provides GITHUB_SHA; local builds ask git.
 function buildCommit() {
   if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA;
   try {
@@ -124,7 +122,6 @@ export default function Footer() {
         </FooterCol>
       </div>
 
-      {/* credits: the outside work this site stands on, folded away until asked for */}
       <details className="credits mt-10">
         <summary>
           <span className="credits-plus" aria-hidden="true" />
@@ -147,7 +144,6 @@ export default function Footer() {
         </div>
       </details>
 
-      {/* the products I've built, in one line */}
       <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[11px] text-mute">
         <span className="uppercase tracking-wider text-[10px]">also by me</span>
         {products.map(([name, href, what]) => (

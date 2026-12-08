@@ -2,10 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
-// Projects I've opened PRs on that I don't own, live from GitHub search.
-// Each repo shows merged / in-review / closed counts, so nothing overclaims.
 const USER = 'ManasDasri';
-const OWN = ['ManasDasri', 'Sprout-DevLabs', 'FieldLensAI']; // my own accounts and orgs
+const OWN = ['ManasDasri', 'Sprout-DevLabs', 'FieldLensAI'];
 
 export default function OpenSource() {
   const [repos, setRepos] = useState(null);

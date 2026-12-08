@@ -3,16 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { pixelReveal, unmask } from './pixelWave';
 
-// AI mode: the page becomes what an agent reads, the site as plain markdown (/llms.txt), with
-// a button to copy it into a chat. Opened from the nav; Esc or the button closes it. Going in,
-// a wave of pixels from the nav's AI button builds AI mode over the site cell by cell; coming
-// back, the wave runs from the Exit button and rebuilds the site the same way.
 export default function AiMode() {
   const dialog = useRef(null);
   const [text, setText] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const veil = useRef(null); // cobalt flashes at the wave's front, over the page and under AI mode
+  const veil = useRef(null);
   const exit = useRef(null);
   const busy = useRef(false);
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

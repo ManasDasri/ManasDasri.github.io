@@ -2,19 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Popcon from './Popcon';
-import { Mail } from 'jiggicons-react'; // the Contact pill keeps its Jiggicon
+import { Mail } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
 import Goo from './Goo';
 import { keySound, loadKeys } from './keysound';
 
 const EMAIL = 'dasarimanas049@gmail.com';
 
-// The pill bar that sticks to the top of the column, on every page. The theme switch is a
-// lightbulb, lit in dark mode.
 export function TopNav() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
-    // re-apply the saved theme too, in case anything redrew <html> without it
     const sync = () => {
       const t = readTheme();
       document.documentElement.classList.toggle('dark', t === 'dark');
@@ -32,13 +29,11 @@ export function TopNav() {
     ['/resources/', 'Resources', 'bookmark'],
   ];
   const pill = 'relative rounded-full px-3 py-1.5 text-[13.5px] no-underline';
-  // the goo rests on the page you're on and follows the pointer across the others
   const [here, setHere] = useState(null);
   const [hover, setHover] = useState(null);
   const items = useRef({});
   useEffect(() => setHere(links.find(([href]) => location.pathname.startsWith(href))?.[0] ?? null), []);
   const on = hover ?? here;
-  // when the goo fades out it stays where it was, instead of jumping back to the first item
   const last = useRef(links[0][0]);
   if (on) last.current = on;
 
@@ -62,7 +57,6 @@ export function TopNav() {
           >
             <span className="goo-label inline-flex items-center gap-1.5">
               <Popcon name={icon} />
-              {/* on narrow screens the other pages are icons only, so all four fit */}
               <span className={here === href ? undefined : 'max-sm:sr-only'}>{label}</span>
             </span>
           </a>
@@ -110,7 +104,6 @@ export function TopNav() {
   );
 }
 
-// "Good morning" by the visitor's own clock; blank until it's known, so it never flips.
 export function Greeting() {
   const [word, setWord] = useState(null);
   useEffect(() => {
@@ -120,7 +113,6 @@ export function Greeting() {
   return <span className={word ? '' : 'invisible'}>{word ?? 'Hello'}</span>;
 }
 
-// The email cell of the socials grid: a click copies the address instead of opening mail.
 export function CopyEmail({ className }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -148,16 +140,10 @@ export function CopyEmail({ className }) {
   );
 }
 
-// "Index" beside the column on wide screens, marking the section in view.
-// The page as a column of dashes beside the text: a long dash for each section and short ones
-// for what's in it. It shows while you scroll and fades when you stop; near the pointer the
-// dashes grow and the sections' names appear, and a click jumps there.
-const TICKS = 4; // short dashes after each section's own dash
+const TICKS = 4;
 export function IndexRail({ items }) {
   const [active, setActive] = useState(0);
   const [awake, setAwake] = useState(false);
-  // where the pointer is along the rail, eased each frame so the dashes glide instead of
-  // jumping with every mouse event; amp fades the swell in and out
   const [view, setView] = useState({ y: 0, amp: 0 });
   const target = useRef(null);
   const kick = useRef(() => {});
@@ -170,7 +156,6 @@ export function IndexRail({ items }) {
       raf = 0;
       let k = 0;
       els.forEach((el, i) => { if (el && el.getBoundingClientRect().top < innerHeight * 0.4) k = i; });
-      // the last sections may be too short to reach that line: at the bottom, the last one is on
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) k = els.length - 1;
       setActive(k);
     };
@@ -207,8 +192,8 @@ export function IndexRail({ items }) {
   }, []);
 
   const rows = items.flatMap(([id, label], i) => [{ id, label, i, head: true }, ...Array.from({ length: TICKS }, (_, t) => ({ id, i, t }))]);
-  const ROW = 9; // px between dashes
-  const pull = (k) => view.amp * Math.exp(-(((k * ROW + 4 - view.y) / 26) ** 2)); // 1 under the pointer, 0 far away
+  const ROW = 9;
+  const pull = (k) => view.amp * Math.exp(-(((k * ROW + 4 - view.y) / 26) ** 2));
 
   return (
     <nav
@@ -259,8 +244,6 @@ export function IndexRail({ items }) {
   );
 }
 
-// Type a note and press ⌘/Ctrl + Enter: it opens your mail app with the note already in it.
-// Typing in the note box sounds like a calm mechanical keyboard (components/keysound.js).
 let ctx;
 const audio = () => {
   ctx ??= new (window.AudioContext || window.webkitAudioContext)();
@@ -337,9 +320,6 @@ export function NoteBox() {
   );
 }
 
-// A small "Contact" pill that stays in the corner of the window. It opens a little menu
-// (a native popover, so Esc and clicking away close it) with the ways to reach me, which
-// Shell renders and passes in.
 export function ContactPill({ children }) {
   return (
     <>

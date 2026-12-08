@@ -1,7 +1,6 @@
 import { SITE } from '@/lib/data';
 import { getPosts } from '@/lib/posts';
 
-// RSS for the writing section, built once at export time.
 export const dynamic = 'force-static';
 
 const esc = (s = '') => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

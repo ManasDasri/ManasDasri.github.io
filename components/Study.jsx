@@ -1,7 +1,5 @@
 import Section from './Section';
 
-// A research project's case study: the question, the data, the results table, what held and
-// what didn't, the limits, how to rerun it, and where every number comes from.
 const TONE = { supported: 'text-signal border-signal/40', measured: 'text-text border-line' };
 const link = 'text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal';
 
@@ -42,7 +40,6 @@ export default function Study({ study: s }) {
                 <tr key={r[0]} className="border-b border-line/60">
                   <th scope="row" className="text-left font-normal text-text py-2.5 pr-4">{r[0]}</th>
                   {r.length === 2 ? (
-                    // a row with one note instead of numbers, e.g. a run still to come
                     <td colSpan={s.results.columns.length - 1} className="py-2.5 text-mute">{r[1]}</td>
                   ) : (
                     r.slice(1).map((v, i) => <td key={i} className="py-2.5 pr-4 text-text/80">{v}</td>)

@@ -11,7 +11,6 @@ import { setTheme } from '@/lib/themes';
 
 const GROUPS = [...new Set(commands.map((c) => c.group))];
 
-// Each row's mark: a project's own line drawing in its colour, a popconui icon, or a glyph.
 function Mark({ cmd }) {
   if (cmd.project) {
     const [color, d] = MARKS[cmd.project] ?? ['currentColor', 'M4 4h16v16H4z'];
@@ -24,8 +23,6 @@ function Mark({ cmd }) {
   return cmd.icon ? <Popcon name={cmd.icon} size={16} /> : null;
 }
 
-// ⌘K: every page, section, project and setting in one search. Rows are grouped, each with
-// its mark; the chosen row hops its icon like the nav does, and shows ↵.
 export default function CommandPalette() {
   const [open, setOpen] = useState(false);
 
@@ -55,7 +52,6 @@ export default function CommandPalette() {
     } else if (cmd.doc) {
       openDoc(cmd.doc);
     } else if (cmd.terminal) {
-      // the terminal lives on Sprout's page
       const term = document.getElementById('terminal');
       if (!term) return (location.href = '/projects/sprout/#try');
       term.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -65,8 +61,6 @@ export default function CommandPalette() {
     } else if (cmd.href) {
       window.open(cmd.href, '_blank', 'noopener');
     } else if (cmd.section) {
-      // via the hash, so tabbed sections (Log, Pull requests) open the right tab; the
-      // sections are on the homepage
       if (location.pathname === '/') window.location.hash = cmd.section;
       else location.href = `/#${cmd.section}`;
     }

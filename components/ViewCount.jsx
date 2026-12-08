@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-// Total site views from GoatCounter's public counter, its digits rolling up like an odometer
-// once it loads. Hidden until it loads, or if it never does.
 export default function ViewCount() {
   const [count, setCount] = useState(null);
   const [rolled, setRolled] = useState(false);

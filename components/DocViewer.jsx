@@ -4,21 +4,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { DOCS } from '@/lib/docs';
 import Popcon from './Popcon';
 
-// The site's document viewer. A link with data-doc="id" (lib/docs.js) opens it in place of a
-// new tab, as a print job: a printer's slot sits at the top of a dotted desk and the pages
-// feed out of it, an ink roller running down each as it prints, then rest a little askew and
-// tilt toward the pointer. Closing feeds them back in. Pages are drawn with pdf.js (loaded
-// only on first open) with the PDF's own links kept clickable on top. A floating bar has the
-// page count, zoom, download, a new-tab link and close; Esc closes, + and - zoom. Cmd- or
-// middle-click on the link still opens a new tab, and without JavaScript the link is a plain
-// link to the file. The open document is in the address (#doc=id), so it can be shared.
 
 let pdfjs;
 const loadPdfjs = async () => {
   if (pdfjs) return pdfjs;
   pdfjs = await import('pdfjs-dist/legacy/build/pdf.min.mjs');
-  // served as a plain file (copied from node_modules by the prebuild script): the bundler's
-  // minifier can't parse pdf.js's worker
   pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
   return pdfjs;
 };
@@ -44,7 +34,6 @@ function Sheet({ pdf, n, i, scale, sizeHint, onVisible, onPrinted }) {
       await task.promise;
       if (!alive) return;
       onPrinted(n, c);
-      // the PDF's links, as real links over the sheet
       const notes = await page.getAnnotations();
       setLinks(
         notes
@@ -82,7 +71,6 @@ function Sheet({ pdf, n, i, scale, sizeHint, onVisible, onPrinted }) {
   );
 }
 
-// pdf.js and the document, fetched once and kept, so a second open (or a hover first) is instant
 const loading = {};
 const loadDoc = (id) =>
   (loading[id] ??= loadPdfjs()
@@ -91,7 +79,7 @@ const loadDoc = (id) =>
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const FEED = 1150; // ms for a page to print out of the slot
+const FEED = 1150;
 const UNFEED = 600;
 
 const announce = (state, from) => window.dispatchEvent(new CustomEvent('doc-state', { detail: { state, from } }));
@@ -100,16 +88,16 @@ export default function DocViewer() {
   const dialog = useRef(null);
   const stack = useRef(null);
   const fromRef = useRef(null);
-  const canvases = useRef(new Map()); // page number → its rendered canvas
+  const canvases = useRef(new Map());
   const phaseRef = useRef('closed');
-  const [doc, setDoc] = useState(null); // { id, ...DOCS[id] }
+  const [doc, setDoc] = useState(null);
   const [pdf, setPdf] = useState(null);
-  const [first, setFirst] = useState(null); // page 1's size at scale 1
+  const [first, setFirst] = useState(null);
   const [error, setError] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [fit, setFit] = useState(1);
   const [page, setPage] = useState(1);
-  const [phase, setPhaseState] = useState('closed'); // opening, open, closing
+  const [phase, setPhaseState] = useState('closed');
   const setPhase = (v) => {
     phaseRef.current = v;
     setPhaseState(v);
@@ -139,7 +127,6 @@ export default function DocViewer() {
     }
   }, []);
 
-  // the first page is drawn (still hidden): print it out of the slot, then it's open
   const onPrinted = useCallback(async (n, canvas) => {
     canvases.current.set(n, canvas);
     if (n !== 1 || phaseRef.current !== 'opening') return;
@@ -156,7 +143,6 @@ export default function DocViewer() {
     announce('closed', fromRef.current);
   }, []);
 
-  // feed the pages back into the slot, then close
   const close = useCallback(async () => {
     if (phaseRef.current === 'closing') return;
     if (reduced() || phaseRef.current !== 'open') return finish();
@@ -165,7 +151,6 @@ export default function DocViewer() {
     finish();
   }, [finish]);
 
-  // the sheet under the pointer leans toward it, with a glare where the light would catch
   const tilt = (e) => {
     const sheet = e.target.closest?.('.doc-sheet');
     document.querySelectorAll('.doc-sheet.is-tilted').forEach((el) => el !== sheet && el.classList.remove('is-tilted'));
@@ -180,8 +165,6 @@ export default function DocViewer() {
   };
 
   useEffect(() => {
-    // any link marked data-doc opens here, unless it's a modified or middle click; hovering
-    // one fetches the document ahead
     const onClick = (e) => {
       const a = e.target.closest?.('a[data-doc]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -214,7 +197,6 @@ export default function DocViewer() {
       setPdf(null);
       if (location.hash.startsWith('#doc=')) history.replaceState(null, '', location.pathname + location.search);
     };
-    // Esc: float back rather than vanish
     const onCancel = (e) => {
       e.preventDefault();
       close();
@@ -241,7 +223,6 @@ export default function DocViewer() {
       ref={dialog}
       aria-label={doc ? `${doc.title}, in a document viewer` : 'Document viewer'}
       className={`doc-viewer${phase === 'closing' ? ' closing' : ''}`}
-      // a click on the backdrop (the dialog itself, outside the pages) closes it
       onClick={(e) => e.target === e.currentTarget && close()}
     >
       {doc && (

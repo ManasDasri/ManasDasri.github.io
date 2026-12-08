@@ -1,6 +1,3 @@
-// Captures real sprout output on a clean clone of this repo for the terminal on Sprout's
-// page (components/SproutTerminal.jsx). Needs sprout on PATH. Run from the repo root:
-//   node scripts/sprout-demo.mjs
 import { execSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -21,7 +18,7 @@ const COMMANDS = [
 ];
 
 const dir = mkdtempSync(join(tmpdir(), 'sprout-demo-'));
-const repo = join(dir, 'ManasDasri.github.io'); // the name sprout prints, as on GitHub
+const repo = join(dir, 'ManasDasri.github.io');
 try {
   execSync(`git clone --quiet . ${repo}`);
   const run = (args) =>
@@ -29,7 +26,6 @@ try {
       .toString()
       .replace(/\n+$/, '')
       .split('\n')
-      // the clone's branch name is an accident of where this ran
       .filter((l) => !l.startsWith('git: on '));
   const out = Object.fromEntries(COMMANDS.map((c) => [`sprout ${c}`.trim(), run(c)]));
   writeFileSync('lib/sproutDemo.json', JSON.stringify(out, null, 1) + '\n');

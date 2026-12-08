@@ -28,11 +28,9 @@ function Item({ r }) {
   );
 }
 
-// books being read, finished this year, and papers, in columns
 export function ReadingGroups() {
   const groups = [
     ['reading now', reading.filter((r) => r.kind === 'book')],
-    // a fixed year: the site rebuilds hourly, so the build date would relabel this shelf on Jan 1
     ['read in 2026', reading.filter((r) => r.kind === 'read')],
     ['papers', reading.filter((r) => r.kind === 'paper')],
   ].filter(([, items]) => items.length);

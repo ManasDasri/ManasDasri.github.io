@@ -2,9 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-// Content dissolves into a soft blur at the bottom of the window as you scroll: stacked
-// backdrop blurs, each masked to a band, getting stronger toward the edge. It lifts at the
-// end of the page so the footer reads clearly.
 export default function EdgeBlur() {
   const [end, setEnd] = useState(false);
   useEffect(() => {

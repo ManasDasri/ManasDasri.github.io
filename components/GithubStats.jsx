@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import NumberTicker from './NumberTicker';
 
-// Live numbers from the public GitHub API (no token; 60 requests/hour per visitor IP).
 const USER = 'ManasDasri';
 
 export default function GithubStats() {
@@ -25,7 +24,6 @@ export default function GithubStats() {
       .catch(() => {});
   }, []);
 
-  // rate-limited or offline: show nothing rather than zeros
   if (!stats) return null;
 
   return (

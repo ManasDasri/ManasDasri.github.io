@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// Forme's number ticker (github.com/ManasDasri/forme, src/registry/number-ticker): counts up
-// to its value when it scrolls into view. Screen readers get the final number only.
 export default function NumberTicker({ value, duration = 1600, className = '' }) {
   const ref = useRef(null);
   const [display, setDisplay] = useState(0);

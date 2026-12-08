@@ -3,15 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { body, drawKoi, follow, makeFish } from './KoiPond';
 
-// A project's picture as the bottom of a shallow pool. Under the pointer a koi swims across
-// it, curving past the pointer on its way, under the surface: its bow wave and wake bend the
-// screenshot the way water does, and it casts a shadow on it. Moving the pointer stirs small
-// ripples. When the pointer leaves, the koi carries on out and the water settles, then the
-// plain screenshot is back. The water is a wave simulation on a coarse grid; the picture,
-// the koi and the light are put together in a WebGL shader. Nothing runs on touch screens or
-// with reduced motion, and nothing is set up until the first hover.
 
-const CELL = 4; // css px per water cell
+const CELL = 4;
 const DAMP = 0.982;
 
 const VERT = `attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x * 0.5 + 0.5, 0.5 - p.y * 0.5); gl_Position = vec4(p, 0.0, 1.0); }`;
@@ -23,15 +16,15 @@ void main() {
   float l = texture2D(hgt, uv - vec2(cell.x, 0.0)).r, r = texture2D(hgt, uv + vec2(cell.x, 0.0)).r;
   float u = texture2D(hgt, uv - vec2(0.0, cell.y)).r, d = texture2D(hgt, uv + vec2(0.0, cell.y)).r;
   vec2 g = vec2(r - l, d - u);
-  vec2 bent = uv + g * 0.09;                       // refraction: the floor seen through a sloped surface
+  vec2 bent = uv + g * 0.09;
   vec3 c = texture2D(img, (bent - fitOff) * fitScale).rgb;
   vec2 ku = uv + g * 0.05;
-  float shadow = texture2D(koi, ku + vec2(-0.018, -0.03)).a;  // the koi's shadow on the floor
+  float shadow = texture2D(koi, ku + vec2(-0.018, -0.03)).a;
   c *= 1.0 - shadow * 0.38;
   vec4 k = texture2D(koi, ku);
   c = mix(c, k.rgb, k.a);
   float lit = dot(normalize(vec3(-g * 7.0, 1.0)), normalize(vec3(-0.45, -0.55, 0.7)));
-  c += pow(max(lit, 0.0), 24.0) * 0.28 + (lit - 0.79) * 0.18;  // glints and shade on the slopes
+  c += pow(max(lit, 0.0), 24.0) * 0.28 + (lit - 0.79) * 0.18;
   gl_FragColor = vec4(c, 1.0);
 }`;
 
@@ -107,14 +100,12 @@ export default function KoiShot({ children }) {
       prev = new Float32Array(gw * gh);
       bytes = new Uint8Array(gw * gh);
       gl.uniform2f(gl.getUniformLocation(prog, 'cell'), 1 / gw, 1 / gh);
-      // object-fit: cover, anchored to the top, as the img is
       const s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
       const iw = img.naturalWidth * s, ih = img.naturalHeight * s;
       gl.uniform2f(gl.getUniformLocation(prog, 'fitScale'), W / iw, H / ih);
       gl.uniform2f(gl.getUniformLocation(prog, 'fitOff'), (W - iw) / 2 / W, 0);
     };
 
-    // push the water down (or up) in a small disc round (x, y)
     const stir = (x, y, amount, r = 1.5) => {
       const cx = x / CELL, cy = y / CELL;
       for (let j = Math.max(1, Math.floor(cy - r)); j <= Math.min(gh - 2, Math.ceil(cy + r)); j++)
@@ -124,10 +115,9 @@ export default function KoiShot({ children }) {
         }
     };
 
-    // a koi starts just off the far side from the pointer and heads past it, out the other side
     const spawn = (px, py) => {
       const len = Math.min(W * 0.42, 150);
-      const side = px < W / 2 ? 1 : -1; // start on the side away from the pointer
+      const side = px < W / 2 ? 1 : -1;
       const sx = side > 0 ? W + len * 0.4 : -len * 0.4;
       const sy = H * (0.25 + Math.random() * 0.5);
       const ex = side > 0 ? -len * 1.5 : W + len * 1.5;
@@ -145,7 +135,6 @@ export default function KoiShot({ children }) {
     const moveKoi = (dt) => {
       const f = koi;
       const [hx, hy] = f.spine[0];
-      // head for the pointer until it's close, then for the way out
       if (f.via && Math.hypot(f.via.x - hx, f.via.y - hy) < f.len * 0.6) f.via = null;
       const goal = f.via ?? f.out;
       const want = Math.atan2(goal.y - hy, goal.x - hx) + Math.sin(t * 2.2) * 0.12;
@@ -154,12 +143,10 @@ export default function KoiShot({ children }) {
       f.beat += dt * 8;
       f.spine[0] = [hx + Math.cos(f.heading) * f.v * dt, hy + Math.sin(f.heading) * f.v * dt];
       follow(f);
-      // the bow wave off the snout, a trough down the flanks, the tail beating the water
       stir(f.spine[0][0], f.spine[0][1], 0.45, 2);
       stir(f.spine[6][0], f.spine[6][1], -0.18, 2.5);
       const tail = body(f)[f.spine.length - 1];
       stir(tail[0], tail[1], Math.sin(f.beat) * 0.3, 2);
-      // gone off the far side
       const xs = f.spine.map((p) => p[0]), ys = f.spine.map((p) => p[1]);
       if (!f.via && (Math.min(...xs) > W + 10 || Math.max(...xs) < -10 || Math.min(...ys) > H + 10 || Math.max(...ys) < -10)) koi = null;
     };
@@ -201,10 +188,8 @@ export default function KoiShot({ children }) {
         pointer.moved = false;
         lastStir = now;
       }
-      // the water runs at a steady rate, twice a frame, whatever the frame rate
       const energy = step() + step();
       render();
-      // keep going while there's a koi, the pointer is here, or the water is still moving
       if (koi || hovering || energy > 0.002) raf = requestAnimationFrame(loop);
       else canvas.classList.remove('on');
     };

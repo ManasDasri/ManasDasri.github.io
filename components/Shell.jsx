@@ -1,7 +1,7 @@
 import RisoScene from './RisoScene';
 import Campfire from './Campfire';
 import TabTitle from './TabTitle';
-import talk from '@/lib/campTalk.json'; // written before each build by scripts/camp-talk.mjs
+import talk from '@/lib/campTalk.json';
 import Footer from './Footer';
 import CommandPalette from './CommandPalette';
 import AiMode from './AiMode';
@@ -16,9 +16,6 @@ import { bookCall, socials } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
 
-// Every page: the nav bar riding over a drifting night-cloud sky, the column with hatched sides,
-// the footer, and a print of hills at the bottom of the column. `tall` is the home page's
-// bigger sky; `index` lists sections for the side rail.
 export default function Shell({ tall = false, index, children }) {
   return (
     <>
