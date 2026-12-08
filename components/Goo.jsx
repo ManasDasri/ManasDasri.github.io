@@ -123,10 +123,11 @@ export default function Goo({ target, show = true }) {
       const items = [...box.children].filter((c) => c.tagName !== 'svg');
       if (!items.length) return;
       const x = e.clientX - box.getBoundingClientRect().left;
-      // the item under the pointer, or the nearest one, sets the size
+      // magnetic: it always sits on the nearest whole item, and stretches toward the pointer
+      // as it moves off centre, so crossing to the next item pulls it over with a neck
       const near = items.reduce((a, b) => (Math.abs(b.offsetLeft + b.offsetWidth / 2 - x) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - x) ? b : a));
-      const w = near.offsetWidth, first = items[0], end = items[items.length - 1];
-      const gx = Math.max(first.offsetLeft, Math.min(end.offsetLeft + end.offsetWidth - w, x - w / 2));
+      const pull = Math.max(-16, Math.min(16, (x - (near.offsetLeft + near.offsetWidth / 2)) * 0.3));
+      const gx = near.offsetLeft + Math.min(0, pull), w = near.offsetWidth + Math.abs(pull);
       if (st.L) st.dir = gx + w / 2 >= (st.L.x + st.R.x) / 2 ? 1 : -1;
       st.free = true;
       st.lean = 0;
@@ -155,7 +156,7 @@ export default function Goo({ target, show = true }) {
     <svg aria-hidden="true" className={`goo ${show ? '' : 'opacity-0'}`} width="100%" height="100%">
       {/* blur, then a hard alpha threshold: shapes that come close melt into one */}
       <filter id={id} x="-30%" y="-100%" width="160%" height="300%">
-        <feGaussianBlur stdDeviation="5" />
+        <feGaussianBlur stdDeviation="4" />
         <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" />
       </filter>
       <g filter={`url(#${id})`} className="goo-blob">
