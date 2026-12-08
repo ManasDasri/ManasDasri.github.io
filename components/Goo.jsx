@@ -77,7 +77,12 @@ export default function Goo({ target, show = true }) {
     };
     const appearing = !st.shown;
     const wait = setTimeout(() => measure(appearing || !st.show), st.show && !appearing ? LAG : 0);
-    const ro = new ResizeObserver(() => st.goal && target.offsetWidth !== st.goal.w && measure(true));
+    let seen = target.offsetWidth;
+    const ro = new ResizeObserver(() => {
+      if (target.offsetWidth === seen) return;
+      seen = target.offsetWidth;
+      measure(true);
+    });
     ro.observe(target);
 
     const lean = (e) => {
@@ -121,7 +126,7 @@ export default function Goo({ target, show = true }) {
       st.goal = { x: gx, y: near.offsetTop, w, h: near.offsetHeight };
       go(!st.L);
     };
-    const leave = () => {
+    const leave = () => requestAnimationFrame(() => {
       st.free = false;
       const t = home.current;
       if (!t) return;
@@ -129,7 +134,7 @@ export default function Goo({ target, show = true }) {
       if (st.L) st.dir = g.x + g.w / 2 >= (st.L.x + st.R.x) / 2 ? 1 : -1;
       st.goal = g;
       go();
-    };
+    });
     box.addEventListener('pointermove', move);
     box.addEventListener('pointerleave', leave);
     return () => {
