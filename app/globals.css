@@ -475,23 +475,6 @@ a.stack-pill:hover { transform: translateY(-2px); border-color: rgb(var(--c-sky)
 .react-activity-calendar__scroll-container { direction: rtl; }
 .react-activity-calendar__scroll-container > * { direction: ltr; }
 
-/* now-playing equaliser: three bars bouncing out of step */
-/* now playing (components/NowPlaying.jsx): a tiny record peeking out of its sleeve. It slides
-   out and its label turns while a song plays; pointing at it pulls it further out. */
-.vinyl { display: inline-flex; align-items: center; gap: 0.6rem; max-width: 100%; margin-top: 0.6rem; font-family: 'DM Mono', monospace; font-size: 11px; text-decoration: none; }
-.vinyl-deck { position: relative; width: 1.75rem; height: 1.15rem; flex-shrink: 0; }
-.vinyl-sleeve { position: absolute; inset: 0 auto 0 0; width: 1.15rem; z-index: 1; border-radius: 2px; background: rgb(var(--c-raised)) center / cover; box-shadow: 0 2px 5px -2px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.08); }
-.vinyl-disc {
-  position: absolute; left: 0.05rem; top: 0.05rem; width: 1.05rem; height: 1.05rem; border-radius: 50%;
-  background: conic-gradient(from 30deg, transparent 0 12%, rgb(255 255 255 / 0.16) 16%, transparent 22% 62%, rgb(255 255 255 / 0.1) 66%, transparent 72%), repeating-radial-gradient(circle, #151515 0 0.6px, #262626 0.6px 1.3px);
-  transform: translateX(0.3rem); transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-.vinyl-label { position: absolute; inset: 32%; border-radius: 50%; background: rgb(var(--c-pop)) center / cover; animation: vinyl-spin 1.8s linear infinite paused; }
-.is-playing .vinyl-disc { transform: translateX(0.6rem); }
-.is-playing .vinyl-label { animation-play-state: running; }
-.vinyl:hover .vinyl-disc { transform: translateX(0.7rem); }
-@keyframes vinyl-spin { to { rotate: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .vinyl-label { animation: none; } }
 
 
 /* titles: a light sweep across the letters on hover */
