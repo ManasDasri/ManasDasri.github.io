@@ -470,7 +470,7 @@ void main(){
 }`;
 
 // the header and footer, then one print per project (by slug, or name when it has no page)
-const SCENES = { sky: 0, nerv: 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, 'Analogue Risk': 10, unclaimed: 11, clouds: 12, linklab: 13 };
+const SCENES = { sky: 0, nerv: 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, kairon: 10, unclaimed: 11, clouds: 12, linklab: 13 };
 export const hasArt = (key) => key in SCENES;
 
 function setup(gl) {
