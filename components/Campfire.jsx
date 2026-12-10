@@ -417,7 +417,7 @@ export default function Campfire({ sessions = [], children }) {
   }, []);
 
   return (
-    <div id="footer" className="camp relative select-none overflow-hidden h-[320px] sm:h-[400px]">
+    <div id="footer" data-in-view={inView || undefined} className="camp relative select-none overflow-hidden h-[320px] sm:h-[400px]">
       <canvas ref={canvas} aria-hidden="true" className="block w-full h-full bg-paper [image-rendering:pixelated]" />
       {spots && (
         <>
