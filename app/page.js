@@ -1,5 +1,6 @@
 import { Scale, Brain, Sprout } from 'kubai-icons-react';
 import Shell from '@/components/Shell';
+import Signature from '@/components/Signature';
 import Work from '@/components/Work';
 import DocLink from '@/components/DocLink';
 import GithubActivity from '@/components/GithubActivity';
@@ -89,7 +90,10 @@ export default async function Home() {
               className="w-[4.5rem] h-[4.5rem] rounded-xl object-cover border-[5px] border-paper shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)] ring-1 ring-line"
             />
             <div className="pb-1 min-w-0">
-              <h1 className="text-[1.7rem] sm:text-[1.9rem] font-medium tracking-tight leading-none">Manas Dasari</h1>
+              <div className="flex items-end gap-2.5">
+                <h1 className="!font-['Shadows_Into_Light',cursive] text-[1.9rem] sm:text-[2.1rem] leading-none">Manas Dasari</h1>
+                <Signature className="relative top-2 z-10 h-[4.4rem] w-auto shrink-0 -mt-12 -mb-1.5 text-text" />
+              </div>
               <p className="mt-2 text-[14px] leading-snug text-text/80">
                 <a href="#open-source" className="text-text no-underline hover:underline underline-offset-4">Open source contributor</a>
                 <span className="text-mute"> · </span>shipping AI and developer tools
