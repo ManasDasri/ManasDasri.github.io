@@ -5,7 +5,7 @@ import { DOODLES, drawDoodle, sketch } from './doodles';
 
 const HOT = 'a, button, summary, label, [role="button"], [role="tab"], [cmdk-item]';
 const LIFE = 1900;
-const SIZE = 0.72;
+const SIZE = 0.56;
 const FLASH = 480;
 const rnd = (n) => { const s = Math.sin(n * 91.7) * 43758.5453; return s - Math.floor(s); };
 
@@ -75,7 +75,7 @@ export default function InkCursor() {
     const wake = () => { if (!raf) { colours(); raf = requestAnimationFrame(frame); } };
     const move = (e) => {
       if (e.pointerType !== 'mouse') return;
-      const over = e.target.closest?.(HOT) ?? null;
+      const over = e.target.closest?.('nav') ? null : e.target.closest?.(HOT) ?? null;
       if (over === link) return;
       link = over;
       if (!over) return;
@@ -85,13 +85,13 @@ export default function InkCursor() {
       wake();
     };
     const down = (e) => {
-      if (e.pointerType !== 'mouse' || e.button) return;
+      if (e.pointerType !== 'mouse' || e.button || e.target.closest?.('nav')) return;
       if (!bag.length) bag = DOODLES.map((d) => [Math.random(), d]).sort((a, b) => a[0] - b[0]).map((d) => d[1]);
       const doodle = bag.pop(), seed = Math.random() * 99;
       stamps.push({
         x: e.clientX, y: e.clientY, seed, doodle, frames: sketch(doodle, seed), t: performance.now(),
-        dx: Math.max(10, Math.min(innerWidth - 46, e.clientX - 17)),
-        dy: e.clientY > 90 ? e.clientY - 58 : e.clientY + 34,
+        dx: Math.max(10, Math.min(innerWidth - 46, e.clientX - 13)),
+        dy: e.clientY > 90 ? e.clientY - 46 : e.clientY + 34,
       });
       wake();
     };
