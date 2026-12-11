@@ -1,5 +1,6 @@
 import { Scale, Brain, Sprout } from 'kubai-icons-react';
 import Shell from '@/components/Shell';
+import Avatar from '@/components/Avatar';
 import Signature from '@/components/Signature';
 import Work from '@/components/Work';
 import DocLink from '@/components/DocLink';
@@ -114,11 +115,7 @@ export default async function Home() {
     <Shell tall index={INDEX}>
         <section className="px-6 sm:px-9 pt-8 pb-10">
           <div className="rise flex items-end gap-5" style={{ '--i': 1 }}>
-            <img
-              src="/pfp_main.jpeg"
-              alt="Manas Dasari"
-              className="w-[4.5rem] h-[4.5rem] rounded-xl object-cover border-[5px] border-paper shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)] ring-1 ring-line"
-            />
+            <Avatar />
             <div className="pb-1 min-w-0">
               <div className="flex items-end gap-2.5">
                 <h1 className="!font-['Shadows_Into_Light',cursive] text-[1.9rem] sm:text-[2.1rem] leading-none">Manas Dasari</h1>
