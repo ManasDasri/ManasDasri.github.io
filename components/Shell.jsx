@@ -11,6 +11,7 @@ import Magnetic from './Magnetic';
 import HeaderClock from './HeaderClock';
 import ViewCount from './ViewCount';
 import { TopNav, IndexRail, ContactPill } from './HomeClient';
+import InkCursor from './InkCursor';
 import Popcon from './Popcon';
 import { bookCall, socials } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
@@ -43,6 +44,7 @@ export default function Shell({ tall = false, index, children }) {
         <AiMode />
         <EdgeBlur />
         <Magnetic />
+        <InkCursor />
       </main>
       <ContactPill>
         <a href="mailto:dasarimanas049@gmail.com" className="contact-item contact-big" style={{ '--i': 0 }}>
