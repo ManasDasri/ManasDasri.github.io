@@ -6,8 +6,9 @@ import Section from './Section';
 import GithubStats from './GithubStats';
 
 const loading = () => <p className="font-display text-xs text-mute">loading activity…</p>;
-const ActivityCalendar = dynamic(() => import('react-activity-calendar').then((m) => m.ActivityCalendar), { ssr: false, loading });
-const Tooltip = dynamic(() => import('react-tooltip').then((mod) => mod.Tooltip), { ssr: false });
+const Nothing = () => null;
+const ActivityCalendar = dynamic(() => import('react-activity-calendar').then((m) => m.ActivityCalendar).catch(() => Nothing), { ssr: false, loading });
+const Tooltip = dynamic(() => import('react-tooltip').then((mod) => mod.Tooltip).catch(() => Nothing), { ssr: false });
 
 const MONTHS_TO_SHOW = 8;
 

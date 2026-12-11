@@ -259,10 +259,16 @@ const QUIET = ['Shift', 'Meta', 'Control', 'Alt', 'CapsLock', 'Tab'];
 export function NoteBox() {
   const [text, setText] = useState('');
   const [sound, setSound] = useState(true);
-  useEffect(() => setSound(localStorage.getItem('note-sound') !== 'off'), []);
+  useEffect(() => {
+    try {
+      setSound(localStorage.getItem('note-sound') !== 'off');
+    } catch {}
+  }, []);
   const toggle = () => {
     setSound(!sound);
-    localStorage.setItem('note-sound', sound ? 'off' : 'on');
+    try {
+      localStorage.setItem('note-sound', sound ? 'off' : 'on');
+    } catch {}
     if (!sound) loadKeys(audio()).then(() => pop('Enter'));
   };
   const send = () => {

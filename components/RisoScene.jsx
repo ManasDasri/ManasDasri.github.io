@@ -431,6 +431,7 @@ const SCENES = { sky: 0, nerv: 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 
 export const hasArt = (key) => key in SCENES;
 
 function setup(gl) {
+  if (!gl || gl.isContextLost()) return null;
   const compile = (type, src) => {
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
@@ -471,10 +472,15 @@ function print(seed, motif, w, h) {
   if (!shared) {
     const c = document.createElement('canvas');
     const gl = c.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
-    if (!gl) return null;
-    shared = { c, gl, u: setup(gl) };
+    const u = setup(gl);
+    if (!u) return null;
+    shared = { c, gl, u };
   }
   const { c, gl, u } = shared;
+  if (gl.isContextLost()) {
+    shared = null;
+    return null;
+  }
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   c.width = Math.round(w * dpr);
   c.height = Math.round(h * dpr);
@@ -515,9 +521,8 @@ export default function RisoScene({ scene = 'sky', className = '', children }) {
   useEffect(() => {
     const el = canvas.current;
     const gl = el.getContext('webgl', { antialias: false });
-    if (!gl) return;
-
     const u = setup(gl);
+    if (!u) return;
     gl.uniform1i(u.scene, SCENES[scene] ?? 0);
 
     const moving = scene === 'clouds' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
