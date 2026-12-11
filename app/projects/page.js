@@ -41,10 +41,10 @@ export default function Projects() {
                 </span>
                 <span className="flex items-center gap-3 pt-1">
                   {site && (
-                    <a href={site} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} website`} className={textLink}>site ↗</a>
+                    <a href={site} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} website`} className={`${textLink} tap`}>site ↗</a>
                   )}
                   {repo && (
-                    <a href={repo} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on GitHub`} className={textLink}>code ↗</a>
+                    <a href={repo} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on GitHub`} className={`${textLink} tap`}>code ↗</a>
                   )}
                 </span>
               </div>

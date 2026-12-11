@@ -138,7 +138,7 @@ export default async function Home() {
           {status && (
             <a
               href="mailto:dasarimanas049@gmail.com"
-              className="rise mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-raised/60 px-3 py-1 font-mono text-[11px] text-text no-underline hover:border-text/40"
+              className="rise mt-5 inline-flex items-center gap-2 rounded-2xl sm:rounded-full border border-line bg-raised/60 px-3 py-1 font-mono text-[11px] text-text no-underline hover:border-text/40"
               style={{ '--i': 3 }}
             >
               <span className="relative flex w-1.5 h-1.5" aria-hidden="true">
@@ -149,7 +149,7 @@ export default async function Home() {
             </a>
           )}
 
-          <div className="rise flex gap-2.5 flex-wrap mt-6" style={{ '--i': 4 }}>
+          <div className="hero-actions rise flex gap-2.5 flex-wrap mt-6" style={{ '--i': 4 }}>
             <a href="mailto:dasarimanas049@gmail.com" className="btn btn-solid">Send an email</a>
             <a href={bookCall} target="_blank" rel="noopener noreferrer" className="btn">Book a call ↗</a>
             <DocLink doc="resume" className="btn">Resume</DocLink>
@@ -163,7 +163,7 @@ export default async function Home() {
           </h2>
           <ul className="about-list mt-5 space-y-3 text-[14.5px] leading-[1.8] text-text/85 max-w-[58ch]">
             <li>
-              I run <strong className="font-medium text-text">machine learning experiments <Scribble>built to be checked</Scribble></strong>: held-out tests, baselines, and the null results reported alongside the rest <InlineSticker name="YellowPencil" rotate={-14} />
+              I run <strong className="font-medium text-text">machine learning experiments <Scribble>built to be checked</Scribble></strong>: held-out tests, baselines, and the null results reported alongside the <span className="whitespace-nowrap">rest <InlineSticker name="YellowPencil" rotate={-14} /></span>
             </li>
             <li>
               Right now that&rsquo;s <Chip href="/projects/clause-risk-review/" icon={Scale} color="#7C5CFF">Clause Risk Review</Chip>, BERT against Legal-BERT on

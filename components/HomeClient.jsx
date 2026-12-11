@@ -38,11 +38,11 @@ export function TopNav() {
   if (on) last.current = on;
 
   return (
-    <nav aria-label="Sections" className="sticky top-3 z-30 mx-3 sm:mx-4 mt-3 flex items-center gap-1 rounded-full border border-line bg-paper/85 backdrop-blur-md p-1 shadow-[0_6px_24px_-14px_rgb(0_0_0/0.35)]">
+    <nav aria-label="Sections" className="top-nav sticky top-3 z-30 mx-3 sm:mx-4 mt-3 flex items-center gap-1 rounded-full border border-line bg-paper/85 backdrop-blur-md p-1 shadow-[0_6px_24px_-14px_rgb(0_0_0/0.35)]">
       <a href="/" aria-label="Home" className="shrink-0">
         <img src="/pfp-112.jpg" alt="" className="w-8 h-8 rounded-full object-cover" />
       </a>
-      <div className="relative flex items-center gap-1.5 sm:gap-2.5 min-w-0" onPointerLeave={() => setHover(null)}>
+      <div className="nav-links relative flex items-center gap-1.5 sm:gap-2.5 min-w-0" onPointerLeave={() => setHover(null)}>
         <Goo target={items.current[last.current]} show={on != null} />
         {links.map(([href, label, icon]) => (
           <a
@@ -57,7 +57,7 @@ export function TopNav() {
           >
             <span className="goo-label inline-flex items-center gap-1.5">
               <Popcon name={icon} />
-              <span className={here === href ? undefined : 'max-sm:sr-only'}>{label}</span>
+              <span>{label}</span>
             </span>
           </a>
         ))}
@@ -66,7 +66,7 @@ export function TopNav() {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event('open-ai-mode'))}
-          className="flex items-center gap-1 rounded-full px-2.5 py-1.5 font-mono text-[11px] text-mute hover:bg-raised hover:text-text"
+          className="hidden sm:flex items-center gap-1 rounded-full px-2.5 py-1.5 font-mono text-[11px] text-mute hover:bg-raised hover:text-text"
           aria-label="AI mode: this site as plain text for agents"
           title="AI mode: this site as plain text for agents"
         >
@@ -332,10 +332,10 @@ export function ContactPill({ children }) {
       <button
         type="button"
         popovertarget="contact-menu"
-        className="contact-pill magnetic fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-text text-paper pl-3 pr-4 py-2 text-[13px] font-medium shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] hover:-translate-y-0.5"
+        className="contact-pill magnetic fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-text text-paper p-[15px] sm:pl-3 sm:pr-4 sm:py-2 text-[13px] font-medium shadow-[0_12px_30px_-12px_rgb(0_0_0/0.5)] hover:-translate-y-0.5"
       >
         <Mail size={16} />
-        Contact
+        <span className="max-sm:sr-only">Contact</span>
       </button>
       <div
         id="contact-menu"

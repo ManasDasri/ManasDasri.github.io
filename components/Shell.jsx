@@ -24,11 +24,11 @@ export default function Shell({ tall = false, index, children }) {
       <span id="top" />
       <main id="main" className="max-w-[47rem] mx-auto border-x border-dashed border-line relative">
         <TopNav />
-        <RisoScene scene="clouds" className={`-mt-[3.25rem] ${tall ? 'h-[170px] sm:h-[190px]' : 'h-[130px] sm:h-[150px]'}`}>
+        <RisoScene scene="clouds" className={`-mt-[4.15rem] sm:-mt-[3.25rem] ${tall ? 'h-[170px] sm:h-[190px]' : 'h-[130px] sm:h-[150px]'}`}>
           {tall && <HeaderClock />}
           <Sticker name="Rocket" size={tall ? 58 : 40} rotate={32} float style={{ left: '7%', top: tall ? '34%' : '40%' }} />
           {tall && <Sticker name="SparkleFour" size={26} rotate={-10} float style={{ left: '62%', top: '30%', '--d': '-2s' }} />}
-          {tall && <Sticker name="Earth" size={34} rotate={0} float style={{ left: '24%', bottom: '12%', '--d': '-4s' }} />}
+          {tall && <span className="max-sm:hidden"><Sticker name="Earth" size={34} rotate={0} float style={{ left: '24%', bottom: '12%', '--d': '-4s' }} /></span>}
         </RisoScene>
         {children}
         <Footer />
