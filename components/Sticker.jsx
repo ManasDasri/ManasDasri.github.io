@@ -36,7 +36,7 @@ export default function Sticker({ name, size, rotate, style, float }) {
   );
 }
 
-export function InlineSticker({ name, size = 24, rotate = 0 }) {
+export function InlineSticker({ name, size = 30, rotate = 0 }) {
   const S = Trazo[name];
   return (
     <span className="inline-sticker" aria-hidden="true">

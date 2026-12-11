@@ -38,6 +38,36 @@ function Chip({ href, icon: Icon, color, children }) {
   );
 }
 
+function Scribble({ children }) {
+  return (
+    <span className="scribble">
+      {children}
+      <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M3 8C40 2 92 3 196 5C150 5 88 7 52 11C92 8 132 8 168 10" />
+      </svg>
+    </span>
+  );
+}
+
+function EegTrace() {
+  const wave = 'l4 0 l3 -4 l3 7 l3 -11 l4 15 l3 -10 l3 4 l5 -1 l3 -3 l3 5 l3 -2 l3 0';
+  return (
+    <span className="eeg" aria-hidden="true">
+      <svg viewBox="0 0 80 22"><path d={`M0 11 ${wave} ${wave}`} /></svg>
+    </span>
+  );
+}
+
+const REPO_OWNERS = [...new Set(oss.map((o) => o.repo.split('/')[0]))].slice(0, 5);
+
+function RepoStack() {
+  return (
+    <a href="#open-source" className="repo-stack" aria-label="See the open source contributions">
+      {REPO_OWNERS.map((o) => <img key={o} src={`https://github.com/${o}.png?size=48`} alt="" />)}
+    </a>
+  );
+}
+
 const CERT_LOGOS = {
   Coursera: <SiCoursera className="w-[18px] h-[18px] text-[#0056D2]" aria-hidden="true" />,
   DataCamp: <SiDatacamp className="w-[18px] h-[18px] text-[#03EF62]" aria-hidden="true" />,
@@ -136,19 +166,19 @@ export default async function Home() {
           </h2>
           <ul className="about-list mt-5 space-y-3 text-[14.5px] leading-[1.8] text-text/85 max-w-[58ch]">
             <li>
-              I run <strong className="font-medium text-text">machine learning experiments built to be checked</strong> <InlineSticker name="Checkmark" rotate={-8} /> held-out tests, baselines, and the null results reported alongside the rest.
+              I run <strong className="font-medium text-text">machine learning experiments <Scribble>built to be checked</Scribble></strong>: held-out tests, baselines, and the null results reported alongside the rest <InlineSticker name="YellowPencil" rotate={-14} />
             </li>
             <li>
               Right now that&rsquo;s <Chip href="/projects/clause-risk-review/" icon={Scale} color="#7C5CFF">Clause Risk Review</Chip>, BERT against Legal-BERT on
-              contracts, and <Chip href="/projects/nerv/" icon={Brain} color="#EC4899">NERV</Chip>, re-testing meditation EEG biomarkers with corrected labels.
+              contracts, and <Chip href="/projects/nerv/" icon={Brain} color="#EC4899">NERV</Chip>, re-testing meditation EEG <EegTrace /> biomarkers with corrected labels.
             </li>
             <li>
-              I also build <strong className="font-medium text-text">developer tools</strong> <InlineSticker name="CraftScissors" rotate={10} /> like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
+              I also build <strong className="font-medium text-text">developer tools</strong> <InlineSticker name="IcedCoffee" rotate={8} /> like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
               {sprout ? <span className="font-mono text-xs text-mute"> (now {sprout})</span> : null}.
             </li>
             {mergedPRs ? (
               <li>
-                Outside my own repos, <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="ink-link">{mergedPRs} of my pull requests</a> have been merged into open source <InlineSticker name="PaperPlane" rotate={-12} />
+                Outside my own repos, <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="ink-link">{mergedPRs} of my pull requests</a> have been merged into open source <RepoStack />
               </li>
             ) : null}
           </ul>
