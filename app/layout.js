@@ -12,11 +12,11 @@ import DocViewer from '@/components/DocViewer';
 const NO_RISE_AFTER_MORPH = `addEventListener('pagereveal',function(e){if(e.viewTransition){var s=new CSSStyleSheet();s.replaceSync('.morph{animation:none}');document.adoptedStyleSheets=document.adoptedStyleSheets.concat(s)}})`;
 
 const description =
-  'CS undergrad at Amrita running reproducible machine learning experiments (Clause Risk Review, NERV) and building developer tools (Sprout).';
+  'Systems engineer and CS undergrad at Amrita, building developer tools (Sprout) and running reproducible machine learning experiments (Clause Risk Review, NERV).';
 
 export const metadata = {
   metadataBase: new URL(SITE),
-  title: 'Manas Dasari · ML research and developer tools',
+  title: 'Manas Dasari · Systems engineer, developer tools and ML research',
   description,
   alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Manas Dasari · Writing' }], 'text/plain': [{ url: '/llms.txt', title: 'Manas Dasari, as plain text for AI agents' }] } },
   openGraph: { title: 'Manas Dasari', description, url: '/', siteName: 'Manas Dasari', type: 'website' },

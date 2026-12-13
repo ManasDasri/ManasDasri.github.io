@@ -9,7 +9,7 @@ export function GET() {
   const lines = [
     '# Manas Dasari',
     '',
-    '> CS undergrad at Amrita School of Engineering (class of 2028) who runs reproducible machine learning experiments and builds developer tools. Based in India.',
+    '> Systems engineer and CS undergrad at Amrita School of Engineering (class of 2028) who builds developer tools in Rust, Go, Python and TypeScript and runs reproducible machine learning experiments. Based in India.',
     '',
     `Status: ${status}.`,
     `Contact: dasarimanas049@gmail.com · Résumé and recruiter view: ${SITE}/recruiter/`,
