@@ -122,7 +122,8 @@ export default async function Home() {
                 <Signature className="relative top-2 z-10 h-[4.4rem] w-auto shrink-0 -mt-12 -mb-1.5 text-text" />
               </div>
               <p className="mt-2 text-[14px] leading-snug text-text/80">
-                <a href="#open-source" className="text-text no-underline hover:underline underline-offset-4">Open source contributor</a>
+                Systems engineer
+                <span className="text-mute"> · </span><a href="#open-source" className="text-text no-underline hover:underline underline-offset-4">open source contributor</a>
                 <span className="text-mute"> · </span>shipping AI and developer tools
               </p>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 font-mono text-[11px] text-mute">
@@ -132,7 +133,7 @@ export default async function Home() {
           </div>
 
           <p className="rise mt-6 text-base sm:text-[1.1rem] leading-snug tracking-tight text-text max-w-[42ch]" style={{ '--i': 2 }}>
-            I run machine learning experiments <span className="text-mute">built to be checked, and build developer tools.</span>
+            I build systems and developer tools, <span className="text-mute">and run machine learning experiments built to be checked.</span>
           </p>
 
           {status && (
@@ -170,7 +171,7 @@ export default async function Home() {
               contracts, and <Chip href="/projects/nerv/" icon={Brain} color="#EC4899">NERV</Chip>, re-testing meditation EEG <EegTrace /> biomarkers with corrected labels.
             </li>
             <li>
-              I also build <strong className="font-medium text-text">developer tools</strong> <InlineSticker name="IcedCoffee" rotate={8} /> like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
+              I build <strong className="font-medium text-text">systems and developer tools</strong> <InlineSticker name="IcedCoffee" rotate={8} /> in Rust, Go, Python and TypeScript, like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
               {sprout ? <span className="font-mono text-xs text-mute"> (now {sprout})</span> : null}.
             </li>
             {mergedPRs ? (
