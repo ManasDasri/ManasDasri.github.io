@@ -113,7 +113,6 @@ export default function Footer() {
           <li><a href="/feed.xml" className="foot-link">RSS feed</a></li>
           <li><a href="/llms.txt" className="foot-link">llms.txt, for AI</a></li>
           <li><a href={REPO} target="_blank" rel="noopener noreferrer" className="foot-link">Source</a></li>
-          <li><a href="#" data-consent className="foot-link">Cookies</a></li>
           {sha && (
             <li className="font-mono text-[11px] text-mute pt-1">
               built {built} from{' '}
