@@ -37,6 +37,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preconnect" href="https://api.github.com" crossOrigin="anonymous" />
         <script data-goatcounter="https://manas049.goatcounter.com/count" async src="https://gc.zgo.at/count.js" />
+        <script src="/posthog.js" defer />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: NO_RISE_AFTER_MORPH }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PERSON }} />
