@@ -11,7 +11,7 @@ import { Greeting, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
 import { getContributions, getTickerData, prDetails } from '@/lib/ticker';
 import OssPeek from '@/components/OssPeek';
-import { InlineSticker } from '@/components/Sticker';
+import Certificates from '@/components/Certificates';
 import { SiCoursera, SiDatacamp } from 'react-icons/si';
 import { projects, socials, skills, status, oss, certificates, bookCall } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
@@ -69,12 +69,21 @@ function RepoStack() {
   );
 }
 
+function Lang({ name }) {
+  const Icon = skills[0].items.find((s) => s.label === name).icon;
+  return (
+    <span className="whitespace-nowrap">
+      <Icon className="inline-block w-[0.95em] h-[0.95em] mr-[0.3em] align-[-0.12em]" style={{ color: STACK_COLOUR[name] }} aria-hidden="true" />
+      {name}
+    </span>
+  );
+}
+
 const CERT_LOGOS = {
-  Coursera: <SiCoursera className="w-[18px] h-[18px] text-[#0056D2]" aria-hidden="true" />,
-  DataCamp: <SiDatacamp className="w-[18px] h-[18px] text-[#03EF62]" aria-hidden="true" />,
-  IBM: <span className="font-mono text-[11px] font-medium tracking-tight text-[#0F62FE]" aria-hidden="true">IBM</span>,
+  Coursera: <SiCoursera className="w-4 h-4 text-[#0056D2]" aria-hidden="true" />,
+  DataCamp: <SiDatacamp className="w-4 h-4 text-[#03EF62]" aria-hidden="true" />,
+  IBM: <i className="w-4 h-4 bg-[repeating-linear-gradient(#0F62FE_0_1.5px,transparent_1.5px_3px)]" aria-hidden="true" />,
 };
-const CERT_BRAND = { Coursera: '#0056D2', DataCamp: '#03EF62', IBM: '#0F62FE' };
 const CellArrow = () => (
   <span className="cell-arrow ml-auto" aria-hidden="true"><span>↗</span><span>↗</span></span>
 );
@@ -164,14 +173,14 @@ export default async function Home() {
           </h2>
           <ul className="about-list mt-5 space-y-3 text-[14.5px] leading-[1.8] text-text/85 max-w-[58ch]">
             <li>
-              I run <strong className="font-medium text-text">machine learning experiments <Scribble>built to be checked</Scribble></strong>: held-out tests, baselines, and the null results reported alongside the <span className="whitespace-nowrap">rest <InlineSticker name="YellowPencil" rotate={-14} /></span>
+              I run <strong className="font-medium text-text">machine learning experiments <Scribble>built to be checked</Scribble></strong>: held-out tests, baselines, and the null results reported alongside the <span className="whitespace-nowrap">rest</span>
             </li>
             <li>
               Right now that&rsquo;s <Chip href="/projects/clause-risk-review/" icon={Scale} color="#7C5CFF">Clause Risk Review</Chip>, BERT against Legal-BERT on
               contracts, and <Chip href="/projects/nerv/" icon={Brain} color="#EC4899">NERV</Chip>, re-testing meditation EEG <EegTrace /> biomarkers with corrected labels.
             </li>
             <li>
-              I build <strong className="font-medium text-text">systems and developer tools</strong> <InlineSticker name="IcedCoffee" rotate={8} /> in Rust, Go, Python and TypeScript, like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
+              I build <strong className="font-medium text-text">systems and developer tools</strong> in <Lang name="Rust" />, <Lang name="Go" />, <Lang name="Python" /> and <Lang name="TypeScript" />, like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
               {sprout ? <span className="font-mono text-xs text-mute"> (now {sprout})</span> : null}.
             </li>
             {mergedPRs ? (
@@ -216,7 +225,7 @@ export default async function Home() {
 
         <section id="socials" className="hatch-top pt-8">
           <h2 className="sec-title px-6 sm:px-9 mb-4">Socials</h2>
-          <div className="grid sm:grid-cols-2 border-t border-line">
+          <div className="lit ruled sm:grid-cols-2">
             {socials.map((s) => {
               return (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-cell" style={BRAND[s.label] ? { '--brand': BRAND[s.label] } : undefined}>
@@ -238,50 +247,35 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="certificates" className="hatch-top pt-8">
-          <h2 className="sec-title px-6 sm:px-9 mb-4">Certificates</h2>
-          <div className="grid sm:grid-cols-2 border-t border-line">
-            {certificates.map((c) => {
-              const Logo = CERT_LOGOS[c.issuer];
-              return (
-                <a key={c.title} href={c.href} target="_blank" rel="noopener noreferrer" className="social-cell" style={{ '--brand': CERT_BRAND[c.issuer] }}>
-                  <span className="social-chip">{Logo}</span>
-                  <span className="min-w-0">
-                    <span className="cell-title block text-[14px] text-text leading-snug truncate">{c.title}</span>
-                    <span className="cell-roll font-mono text-[11px] text-mute mt-1">
-                      <span>{c.domain} · {c.issued}</span>
-                      <span>{c.expires ? `valid until ${c.expires}` : c.id ? `credential ${c.id}` : 'verify on ' + c.domain}</span>
-                    </span>
-                  </span>
-                  <CellArrow />
-                </a>
-              );
-            })}
-          </div>
+        <section id="certificates" className="hatch-top pt-10">
+          <h2 className="sec-title px-6 sm:px-9 mb-6">Certificates</h2>
+          <Certificates items={certificates.map((c) => ({ ...c, logo: CERT_LOGOS[c.issuer] }))} />
         </section>
 
-
-        <section id="stack" className="hatch-top pt-8 pb-4">
-          <h2 className="sec-title px-6 sm:px-9 mb-3">Stack</h2>
-          {skills.map((group, i) => (
-            <div key={group.group} className="sm:grid sm:grid-cols-[9.5rem_1fr] gap-3 px-6 sm:px-9 py-3.5 border-t border-dashed border-line">
-              <h3 className="text-[18px] text-mute mb-2 sm:mb-0 sm:pt-1.5">
-                {String(i + 1).padStart(2, '0')} {group.group}
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {group.items.map((item) => {
-                  const Icon = item.icon;
-                  const Tag = item.href ? 'a' : 'span';
-                  return (
-                    <Tag key={item.label} href={item.href} className="stack-pill">
-                      {Icon && <Icon className="w-3.5 h-3.5" style={{ color: STACK_COLOUR[item.label] ?? undefined }} aria-hidden="true" />}
-                      {item.label}
-                    </Tag>
-                  );
-                })}
+        <section id="stack" className="hatch-top pt-10">
+          <h2 className="sec-title px-6 sm:px-9 mb-6">Stack</h2>
+          <div className="lit ruled">
+            {skills.map((group) => (
+              <div key={group.group} className="stack-row">
+                <h3 className="stack-name">{group.group}</h3>
+                <ul className="stack-cells">
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+                    const Tag = item.href ? 'a' : 'span';
+                    return (
+                      <li key={item.label}>
+                        <Tag href={item.href} className="stack-cell">
+                          {Icon ? <Icon className="stack-icon" style={{ color: STACK_COLOUR[item.label] ?? undefined }} aria-hidden="true" /> : <i className="stack-icon" aria-hidden="true" />}
+                          {item.label}
+                        </Tag>
+                      </li>
+                    );
+                  })}
+                  {group.items.length % 4 > 0 && <li className="bg-paper stack-rest" style={{ '--span': 4 - (group.items.length % 4) }} aria-hidden="true" />}
+                </ul>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </section>
 
         <TabbedSection

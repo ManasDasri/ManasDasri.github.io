@@ -22,7 +22,7 @@ const CREDITS = [
     ['react-icons', 'https://react-icons.github.io/react-icons/'],
   ]],
   ['Type', [
-    ['Instrument Serif', 'https://fonts.google.com/specimen/Instrument+Serif'],
+    ['Geist Pixel', 'https://vercel.com/font'],
     ['Mona Sans', 'https://github.com/github/mona-sans'],
     ['DM Mono', 'https://fonts.google.com/specimen/DM+Mono'],
     ['Shadows Into Light', 'https://fonts.google.com/specimen/Shadows+Into+Light'],
@@ -78,14 +78,14 @@ export default function Footer() {
     <>
     <footer className="hatch-top px-6 sm:px-9 pt-14 pb-10">
       <div className="text-center">
-        <p className="font-fancy text-2xl sm:text-[1.8rem] text-text leading-tight max-w-md mx-auto text-balance m-0">
+        <p className="font-fancy text-xl sm:text-[1.5rem] text-text leading-tight max-w-md mx-auto text-balance m-0">
           “You have power over your mind, not outside events.”
         </p>
         <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-mute mt-3">Marcus Aurelius</p>
       </div>
 
       <div className="mt-12">
-        <p className="text-sm text-text mb-2">Away from the keyboard? Leave a note.</p>
+        <p className="text-sm text-text mb-2 max-sm:max-w-[11rem]">Away from the keyboard? Leave a note.</p>
         <NoteBox />
       </div>
 
