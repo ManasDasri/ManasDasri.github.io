@@ -18,7 +18,7 @@ export function GET() {
     '',
     ...projects.map((p) => {
       const links = [p.slug && `[case study](${SITE}/projects/${p.slug}/)`, p.link && !p.link.includes('github.com') && `[site](${p.link})`, repoOf(p) && `[code](${repoOf(p)})`].filter(Boolean).join(' · ');
-      return `- **${p.name}** (${p.status}, started ${p.started}): ${p.tagline}${p.proof ? ` Evidence: ${p.proof}.` : ''} ${links}`;
+      return `- **${p.name}** (${p.status}, started ${p.started}): ${p.tagline}${p.coCreator ? ` Co-created with ${p.coCreator.name}.` : ''}${p.proof ? ` Evidence: ${p.proof}.` : ''} ${links}`;
     }),
     '',
     '## Notable open source contributions',
