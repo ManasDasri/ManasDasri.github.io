@@ -2,14 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Section, { InTab } from './Section';
-import Goo from './Goo';
+
+const BRANCH = 'M124 46C142 46 138 14 156 14H252C270 14 266 46 286 46';
 
 export default function TabbedSection({ id, title, tabs }) {
   const [active, setActive] = useState(tabs[0].id);
-  const [hover, setHover] = useState(null);
   const buttons = useRef({});
-  const [, rerender] = useState(0);
-  useEffect(() => rerender(1), []);
 
   useEffect(() => {
     const open = () => {
@@ -38,11 +36,18 @@ export default function TabbedSection({ id, title, tabs }) {
         role="tablist"
         aria-label={title}
         onKeyDown={onKey}
-        onPointerLeave={() => setHover(null)}
-        className="segmented mb-6 max-w-full overflow-x-auto"
-        style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))`, '--seg-count': tabs.length, '--seg-index': tabs.findIndex((t) => t.id === active) }}
+        className="branch-tabs"
+        data-on={tabs.findIndex((t) => t.id === active)}
       >
-        <Goo target={buttons.current[hover ?? active]} />
+        <svg aria-hidden="true">
+          <path className="branch-rest" d="M4 46H2000" />
+          <path className="branch-rest" d={BRANCH} />
+          <path className="branch-main" pathLength="1" d="M4 46H124" />
+          <path className="branch-pr" pathLength="1" d={BRANCH} />
+          {[[12, 46], [34, 46], [94, 46], [174, 14], [234, 14]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3" />)}
+          <circle className="branch-merge" cx="286" cy="46" r="4.5" />
+        </svg>
+        <i className="branch-head" aria-hidden="true" />
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -53,9 +58,8 @@ export default function TabbedSection({ id, title, tabs }) {
             aria-controls={`panel-${t.id}`}
             tabIndex={active === t.id ? 0 : -1}
             onClick={() => setActive(t.id)}
-            onPointerEnter={() => setHover(t.id)}
           >
-            <span className="goo-label">{t.label}</span>
+            {t.label}
           </button>
         ))}
       </div>

@@ -6,6 +6,7 @@ import Footer from './Footer';
 import CommandPalette from './CommandPalette';
 import AiMode from './AiMode';
 import Sticker from './Sticker';
+import { InkDefs } from './Ink';
 import EdgeBlur from './EdgeBlur';
 import Magnetic from './Magnetic';
 import LitLines from './LitLines';
@@ -21,14 +22,15 @@ export default function Shell({ tall = false, index, children }) {
   return (
     <>
       {index && <IndexRail items={index} />}
+      <InkDefs />
       <span id="top" />
       <main id="main" className="max-w-[47rem] mx-auto border-x border-dashed border-line relative">
         <TopNav />
         <RisoScene scene="clouds" className={`-mt-[4.15rem] sm:-mt-[3.25rem] ${tall ? 'h-[170px] sm:h-[190px]' : 'h-[130px] sm:h-[150px]'}`}>
           {tall && <HeaderClock />}
-          <Sticker name="Rocket" size={tall ? 58 : 40} rotate={32} float style={{ left: '7%', top: tall ? '34%' : '40%' }} />
-          {tall && <Sticker name="SparkleFour" size={26} rotate={-10} float style={{ left: '62%', top: '30%', '--d': '-2s' }} />}
-          {tall && <span className="max-sm:hidden"><Sticker name="Earth" size={34} rotate={0} float style={{ left: '24%', bottom: '12%', '--d': '-4s' }} /></span>}
+          <Sticker name="Rocket" size={tall ? 58 : 44} rotate={52} style={{ left: '7%', top: 63 }} />
+          {tall && <Sticker name="Spark" size={34} rotate={-8} style={{ left: 'min(62%, calc(100% - 245px))', top: 78 }} />}
+          {tall && <span className="max-sm:hidden"><Sticker name="Globe" size={58} rotate={0} style={{ left: '27%', bottom: '10%' }} /></span>}
         </RisoScene>
         {children}
         <Footer />

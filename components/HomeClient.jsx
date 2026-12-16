@@ -5,7 +5,7 @@ import Popcon from './Popcon';
 import { Mail } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
 import Goo from './Goo';
-import { PaperPlane } from 'trazo-stickers';
+import Ink from './Ink';
 import { keySound, loadKeys } from './keysound';
 
 const EMAIL = 'dasarimanas049@gmail.com';
@@ -295,7 +295,7 @@ export function NoteBox() {
       className="note-box relative rounded-xl border border-line bg-paper p-3"
     >
       <span className="sticker note-plane" data-sent={sent || undefined} style={{ rotate: `${text.length % 2 ? -9 : 5}deg` }} aria-hidden="true">
-        <PaperPlane size={46} />
+        <Ink name="Plane" size={62} />
       </span>
       <label htmlFor="note" className="sr-only">Leave me a note</label>
       <textarea
@@ -350,6 +350,7 @@ export function ContactPill({ children }) {
         className="contact-menu"
         onClick={(e) => e.target.closest('a') && e.currentTarget.hidePopover()}
       >
+        <span className="contact-buddy"><Ink name="Buddy" size={92} /></span>
         <div className="contact-head">
           <p className="contact-hello">say hello!</p>
           <span className="contact-stamp" aria-hidden="true"><img src="/pfp-112.jpg" alt="" /></span>
