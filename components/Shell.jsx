@@ -30,7 +30,6 @@ export default function Shell({ tall = false, index, children }) {
           {tall && <HeaderClock />}
           <Sticker name="Rocket" size={tall ? 58 : 44} rotate={52} style={{ left: '7%', top: 63 }} />
           {tall && <Sticker name="Spark" size={34} rotate={-8} style={{ left: 'min(62%, calc(100% - 245px))', top: 78 }} />}
-          {tall && <Sticker name="Astronaut" size={50} rotate={10} style={{ left: 'calc(65% - 160px)', top: 96 }} />}
           {tall && <span className="max-sm:hidden"><Sticker name="Globe" size={58} rotate={0} style={{ left: '27%', bottom: '10%' }} /></span>}
         </RisoScene>
         {children}
