@@ -28,8 +28,7 @@ const CREDITS = [
     ['Shadows Into Light', 'https://fonts.google.com/specimen/Shadows+Into+Light'],
   ]],
   ['Sound', [
-    ['Cherry MX Red keys by handygaber (CC0)', 'https://freesound.org/s/499773/'],
-    ['cut by Mechanify', 'https://github.com/abraraltaf92/mechanify'],
+    ['Mechanical keyboard by haratman (CC0)', 'https://freesound.org/people/haratman/sounds/404493/'],
   ]],
   ['Data', [
     ['GitHub API', 'https://docs.github.com/en/rest'],
@@ -78,14 +77,14 @@ export default function Footer() {
     <>
     <footer className="hatch-top px-6 sm:px-9 pt-14 pb-10">
       <div className="text-center">
-        <p className="font-fancy text-2xl sm:text-[1.8rem] text-text leading-tight max-w-md mx-auto text-balance m-0">
+        <p className="font-fancy text-[1.35rem] sm:text-[1.6rem] text-text leading-tight max-w-md mx-auto text-balance m-0">
           “You have power over your mind, not outside events.”
         </p>
         <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-mute mt-3">Marcus Aurelius</p>
       </div>
 
       <div className="mt-12">
-        <p className="text-sm text-text mb-2">Away from the keyboard? Leave a note.</p>
+        <p className="text-sm text-text mb-2 max-sm:max-w-[11rem]">Away from the keyboard? Leave a note.</p>
         <NoteBox />
       </div>
 

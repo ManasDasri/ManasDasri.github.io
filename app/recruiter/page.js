@@ -2,6 +2,7 @@ import DocLink from '@/components/DocLink';
 import { projects, socials, oss as OSS } from '@/lib/data';
 import { getTickerData } from '@/lib/ticker';
 import PrintButton from '@/components/PrintButton';
+import LitLines from '@/components/LitLines';
 
 export const metadata = {
   title: 'Recruiter view · Manas Dasari',
@@ -22,7 +23,7 @@ const FEATURED = ['clause-risk-review', 'nerv', 'sprout'];
 const SKILLS = [
   { group: 'Machine learning', items: [['Python'], ['PyTorch', 'clause-risk-review'], ['Transformers', 'clause-risk-review'], ['scikit-learn', 'nerv'], ['held-out and cross-subject evaluation', 'nerv'], ['leakage prevention', 'clause-risk-review']] },
   { group: 'Research and signals', items: [['MNE (EEG)', 'nerv'], ['spectral analysis', 'nerv'], ['mixed-effects models (statsmodels)', 'nerv'], ['permutation tests', 'nerv'], ['pre-registration', 'nerv']] },
-  { group: 'Engineering', items: [['Go', 'sprout'], ['JavaScript / TypeScript', 'forme'], ['React', 'forme'], ['FastAPI', 'atmos'], ['Git, Linux, CI'], ['MCP', 'sprout']] },
+  { group: 'Engineering', items: [['Rust', 'linklab'], ['Go', 'sprout'], ['JavaScript / TypeScript', 'forme'], ['React', 'forme'], ['FastAPI', 'atmos'], ['Git, Linux, CI'], ['MCP', 'sprout']] },
 ];
 const WRITING = [
   { title: 'Building Sprout: a map of your codebase, for you and your AI agent', href: '/writing/building-sprout/' },
@@ -33,7 +34,7 @@ const btn = 'inline-flex items-center rounded-md px-3.5 py-2 font-head text-sm f
 const primary = `${btn} bg-signal text-ink hover:brightness-110`;
 const secondary = `${btn} border border-line text-text hover:border-signal hover:text-signal`;
 const link = 'text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal';
-const h2 = 'font-mono text-xs uppercase tracking-wider text-mute mb-4';
+const h2 = 'sec-title mb-6';
 
 export default async function Recruiter() {
   const { sprout: version } = await getTickerData();
@@ -42,14 +43,15 @@ export default async function Recruiter() {
   const linkedin = socials.find((s) => s.label === 'LinkedIn').href;
 
   return (
-    <main id="main" className="recruiter max-w-3xl mx-auto px-6 sm:px-9 py-10 sm:py-14">
+    <main id="main" className="recruiter relative max-w-[47rem] mx-auto px-6 sm:px-9 py-10 sm:py-14 border-x border-dashed border-line">
+      <LitLines />
       <nav aria-label="Site" className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-mute print:hidden">
         <a href="/" className="hover:text-signal">← explore the full portfolio</a>
         <PrintButton className="hover:text-signal" />
       </nav>
 
       <header className="mt-10">
-        <h1 className="font-serif text-5xl sm:text-6xl leading-none m-0">Manas Dasari</h1>
+        <h1 className="text-[2.6rem] sm:text-[3.2rem] leading-none m-0">Manas Dasari</h1>
         <p className="font-head text-lg sm:text-xl text-text mt-4 mb-0">AI/ML engineering · research · applied AI internships, and freelance work</p>
         <p className="text-mute mt-2 mb-0">CSE undergraduate (5th semester, class of 2028), Amrita School of Engineering · Bangalore, Karnataka, India</p>
         <p className="text-text/90 leading-relaxed mt-5 max-w-[60ch]">
@@ -65,13 +67,13 @@ export default async function Recruiter() {
 
       <section aria-labelledby="evidence" className="mt-14">
         <h2 id="evidence" className={h2}>Selected evidence</h2>
-        <ol className="list-none p-0 m-0 flex flex-col gap-4">
+        <ol className="lit ruled bleed list-none p-0 m-0">
           {featured.map((p) => {
             const repo = p.repoUrl ?? (p.repo && `https://github.com/${p.repo}`);
             return (
-              <li key={p.slug} className="rounded-lg border border-line bg-paper p-5 break-inside-avoid">
+              <li key={p.slug} className="bg-paper px-6 sm:px-9 py-7 break-inside-avoid">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="font-serif text-3xl leading-none m-0">{p.name}</h3>
+                  <h3 className="text-[1.55rem] leading-none m-0">{p.name}</h3>
                   <span className="font-mono text-xs text-mute">
                     {p.kind}
                     {p.slug === 'sprout' && version ? ` · ${version}` : ''}

@@ -1,63 +1,42 @@
 import { reading } from '@/lib/data';
-import Section from './Section';
 
-const linkClass = 'text-text underline decoration-line underline-offset-4 hover:decoration-signal hover:text-signal transition-colors';
+const WEAVES = ['hatch', 'bars', 'cross', 'thin', 'rows'];
+const pick = (s, n) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % n;
 
-function Item({ r }) {
-  const title = r.href ? (
-    <a href={r.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-      {r.title}
-    </a>
-  ) : (
-    <span className="text-text">{r.title}</span>
-  );
+function Spine({ r }) {
   return (
-    <li className="text-sm leading-relaxed">
-      {title}
-      {r.author && <span className="block font-mono text-[11px] text-mute mt-0.5">{r.author}</span>}
-      {r.note && <span className="block text-mute mt-1">{r.note}</span>}
-      {r.progress != null && (
-        <span className="flex items-center gap-3 mt-2" aria-label={`${r.progress}% read`}>
-          <span className="flex-1 h-1 rounded-full bg-line overflow-hidden">
-            <span className="block h-full bg-signal" style={{ width: `${r.progress}%` }} />
-          </span>
-          <span className="font-mono text-[10px] text-mute">{r.progress}%</span>
-        </span>
-      )}
+    <li className="spine" style={{ '--tall': 78 + pick(r.title, 5) * 5.5, '--fat': r.title.length > 20 ? 16 : 9 + pick(r.author, 4) }}>
+      <span className={`spine-band weave-${WEAVES[pick(r.title + r.author, WEAVES.length)]}`} aria-hidden="true" />
+      <span className="spine-title">{r.title}</span>
+      <span className="spine-author">{r.author}{r.progress != null && `, ${r.progress}%`}</span>
     </li>
   );
 }
 
 export function ReadingGroups() {
-  const groups = [
-    ['reading now', reading.filter((r) => r.kind === 'book')],
-    ['read in 2026', reading.filter((r) => r.kind === 'read')],
-    ['papers', reading.filter((r) => r.kind === 'paper')],
-  ].filter(([, items]) => items.length);
+  const books = reading.filter((r) => r.kind === 'book' || r.kind === 'read');
+  const papers = reading.filter((r) => r.kind === 'paper');
   return (
-    <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-      {groups.map(([label, items]) => (
-        <div key={label}>
-          <h3 className="text-[18px] text-text mb-3">{label}</h3>
-          <ul className="list-none p-0 m-0 flex flex-col gap-4">
-            {items.map((r) => (
-              <Item key={r.title} r={r} />
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export default function Reading() {
-  if (!reading.length) return null;
-  return (
-    <Section id="reading" title="Reading" note="books I've finished this year, and papers worth your time">
-      <ReadingGroups />
-      <a href="/reading/" className="inline-block mt-8 font-mono text-xs text-mute hover:text-signal">
-        the reading page →
-      </a>
-    </Section>
+    <>
+      <section aria-labelledby="shelf" className="hatch-top pt-10">
+        <h2 id="shelf" className="sec-title px-6 sm:px-9 mb-8">Read in 2026</h2>
+        <ul className="shelf">
+          {books.map((r) => <Spine key={r.title} r={r} />)}
+        </ul>
+      </section>
+      <section aria-labelledby="papers" className="pt-12">
+        <h2 id="papers" className="sec-title px-6 sm:px-9 mb-6">Papers</h2>
+        <ul className="lit ruled list-none m-0 p-0">
+          {papers.map((r) => (
+            <li key={r.title} className="grid">
+              <a href={r.href} target="_blank" rel="noopener noreferrer" className="paper-row">
+                <span>{r.title}</span>
+                <span className="font-mono text-[11px] opacity-60 shrink-0">{r.author}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }

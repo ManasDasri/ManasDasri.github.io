@@ -5,6 +5,7 @@ import Popcon from './Popcon';
 import { Mail } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
 import Goo from './Goo';
+import { PaperPlane } from 'trazo-stickers';
 import { keySound, loadKeys } from './keysound';
 
 const EMAIL = 'dasarimanas049@gmail.com';
@@ -192,8 +193,8 @@ export function IndexRail({ items }) {
   }, []);
 
   const rows = items.flatMap(([id, label], i) => [{ id, label, i, head: true }, ...Array.from({ length: TICKS }, (_, t) => ({ id, i, t }))]);
-  const ROW = 9;
-  const pull = (k) => view.amp * Math.exp(-(((k * ROW + 4 - view.y) / 26) ** 2));
+  const ROW = 11;
+  const pull = (k) => view.amp * Math.exp(-(((k * ROW + 5 - view.y) / 32) ** 2));
 
   return (
     <nav
@@ -207,13 +208,13 @@ export function IndexRail({ items }) {
         target.current = null;
         kick.current();
       }}
-      className={`hidden min-[1180px]:block fixed z-20 top-1/2 -translate-y-1/2 right-[calc(50%+25.25rem)] w-36 py-3 transition-opacity duration-500 ${awake || view.amp > 0.05 ? 'opacity-100' : 'opacity-30'}`}
+      className={`hidden min-[1180px]:block fixed z-20 top-1/2 -translate-y-1/2 right-[calc(50%+25.25rem)] w-40 py-3 transition-opacity duration-500 ${awake || view.amp > 0.05 ? 'opacity-100' : 'opacity-50'}`}
     >
       <ul className="list-none p-0 m-0">
         {rows.map((r, k) => {
           const p = pull(k);
           const on = r.i === active;
-          const base = r.head ? 22 : 12;
+          const base = r.head ? 28 : 15;
           return (
             <li key={`${r.id}-${r.t ?? 'h'}`} style={{ height: ROW }} className="relative flex items-center justify-end">
               <a
@@ -225,7 +226,7 @@ export function IndexRail({ items }) {
               >
                 {r.head && (
                   <span
-                    className={`absolute right-[58px] font-mono text-[10px] whitespace-nowrap ${on ? 'text-text' : 'text-mute'}`}
+                    className={`absolute right-[61px] font-mono text-[11px] whitespace-nowrap ${on ? 'text-text' : 'text-mute'}`}
                     style={{ opacity: Math.max(p, on && awake ? 0.9 : 0), transform: `translateX(${-p * 4}px)` }}
                   >
                     {r.label}
@@ -233,7 +234,7 @@ export function IndexRail({ items }) {
                 )}
                 <span
                   className={`block h-px origin-right transition-colors duration-200 ${on ? (r.head ? 'bg-pop' : 'bg-text/70') : r.head ? 'bg-text/55' : 'bg-text/25'} group-focus-visible:bg-text`}
-                  style={{ width: base, transform: `scaleX(${1 + p * (r.head ? 1.3 : 1.6)})` }}
+                  style={{ width: base, transform: `scaleX(${1 + p * (r.head ? 0.9 : 1.2)})` }}
                 />
               </a>
             </li>
@@ -259,6 +260,7 @@ const QUIET = ['Shift', 'Meta', 'Control', 'Alt', 'CapsLock', 'Tab'];
 export function NoteBox() {
   const [text, setText] = useState('');
   const [sound, setSound] = useState(true);
+  const [sent, setSent] = useState(false);
   useEffect(() => {
     try {
       setSound(localStorage.getItem('note-sound') !== 'off');
@@ -274,6 +276,8 @@ export function NoteBox() {
   const send = () => {
     if (!text.trim()) return;
     if (sound) pop('Enter');
+    setSent(true);
+    setTimeout(() => setSent(false), 1800);
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Hi from your site')}&body=${encodeURIComponent(text)}`;
   };
   const down = (e) => {
@@ -288,8 +292,11 @@ export function NoteBox() {
         e.preventDefault();
         send();
       }}
-      className="note-box rounded-xl border border-line bg-paper p-3"
+      className="note-box relative rounded-xl border border-line bg-paper p-3"
     >
+      <span className="sticker note-plane" data-sent={sent || undefined} style={{ rotate: `${text.length % 2 ? -9 : 5}deg` }} aria-hidden="true">
+        <PaperPlane size={46} />
+      </span>
       <label htmlFor="note" className="sr-only">Leave me a note</label>
       <textarea
         id="note"

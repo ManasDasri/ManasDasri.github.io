@@ -2,6 +2,7 @@ import { byRank, projects } from '@/lib/data';
 import PageShell from '@/components/PageShell';
 import KoiShot from '@/components/KoiShot';
 import OctoTile from '@/components/OctoTile';
+import Rosette from '@/components/Rosette';
 
 export const metadata = {
   title: 'Projects · Manas Dasari',
@@ -14,15 +15,15 @@ const textLink = 'font-mono text-[11px] text-mute hover:text-text no-underline';
 export default function Projects() {
   const list = [...projects].sort(byRank);
   return (
-    <PageShell title="Projects" intro="Everything I’ve built: ML research, developer tools, real-time apps and an applied AI studio.">
-      <ul className="list-none m-0 p-0 grid gap-x-6 gap-y-12 sm:grid-cols-2">
+    <PageShell title="Projects" intro="Everything I’ve built: ML research, developer tools, real-time apps and an applied AI studio." flush>
+      <ul className="lit ruled list-none m-0 p-0 sm:grid-cols-2">
         {list.map((p) => {
           const site = p.link && !p.link.includes('github.com') ? p.link : null;
           const repo = p.repoUrl ?? (p.repo ? `https://github.com/${p.repo}` : p.link?.includes('github.com') ? p.link : null);
           const href = p.slug ? `/projects/${p.slug}/` : repo;
           const out = p.slug ? {} : { target: '_blank', rel: 'noopener noreferrer' };
           return (
-            <li key={p.name} className="flex flex-col">
+            <li key={p.name} className="project-cell">
               <a href={href} {...out} className="group block no-underline" aria-label={p.name}>
                 {p.screenshots?.length ? (
                   <KoiShot>
@@ -48,14 +49,17 @@ export default function Projects() {
                   )}
                 </span>
               </div>
-              <a
-                href={href}
-                {...out}
-                className="w-fit font-fancy text-[1.8rem] leading-tight text-text no-underline hover:underline underline-offset-4"
-                style={p.slug ? { viewTransitionName: `project-${p.slug}` } : undefined}
-              >
-                {p.name}
-              </a>
+              <div className="flex items-center justify-between gap-3 mt-1">
+                <a
+                  href={href}
+                  {...out}
+                  className="w-fit font-fancy text-[1.6rem] leading-tight text-text no-underline hover:underline underline-offset-4"
+                  style={p.slug ? { viewTransitionName: `project-${p.slug}` } : undefined}
+                >
+                  {p.name}
+                </a>
+                <Rosette name={p.name} at="cell" detail={9} className="cell-seal" />
+              </div>
               <p className="text-sm text-text/75 leading-relaxed mt-2 mb-0 line-clamp-3">{p.description}</p>
               {p.proof && <p className="font-mono text-[11px] leading-relaxed text-text mt-2 mb-0">{p.proof}</p>}
               <p className="font-mono text-[11px] text-mute mt-3 mb-0">{p.tags.map((t) => t.label).join(' · ')}</p>

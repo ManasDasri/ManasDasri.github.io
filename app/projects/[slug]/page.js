@@ -65,7 +65,7 @@ export default async function ProjectPage({ params }) {
             )}
           </div>
           <h1
-            className="rise morph font-medium tracking-tight leading-[0.95] text-[clamp(2rem,6vw,2.8rem)] w-fit"
+            className="rise morph font-medium tracking-tight leading-[0.95] text-[clamp(2.1rem,7vw,3.2rem)] w-fit"
             style={{ viewTransitionName: `project-${p.slug}`, '--i': 2 }}
           >
             {p.name}
@@ -92,14 +92,14 @@ export default async function ProjectPage({ params }) {
         </header>
 
         {p.problem && (
-          <dl className="px-6 sm:px-9 pb-14 grid gap-x-8 gap-y-6 sm:grid-cols-2 m-0">
+          <dl className="lit ruled sm:grid-cols-2 m-0 mb-14">
             {[
               ['the problem', p.problem],
               ['what I built', p.built],
             ].map(([k, v]) => (
-              <div key={k} className="border-l border-text pl-4">
-                <dt className="font-mono text-[11px] text-mute">{k}</dt>
-                <dd className="m-0 mt-1.5 text-sm leading-relaxed text-text/90">{v}</dd>
+              <div key={k} className="bg-paper px-6 sm:px-9 py-7">
+                <dt className="font-fancy text-[1.25rem] leading-none text-text">{k}</dt>
+                <dd className="m-0 mt-3 text-sm leading-relaxed text-text/85">{v}</dd>
               </div>
             ))}
           </dl>
@@ -171,11 +171,11 @@ export default async function ProjectPage({ params }) {
 
         <a
           href={`/projects/${next.slug}/`}
-          className="hatch-top group block px-6 sm:px-9 py-14 no-underline"
+          className="next-project hatch-top group no-underline"
         >
           <span className="font-mono text-xs text-mute">next project</span>
           <span
-            className="block w-fit mt-2 font-fancy text-[2.4rem] leading-none text-text group-hover:translate-x-1 transition-transform"
+            className="block w-fit mt-2 font-fancy text-[clamp(2.1rem,7vw,3.2rem)] leading-none text-text group-hover:translate-x-1 transition-transform"
             style={{ viewTransitionName: `project-${next.slug}` }}
           >
             {next.name}
