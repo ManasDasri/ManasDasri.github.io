@@ -16,7 +16,6 @@ const CREDITS = [
   ['Icons & art', [
     ['popconui', 'https://github.com/aeivrix/popconui'],
     ['Jiggicons', 'https://jiggicons.com'],
-    ['Trazo stickers', 'https://trazo.akoder.xyz'],
     ['Kubai icons', 'https://icons.kubai.design'],
     ['Simple Icons', 'https://simpleicons.org'],
     ['react-icons', 'https://react-icons.github.io/react-icons/'],

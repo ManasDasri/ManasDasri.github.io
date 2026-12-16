@@ -1,10 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import * as Trazo from 'trazo-stickers';
+import Ink from './Ink';
 
 export default function Sticker({ name, size, rotate, style, float }) {
-  const S = Trazo[name];
   const [at, setAt] = useState({ x: 0, y: 0 });
   const [held, setHeld] = useState(false);
   const drag = useRef(null);
@@ -31,7 +30,7 @@ export default function Sticker({ name, size, rotate, style, float }) {
       title="drag me"
       aria-hidden="true"
     >
-      <S size={size} rotate={rotate} />
+      <Ink name={name} size={size} rotate={rotate} />
     </span>
   );
 }

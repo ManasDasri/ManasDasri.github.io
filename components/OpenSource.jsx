@@ -31,7 +31,7 @@ export default function OpenSource() {
   return (
     <div className="mb-8">
       <h3 className="text-[18px] text-mute mb-3">Contributed to</h3>
-      <ul className="list-none p-0 m-0 grid gap-3 sm:grid-cols-2">
+      <ul className="list-none p-0 m-0 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {repos.map((r) => {
           const [owner, name] = r.name.split('/');
           return (
