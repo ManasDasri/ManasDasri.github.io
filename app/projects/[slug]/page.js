@@ -71,6 +71,11 @@ export default async function ProjectPage({ params }) {
             {p.name}
           </h1>
           {p.tagline && <p className="rise font-head text-base sm:text-lg text-text mt-3" style={{ '--i': 3 }}>{p.tagline}</p>}
+          {p.coCreator && (
+            <p className="rise text-sm text-mute mt-2" style={{ '--i': 3 }}>
+              Created by Manas Dasari and <a href={p.coCreator.href} target="_blank" rel="noopener noreferrer" className="ink-link">{p.coCreator.name}</a>
+            </p>
+          )}
           <p className="rise text-mute leading-relaxed mt-5 max-w-[68ch]" style={{ '--i': 4 }}>{p.description}</p>
           <div className="rise flex flex-wrap gap-x-6 gap-y-2 mt-6" style={{ '--i': 5 }}>
             {p.link && !p.link.includes('github.com') && (
@@ -95,7 +100,7 @@ export default async function ProjectPage({ params }) {
           <dl className="lit ruled sm:grid-cols-2 m-0 mb-14">
             {[
               ['the problem', p.problem],
-              ['what I built', p.built],
+              [p.coCreator ? 'what we built' : 'what I built', p.built],
             ].map(([k, v]) => (
               <div key={k} className="bg-paper px-6 sm:px-9 py-7">
                 <dt className="font-fancy text-[1.25rem] leading-none text-text">{k}</dt>
