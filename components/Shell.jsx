@@ -28,9 +28,10 @@ export default function Shell({ tall = false, index, children }) {
         <TopNav />
         <RisoScene scene="clouds" className={`-mt-[4.15rem] sm:-mt-[3.25rem] ${tall ? 'h-[170px] sm:h-[190px]' : 'h-[130px] sm:h-[150px]'}`}>
           {tall && <HeaderClock />}
-          <Sticker name="Rocket" size={tall ? 58 : 44} rotate={52} float style={{ left: '7%', top: 63 }} />
-          {tall && <Sticker name="Spark" size={34} rotate={-8} float style={{ left: 'min(62%, calc(100% - 245px))', top: 78, '--d': '-2s' }} />}
-          {tall && <span className="max-sm:hidden"><Sticker name="Globe" size={58} rotate={0} float style={{ left: '27%', bottom: '10%', '--d': '-4s' }} /></span>}
+          <Sticker name="Rocket" size={tall ? 58 : 44} rotate={52} style={{ left: '7%', top: 63 }} />
+          {tall && <Sticker name="Spark" size={34} rotate={-8} style={{ left: 'min(62%, calc(100% - 245px))', top: 78 }} />}
+          {tall && <Sticker name="Astronaut" size={50} rotate={10} style={{ left: 'calc(65% - 160px)', top: 96 }} />}
+          {tall && <span className="max-sm:hidden"><Sticker name="Globe" size={58} rotate={0} style={{ left: '27%', bottom: '10%' }} /></span>}
         </RisoScene>
         {children}
         <Footer />

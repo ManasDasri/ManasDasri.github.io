@@ -74,6 +74,25 @@ const ART = {
     ),
     bits: <path className="ink-s" d="M130 56L136 50M128 72H137" />,
   },
+  Astronaut: {
+    box: [0, 0, 118, 134],
+    art: (
+      <>
+        <path className="ink-i" d="M34 70H94V108H34Z" />
+        <path className="ink-w" d="M38 78C24 76 12 84 8 96C6 104 17 108 21 101C25 95 32 94 40 96Z" />
+        <path className="ink-w" d="M82 78C96 78 106 70 110 58C112 50 101 46 97 53C94 60 88 62 78 64Z" />
+        <path className="ink-w" d="M42 100L36 124C35 131 51 133 53 126L59 110L66 126C69 133 84 129 82 122L77 100Z" />
+        <path className="ink-w" d="M38 70H81L80 108C68 114 52 114 40 108Z" />
+        <path className="ink-o ink-s" d="M48 86H70V99H48Z" />
+        <circle className="ink-i" cx="64" cy="43" r="35" />
+        <circle className="ink-w" cx="59" cy="40" r="35" />
+        <path className="ink-b" d="M36 41C36 25 46 20 60 20C75 20 84 26 84 41C84 56 74 61 60 61C45 61 36 56 36 41Z" />
+        <ellipse className="ink-i ink-n" cx="52" cy="39" rx="3.6" ry="5.4" />
+        <ellipse className="ink-i ink-n" cx="70" cy="39" rx="3.6" ry="5.4" />
+        <path className="ink-s" d="M55 49q6 6 12 0" />
+      </>
+    ),
+  },
 };
 
 export default function Ink({ name, size, rotate = 0 }) {
