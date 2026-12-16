@@ -23,7 +23,7 @@ const FEATURED = ['clause-risk-review', 'nerv', 'sprout'];
 const SKILLS = [
   { group: 'Machine learning', items: [['Python'], ['PyTorch', 'clause-risk-review'], ['Transformers', 'clause-risk-review'], ['scikit-learn', 'nerv'], ['held-out and cross-subject evaluation', 'nerv'], ['leakage prevention', 'clause-risk-review']] },
   { group: 'Research and signals', items: [['MNE (EEG)', 'nerv'], ['spectral analysis', 'nerv'], ['mixed-effects models (statsmodels)', 'nerv'], ['permutation tests', 'nerv'], ['pre-registration', 'nerv']] },
-  { group: 'Engineering', items: [['Rust', 'linklab'], ['Go', 'sprout'], ['JavaScript / TypeScript', 'forme'], ['React', 'forme'], ['FastAPI', 'atmos'], ['Git, Linux, CI'], ['MCP', 'sprout']] },
+  { group: 'Engineering', items: [['Rust', 'linklab'], ['Go', 'sprout'], ['JavaScript / TypeScript', 'forme'], ['React', 'forme'], ['FastAPI'], ['Git, Linux, CI'], ['MCP', 'sprout']] },
 ];
 const WRITING = [
   { title: 'Building Sprout: a map of your codebase, for you and your AI agent', href: '/writing/building-sprout/' },
