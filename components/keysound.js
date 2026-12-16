@@ -1,4 +1,4 @@
-const CLIPS = {"down": [[0.0, 0.1138], [0.1437, 0.1246], [0.2984, 0.13], [0.4584, 0.13], [0.6184, 0.1218], [0.7702, 0.0954], [0.8956, 0.1265], [1.0521, 0.1025], [1.1846, 0.0898], [1.3044, 0.1037]], "up": [[1.4381, 0.1135], [1.5816, 0.13], [1.7416, 0.13], [1.9016, 0.0459], [1.9775, 0.0759], [2.0833, 0.1026]]};
+const CLIPS = {"down": [[0.0, 0.13], [0.15, 0.105], [0.275, 0.095], [0.39, 0.093], [0.503, 0.122], [0.645, 0.13], [0.795, 0.13], [0.945, 0.106], [1.071, 0.13], [1.221, 0.13]], "big": [[1.371, 0.119], [1.51, 0.109], [1.639, 0.13], [1.789, 0.13]], "up": [[1.939, 0.115], [2.074, 0.115], [2.209, 0.115], [2.344, 0.115], [2.479, 0.115], [2.614, 0.115]], "bigUp": [[2.749, 0.115], [2.884, 0.115], [3.019, 0.115], [3.154, 0.115]]};
 
 let buf, loading;
 export function loadKeys(c) {
@@ -12,11 +12,12 @@ export function loadKeys(c) {
 
 export function keySound(c, dest, t, key, up = false) {
   if (!buf) return;
-  const list = up ? CLIPS.up : CLIPS.down;
+  const big = [' ', 'Enter', 'Backspace'].includes(key);
+  const list = CLIPS[big ? (up ? 'bigUp' : 'big') : up ? 'up' : 'down'];
   const [start, dur] = list[Math.floor(Math.random() * list.length)];
   const src = c.createBufferSource();
   src.buffer = buf;
-  src.playbackRate.value = (key === ' ' || key === 'Enter' ? 0.88 : 1) * (1 + (Math.random() - 0.5) * 0.06);
+  src.playbackRate.value = 1 + (Math.random() - 0.5) * 0.06;
   const g = c.createGain();
   g.gain.value = up ? 0.3 : 0.55;
   src.connect(g).connect(dest);

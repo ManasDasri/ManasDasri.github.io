@@ -28,8 +28,7 @@ const CREDITS = [
     ['Shadows Into Light', 'https://fonts.google.com/specimen/Shadows+Into+Light'],
   ]],
   ['Sound', [
-    ['Cherry MX Red keys by handygaber (CC0)', 'https://freesound.org/s/499773/'],
-    ['cut by Mechanify', 'https://github.com/abraraltaf92/mechanify'],
+    ['Mechanical keyboard by haratman (CC0)', 'https://freesound.org/people/haratman/sounds/404493/'],
   ]],
   ['Data', [
     ['GitHub API', 'https://docs.github.com/en/rest'],

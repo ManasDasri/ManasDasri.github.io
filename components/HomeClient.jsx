@@ -5,7 +5,7 @@ import Popcon from './Popcon';
 import { Mail } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
 import Goo from './Goo';
-import NoteCat from './NoteCat';
+import { PaperPlane } from 'trazo-stickers';
 import { keySound, loadKeys } from './keysound';
 
 const EMAIL = 'dasarimanas049@gmail.com';
@@ -260,6 +260,7 @@ const QUIET = ['Shift', 'Meta', 'Control', 'Alt', 'CapsLock', 'Tab'];
 export function NoteBox() {
   const [text, setText] = useState('');
   const [sound, setSound] = useState(true);
+  const [sent, setSent] = useState(false);
   useEffect(() => {
     try {
       setSound(localStorage.getItem('note-sound') !== 'off');
@@ -275,6 +276,8 @@ export function NoteBox() {
   const send = () => {
     if (!text.trim()) return;
     if (sound) pop('Enter');
+    setSent(true);
+    setTimeout(() => setSent(false), 1800);
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Hi from your site')}&body=${encodeURIComponent(text)}`;
   };
   const down = (e) => {
@@ -291,7 +294,9 @@ export function NoteBox() {
       }}
       className="note-box relative rounded-xl border border-line bg-paper p-3"
     >
-      <NoteCat beat={text.length} />
+      <span className="sticker note-plane" data-sent={sent || undefined} style={{ rotate: `${text.length % 2 ? -9 : 5}deg` }} aria-hidden="true">
+        <PaperPlane size={46} />
+      </span>
       <label htmlFor="note" className="sr-only">Leave me a note</label>
       <textarea
         id="note"
@@ -302,7 +307,7 @@ export function NoteBox() {
         onKeyUp={up}
         onFocus={() => sound && loadKeys(audio())}
         placeholder="Start typing a note to me here…"
-        className="w-full pr-12 sm:pr-20 resize-none bg-transparent font-['Shadows_Into_Light',cursive] text-[21px] leading-[1.45] tracking-[0.01em] text-text placeholder:font-body placeholder:text-[14px] placeholder:tracking-normal placeholder:text-mute/80 outline-none"
+        className="w-full resize-none bg-transparent font-['Shadows_Into_Light',cursive] text-[21px] leading-[1.45] tracking-[0.01em] text-text placeholder:font-body placeholder:text-[14px] placeholder:tracking-normal placeholder:text-mute/80 outline-none"
       />
       <div className="flex items-center justify-between gap-3 pt-2 border-t border-dashed border-line">
         <span className="flex items-center gap-3 font-mono text-[11px] text-mute min-w-0">

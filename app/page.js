@@ -1,4 +1,4 @@
-import { Scale, Brain, Sprout } from 'kubai-icons-react';
+import { Brain, Sprout } from 'kubai-icons-react';
 import Shell from '@/components/Shell';
 import Avatar from '@/components/Avatar';
 import Signature from '@/components/Signature';
@@ -36,26 +36,6 @@ function Chip({ href, icon: Icon, color, children }) {
       <Icon size={15} color={color} trigger="parent" />
       {children}
     </a>
-  );
-}
-
-function Scribble({ children }) {
-  return (
-    <span className="scribble">
-      {children}
-      <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
-        <path pathLength="1" d="M3 8C40 2 92 3 196 5C150 5 88 7 52 11C92 8 132 8 168 10" />
-      </svg>
-    </span>
-  );
-}
-
-function EegTrace() {
-  const wave = 'l4 0 l3 -4 l3 7 l3 -11 l4 15 l3 -10 l3 4 l5 -1 l3 -3 l3 5 l3 -2 l3 0';
-  return (
-    <span className="eeg" aria-hidden="true">
-      <svg viewBox="0 0 80 22"><path d={`M0 11 ${wave} ${wave}`} /></svg>
-    </span>
   );
 }
 
@@ -118,7 +98,7 @@ export default async function Home() {
   const leetcode = await getLeetCodeStats('ManasDasari');
   const contributions = await getContributions();
   const prs = await prDetails(oss);
-  const { sprout, mergedPRs } = await getTickerData();
+  const { mergedPRs } = await getTickerData();
 
   return (
     <Shell tall index={INDEX}>
@@ -173,19 +153,17 @@ export default async function Home() {
           </h2>
           <ul className="about-list mt-5 space-y-3 text-[14.5px] leading-[1.8] text-text/85 max-w-[58ch]">
             <li>
-              I run <strong className="font-medium text-text">machine learning experiments <Scribble>built to be checked</Scribble></strong>: held-out tests, baselines, and the null results reported alongside the <span className="whitespace-nowrap">rest</span>
+              I&rsquo;m a third-year CS student in Bengaluru, building <strong className="font-medium text-text">systems and developer tools</strong> in <Lang name="Rust" />, <Lang name="Go" />, <Lang name="Python" /> and <Lang name="TypeScript" />.
             </li>
             <li>
-              Right now that&rsquo;s <Chip href="/projects/clause-risk-review/" icon={Scale} color="#7C5CFF">Clause Risk Review</Chip>, BERT against Legal-BERT on
-              contracts, and <Chip href="/projects/nerv/" icon={Brain} color="#EC4899">NERV</Chip>, re-testing meditation EEG <EegTrace /> biomarkers with corrected labels.
+              I like making things from the ground up. <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip> maps a codebase for developers and AI agents, and <a href="/projects/linklab/" className="ink-link">LinkLab</a> is a link shortener I&rsquo;m writing by hand, because apparently the world needed one more.
             </li>
             <li>
-              I build <strong className="font-medium text-text">systems and developer tools</strong> in <Lang name="Rust" />, <Lang name="Go" />, <Lang name="Python" /> and <Lang name="TypeScript" />, like <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip>, a codebase mapper for developers and AI agents
-              {sprout ? <span className="font-mono text-xs text-mute"> (now {sprout})</span> : null}.
+              I run machine learning experiments too, and publish the answer even when it&rsquo;s no. <Chip href="/projects/nerv/" icon={Brain} color="#EC4899">NERV</Chip> checks if your brainwaves give you away when you zone out. So far: maybe.
             </li>
             {mergedPRs ? (
               <li>
-                Outside my own repos, <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="ink-link">{mergedPRs} of my pull requests</a> have been merged into open source <RepoStack />
+                <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="ink-link">{mergedPRs} of my pull requests</a> have been merged into other people&rsquo;s projects, Zed and Gleam included. <RepoStack />
               </li>
             ) : null}
           </ul>
