@@ -26,7 +26,7 @@ module.exports = {
         body: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
         display: ['"DM Mono"', 'monospace'],
         mono: ['"DM Mono"', 'monospace'],
-        fancy: ['"Geist Pixel"', 'monospace'],
+        fancy: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       screens: { dock: '960px' },
     },

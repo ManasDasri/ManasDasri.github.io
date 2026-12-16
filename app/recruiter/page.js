@@ -51,7 +51,7 @@ export default async function Recruiter() {
       </nav>
 
       <header className="mt-10">
-        <h1 className="text-[2.6rem] sm:text-5xl leading-none m-0">Manas Dasari</h1>
+        <h1 className="text-5xl sm:text-6xl leading-none m-0">Manas Dasari</h1>
         <p className="font-head text-lg sm:text-xl text-text mt-4 mb-0">AI/ML engineering · research · applied AI internships, and freelance work</p>
         <p className="text-mute mt-2 mb-0">CSE undergraduate (5th semester, class of 2028), Amrita School of Engineering · Bangalore, Karnataka, India</p>
         <p className="text-text/90 leading-relaxed mt-5 max-w-[60ch]">
@@ -73,7 +73,7 @@ export default async function Recruiter() {
             return (
               <li key={p.slug} className="bg-paper px-6 sm:px-9 py-7 break-inside-avoid">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="text-[1.35rem] leading-none m-0">{p.name}</h3>
+                  <h3 className="text-[1.75rem] leading-none m-0">{p.name}</h3>
                   <span className="font-mono text-xs text-mute">
                     {p.kind}
                     {p.slug === 'sprout' && version ? ` · ${version}` : ''}
