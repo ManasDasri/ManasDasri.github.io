@@ -98,7 +98,7 @@ export default async function ProjectPage({ params }) {
               ['what I built', p.built],
             ].map(([k, v]) => (
               <div key={k} className="bg-paper px-6 sm:px-9 py-7">
-                <dt className="font-fancy text-[1.4rem] leading-none text-text">{k}</dt>
+                <dt className="font-fancy text-[1.25rem] leading-none text-text">{k}</dt>
                 <dd className="m-0 mt-3 text-sm leading-relaxed text-text/85">{v}</dd>
               </div>
             ))}
@@ -175,7 +175,7 @@ export default async function ProjectPage({ params }) {
         >
           <span className="font-mono text-xs text-mute">next project</span>
           <span
-            className="block w-fit mt-2 font-fancy text-[clamp(2.4rem,8vw,3.8rem)] leading-none text-text group-hover:translate-x-1 transition-transform"
+            className="block w-fit mt-2 font-fancy text-[clamp(2.1rem,7vw,3.2rem)] leading-none text-text group-hover:translate-x-1 transition-transform"
             style={{ viewTransitionName: `project-${next.slug}` }}
           >
             {next.name}
