@@ -16,5 +16,11 @@
     "url": "https://roadmap.sh/",
     "note": "Developer roadmaps for any stream, complete guides.",
     "category": "learning"
+  },
+  {
+    "title": "Hacker's Delight ",
+    "url": "https://ptgmedia.pearsoncmg.com/images/9780321842688/samplepages/0321842685.pdf",
+    "note": "Book on Algorithms and problem solving! ",
+    "category": "learning"
   }
 ]
