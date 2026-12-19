@@ -1,23 +1,10 @@
 import { notFound } from 'next/navigation';
 import { getPost, getPosts } from '@/lib/posts';
 import Shell from '@/components/Shell';
-import GradientDescent from '@/components/demos/GradientDescent';
-import KoiSwim from '@/components/demos/KoiSwim';
-import SproutTerminal from '@/components/SproutTerminal';
+import { DEMOS } from '@/components/demos';
+import { Byline } from '@/components/Writing';
 import CodeCopy from '@/components/CodeCopy';
 import ReadingPill from '@/components/ReadingPill';
-
-const DEMOS = {
-  'koi-swim': KoiSwim,
-  'gradient-descent': GradientDescent,
-  'sprout-entry': () => (
-    <div className="not-prose my-8">
-      <SproutTerminal greet="sprout --entry" />
-    </div>
-  ),
-};
-
-const fmt = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 function Toc({ toc }) {
   return (
@@ -42,7 +29,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const p = getPost(params.slug);
   return {
-    title: `${p.title} · Manas Dasari`,
+    title: `${p.title} · braincache`,
     description: p.summary,
     openGraph: {
       type: 'article',
@@ -67,16 +54,14 @@ export default function PostPage({ params }) {
     <Shell>
         <article className="px-6 sm:px-9 pt-12 pb-16">
           <a href="/writing/" className="rise font-mono text-xs text-mute hover:text-text">
-            ← all writing
+            ← braincache
           </a>
           <header className="mt-8 mb-10 max-w-[68ch]">
-            <p className="rise font-mono text-xs text-mute" style={{ '--i': 1 }}>
-              {fmt(post.date)} · {post.readMins} min read
-            </p>
-            <h1 style={{ viewTransitionName: `post-${post.slug}`, '--i': 2 }} className="rise morph font-medium tracking-tight leading-[1.05] text-[clamp(2.2rem,6vw,3.2rem)] mt-3">
+            <h1 style={{ viewTransitionName: `post-${post.slug}`, '--i': 2 }} className="rise morph font-medium tracking-tight leading-[1.05] text-[clamp(2.2rem,6vw,3.2rem)]">
               {post.title}
             </h1>
             <p className="rise text-mute leading-relaxed mt-5" style={{ '--i': 3 }}>{post.summary}</p>
+            <div className="rise mt-6" style={{ '--i': 3 }}><Byline post={post} /></div>
             <div className="rise flex flex-wrap gap-2 mt-5" style={{ '--i': 4 }}>
               {post.tags.map((t) => (
                 <span key={t} className="stack-pill">
@@ -94,7 +79,7 @@ export default function PostPage({ params }) {
               </details>
             )}
             {post.segments.map((s, i) => {
-              if (s.html) return <div key={i} className="post-body" dangerouslySetInnerHTML={{ __html: s.html }} />;
+              if (s.html) return <div key={i} className={`post-body${i ? '' : ' post-open'}`} dangerouslySetInnerHTML={{ __html: s.html }} />;
               const Demo = DEMOS[s.demo];
               return Demo ? <Demo key={i} /> : null;
             })}

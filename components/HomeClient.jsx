@@ -350,7 +350,6 @@ export function ContactPill({ children }) {
         className="contact-menu"
         onClick={(e) => e.target.closest('a') && e.currentTarget.hidePopover()}
       >
-        <span className="contact-buddy"><Ink name="Buddy" size={142} /></span>
         <div className="contact-head">
           <p className="contact-hello">say hello!</p>
           <img src="/pfp-112.jpg" alt="" className="contact-photo" />
