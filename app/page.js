@@ -122,7 +122,7 @@ export default async function Home() {
           </div>
 
           <p className="rise mt-6 text-base sm:text-[1.1rem] leading-snug tracking-tight text-text max-w-[42ch]" style={{ '--i': 2 }}>
-            I build systems and developer tools, <span className="text-mute">and run machine learning experiments built to be checked.</span>
+            I build systems and developer tools, <img src="/computer.png" alt="" width="28" height="23" className="inline-block align-[-0.3em] mx-0.5 [image-rendering:pixelated]" /> <span className="text-mute">and run machine learning experiments built to be checked.</span>
           </p>
 
           {status && (
@@ -232,7 +232,7 @@ export default async function Home() {
 
         <section id="stack" className="hatch-top pt-10">
           <h2 className="sec-title px-6 sm:px-9 mb-6">Stack</h2>
-          <div className="lit ruled">
+          <div className="stack-block lit ruled">
             {skills.map((group) => (
               <div key={group.group} className="stack-row">
                 <h3 className="stack-name">{group.group}</h3>

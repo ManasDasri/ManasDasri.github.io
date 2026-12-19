@@ -64,7 +64,7 @@ export default function KoiSwim() {
         <canvas ref={ref} className="block w-full h-auto" style={{ aspectRatio: `${W} / ${H}` }} aria-label={`A koi swimming: ${mode.note}`} role="img" />
       </div>
       <SegmentedSwitch
-        className="mt-3 max-w-full overflow-x-auto"
+        className="mt-4 max-w-full"
         label="Swimming rules"
         options={MODES.map((m) => m.label)}
         value={mode.label}

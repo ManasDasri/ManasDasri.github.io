@@ -10,6 +10,8 @@ import { InkDefs } from './Ink';
 import EdgeBlur from './EdgeBlur';
 import Magnetic from './Magnetic';
 import LitLines from './LitLines';
+import Ripples from './Ripples';
+import Reveals from './Reveals';
 import HeaderClock from './HeaderClock';
 import ViewCount from './ViewCount';
 import { TopNav, IndexRail, ContactPill } from './HomeClient';
@@ -23,6 +25,8 @@ export default function Shell({ tall = false, index, children }) {
     <>
       {index && <IndexRail items={index} />}
       <InkDefs />
+      <Ripples />
+      <Reveals />
       <span id="top" />
       <main id="main" className="max-w-[47rem] mx-auto border-x border-dashed border-line relative">
         <TopNav />
