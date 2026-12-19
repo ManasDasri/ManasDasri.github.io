@@ -1,106 +1,190 @@
 const DOODLES = {
   reading: [
-    <g key="glasses" transform="rotate(-7 172 38)">
-      <path d="M134 38L117 25Q109 20 107 31M214 38L232 24Q240 19 242 30" />
-      <circle className="doodle-p" cx="152" cy="40" r="18" />
-      <circle className="doodle-p" cx="196" cy="40" r="18" />
-      <path d="M169 35Q174 28 179 35M143 40Q144 32 151 30M187 40Q188 32 195 30" />
+    <g key="glasses" transform="rotate(-6 178 42)">
+      <path className="doodle-h" d="M134 62C150 72 208 72 226 60L222 67C204 76 152 77 138 68Z" />
+      <path className="doodle-p" d="M139 37C128 27 118 18 108 16Q100 15 99 25Q99 30 103 29Q106 20 113 24C122 29 130 37 138 43ZM217 37C228 27 238 18 248 16Q256 15 257 25Q257 30 253 29Q250 20 243 24C234 29 226 37 218 43Z" />
+      <path className="doodle-p" d="M138 34Q156 27 173 35Q177 60 157 62Q137 61 138 34ZM218 34Q200 27 183 35Q179 60 199 62Q219 61 218 34Z" />
+      <path className="doodle-t" d="M142 38Q156 32 169 38Q172 56 157 58Q141 57 142 38ZM214 38Q200 32 187 38Q184 56 199 58Q215 57 214 38Z" />
+      <path className="doodle-p" d="M172 37Q178 32 184 37L184 42Q178 37 172 42Z" />
+      <path className="doodle-h" d="M144 52L160 35L167 37L148 56ZM189 53L206 35L212 38L194 57Z" />
+      <path className="doodle-t" d="M170 46Q173 49 171 53M186 46Q183 49 185 53" />
     </g>,
     <g key="book">
-      <path className="doodle-p" d="M38 100L29 102L27 174C64 166 98 168 112 179Q120 185 128 179C142 168 176 166 213 174L211 102L202 100Z" />
-      <path className="doodle-p" d="M120 98C104 85 72 82 42 90L38 162C70 154 102 157 120 171Z" />
-      <path className="doodle-p" d="M120 98C136 85 168 82 198 90L202 162C170 154 138 157 120 171Z" />
-      <path d="M57 105Q82 101 106 112M56 119Q81 115 106 126M55 133Q72 130 90 135" />
-      <path d="M137 108V146Q160 138 187 142M143 136L153 124L161 129L171 110L183 105" />
+      <path className="doodle-h" d="M8 166C42 158 90 162 108 179Q118 188 128 179C150 161 198 158 230 166L224 174C190 169 154 174 134 189H102C82 173 44 169 12 174Z" />
+      <path className="doodle-p" d="M47 91L15 158L17 163C52 153 94 157 112 173Q118 178 124 173C142 157 184 153 219 163L221 158L189 91Z" />
+      <path className="doodle-p" d="M22 147L23 156C55 146 94 149 118 169C142 149 181 146 213 156L214 147Z" />
+      <path className="doodle-t" d="M23 150C55 140 94 142 118 163C142 142 181 140 213 150M23 153C55 143 94 146 118 166C142 146 181 143 213 153" />
+      <path className="doodle-p" d="M118 98C104 84 78 81 50 89L22 147C54 137 94 139 118 160Z" />
+      <path className="doodle-p" d="M118 98C132 84 158 81 186 89L214 147C182 137 142 139 118 160Z" />
+      <path className="doodle-h" d="M118 99.2L118 111.1L118 123L118 135L118 146.9L118 158.8L118 158.8L114.3 155.8L110.4 153.1L106.3 150.6L102 148.4L102 148.4L103.2 137.2L104.4 125.9L105.7 114.6L106.9 103.4L108.1 92.1L108.1 92.1L110.8 93.6L113.4 95.3L115.8 97.2L118 99.2ZM118 99.2L118 111.1L118 123L118 135L118 146.9L118 158.8L118 158.8L120.4 156.8L122.8 154.9L125.4 153.2L128 151.6L128 151.6L127.3 140.1L126.5 128.7L125.7 117.2L124.9 105.7L124.1 94.3L124.1 94.3L122.5 95.4L120.9 96.6L119.4 97.9L118 99.2Z" />
+      <path className="doodle-x" d="M118 99.2L118 111.1L118 123L118 135L118 146.9L118 158.8L118 158.8L116.4 157.4L114.7 156.1L113 154.8L111.2 153.6L111.2 153.6L111.7 142L112.3 130.4L112.8 118.8L113.3 107.3L113.9 95.7L113.9 95.7L115 96.5L116 97.4L117 98.3L118 99.2Z" />
+      <path className="doodle-m" d="M101 97L96.9 95.7L92.7 94.7L88.3 93.9L83.8 93.4L79.1 93.2L74.3 93.1M140.2 117.8L146.4 107.8L153.9 110.2L160.3 98.2L168.2 101.8L177 92" />
+      <path className="doodle-t" d="M105.1 107.3L97.2 104.3L88.7 102.3L79.7 101.2L70.3 101.1L60.5 101.9L50.6 103.6M104.4 113.2L96.4 110.1L87.8 108.1L78.7 106.9L69.3 106.7L59.6 107.4L49.8 109M103.7 119L94.9 115.8L85.5 113.6L75.6 112.5L65.4 112.4L54.9 113.4L44.4 115.3M103 124.9L97.8 122.8L92.3 121.1L86.7 119.7L80.8 118.8L74.9 118.2L68.8 118M102 133L92.5 129.6L82.3 127.3L71.7 126.1L60.9 126L49.9 126.9L39 128.9M101.3 138.9L91.8 135.4L81.8 133.1L71.4 131.8L60.7 131.6L49.9 132.3L39.2 134M133.9 132.5L143.4 129L153.5 126.7L164.1 125.5L174.9 125.4L185.9 126.4L196.8 128.3M134.6 137.7L144.1 134.3L154.2 131.9L164.7 130.7L175.5 130.5L186.4 131.3L197.2 133M135.2 143L140.8 140.8L146.6 139L152.6 137.6L158.7 136.5L165 135.9L171.4 135.6M133.3 94.6L135.5 109.1L137.6 122.4L137.6 122.4L145.8 119.9L154.4 118.3L163.4 117.5L172.6 117.5L181.9 118.3L191.2 119.8" />
+      <path className="doodle-p" d="M115 160C119 170 116 179 121 189L125 184L130 187C125 178 127 170 121 158Z" />
+      <path className="doodle-x" d="M116 162C119 170 116 179 121 188L123 186C119 178 121 169 118 160Z" />
     </g>,
     <g key="mug">
-      <path d="M273 128C293 123 293 155 270 153" />
-      <path className="doodle-p" d="M227 119L231 168C233 178 267 178 269 168L273 119Z" />
-      <ellipse className="doodle-p" cx="250" cy="119" rx="23" ry="6.5" />
-      <path d="M241 102C234 94 248 88 241 77M258 102C251 94 265 88 258 77" />
-      <path d="M241 125L240 139" />
-      <path className="doodle-p" d="M234 139H247V154H234Z" />
+      <path className="doodle-h" d="M214 182C226 190 278 191 296 178L300 182C280 196 226 195 208 186Z" />
+      <path className="doodle-p" d="M212 173C212 163 288 163 288 173C288 186 212 186 212 173Z" />
+      <path className="doodle-t" d="M219 174C221 167 279 167 281 174" />
+      <path className="doodle-p" d="M269 126C293 119 297 155 266 160L267 152C284 148 283 130 269 134Z" />
+      <path className="doodle-p" d="M227 116C227 136 229 154 235 168Q250 177 265 168C271 154 273 136 273 116Z" />
+      <path className="doodle-h" d="M255 124C255 144 252 160 247 173Q257 173 265 168C271 154 273 136 273 117Q266 122 255 124Z" />
+      <path className="doodle-x" d="M266 121C266 140 263 158 258 171L265 168C271 154 273 136 273 117Z" />
+      <ellipse className="doodle-p" cx="250" cy="116" rx="23" ry="7.5" />
+      <path className="doodle-x" d="M231 118Q250 110 269 118Q262 123 250 123Q238 123 231 118Z" />
+      <path className="doodle-t" d="M230 116Q250 107 270 116M239 121C237 130 241 136 240 143M239 103C230 93 247 88 239 77C236 72 238 69 241 66M256 104C248 95 264 89 257 79C254 75 255 72 258 69" />
+      <path className="doodle-p" d="M234 144L240 142L246 145L245 159H233Z" />
+      <path className="doodle-t" d="M239 148C236 152 239 155 242 152Q243 148 239 148Z" />
     </g>,
   ],
   writing: [
     <g key="page">
-      <path className="doodle-p" d="M48 46L142 34L160 160L66 174Z" />
-      <path d="M65 64q5-9 10-1t10-2t10-1t10-2t10-1" />
-      <path d="M68 84q5-9 10-1t10-2t10-1M112 80q5-9 10-1t10-2" />
-      <path d="M71 104q5-9 10-1t10-2t10-1t10-2M68 106L114 94M71 96L116 102" />
-      <path d="M74 126q5-9 10-1t10-2t10-1t10-2t10-1" />
+      <path className="doodle-h" d="M60 176L70 183L150 169L172 158L164 152Z" />
+      <path className="doodle-p" d="M40 44L134 28L156 154L62 172Z" />
+      <path className="doodle-p" d="M48 40L143 32C147 70 152 106 161 138Q150 150 140 162L66 168C62 124 56 82 48 40Z" />
+      <path className="doodle-t" d="M60 60L139 53M62 76L141 69M65 92L143 85M67 108L146 101M69 124L148 117M71 140L150 133M73 155L138 149" />
+      <path className="doodle-m" d="M66 57q4-9 8-1t8-1t8-1t8-1t8 0t8-2t8 0M68 73q4-9 8-1t8-1t8-1t8 0M112 69q4-9 8-1t8-1t7-1M71 89q4-9 8-1t8-1t8-1t8-1t8 0t8-2M73 105q4-8 8-1t8-1M75 121q4-9 8-1t8-1t8-1t8-1" />
+      <path className="doodle-t" d="M92 102L124 97M92 106L125 100M94 99L122 105" />
+      <path className="doodle-p" d="M161 138C152 139 145 143 141 141C143 149 142 156 140 162Q153 152 161 138Z" />
+      <path className="doodle-h" d="M141 141C143 149 142 156 140 162L134 162C137 154 137 146 136 138Z" />
     </g>,
-    <g key="pencil" transform="translate(131 121) rotate(-42)">
-      <path className="doodle-p" d="M0 0L27 -11H106V11H27Z" />
-      <path d="M27 -11Q32 -7 27 -4Q33 0 27 4Q32 7 27 11M32 -4H106M32 4H106" />
-      <path className="doodle-i" d="M0 0L9 -3.5V3.5Z" />
-      <path className="doodle-p" d="M106 -11H119V11H106Z" />
-      <path className="doodle-p" d="M119 -11H127Q137 0 127 11H119Z" />
+    <g key="pencil" transform="translate(128 124) rotate(-42)">
+      <path className="doodle-h" d="M6 5L30 19L128 21L132 15L106 11L28 11Z" />
+      <path className="doodle-p" d="M0 0L28 -11H108V11H28Z" />
+      <path className="doodle-t" d="M28 -11Q35 -8 29 -4Q37 0 29 4Q35 8 28 11M33 -4.5H108M33 4.5H108M12 -3L24 -7M10 1L25 0" />
+      <path className="doodle-h" d="M31 4.5H108V11H28Z" />
+      <path className="doodle-x" d="M33 8H108V11H28ZM14 4L28 5V11Z" />
+      <path className="doodle-i" d="M0 0L9.5 -3.7Q11 0 9.5 3.7Z" />
+      <path className="doodle-m" d="M44 0H66M71 0H74" />
+      <path className="doodle-p" d="M108 -11.5H123V11.5H108Z" />
+      <path className="doodle-t" d="M111.5 -11V11M114.5 -11V11M119.5 -11V11" />
+      <path className="doodle-p" d="M123 -10.5H130C138 -9 138 9 130 10.5H123Z" />
+      <path className="doodle-h" d="M108 4H123V11H108ZM123 3H136Q135 9 130 10.5H123Z" />
     </g>,
     <g key="bin">
-      <path className="doodle-p" d="M224 140C214 130 216 114 229 112C232 101 248 99 252 109C266 107 274 120 266 130L268 140Z" />
-      <path d="M229 112Q237 114 236 122M252 109Q243 114 247 123M222 127Q230 124 233 130M266 130Q257 126 253 132" />
-      <path className="doodle-p" d="M212 136L221 182H269L278 136Z" />
-      <path d="M228 142L240 176M246 142L259 176M262 142L267 158M262 142L250 176M244 142L231 176M227 142L223 158" />
-      <ellipse className="doodle-p" cx="245" cy="137" rx="34" ry="5.5" />
+      <path className="doodle-h" d="M222 184C232 194 272 194 290 180L294 184C276 199 228 198 214 188Z" />
+      <path className="doodle-p" d="M211 136L221 183C226 190 264 190 269 183L279 136Z" />
+      <ellipse className="doodle-p" cx="245" cy="136" rx="34" ry="8.5" />
+      <path className="doodle-x" d="M213 136Q245 124 277 136Q266 130 245 130Q224 130 213 136Z" />
+      <path className="doodle-p" d="M222 139L219 127L227 116L225 108L236 104L243 98L254 102L262 108L266 119L272 126L267 139Q245 147 222 139Z" />
+      <path className="doodle-t" d="M227 116L239 113L243 98M239 113L236 127L219 127M239 113L252 118L262 108M252 118L249 130L236 127M252 118L266 119M249 130L260 134L272 126M236 127L232 140M249 130L246 142M225 108L239 113" />
+      <path className="doodle-h" d="M252 118L266 119L272 126L267 139L246 143L249 130ZM236 127L249 130L246 142L232 140Z" />
+      <path className="doodle-x" d="M260 134L272 126L267 139L256 141Z" />
+      <path className="doodle-t" d="M216 159.3L217.7 165.8L219.7 172.2L222 178.5L224.6 184.6M211 136L212.5 142.7L214.5 149.3L216.9 155.8L219.6 162.1L222.5 168.3L225.6 174.4L228.8 180.4L232 186.2M214.4 139.5L217.5 145.9L220.9 152.2L224.4 158.3L228.1 164.3L231.8 170.1L235.4 175.9L238.8 181.5L242.1 187M223.8 142.3L227.9 148.3L232.1 154.1L236.1 159.8L240 165.4L243.7 170.9L247 176.2L250.1 181.5L252.7 186.7M237.4 143.8L241.8 149.3L245.8 154.7L249.5 160L252.9 165.3L255.8 170.4L258.3 175.5L260.3 180.5L261.8 185.6M252.6 143.8L256.2 148.9L259.4 153.9L262.1 158.9L264.2 163.9L265.8 168.8L266.9 173.7L267.5 178.7L267.6 183.7M266.2 142.3L268.5 147.1L270.1 151.9L271.2 156.7L271.7 161.5L271.7 166.4L271.2 171.3L270.2 176.4M275.6 139.5L276 144.2L275.9 148.9L275.2 153.8M214.4 139.5L214 144.2L214.1 148.9L214.8 153.8M223.8 142.3L221.5 147.1L219.9 151.9L218.8 156.7L218.3 161.5L218.3 166.4L218.8 171.3L219.8 176.4M237.4 143.8L233.8 148.9L230.6 153.9L227.9 158.9L225.8 163.9L224.2 168.8L223.1 173.7L222.5 178.7L222.4 183.7M252.6 143.8L248.2 149.3L244.2 154.7L240.5 160L237.1 165.3L234.2 170.4L231.7 175.5L229.7 180.5L228.2 185.6M266.2 142.3L262.1 148.3L257.9 154.1L253.9 159.8L250 165.4L246.3 170.9L243 176.2L239.9 181.5L237.3 186.7M275.6 139.5L272.5 145.9L269.1 152.2L265.6 158.3L261.9 164.3L258.2 170.1L254.6 175.9L251.2 181.5L247.9 187M279 136L277.5 142.7L275.5 149.3L273.1 155.8L270.4 162.1L267.5 168.3L264.4 174.4L261.2 180.4L258 186.2M274 159.3L272.3 165.8L270.3 172.2L268 178.5L265.4 184.6" />
+      <path className="doodle-h" d="M258 145Q270 143 278 138L269 183Q263 188 252 188Z" />
+      <path d="M211 136C216 147 274 147 279 136M210 133C211 139 215 142 222 144M280 133C279 139 275 142 268 144" />
     </g>,
     <g key="miss">
-      <path className="doodle-p" d="M176 180C168 174 171 163 180 164C183 156 196 157 197 165C205 168 204 181 195 182C191 187 180 187 176 180Z" />
-      <path d="M180 164Q187 167 185 173M197 165Q190 168 192 175M176 180Q182 176 187 181" />
+      <path className="doodle-h" d="M172 184L200 185L212 178L208 187L180 190Z" />
+      <path className="doodle-p" d="M176 183L171 173L177 165L176 160L186 158L192 154L200 160L206 167L204 177L197 184L186 186Z" />
+      <path className="doodle-t" d="M177 165L187 168L186 158M187 168L198 166L200 160M187 168L184 177L171 173M198 166L206 167M198 166L195 177L184 177L186 186M195 177L204 177" />
+      <path className="doodle-h" d="M198 166L206 167L204 177L197 184L186 186L184 177L195 177Z" />
     </g>,
   ],
   projects: [
     <g key="computer">
-      <path className="doodle-p" d="M48 44Q48 36 56 36H160Q168 36 168 44V124Q168 132 160 132H56Q48 132 48 124Z" />
-      <path className="doodle-p" d="M60 50Q108 45 156 50Q160 82 156 112Q108 117 60 112Q56 82 60 50Z" />
-      <path d="M76 68L88 78L76 88M96 90H114M144 123H156" />
-      <path className="doodle-p" d="M84 132H132L138 146H78Z" />
-      <path className="doodle-p" d="M44 156H172L182 178H34Z" />
-      <path d="M54 164H162M50 171H66M76 171H140M150 171H166" />
+      <path className="doodle-h" d="M26 184L190 184L196 172L206 176L198 190H30Z" />
+      <path className="doodle-p" d="M42 46L64 30Q66 28 70 28H156Q160 28 160 32V112L140 136Z" />
+      <path className="doodle-h" d="M138 47L160 30V112L139 136Z" />
+      <path className="doodle-x" d="M139 112L160 92V112L139 136Z" />
+      <path className="doodle-t" d="M144 56L156 46M144 62L156 52M144 68L156 58M144 74L156 64M144 80L156 70M62 39H146" />
+      <path className="doodle-p" d="M38 52Q38 46 44 46H133Q139 46 139 52V130Q139 136 133 136H44Q38 136 38 130Z" />
+      <path className="doodle-t" d="M46 55Q46 53 49 53H128Q131 53 131 55V110Q131 113 128 113H49Q46 113 46 110Z" />
+      <path className="doodle-p" d="M53 61Q88 56 124 61Q127 83 124 105Q88 110 53 105Q50 83 53 61Z" />
+      <path className="doodle-h" d="M98 59Q112 59 124 61Q127 83 124 105L119 106Q122 80 98 59Z" />
+      <path className="doodle-x" d="M46 53H131L124 61Q88 56 53 61Z" />
+      <path className="doodle-m" d="M62 73L71 80L62 87M76 89H87" />
+      <path className="doodle-t" d="M62 96H82M86 96H96M62 67H74" />
+      <path className="doodle-t" d="M92 122H129V125H92ZM106 121V126M46 121H54V127H46ZM48 136V141H130V136" />
+      <path className="doodle-p" d="M160 100C178 104 182 132 172 152L168 150C176 132 174 110 160 105Z" />
+      <path className="doodle-p" d="M40 153H178L190 178V184H28V178Z" />
+      <path className="doodle-h" d="M28 178H190V184H28Z" />
+      <path d="M28 178H190" />
+      <path className="doodle-k" d="M45.4 158.3L52.3 158.3L50.5 161.7L43.4 161.7ZM55.4 158.3L62.3 158.3L60.9 161.7L53.8 161.7ZM65.4 158.3L72.3 158.3L71.2 161.7L64.1 161.7ZM75.5 158.3L82.4 158.3L81.6 161.7L74.4 161.7ZM85.5 158.3L92.4 158.3L91.9 161.7L84.8 161.7ZM95.5 158.3L102.4 158.3L102.2 161.7L95.1 161.7ZM105.6 158.3L112.5 158.3L112.6 161.7L105.5 161.7ZM115.6 158.3L122.5 158.3L122.9 161.7L115.8 161.7ZM125.6 158.3L132.5 158.3L133.3 161.7L126.1 161.7ZM135.7 158.3L142.6 158.3L143.6 161.7L136.5 161.7ZM145.7 158.3L152.6 158.3L153.9 161.7L146.8 161.7ZM155.7 158.3L162.6 158.3L164.3 161.7L157.2 161.7ZM165.8 158.3L172.7 158.3L174.6 161.7L167.5 161.7ZM42.7 162.9L50.8 162.9L49.1 166.3L40.8 166.3ZM54 162.9L62.1 162.9L60.7 166.3L52.4 166.3ZM65.4 162.9L73.4 162.9L72.4 166.3L64.1 166.3ZM76.7 162.9L84.7 162.9L84 166.3L75.7 166.3ZM88 162.9L96.1 162.9L95.7 166.3L87.4 166.3ZM99.3 162.9L107.4 162.9L107.3 166.3L99 166.3ZM110.6 162.9L118.7 162.9L119 166.3L110.7 166.3ZM122 162.9L130 162.9L130.6 166.3L122.3 166.3ZM133.3 162.9L141.3 162.9L142.3 166.3L134 166.3ZM144.6 162.9L152.7 162.9L153.9 166.3L145.6 166.3ZM155.9 162.9L164 162.9L165.6 166.3L157.3 166.3ZM167.2 162.9L175.3 162.9L177.2 166.3L169 166.3ZM40.1 167.5L49.5 167.5L47.9 170.9L38.1 170.9ZM52.9 167.5L62.4 167.5L61.1 170.9L51.3 170.9ZM65.8 167.5L75.2 167.5L74.3 170.9L64.5 170.9ZM78.6 167.5L88.1 167.5L87.5 170.9L77.7 170.9ZM91.4 167.5L100.9 167.5L100.7 170.9L90.9 170.9ZM104.3 167.5L113.7 167.5L113.9 170.9L104.1 170.9ZM117.1 167.5L126.6 167.5L127.1 170.9L117.3 170.9ZM130 167.5L139.4 167.5L140.3 170.9L130.6 170.9ZM142.8 167.5L152.3 167.5L153.5 170.9L143.8 170.9ZM155.6 167.5L165.1 167.5L166.7 170.9L157 170.9ZM168.5 167.5L177.9 167.5L179.9 170.9L170.2 170.9ZM38.5 172.3L53.2 172.3L51.8 175.3L36.8 175.3ZM56.2 172.3L70.8 172.3L69.9 175.3L54.9 175.3ZM75.2 172.3L141.3 172.3L142.1 175.3L74.4 175.3ZM145.7 172.3L160.4 172.3L161.6 175.3L146.6 175.3ZM163.3 172.3L179.5 172.3L181.2 175.3L164.6 175.3Z" />
     </g>,
     <g key="bulb">
-      <path className="doodle-p" d="M222 92C222 80 208 74 208 54C208 36 221 26 236 26C251 26 264 36 264 54C264 74 250 80 250 92Z" />
-      <path d="M229 90L226 60L236 68L246 60L243 90M224 99H248M227 106H245M232 112H240" />
-      <path d="M194 42L186 38M196 66L188 70M278 42L286 38M276 66L284 70M236 14V10" />
+      <path className="doodle-p" d="M222 89C221 77 206 71 206 51C206 33 220 22 237 22C254 22 268 33 268 51C268 71 253 77 252 89Z" />
+      <path className="doodle-h" d="M255 28C274 42 264 66 252 76L250 89H240C242 74 262 60 255 28Z" />
+      <path className="doodle-t" d="M213 50Q213 35 226 29M214 57L216 62M228 89V74Q224 66 226 58M246 89V74Q250 66 248 58M231 89Q237 80 243 89M226 58L230 51L234 58L237 50L240 58L244 51L248 58" />
+      <path className="doodle-p" d="M221 89Q237 94 253 89L252 108Q248 113 243 114L240 119H234L231 114Q226 113 222 108Z" />
+      <path className="doodle-t" d="M220 95Q238 100 254 93M221 101Q238 106 253 99M222 107Q238 112 252 105" />
+      <path className="doodle-h" d="M241 92L253 89L252 108Q248 113 243 114L240 119Z" />
+      <path className="doodle-x" d="M248 91L253 89L252 108L247 112ZM234 115H242L240 119H234Z" />
+      <path className="doodle-m" d="M196 34L188 29M194 52H185M198 69L190 74M278 34L286 29M280 52H289M276 69L284 74M214 18L210 11M260 18L264 11" />
     </g>,
-    <g key="driver" transform="rotate(-14 240 160)">
-      <path className="doodle-p" d="M200 150H232Q238 150 238 156V164Q238 170 232 170H200Q192 160 200 150Z" />
-      <path d="M203 157H231M203 163H231" />
-      <path className="doodle-p" d="M238 156H274L282 153V167L274 164H238Z" />
+    <g key="driver" transform="rotate(-16 246 158)">
+      <path className="doodle-h" d="M204 172H240L246 168H288L290 173H246L238 179H208Z" />
+      <path className="doodle-p" d="M203 147Q220 142 234 147L240 152V166L234 171Q220 176 203 171Q196 159 203 147Z" />
+      <path className="doodle-t" d="M205 152Q220 148 235 152M203 158H237M203 163Q220 164 237 163M201 152V166" />
+      <path className="doodle-h" d="M203 162H239V166L234 171Q220 176 203 171Z" />
+      <path className="doodle-x" d="M205 168H236L234 171Q220 176 203 171Z" />
+      <path className="doodle-p" d="M240 153H246V165H240Z" />
+      <path className="doodle-p" d="M246 156H278L284 153H294V165H284L278 162H246Z" />
+      <path className="doodle-h" d="M246 159.5H279L285 162H294V165H284L278 162H246Z" />
+      <path className="doodle-t" d="M284 153L287 159L284 165" />
     </g>,
   ],
   resources: [
     <g key="links" transform="rotate(-24 94 50)">
-      <rect className="doodle-l" x="44" y="34" width="56" height="32" rx="16" />
-      <rect className="doodle-lp" x="44" y="34" width="56" height="32" rx="16" />
-      <rect className="doodle-l" x="84" y="34" width="56" height="32" rx="16" />
-      <rect className="doodle-lp" x="84" y="34" width="56" height="32" rx="16" />
-      <path className="doodle-l" d="M84 34A16 16 0 0 1 100 50" />
-      <path className="doodle-lp" d="M83 34H84A16 16 0 0 1 100 50V51" />
+      <rect className="doodle-l" x="42" y="33" width="58" height="34" rx="17" />
+      <rect className="doodle-lp" x="42" y="33" width="58" height="34" rx="17" />
+      <path className="doodle-lh" d="M100 50A17 17 0 0 1 83 67H59A17 17 0 0 1 42 50" />
+      <path className="doodle-t" d="M46 44Q50 35 59 35.5H78" />
+      <rect className="doodle-l" x="84" y="33" width="58" height="34" rx="17" />
+      <rect className="doodle-lp" x="84" y="33" width="58" height="34" rx="17" />
+      <path className="doodle-lh" d="M142 50A17 17 0 0 1 125 67H101A17 17 0 0 1 84 50" />
+      <path className="doodle-t" d="M108 35.5H124Q134 36 138 44" />
+      <path className="doodle-l" d="M82 33H83A17 17 0 0 1 100 50" />
+      <path className="doodle-lp" d="M80 33H83A17 17 0 0 1 100 50V52" />
+      <path className="doodle-t" d="M80 30.5Q96 31 102 43" />
     </g>,
     <g key="map">
-      <path className="doodle-p" d="M30 108L74 94L118 108L162 94V168L118 182L74 168L30 182Z" />
-      <path d="M74 94V168M118 108V182" />
-      <path strokeDasharray="5 7" d="M43 162C52 134 74 156 88 138S112 132 130 142" />
-      <path d="M136 137L148 149M148 136L136 150" />
-      <path className="doodle-p" d="M50 138C38 124 39 108 50 108C61 108 62 124 50 138Z" />
-      <circle cx="50" cy="118" r="3" />
+      <path className="doodle-h" d="M34 184L74 172L118 187L164 172L174 166L176 174L118 194L74 180L40 190Z" />
+      <path className="doodle-p" d="M28 108L74 93L118 107L164 92L167 168L118 184L74 169L30 184Z" />
+      <path className="doodle-h" d="M74 93L118 107V184L74 169Z" />
+      <path className="doodle-t" d="M28 112Q48 106 60 112T74 120M29 136Q44 128 56 137T74 146M40 152Q52 146 62 154Q60 164 48 163Q38 160 40 152ZM45 154Q52 150 57 155Q55 160 49 159Q44 158 45 154ZM122 112Q130 124 142 116T164 110M120 170Q134 158 146 164T166 156M78 100Q84 116 98 112T118 124M79 168Q90 152 104 160T118 164" />
+      <path d="M74 93V169M118 107V184" />
+      <path className="doodle-m" strokeDasharray="4.5 5" d="M38 168C48 142 70 166 86 146S108 138 134 148" />
+      <path className="doodle-m" d="M135 143L147 155M147 142L135 156" />
+      <path className="doodle-x" d="M50 141L64 131L70 133L54 143Z" />
+      <path className="doodle-p" d="M50 141C45 126 33 121 33 106C33 95 41 88 51 88C61 88 69 95 69 106C69 121 55 126 50 141Z" />
+      <path className="doodle-h" d="M60 90Q69 95 69 106C69 121 55 126 50 141C50 124 64 112 60 90Z" />
+      <circle className="doodle-p" cx="50" cy="105" r="6.5" />
+      <path className="doodle-t" d="M38 103Q39 95 46 93" />
     </g>,
-    <g key="wrench" transform="translate(252 52) rotate(32)">
-      <path className="doodle-p" d="M-8 -24V-7L0 -1L8 -7V-24C26 -18 29 6 10 18V100C10 115 -10 115 -10 100V18C-29 6 -26 -18 -8 -24Z" />
-      <path d="M0 32V78" />
-      <circle cx="0" cy="98" r="3.5" />
+    <g key="wrench" transform="translate(250 50) rotate(32)">
+      <path className="doodle-h" d="M12 22L18 24L17 104Q10 118 -4 112L8 104Z" />
+      <path className="doodle-p" d="M-8 -25V-8L0 -2L8 -8V-25C27 -18 30 7 11 19C9 30 9 60 10 98C10 113 -10 113 -10 98C-9 60 -9 30 -11 19C-30 7 -27 -18 -8 -25Z" />
+      <path className="doodle-t" d="M-13 -18C-23 -10 -22 5 -9 13M-5 28C-4 24 4 24 5 28C4 44 4 62 5 80C4 84 -4 84 -5 80C-4 62 -4 44 -5 28Z" />
+      <path className="doodle-h" d="M8 -8V-25C27 -18 30 7 11 19L4 21C20 10 22 -6 12 -16ZM6 24L10 24C9 40 9 66 10 98C10 106 5 109 0 109C8 98 5 60 6 24Z" />
+      <path className="doodle-x" d="M18 -17C28 -8 25 10 11 19L9 18C20 8 23 -6 18 -17ZM-5 28C-4 24 0 25 0 25V82C-4 83 -5 80 -5 80C-4 62 -4 44 -5 28Z" />
+      <circle className="doodle-p" cx="0" cy="97" r="4.5" />
     </g>,
     <g key="nut">
-      <path className="doodle-p" d="M236 160L248 148L265 152L270 168L258 180L241 176Z" />
-      <circle cx="253" cy="164" r="7" />
+      <path className="doodle-h" d="M234 184L262 190L284 180L290 172L294 178L280 190L258 195L236 190Z" />
+      <path className="doodle-p" d="M228 160L230 174L246 185L270 183L283 169L281 155Z" />
+      <path className="doodle-h" d="M246 171L270 169L281 155L283 169L270 183L246 185Z" />
+      <path className="doodle-x" d="M270 169L281 155L283 169L270 183Z" />
+      <path className="doodle-p" d="M228 160L238 146L264 143L281 155L270 169L246 171Z" />
+      <path d="M246 171V185M270 169V183" />
+      <ellipse className="doodle-p" cx="254.5" cy="157" rx="14" ry="8" />
+      <path className="doodle-x" d="M241 156Q246 149 256 149Q266 150 268 157Q258 151 241 156Z" />
+      <path className="doodle-t" d="M242 160Q254 153 267 160M245 163Q254 157 264 163" />
     </g>,
   ],
 };
 
+const HATCH = [['doodle-hatch', 3.6, -52], ['doodle-cross', 2.5, 38]];
+
 export default function Doodle({ name }) {
   return (
     <svg className="doodle rise" viewBox="16 8 278 182" aria-hidden="true">
+      {HATCH.map(([id, gap, turn]) => (
+        <pattern key={id} id={id} width={gap} height={gap} patternUnits="userSpaceOnUse" patternTransform={`rotate(${turn})`}>
+          <path d={`M0 ${gap / 2}H${gap}`} />
+        </pattern>
+      ))}
       {DOODLES[name].map((art) => (
         <g key={art.key} className="doodle-item">{art}</g>
       ))}
