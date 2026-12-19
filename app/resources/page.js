@@ -11,7 +11,7 @@ export const metadata = {
 export default function Resources() {
   const groups = Object.entries(Object.groupBy(resources, (r) => r.category || 'misc'));
   return (
-    <PageShell title="Resources" intro="Links, tools and guides I keep coming back to." flush>
+    <PageShell title="Resources" intro="Links, tools and guides I keep coming back to." doodle="resources" flush>
       {!groups.length && <p className="px-6 sm:px-9 pb-12 text-sm text-mute">Nothing here yet.</p>}
       {groups.map(([label, items]) => (
         <section key={label} aria-label={label} className="hatch-top pt-10 pb-14">
