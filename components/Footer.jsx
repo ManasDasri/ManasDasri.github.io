@@ -157,7 +157,7 @@ export default function Footer() {
         <a href="#top" className="hover:text-signal no-underline">back to top ↑</a>
       </div>
       <p className="mt-2 max-w-[34rem] font-mono text-[11px] leading-relaxed text-mute">
-        Below is a black hole. Your browser bends the light around it live, then prints it in ASCII and dither. Tap to feed it.
+        Below is a black hole. Your browser works out how light bends around it, then prints it in ASCII and dither. Tap to feed it.
       </p>
     </footer>
     </>

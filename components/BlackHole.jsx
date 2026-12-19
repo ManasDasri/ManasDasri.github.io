@@ -1,143 +1,177 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { setup, token } from './RisoScene';
+import { token } from './RisoScene';
 
 const PX = 2;
 const FPS = 12;
+const CW = 4, CH = 6;
 const GLYPHS = [
   '000000000000010', '000010000010000', '000000111000000', '000010111010000', '000111000111000', '000101010101000', '001010100010001', '111001011000010',
   '111101101101111', '110010010010111', '111100100100111', '110101101101110', '111100111100100', '101101111101101', '101110100110101',
   '111101111101111', '101111101111101', '110101110101110', '101111111101101', '111101111110101', '101101111111101', '111100111100111',
 ];
 
-const FRAG = `
-precision highp float;
-uniform vec2 res;
-uniform float t, dark, fed;
-uniform vec3 paper, pop;
+const hash = (x, y = 0) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+const pair = (x, y) => [0, 2, 3, 1][(x & 1) + (y & 1) * 2];
+const BAYER = Float32Array.from({ length: 64 }, (_, i) => { const x = i & 7, y = i >> 3; return (pair(x, y) * 16 + pair(x >> 1, y >> 1) * 4 + pair(x >> 2, y >> 2)) / 64; });
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const pack = ([r, g, b]) => ((255 << 24) | (Math.round(b * 255) << 16) | (Math.round(g * 255) << 8) | Math.round(r * 255)) >>> 0;
 
-float hash(vec2 p){ p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.31); }
-float bayer2(vec2 a){ a = floor(a); return fract(a.x / 2. + a.y * a.y * .75); }
-float bayer(vec2 a){ return bayer2(a * .25) * .0625 + bayer2(a * .5) * .25 + bayer2(a); }
+const TILT = 0.15, ROLL = -0.2;
+const EYE = [0, 18 * Math.sin(TILT), -18 * Math.cos(TILT)];
 
-float band(float k, float turn, float r){
-  float n = 7. + floor(k * .35), x = fract(turn + hash(vec2(k, 3.)) + t * .16 * pow(k / 4., -1.5) * 3.) * n;
-  float f = fract(x); f = f * f * (3. - 2. * f);
-  return mix(hash(vec2(floor(x), k)), hash(vec2(mod(floor(x) + 1., n), k)), f);
+function ring(k) {
+  return { n: 7 + Math.floor(k * 0.35), at: hash(k, 3), speed: 0.48 * (k / 4) ** -1.5, k };
 }
 
-float gas(vec3 p, vec3 d){
-  float r = length(p.xz);
-  if (r < 2.7 || r > 10.) return 0.;
-  float turn = atan(p.z, p.x) / 6.28318, k = r * 4., f = fract(k);
-  float streak = mix(band(floor(k), turn, r), band(floor(k) + 1., turn, r), f);
-  float fall = smoothstep(2.7, 3.1, r) * pow(1. - (r - 2.7) / 7.3, 1.25);
-  vec3 v = vec3(p.z, 0., -p.x) / r * .72 / sqrt(r - 1.);
-  float beam = pow(1. / (1. + dot(v, d)), 2.6);
-  float wave = exp(-pow((r - 10.5 + fed * 5.) * 1.3, 2.)) * 2.2;
-  return fall * (.22 + 1.15 * streak + wave) * beam * 1.1;
-}
-
-vec3 trace(vec2 px){
-  float focal = min(305., res.x * 1.1);
-  vec2 uv = (px - res * vec2(.485, .46)) / focal;
-  float a = -.2; uv = mat2(cos(a), -sin(a), sin(a), cos(a)) * uv;
-  float e = .15;
-  vec3 p = 18. * vec3(0., sin(e), -cos(e));
-  vec3 fw = -normalize(p), up = normalize(vec3(0., 1., 0.) - fw * fw.y), rt = cross(up, fw);
-  vec3 d = normalize(fw + uv.x * rt + uv.y * up);
-  vec3 h = cross(p, d); float h2 = dot(h, h);
-  float light = 0., clear = 1., near = 99.;
-  for (int i = 0; i < 130; i++){
-    float r = length(p);
-    near = min(near, r);
-    if (r < 1.) return vec3(light, near, 1.);
-    if (r > 22.) break;
-    float s = r * .055;
-    vec3 q = p + d * s;
-    if (p.y * q.y < 0.){
-      vec3 c = mix(p, q, p.y / (p.y - q.y));
-      float g = gas(c, d) * clear;
-      light += g;
-      if (g > 0.) clear *= .45;
+function ray(u, v) {
+  const c = Math.cos(ROLL), s = Math.sin(ROLL), x = c * u + s * v, y = -s * u + c * v;
+  let dx = x, dy = y * Math.cos(TILT) - Math.sin(TILT), dz = y * Math.sin(TILT) + Math.cos(TILT);
+  const len = Math.hypot(dx, dy, dz);
+  dx /= len; dy /= len; dz /= len;
+  let [px, py, pz] = EYE, near = 99, clear = 1;
+  const h2 = (py * dz - pz * dy) ** 2 + (pz * dx - px * dz) ** 2 + (px * dy - py * dx) ** 2, hits = [];
+  for (let i = 0; i < 130; i++) {
+    const r = Math.hypot(px, py, pz);
+    near = Math.min(near, r);
+    if (r < 1) return { near, eaten: true, hits };
+    if (r > 22) break;
+    const step = r * 0.055, qx = px + dx * step, qy = py + dy * step, qz = pz + dz * step;
+    if (py * qy < 0) {
+      const t = py / (py - qy), cx = px + (qx - px) * t, cz = pz + (qz - pz) * t, d = Math.hypot(cx, cz);
+      if (d > 2.7 && d < 10) {
+        const edge = Math.min(1, (d - 2.7) / 0.4), k = d * 4;
+        const toward = ((cz * dx - cx * dz) / d) * (0.72 / Math.sqrt(d - 1));
+        hits.push({
+          r: d, turn: Math.atan2(cz, cx) / (2 * Math.PI), f: k % 1, a: ring(Math.floor(k)), b: ring(Math.floor(k) + 1),
+          gain: clear * edge * edge * (3 - 2 * edge) * (1 - (d - 2.7) / 7.3) ** 1.25 * (1 + toward) ** -2.6 * 1.1,
+        });
+        clear *= 0.45;
+      }
     }
-    d += -1.5 * h2 * q / pow(dot(q, q), 2.5) * s;
-    p = q;
+    const pull = (-1.5 * h2 * step) / (qx * qx + qy * qy + qz * qz) ** 2.5;
+    dx += qx * pull; dy += qy * pull; dz += qz * pull;
+    px = qx; py = qy; pz = qz;
   }
-  return vec3(light, near, 0.);
+  return { near, eaten: false, hits };
 }
 
-float glyph(float i, vec2 c){
-  GLYPH_TABLE
-  return 0.;
+function streak({ n, at, speed, k }, turn, t) {
+  const x = (((turn + at + t * speed) % 1) + 1) % 1 * n, i = Math.floor(x), f = x - i, e = f * f * (3 - 2 * f);
+  return hash(i, k) * (1 - e) + hash((i + 1) % n, k) * e;
 }
 
-void main(){
-  vec2 px = floor(gl_FragCoord.xy), cell = vec2(4., 6.);
-  vec2 id = floor(px / cell), in_ = px - id * cell;
-  vec3 A = trace((id + vec2(.4, .5)) * cell), B = trace(px + .5);
-  float th = bayer(px);
-  vec3 orange = vec3(.91, .44, .18), yellow = vec3(.965, .76, .29);
-  vec3 hot = mix(vec3(.067, .094, .188), vec3(1., .97, .88), dark);
-  vec3 col = paper;
-  float halo = B.z > .5 ? 0. : .66 * exp(-(B.y - 1.5) * .4) - .05;
-  if (halo > th + .02) col = mix(paper, pop, .85);
-  if (B.z > .5) col = mix(hot, paper * .4, dark);
-  float L = 1. - exp(-A.x * 1.25);
-  float under = 1. - exp(-B.x * 1.1);
-  if (under > .06) { col = mix(B.z > .5 ? col : paper, col, step(under, .1)); if (under * .55 > th + .12) col = mix(orange, paper, .45); }
-  if (L > .07){
-    float tick = floor(t * 1.5 + hash(id) * 9.), pick = hash(id + tick * 1.7);
-    float i = L < .4 ? floor(L * 15.) : L < .72 ? 6. + floor(pick * 8.99) : 15. + floor(pick * 6.99);
-    float on = in_.x < 3. && in_.y < 5. ? glyph(i, vec2(in_.x, 4. - in_.y)) : 0.;
-    vec3 heat = L > .72 ? (B.z > .5 ? vec3(1., .97, .88) : hot) : L > .46 ? mix(orange, yellow, dark) : L > .22 ? orange : mix(pop, orange, .35);
-    col = mix(col, heat, on);
+function light(hits, t, fed) {
+  let sum = 0;
+  for (const { r, turn, f, a, b, gain } of hits) {
+    const wave = fed < 3 ? Math.exp(-(((r - 10.5 + fed * 5) * 1.3) ** 2)) * 2.2 : 0;
+    sum += gain * (0.22 + 1.15 * (streak(a, turn, t) * (1 - f) + streak(b, turn, t) * f) + wave);
   }
-  if (B.z < .5 && B.y < 1.72 && B.x < .5) col = hot;
-  vec2 far = floor(px / 3.);
-  if (L < .03 && B.y > 5. && hash(far + 3.) > .9965){
-    vec2 q = abs(px - far * 3. - 1.);
-    float big = step(.9984, hash(far + 3.)) * step(.35, fract(t * .13 + hash(far)));
-    if (q.x + q.y < .5 + big) col = mix(paper, hot, .85);
+  return 1 - Math.exp(-1.25 * sum);
+}
+
+function shape(w, h) {
+  const focal = Math.min(305, w * 1.1), mx = w * 0.485, my = h * 0.54;
+  const cells = [];
+  for (let y = 0; y < h; y += CH) for (let x = 0; x < w; x += CW) {
+    const { hits } = ray((x + CW / 2 - mx) / focal, (my - y - CH / 2) / focal);
+    if (hits.length) cells.push({ x, y, hits, seed: hash(x, y) });
   }
-  gl_FragColor = vec4(col, 1.);
-}`.replace('GLYPH_TABLE', GLYPHS.map((g, i) => `if (i < ${i}.5) return mod(floor(${parseInt([...g].reverse().join(''), 2)}. / exp2(c.x + c.y * 3.)), 2.);`).join('\n  '));
+  const reach = Array.from({ length: Math.ceil(Math.hypot(w, h)) * 2 }, (_, i) => ray(i / 2 / focal, 0));
+  const near = new Float32Array(w * h), eaten = new Uint8Array(w * h);
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+    const hit = reach[Math.round(Math.hypot(x + 0.5 - mx, y + 0.5 - my) * 2)];
+    near[i] = hit.near;
+    eaten[i] = hit.eaten ? 1 : 0;
+  }
+  return { w, h, cells, near, eaten };
+}
+
+function inks(dark) {
+  const paper = token('paper'), pop = token('pop'), orange = [0.91, 0.44, 0.18], yellow = [0.965, 0.76, 0.29], cream = [1, 0.97, 0.88], navy = [0.067, 0.094, 0.188];
+  const hot = dark ? cream : navy;
+  return Object.fromEntries(Object.entries({
+    paper, hot, cream, orange, halo: mix(paper, pop, 0.85), hole: dark ? mix(paper, [0, 0, 0], 0.6) : navy,
+    warm: dark ? yellow : orange, cool: mix(pop, orange, 0.35), ember: mix(orange, paper, 0.45),
+  }).map(([k, v]) => [k, pack(v)]));
+}
+
+function backdrop({ w, h, near, eaten }, c) {
+  const out = new Uint32Array(w * h).fill(c.paper);
+  for (let i = 0; i < out.length; i++) {
+    const x = i % w, y = (i - x) / w, th = BAYER[(x & 7) + (y & 7) * 8];
+    if (eaten[i]) out[i] = c.hole;
+    else if (near[i] < 1.72) out[i] = c.hot;
+    else if (0.66 * Math.exp(-(near[i] - 1.5) * 0.4) - 0.05 > th + 0.02) out[i] = c.halo;
+  }
+  for (let y = 2; y < h - 2; y += 3) for (let x = 2; x < w - 2; x += 3) {
+    const i = y * w + x, s = hash(x * 0.37, y * 0.73);
+    if (near[i] < 5 || s < 0.9955) continue;
+    for (const j of s > 0.998 ? [i, i - 1, i + 1, i - w, i + w] : [i]) out[j] = c.hot;
+  }
+  return out;
+}
 
 export default function BlackHole({ children }) {
   const canvas = useRef(null);
 
   useEffect(() => {
-    const el = canvas.current;
-    const gl = el.getContext('webgl', { antialias: false, depth: false });
-    const u = setup(gl, FRAG, ['res', 't', 'dark', 'fed', 'pop', 'paper']);
-    if (!u) return;
+    const el = canvas.current, g = el.getContext('2d');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let timer = 0, visible = false, fedAt = -1e9;
+    let timer = 0, visible = false, fedAt = -1e9, scene, back, c, image, px;
+
+    const draw = (now) => {
+      const { w, h, cells, eaten } = scene, t = still ? 40 : 40 + (now / 1000) % 3600, fed = (now - fedAt) / 1000;
+      px.set(back);
+      for (const { x, y, hits, seed } of cells) {
+        const L = light(hits, t, fed);
+        if (L < 0.06) continue;
+        const pick = hash(seed * 91, Math.floor(t * 1.5 + seed * 9));
+        const bits = GLYPHS[L < 0.4 ? Math.floor(L * 15) : L < 0.72 ? 6 + Math.floor(pick * 9) : 15 + Math.floor(pick * 7)];
+        const heat = L > 0.46 ? c.warm : L > 0.22 ? c.orange : c.cool;
+        for (let v = 0; v < CH && y + v < h; v++) for (let u = 0; u < CW && x + u < w; u++) {
+          const i = (y + v) * w + x + u;
+          if (u < 3 && v < 5 && bits[u + v * 3] === '1') px[i] = L > 0.72 ? (eaten[i] ? c.cream : c.hot) : heat;
+          else if (L * 0.5 > BAYER[((x + u) & 7) + ((y + v) & 7) * 8] + 0.12) px[i] = c.ember;
+          else if (!eaten[i]) px[i] = c.paper;
+        }
+      }
+      g.putImageData(image, 0, 0);
+    };
     const paint = () => {
       clearTimeout(timer);
-      if (!visible || document.hidden) return;
-      gl.uniform1f(u.t, still ? 40 : 40 + (performance.now() / 1000) % 3600);
-      gl.uniform1f(u.fed, Math.min(9, (performance.now() - fedAt) / 1000));
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!visible || document.hidden || !scene) return;
+      draw(performance.now());
       if (!still) timer = setTimeout(() => requestAnimationFrame(paint), 1000 / FPS);
     };
     const dress = () => {
-      el.width = Math.ceil(el.clientWidth / PX);
-      el.height = Math.ceil(el.clientHeight / PX);
-      gl.viewport(0, 0, el.width, el.height);
-      gl.uniform2f(u.res, el.width, el.height);
-      gl.uniform1f(u.dark, document.documentElement.classList.contains('dark') ? 1 : 0);
-      for (const n of ['pop', 'paper']) gl.uniform3fv(u[n], token(n));
+      c = inks(document.documentElement.classList.contains('dark'));
+      back = backdrop(scene, c);
       paint();
     };
-    const feed = () => { if (!still) fedAt = performance.now(); };
-    const ro = new ResizeObserver(dress);
+    const fit = () => {
+      const w = Math.ceil(el.clientWidth / PX), h = Math.ceil(el.clientHeight / PX);
+      if (!w || !h || (scene?.w === w && scene.h === h)) return;
+      el.width = w;
+      el.height = h;
+      image = g.createImageData(w, h);
+      px = new Uint32Array(image.data.buffer);
+      scene = shape(w, h);
+      dress();
+    };
+    const feed = () => { fedAt = performance.now(); };
+    const ro = new ResizeObserver(() => { if (scene) fit(); });
     ro.observe(el);
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; paint(); });
+    const io = new IntersectionObserver((es) => {
+      visible = es.at(-1).isIntersecting;
+      if (visible) fit();
+      paint();
+    });
     io.observe(el);
+    const theme = () => { if (scene) dress(); };
     el.addEventListener('click', feed);
-    window.addEventListener('theme-change', dress);
+    window.addEventListener('theme-change', theme);
     document.addEventListener('visibilitychange', paint);
     return () => {
       visible = false;
@@ -145,9 +179,8 @@ export default function BlackHole({ children }) {
       ro.disconnect();
       io.disconnect();
       el.removeEventListener('click', feed);
-      window.removeEventListener('theme-change', dress);
+      window.removeEventListener('theme-change', theme);
       document.removeEventListener('visibilitychange', paint);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, []);
 
