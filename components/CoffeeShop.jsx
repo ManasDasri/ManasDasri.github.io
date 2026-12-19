@@ -1,121 +1,150 @@
 'use client';
 
+import FRAMES from '@/scripts/cafe/frames.json';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const HER_SITE = 'https://anushreekasturi.vercel.app/';
 const QUIET = 15 * 60 * 1000;
-const W = 750, H = 400;
-const PANE = { x: 186, y: 22, w: 378, h: 238 };
-const STREET = PANE.y + 196;
+const [W, H] = FRAMES.size;
+const PANE = { x: 182, y: 16, w: 386, h: 250 };
+const STREET = PANE.y + 200;
+
+const INK = '#111830';
+const FPS = 8;
+const PALETTE = {
+  night: { sky: '#20285e', far: '#2c3674', near: '#384389', road: '#1a2150', unlit: '#2a3370', rain: '#a9c8ff', drop: '#8fb4ff' },
+  day: { sky: '#cfe0ee', far: '#b7cbe0', near: '#9db6d2', road: '#8ba3bf', unlit: '#8ba6c6', rain: '#ffffff', drop: '#eef6ff' },
+};
 
 const rnd = (s) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-const pick = (list, s) => list[Math.floor(rnd(s) * list.length)];
 
-function glow(g, x, y, r, color, a) {
-  const f = g.createRadialGradient(x, y, 0, x, y, r);
-  f.addColorStop(0, `rgb(${color} / ${a})`);
-  f.addColorStop(0.72, `rgb(${color} / ${a * 0.8})`);
-  f.addColorStop(1, `rgb(${color} / 0)`);
-  g.fillStyle = f;
-  g.fillRect(x - r, y - r, r * 2, r * 2);
+function wobbly(g, points, seed, close = true) {
+  g.beginPath();
+  points.forEach(([x, y], i) => {
+    const [a, b] = points[(i + 1) % points.length];
+    if (!close && i === points.length - 1) return;
+    const n = Math.max(2, Math.round(Math.hypot(a - x, b - y) / 9));
+    for (let k = i ? 1 : 0; k <= n; k++) g.lineTo(x + ((a - x) * k) / n + (rnd(seed + i * 31 + k) - 0.5) * 1.5, y + ((b - y) * k) / n + (rnd(seed + i * 57 + k) - 0.5) * 1.5);
+  });
+  if (close) g.closePath();
 }
 
 function street(scale, dark) {
-  const c = document.createElement('canvas');
-  c.width = W * scale;
-  c.height = H * scale;
-  const g = c.getContext('2d');
+  const c = document.createElement('canvas'), g = c.getContext('2d'), P = PALETTE[dark ? 'night' : 'day'];
+  c.width = PANE.w * scale;
+  c.height = PANE.h * scale;
   g.scale(scale, scale);
-  const sky = g.createLinearGradient(0, PANE.y, 0, STREET);
-  (dark ? ['#0d1330', '#2a2a55', '#5a4468'] : ['#aebccb', '#cdd5da', '#e6e0d6']).forEach((s, i) => sky.addColorStop(i / 2, s));
-  g.fillStyle = sky;
-  g.fillRect(0, 0, W, H);
-  [[0.5, 46, 96], [0.8, 34, 60]].forEach(([near, wide, tall], row) => {
-    for (let x = PANE.x - 20, i = row * 40; x < PANE.x + PANE.w + 20; i++) {
-      const w = wide * (0.6 + rnd(i) * 0.8), h = tall * (0.6 + rnd(i + 9) * 0.9), top = STREET - h;
-      g.fillStyle = dark ? `rgb(${26 - row * 8} ${28 - row * 8} ${56 - row * 16})` : `rgb(${176 - row * 34} ${184 - row * 32} ${192 - row * 30})`;
-      g.fillRect(x, top, w + 1, h + 4);
-      for (let wy = top + 7; wy < STREET - 14; wy += 10) for (let wx = x + 5; wx < x + w - 5; wx += 8) {
+  g.translate(-PANE.x, -PANE.y);
+  g.lineJoin = g.lineCap = 'round';
+  g.strokeStyle = INK;
+  g.fillStyle = P.sky;
+  g.fillRect(PANE.x, PANE.y, PANE.w, PANE.h);
+  [[P.far, 44, 92, 0], [P.near, 58, 52, 40]].forEach(([color, wide, tall, seed], row) => {
+    for (let x = PANE.x - 16, i = seed; x < PANE.x + PANE.w; i++) {
+      const w = wide * (0.7 + rnd(i) * 0.6), h = tall * (0.65 + rnd(i + 9) * 0.8), top = STREET - h;
+      wobbly(g, [[x, STREET + 4], [x, top], [x + w, top - (rnd(i + 3) > 0.7 ? 9 : 0)], [x + w, STREET + 4]], i * 7);
+      g.fillStyle = color;
+      g.fill();
+      g.lineWidth = row ? 1.8 : 1.3;
+      g.stroke();
+      for (let wy = top + 10; wy < STREET - 14; wy += 13) for (let wx = x + 7; wx < x + w - 9; wx += 11) {
         const s = wx * 3.1 + wy * 7.7;
-        if (rnd(s) > (dark ? 0.6 : 0.9)) { g.fillStyle = `rgb(255 ${190 + rnd(s + 1) * 40} 120 / ${(dark ? 0.5 : 0.6) * near})`; g.fillRect(wx, wy, 4, 5.5); }
-        else if (!dark) { g.fillStyle = 'rgb(90 104 120 / 0.18)'; g.fillRect(wx, wy, 4, 5.5); }
+        g.fillStyle = rnd(s) > (dark ? 0.55 : 0.88) ? '#f6c24a' : P.unlit;
+        g.fillRect(wx + rnd(s + 1), wy + rnd(s + 2), 4.6, 6.4);
       }
-      x += w;
+      x += w + 2;
     }
   });
-  const road = g.createLinearGradient(0, STREET, 0, PANE.y + PANE.h);
-  road.addColorStop(0, dark ? '#1a1a34' : '#97a1aa');
-  road.addColorStop(1, dark ? '#0e1024' : '#7e8992');
-  g.fillStyle = road;
-  g.fillRect(0, STREET, W, H - STREET);
-  const lights = dark ? ['255 176 92', '255 206 140', '255 120 84', '120 190 255', '255 150 190'] : ['255 226 180', '255 240 214', '255 190 160'];
-  for (let i = 0; i < (dark ? 34 : 14); i++) {
-    const x = PANE.x + rnd(i + 200) * PANE.w, y = STREET - 8 - rnd(i + 230) ** 1.6 * 100, r = 4 + rnd(i + 260) * 9, col = pick(lights, i + 290);
-    glow(g, x, y, r, col, (dark ? 0.2 : 0.3) + rnd(i + 320) * 0.3);
-    g.fillStyle = `rgb(${col} / ${dark ? 0.07 : 0.05})`;
-    g.fillRect(x - r * 0.4, STREET + 2, r * 0.8, 30 + rnd(i) * 10);
-  }
-  [0.13, 0.5, 0.87].forEach((k) => {
-    const x = PANE.x + PANE.w * k;
-    g.fillStyle = dark ? '#0a0c1c' : '#59646e';
-    g.fillRect(x - 1, STREET - 84, 2, 88);
-    glow(g, x, STREET - 86, dark ? 34 : 14, '255 196 120', dark ? 0.2 : 0.25);
-    glow(g, x, STREET - 86, 6, '255 232 190', 0.95);
-  });
-  g.fillStyle = dark ? 'rgb(150 170 220 / 0.06)' : 'rgb(255 255 255 / 0.16)';
-  g.fillRect(0, 0, W, H);
+  g.fillStyle = P.road;
+  g.fillRect(PANE.x, STREET + 2, PANE.w, 60);
+  g.lineWidth = 1.8;
+  wobbly(g, [[PANE.x, STREET + 2], [PANE.x + PANE.w, STREET + 2]], 77, false);
+  g.stroke();
   return c;
 }
 
-const DROPS = Array.from({ length: 130 }, (_, i) => ({ x: PANE.x + rnd(i + 1) * PANE.w, y: PANE.y + rnd(i + 400) * PANE.h, r: 0.5 + rnd(i + 800) ** 3 * 1.7 }));
-const RUNS = Array.from({ length: 15 }, (_, i) => ({ x: PANE.x + 6 + rnd(i + 31) * (PANE.w - 12), v: 14 + rnd(i + 61) * 26, o: rnd(i + 91) * 400, r: 1 + rnd(i + 121) * 0.9 }));
-const CARS = [{ v: 46, o: 0, y: 12, c: '255 238 206' }, { v: -38, o: 260, y: 22, c: '255 70 56' }, { v: 58, o: 420, y: 13, c: '255 238 206' }];
+const CARS = [{ v: 34, o: 60, y: 15, c: '#e8702e' }, { v: -27, o: 420, y: 25, c: '#f6c24a' }];
 
-function rain(g, back, scale, t, dark) {
+function car(g, x, y, way, color, dark, seed) {
+  const at = (pts) => pts.map(([a, b]) => [x + a * way, y + b]);
+  if (dark) {
+    g.fillStyle = 'rgb(255 223 140 / 0.28)';
+    g.beginPath(); at([[21, -6], [62, -11], [62, 5]]).forEach(([a, b]) => g.lineTo(a, b)); g.fill();
+  }
+  g.lineWidth = 1.7;
+  g.fillStyle = color;
+  wobbly(g, at([[-22, 0], [-22, -8], [-14, -10], [-8, -18], [7, -18], [13, -10], [22, -8], [22, 0]]), seed); g.fill(); g.stroke();
+  g.fillStyle = '#cfe6fb';
+  wobbly(g, at([[-9, -10], [-5, -15], [5, -15], [9, -10]]), seed + 9); g.fill(); g.stroke();
+  for (const w of [-12, 12]) { g.fillStyle = INK; g.beginPath(); g.arc(x + w, y, 4.4, 0, 7); g.fill(); g.fillStyle = '#f7eedd'; g.beginPath(); g.arc(x + w, y, 1.5, 0, 7); g.fill(); }
+}
+
+const BEADS = Array.from({ length: 46 }, (_, i) => ({ x: PANE.x + 4 + rnd(i + 1) * (PANE.w - 8), y: PANE.y + rnd(i + 400) * PANE.h, r: 0.9 + rnd(i + 800) ** 2 * 1.7 }));
+const RUNS = Array.from({ length: 9 }, (_, i) => ({ x: PANE.x + 12 + ((i + rnd(i + 31) * 0.7) / 9) * (PANE.w - 20), v: 16 + rnd(i + 61) * 20, o: rnd(i + 91) * 500 }));
+
+function weather(g, back, scale, tick, dark) {
+  const P = PALETTE[dark ? 'night' : 'day'], t = tick / FPS;
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.drawImage(back, 0, 0);
-  g.setTransform(scale, 0, 0, scale, 0, 0);
-  for (const { v, o, y, c } of CARS) {
-    const span = PANE.w + 700, x = PANE.x - 60 + (((t * v + o) % span) + span) % span;
-    if (x > PANE.x + PANE.w + 40) continue;
-    for (const dx of [0, 11]) {
-      glow(g, x + dx, STREET + y, 9, c, dark ? 0.75 : 0.5);
-      g.fillStyle = `rgb(${c} / ${dark ? 0.12 : 0.1})`;
-      g.fillRect(x + dx - 2, STREET + y + 4, 4, 24);
-    }
-  }
-  g.lineWidth = 0.6;
-  g.strokeStyle = dark ? 'rgb(190 206 255 / 0.2)' : 'rgb(255 255 255 / 0.5)';
+  g.setTransform(scale, 0, 0, scale, -PANE.x * scale, -PANE.y * scale);
+  g.lineJoin = g.lineCap = 'round';
+  g.strokeStyle = INK;
+  CARS.forEach(({ v, o, y, c }, i) => {
+    const span = PANE.w + 520;
+    car(g, PANE.x - 60 + (((t * v + o) % span) + span) % span, STREET + y, Math.sign(v), c, dark, i * 40 + (tick % 3) * 5);
+  });
+  g.strokeStyle = P.rain;
+  g.globalAlpha = dark ? 0.6 : 0.95;
+  g.lineWidth = 1.2;
   g.beginPath();
-  for (let i = 0; i < 70; i++) {
-    const v = 260 + rnd(i + 7) * 160, y = PANE.y - 20 + ((t * v + rnd(i + 17) * 900) % (PANE.h + 40)), x = PANE.x + rnd(i + Math.floor((t * v + rnd(i + 17) * 900) / (PANE.h + 40)) * 3.7) * PANE.w;
+  for (let i = 0; i < 46; i++) {
+    const s = tick * 13 + i, x = PANE.x + rnd(s) * PANE.w, y = PANE.y + rnd(s + 0.5) * (PANE.h - 12), n = 7 + rnd(s + 0.2) * 7;
     g.moveTo(x, y);
-    g.lineTo(x - 1.6, y + 11);
+    g.lineTo(x - n * 0.2, y + n);
   }
   g.stroke();
+  g.globalAlpha = 1;
   const bead = (x, y, r) => {
-    g.fillStyle = dark ? 'rgb(12 16 40 / 0.5)' : 'rgb(70 84 98 / 0.4)';
-    g.beginPath(); g.ellipse(x, y, r, r * 1.2, 0, 0, 7); g.fill();
-    g.fillStyle = dark ? 'rgb(255 214 160 / 0.6)' : 'rgb(255 255 255 / 0.9)';
-    g.beginPath(); g.arc(x, y + r * 0.45, r * 0.5, 0, 7); g.fill();
-  };
-  for (const { x, y, r } of DROPS) bead(x, y, r);
-  for (const { x, v, o, r } of RUNS) {
-    const q = t * v * 0.5 + o, y = PANE.y - 10 + ((q + Math.sin(q * 0.13) * 7) % (PANE.h + 90)), sx = x + Math.sin(y * 0.09 + o) * 1.8;
-    const trail = g.createLinearGradient(0, y - 46, 0, y);
-    trail.addColorStop(0, 'rgb(255 255 255 / 0)');
-    trail.addColorStop(1, dark ? 'rgb(200 214 255 / 0.22)' : 'rgb(255 255 255 / 0.55)');
-    g.strokeStyle = trail;
-    g.lineWidth = r;
     g.beginPath();
-    for (let k = 46; k >= 0; k -= 6) g.lineTo(x + Math.sin((y - k) * 0.09 + o) * 1.8, y - k);
+    g.moveTo(x, y - r * 1.9);
+    g.bezierCurveTo(x + r * 0.5, y - r * 0.8, x + r, y - r * 0.3, x + r, y + r * 0.2);
+    g.arc(x, y + r * 0.2, r, 0, Math.PI);
+    g.bezierCurveTo(x - r, y - r * 0.3, x - r * 0.5, y - r * 0.8, x, y - r * 1.9);
+    g.fillStyle = P.drop;
+    g.fill();
+    if (r > 1.7) { g.lineWidth = 1; g.stroke(); }
+  };
+  g.strokeStyle = INK;
+  for (const { x, y, r } of BEADS) bead(x, y, r);
+  for (const { x, v, o } of RUNS) {
+    const y = PANE.y - 20 + ((t * v + o) % (PANE.h + 160)), way = (k) => x + Math.sin(k * 0.07 + o) * 2.4;
+    g.strokeStyle = P.drop;
+    g.globalAlpha = 0.5;
+    g.lineWidth = 1.6;
+    g.beginPath();
+    for (let k = 40; k >= 0; k -= 5) g.lineTo(way(y - k), y - k);
     g.stroke();
-    bead(sx, y, r * 1.25);
+    g.globalAlpha = 1;
+    g.strokeStyle = INK;
+    bead(way(y), y, 2.7);
   }
 }
 
+const TALK = 8, REST = -1, BLINK = 8;
+const SIP = [9, 10, 11, 12, 13, 14, 13, 14, 13, 12, 11, 10, 9];
+
+function poses(tick, talking) {
+  const turn = tick % 168;
+  const him = talking === 'me' ? tick % TALK : tick % 37 === 0 ? BLINK : REST;
+  const her = talking === 'her' ? tick % TALK : turn < SIP.length ? SIP[turn] : tick % 29 === 0 ? BLINK : REST;
+  return { him, her };
+}
+
+const picture = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const scenery = (look) => Promise.all([picture(`/cafe/${look}.webp`), picture(`/cafe/him-${look}.webp`), picture(`/cafe/her-${look}.webp`)]).then(([room, him, her]) => ({ room, him, her }));
+
 export default function CoffeeShop({ sessions = [], children }) {
-  const canvas = useRef(null);
+  const glass = useRef(null), room = useRef(null), talking = useRef({ who: null, until: 0 });
   const [inView, setInView] = useState(false);
   const [said, setSaid] = useState(0);
   const [session, setSession] = useState(-1);
@@ -153,34 +182,73 @@ export default function CoffeeShop({ sessions = [], children }) {
   });
 
   useEffect(() => {
-    const el = canvas.current, g = el.getContext('2d');
+    if (!said || quiet) return;
+    const line = talk[said - 1] ?? '';
+    talking.current = { who: (said - 1) % 2 ? 'her' : 'me', until: performance.now() + Math.min(2600, 500 + line.length * 38) };
+  }, [said, quiet, talk]);
+
+  useEffect(() => {
+    const stage = room.current, g = stage.getContext('2d');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const scale = Math.min(2, window.devicePixelRatio || 1);
-    el.width = W * scale;
-    el.height = H * scale;
-    let raf = 0, last = 0, visible = false, back, dark;
-    const t0 = performance.now();
-    const draw = (now) => rain(g, back, scale, reduced ? 4 : 4 + (now - t0) / 1000, dark);
+    const pane = glass.current, pg = pane.getContext('2d'), scale = Math.min(2, window.devicePixelRatio || 1);
+    pane.width = PANE.w * scale;
+    pane.height = PANE.h * scale;
+    const t0 = performance.now(), loaded = {};
+    let raf = 0, last = -1, visible = false, gone = false, back, dark, art, was = {};
+    const actors = (now, tick) => {
+      if (!art) return;
+      const next = reduced ? { him: REST, her: REST } : poses(tick, now < talking.current.until ? talking.current.who : null);
+      for (const who of ['him', 'her']) {
+        if (next[who] === was[who]) continue;
+        const [x, y, w, h] = FRAMES.people[who].box;
+        g.clearRect(x, y, w, h);
+        if (next[who] === REST) g.drawImage(art.room, x, y, w, h, x, y, w, h);
+        else g.drawImage(art[who], next[who] * w, 0, w, h, x, y, w, h);
+      }
+      was = next;
+    };
+    const draw = (now) => {
+      const tick = reduced ? 40 : 40 + Math.floor(((now - t0) / 1000) * FPS);
+      if (tick === last) return;
+      last = tick;
+      weather(pg, back, scale, tick, dark);
+      actors(now, tick);
+    };
     const frame = (now) => {
       raf = 0;
-      if (now - last > 32) { last = now; draw(now); }
+      if (back) draw(now);
       schedule();
     };
     function schedule() { if (!raf && !reduced && visible && !document.hidden) raf = requestAnimationFrame(frame); }
-    const rebuild = () => {
+    const dress = async () => {
       dark = document.documentElement.classList.contains('dark');
+      const look = dark ? 'night' : 'day';
+      const next = await (loaded[look] ??= scenery(look)).catch(() => { delete loaded[look]; return null; });
+      if (gone || !next || look !== (document.documentElement.classList.contains('dark') ? 'night' : 'day')) return;
+      art = next;
       back = street(scale, dark);
+      was = {};
+      last = -1;
+      g.clearRect(0, 0, W, H);
+      g.drawImage(art.room, 0, 0);
       draw(performance.now());
+      stage.dataset.ready = '';
+      schedule();
     };
-    rebuild();
+    const onTheme = () => { if (back) dress(); };
+    const soon = new IntersectionObserver(([e]) => { if (e.isIntersecting) { soon.disconnect(); dress(); } }, { rootMargin: '900px' });
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; setInView(e.intersectionRatio > 0.5); schedule(); }, { threshold: [0, 0.5] });
-    io.observe(el.closest('.cafe'));
-    window.addEventListener('theme-change', rebuild);
+    const box = stage.closest('.cafe');
+    soon.observe(box);
+    io.observe(box);
+    window.addEventListener('theme-change', onTheme);
     document.addEventListener('visibilitychange', schedule);
     return () => {
+      gone = true;
       cancelAnimationFrame(raf);
+      soon.disconnect();
       io.disconnect();
-      window.removeEventListener('theme-change', rebuild);
+      window.removeEventListener('theme-change', onTheme);
       document.removeEventListener('visibilitychange', schedule);
     };
   }, []);
@@ -188,11 +256,10 @@ export default function CoffeeShop({ sessions = [], children }) {
   return (
     <div id="footer" data-in-view={inView || undefined} className="cafe">
       <div className="cafe-room">
-        <canvas ref={canvas} aria-hidden="true" />
-        <img src="/cafe/day.webp" width="1200" height="640" alt="" loading="lazy" className="dark:hidden" />
-        <img src="/cafe/night.webp" width="1200" height="640" alt="" loading="lazy" className="hidden dark:block" />
-        <span className="cafe-steam" style={{ left: '46%', top: '65.5%' }} aria-hidden="true"><i /><i /></span>
-        <span className="cafe-steam" style={{ left: '56.8%', top: '57%' }} aria-hidden="true"><i /><i /></span>
+        <canvas ref={glass} className="cafe-glass" style={{ left: `${PANE.x / 7.5}%`, top: `${PANE.y / 4}%`, width: `${PANE.w / 7.5}%`, height: `${PANE.h / 4}%` }} aria-hidden="true" />
+        <canvas ref={room} width={W} height={H} className="cafe-stage" aria-hidden="true" />
+        <svg className="cafe-steam" style={{ left: '46%', top: '65.5%' }} viewBox="0 0 16 22" aria-hidden="true"><path d="M5 20c-4-4 3-6 0-10s1-5 0-8" /><path d="M11 20c-4-4 3-6 0-10s1-5 0-8" /></svg>
+        <svg className="cafe-steam" style={{ left: '56.8%', top: '57%' }} viewBox="0 0 16 22" aria-hidden="true"><path d="M5 20c-4-4 3-6 0-10s1-5 0-8" /><path d="M11 20c-4-4 3-6 0-10s1-5 0-8" /></svg>
         <a className="cafe-who" href={HER_SITE} target="_blank" rel="noopener noreferrer" aria-label="My friend’s site, in a new tab" />
       </div>
       <div className="cafe-chat" ref={chat}>

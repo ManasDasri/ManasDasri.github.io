@@ -37,14 +37,14 @@ function Folder({ open = false, shots }) {
   );
 }
 
-function Sheet({ p, leaving }) {
+function Shot({ p, on }) {
   const k = key(p), [color, d] = P[k] ?? ['#888888', 'M4 4h16v16H4z'];
   return (
-    <span className={`pocket-sheet ${leaving ? 'is-leaving' : ''}`}>
+    <span className={`peek-shot ${on ? 'is-on' : ''}`}>
       {p.screenshots?.[0]
         ? <img src={p.screenshots[0].src} alt="" />
         : hasArt(k) ? <RisoScene scene={k} className="w-full h-full" />
-        : <span className="pocket-blank" style={{ color }}><Mark d={d} /></span>}
+        : <span className="peek-blank" style={{ color }}><Mark d={d} /></span>}
     </span>
   );
 }
@@ -55,6 +55,7 @@ export default function Work({ years }) {
   const [open, setOpen] = useState(() => Object.fromEntries(years.map(([y]) => [y, true])));
   const [lit, setLit] = useState(null);
   const [peek, setPeek] = useState(null);
+  const [armed, setArmed] = useState(false);
   const [play, setPlay] = useState(false);
   const [pick, setPick] = useState(null);
   const [year, setYear] = useState(null);
@@ -77,11 +78,11 @@ export default function Work({ years }) {
   const hover = (p, e) => {
     const r = e.currentTarget.getBoundingClientRect();
     const top = r.top - root.current.getBoundingClientRect().top + r.height / 2;
-    setPeek((was) => ({ p, top, from: was && was.p !== p ? was.p : null }));
+    setPeek((was) => ({ p, top, on: true, glide: was?.on }));
   };
 
   return (
-    <div ref={root} className="work-tree relative px-6 sm:px-9 pt-1 pb-4" data-play={play || undefined} onPointerLeave={() => { setLit(null); setPeek(null); }}>
+    <div ref={root} className="work-tree relative px-6 sm:px-9 pt-1 pb-4" data-play={play || undefined} onPointerEnter={(e) => e.pointerType === 'mouse' && setArmed(true)} onFocus={() => setArmed(true)} onPointerLeave={() => { setLit(null); setPeek((was) => was && { ...was, on: false }); }}>
       <p className="font-mono text-[11px] text-mute mb-4 flex items-center">
         <span className="text-pop mr-1.5">$</span>
         <span className="tree-cmd">tree ~/work</span>
@@ -116,7 +117,7 @@ export default function Work({ years }) {
                       onClick={() => { setYear(y); setPick(p); }}
                       onPointerEnter={(e) => { setLit([y, i]); hover(p, e); }}
                       onFocus={(e) => { setLit([y, i]); hover(p, e); }}
-                      onBlur={() => { setLit(null); setPeek(null); }}
+                      onBlur={() => { setLit(null); setPeek((was) => was && { ...was, on: false }); }}
                       className="tree-row"
                     >
                       <File d={d} />
@@ -137,20 +138,11 @@ export default function Work({ years }) {
 
       <p className="tree-sum font-mono text-[10.5px] text-mute mt-4" style={{ '--g': total + years.length }}>{years.length} directories, {total} projects</p>
 
-      <div aria-hidden="true" className={`tree-peek ${peek ? 'is-on' : ''}`} style={{ top: peek?.top ?? 0 }}>
-        {peek && (
-          <div className="pocket gfolder">
-            <svg className="gfolder-back" viewBox="0 0 120 96" preserveAspectRatio="none"><path d={BACK} /></svg>
-            <span className="pocket-in">
-              {peek.from && <Sheet key={`${key(peek.from)}-out`} p={peek.from} leaving />}
-              <Sheet key={key(peek.p)} p={peek.p} />
-            </span>
-            <span className="pocket-front">
-              <span className="text-[14px] font-medium leading-none text-text">{peek.p.name}<span className="tree-ext">{EXT[key(peek.p)]}</span></span>
-              <span className="font-mono text-[10px] text-mute">open ↗</span>
-            </span>
-          </div>
-        )}
+      <div aria-hidden="true" className={`tree-peek ${peek?.on ? 'is-on' : ''} ${peek?.glide ? 'is-gliding' : ''}`} style={{ '--y': `${peek?.top ?? 0}px`, '--c': peek && P[key(peek.p)]?.[0] }}>
+        <div className="peek-card">
+          {armed && years.flatMap(([, list]) => list).map((p) => <Shot key={p.name} p={p} on={peek?.p === p} />)}
+        </div>
+        <span className="peek-ear" />
       </div>
 
       <dialog ref={dialog} onClose={() => setPick(null)} onClick={(e) => e.target === dialog.current && dialog.current.close()} className="proj-dialog">
