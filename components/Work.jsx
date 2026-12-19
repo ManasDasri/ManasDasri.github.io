@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import RisoScene, { hasArt } from './RisoScene';
-import { MARKS as P } from '@/lib/marks';
+import { EXT, MARKS as P } from '@/lib/marks';
 
 const Mark = ({ d }) => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
@@ -13,17 +13,43 @@ const STATUS = (s = '') =>
   : /research|results/.test(s) ? 'text-[#7C5CFF] border-[#7C5CFF]/30 bg-[#7C5CFF]/10'
   : 'text-[#D97706] border-[#D97706]/30 bg-[#D97706]/10';
 
-function Folder({ open = false }) {
+const BACK = 'M7 4h30.5a5 5 0 0 1 4 2l5 6.5H113a7 7 0 0 1 7 7V89a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7z';
+
+function File({ d }) {
+  return (
+    <span className="tree-file" aria-hidden="true">
+      <svg viewBox="0 0 26 32" width="26" height="32" fill="none" strokeWidth="1.2" strokeLinejoin="round">
+        <path className="file-page" d="M4 1.5h12.5L24.5 9.5V28a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 28V4A2.5 2.5 0 0 1 4 1.5z" />
+        <path className="file-ear" d="M16.5 1.5V7a2.5 2.5 0 0 0 2.5 2.5h5.5z" />
+      </svg>
+      <Mark d={d} />
+    </span>
+  );
+}
+
+function Folder({ open = false, shots }) {
   return (
     <span className={`gfolder ${open ? 'is-open' : ''}`} aria-hidden="true">
-      <svg className="gfolder-back" viewBox="0 0 120 96" preserveAspectRatio="none">
-        <path d="M7 4h30.5a5 5 0 0 1 4 2l5 6.5H113a7 7 0 0 1 7 7V89a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7z" />
-      </svg>
-      <span className="gfolder-sheet" />
+      <svg className="gfolder-back" viewBox="0 0 120 96" preserveAspectRatio="none"><path d={BACK} /></svg>
+      {shots.map((src, i) => <img key={src} src={src} alt="" loading="lazy" className="gfolder-sheet" style={{ '--k': i - (shots.length - 1) / 2 }} />)}
       <span className="gfolder-front" />
     </span>
   );
 }
+
+function Sheet({ p, leaving }) {
+  const k = key(p), [color, d] = P[k] ?? ['#888888', 'M4 4h16v16H4z'];
+  return (
+    <span className={`pocket-sheet ${leaving ? 'is-leaving' : ''}`}>
+      {p.screenshots?.[0]
+        ? <img src={p.screenshots[0].src} alt="" />
+        : hasArt(k) ? <RisoScene scene={k} className="w-full h-full" />
+        : <span className="pocket-blank" style={{ color }}><Mark d={d} /></span>}
+    </span>
+  );
+}
+
+const key = (p) => p.slug ?? p.name;
 
 export default function Work({ years }) {
   const [open, setOpen] = useState(() => Object.fromEntries(years.map(([y]) => [y, true])));
@@ -45,14 +71,13 @@ export default function Work({ years }) {
     return () => io.disconnect();
   }, []);
 
-  const key = (p) => p.slug ?? p.name;
   const total = years.reduce((n, [, l]) => n + l.length, 0);
   let g = 0;
 
-  const hover = (p, y, e) => {
+  const hover = (p, e) => {
     const r = e.currentTarget.getBoundingClientRect();
     const top = r.top - root.current.getBoundingClientRect().top + r.height / 2;
-    setPeek({ p, year: y, top });
+    setPeek((was) => ({ p, top, from: was && was.p !== p ? was.p : null }));
   };
 
   return (
@@ -72,7 +97,7 @@ export default function Work({ years }) {
             className={`tree-year ${open[y] ? 'is-open' : ''}`}
             style={{ '--g': g + yi }}
           >
-            <Folder open={open[y]} />
+            <Folder open={open[y]} shots={list.flatMap((p) => p.screenshots?.[0]?.src ?? []).slice(0, 3)} />
             <span className="tree-year-label">{y}</span>
             <span className="font-mono text-[10.5px] text-mute">{list.length} {list.length === 1 ? 'project' : 'projects'}</span>
           </button>
@@ -89,13 +114,13 @@ export default function Work({ years }) {
                     <button
                       type="button"
                       onClick={() => { setYear(y); setPick(p); }}
-                      onPointerEnter={(e) => { setLit([y, i]); hover(p, y, e); }}
-                      onFocus={(e) => { setLit([y, i]); hover(p, y, e); }}
+                      onPointerEnter={(e) => { setLit([y, i]); hover(p, e); }}
+                      onFocus={(e) => { setLit([y, i]); hover(p, e); }}
                       onBlur={() => { setLit(null); setPeek(null); }}
                       className="tree-row"
                     >
-                      <span className="tree-icon"><Mark d={d} /></span>
-                      <span className="text-[14px] font-medium text-text shrink-0">{p.name}</span>
+                      <File d={d} />
+                      <span className="text-[14px] font-medium text-text shrink-0">{p.name}<span className="tree-ext">{EXT[key(p)]}</span></span>
                       <span className="text-[13.5px] text-mute truncate min-w-0 hidden sm:block">{(short ?? p.tagline).replace(/\.$/, '')}</span>
                       <span className="ml-auto flex items-center gap-2 shrink-0">
                         <span className="w-1.5 h-1.5 rounded-full" style={{ background: color }} title={p.status} />
@@ -114,13 +139,15 @@ export default function Work({ years }) {
 
       <div aria-hidden="true" className={`tree-peek ${peek ? 'is-on' : ''}`} style={{ top: peek?.top ?? 0 }}>
         {peek && (
-          <div key={key(peek.p)} className="tree-peek-card">
-            {peek.p.screenshots?.[0]
-              ? <img src={peek.p.screenshots[0].src} alt="" className="w-full aspect-[16/10] object-cover object-top rounded-[6px]" />
-              : hasArt(key(peek.p)) && <RisoScene scene={key(peek.p)} className="w-full aspect-[16/10] rounded-[6px]" />}
-            <span className="flex items-baseline justify-between mt-2 px-0.5">
-              <span className="text-[14px] font-medium leading-none text-text">{peek.p.name}</span>
-              <span className="font-mono text-[10px] text-mute">{peek.year}</span>
+          <div className="pocket gfolder">
+            <svg className="gfolder-back" viewBox="0 0 120 96" preserveAspectRatio="none"><path d={BACK} /></svg>
+            <span className="pocket-in">
+              {peek.from && <Sheet key={`${key(peek.from)}-out`} p={peek.from} leaving />}
+              <Sheet key={key(peek.p)} p={peek.p} />
+            </span>
+            <span className="pocket-front">
+              <span className="text-[14px] font-medium leading-none text-text">{peek.p.name}<span className="tree-ext">{EXT[key(peek.p)]}</span></span>
+              <span className="font-mono text-[10px] text-mute">open ↗</span>
             </span>
           </div>
         )}
