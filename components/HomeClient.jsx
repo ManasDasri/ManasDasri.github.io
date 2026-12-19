@@ -353,7 +353,7 @@ export function ContactPill({ children }) {
         <span className="contact-buddy"><Ink name="Buddy" size={142} /></span>
         <div className="contact-head">
           <p className="contact-hello">say hello!</p>
-          <span className="contact-stamp" aria-hidden="true"><img src="/pfp-112.jpg" alt="" /></span>
+          <img src="/pfp-112.jpg" alt="" className="contact-photo" />
         </div>
         {children}
       </div>
