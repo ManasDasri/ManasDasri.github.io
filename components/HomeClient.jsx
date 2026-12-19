@@ -334,6 +334,12 @@ export function NoteBox() {
 }
 
 export function ContactPill({ children }) {
+  useEffect(() => {
+    const street = document.getElementById('footer');
+    const io = new IntersectionObserver(([e]) => street.toggleAttribute('data-in-view', e.intersectionRatio > 0.5), { threshold: 0.5 });
+    io.observe(street);
+    return () => io.disconnect();
+  }, []);
   return (
     <>
       <button

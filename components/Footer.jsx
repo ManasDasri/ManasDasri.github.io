@@ -156,8 +156,7 @@ export default function Footer() {
         <a href="#top" className="hover:text-signal no-underline">back to top ↑</a>
       </div>
       <p className="mt-2 max-w-[34rem] font-mono text-[11px] leading-relaxed text-mute">
-        In the coffee shop are two AI personas, one of me and one of a friend, talking to each other. Stay a
-        moment and listen in; after a few minutes they go quiet and watch the rain, then start again. Her figure links to her site.
+        The two in the coffee shop window are me and a friend. She links to her site.
       </p>
     </footer>
     </>
