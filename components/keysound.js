@@ -24,22 +24,35 @@ export function keySound(c, dest, t, key, up = false) {
   src.start(t, start, dur);
 }
 
-let pop;
-export function bubble(up = true) {
+let room;
+export function flick(on) {
   try {
-    pop ??= new AudioContext();
-    pop.resume();
-    const t = pop.currentTime + 0.005;
-    const o = pop.createOscillator();
-    const g = pop.createGain();
-    const f = up ? 520 : 360;
-    o.frequency.setValueAtTime(f, t);
-    o.frequency.exponentialRampToValueAtTime(f * 2.4, t + 0.06);
+    const c = (room ??= new AudioContext()), t = c.currentTime + 0.005, pitch = on ? 1 : 0.84;
+    c.resume();
+    const hiss = c.createBuffer(1, c.sampleRate * 0.1, c.sampleRate), d = hiss.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const snap = (at, type, freq, q, loud, long) => {
+      const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = hiss;
+      f.type = type;
+      f.frequency.value = freq * pitch;
+      f.Q.value = q;
+      g.gain.setValueAtTime(loud, t + at);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + at + long);
+      src.connect(f).connect(g).connect(c.destination);
+      src.start(t + at, 0, long);
+    };
+    snap(0, 'bandpass', 3800, 1.4, 0.35, 0.007);
+    snap(0.02, 'bandpass', 2300, 0.9, 0.95, 0.02);
+    snap(0.022, 'highpass', 5200, 0.7, 0.2, 0.05);
+    const body = c.createOscillator(), g = c.createGain();
+    body.frequency.setValueAtTime(230 * pitch, t + 0.02);
+    body.frequency.exponentialRampToValueAtTime(110 * pitch, t + 0.055);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.16, t + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
-    o.connect(g).connect(pop.destination);
-    o.start(t);
-    o.stop(t + 0.13);
+    g.gain.setValueAtTime(0.3, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    body.connect(g).connect(c.destination);
+    body.start(t + 0.02);
+    body.stop(t + 0.065);
   } catch {}
 }
