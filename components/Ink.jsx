@@ -7,15 +7,12 @@ const ART = {
         <path className="ink-y ink-s" d="M44 95C43 105 47 108 50 114C53 108 57 105 56 95Z" />
         <path className="ink-b" d="M32 60C17 68 12 82 15 98L36 86Z" />
         <path className="ink-b" d="M68 60C83 68 88 82 85 98L64 86Z" />
-        <path className="ink-d" d="M68 60C83 68 88 82 85 98L76 92C78 80 75 70 67 66ZM32 74L34 86L15 98L15 91Z" />
         <path className="ink-w" d="M50 4C71 24 75 56 66 94H34C25 56 29 24 50 4Z" />
+        <path className="ink-i ink-n" d="M62 26C74 48 74 70 66 94H57C65 70 66 48 62 26Z" />
         <path className="ink-o" d="M50 4C59 12 65 22 68 34C57 29 43 29 32 34C35 22 41 12 50 4Z" />
-        <path className="ink-d" d="M50 4C71 24 75 56 66 94H54C64 62 64 30 50 4Z" />
-        <path className="ink-k" d="M44 17C40 22 38 25 37 29L42 28C42 24 43 21 46 17Z" />
-        <circle className="ink-w" cx="48" cy="54" r="13" />
-        <circle className="ink-b ink-s" cx="48" cy="54" r="8.5" />
-        <path className="ink-k" d="M43 55Q43 49 49 48L50 50Q46 51 45 56Z" />
-        <path className="ink-t" d="M31 78Q49 84 69 78M36 88h.1M43 90h.1M50 90.500h.1M57 90h.1M64 88h.1M38 41L39 46M22 78L28 72M78 78L72 72" />
+        <circle className="ink-b" cx="47" cy="54" r="11" />
+        <path className="ink-s" d="M41 53q2-5 7-5" />
+        <path d="M31 81Q48 87 68 81" />
       </>
     ),
   },
@@ -28,16 +25,9 @@ const ART = {
         <path className="ink-g" d="M46 37C57 27 71 24 83 26C85 36 73 38 71 46C63 52 51 50 41 56C37 50 41 42 46 37Z" />
         <path className="ink-g" d="M103 33C113 39 121 52 123 66C112 64 103 58 99 50C95 42 99 38 103 33Z" />
         <path className="ink-g" d="M36 84C46 80 56 88 55 97C64 100 64 109 60 112C48 108 39 98 36 84Z" />
-        <path className="ink-d" d="M108 36C124 60 112 100 62 112C92 124 124 102 124 70C124 56 118 44 108 36Z" />
-        <path className="ink-k" d="M40 60C41 48 48 39 58 34L60 37C51 42 46 50 44 60Z" />
-        <path className="ink-t" d="M50 44L57 42M54 49L59 47M108 46L113 52M44 92L49 95M92 34Q95 35 97 37M84 104Q90 103 95 100" />
-        <ellipse className="ink-p" cx="62" cy="80" rx="5" ry="3" />
-        <ellipse className="ink-p" cx="101" cy="80" rx="5" ry="3" />
-        <ellipse className="ink-i ink-n" cx="70" cy="68" rx="4.2" ry="6" />
-        <ellipse className="ink-i ink-n" cx="93" cy="68" rx="4.2" ry="6" />
-        <path className="ink-k ink-k1" d="M69.5 63.500a1.7 1.9 0 1 0 .1 0M92.5 63.500a1.7 1.9 0 1 0 .1 0" />
-        <path className="ink-i ink-s" d="M74 80Q82 84 90 80Q89 90 82 90Q75 90 74 80Z" />
-        <path className="ink-o ink-n" d="M78 88Q82 84 86 88Q82 91 78 88Z" />
+        <ellipse className="ink-i ink-n" cx="70" cy="68" rx="3.8" ry="5.6" />
+        <ellipse className="ink-i ink-n" cx="93" cy="68" rx="3.8" ry="5.6" />
+        <path className="ink-s" d="M74 81q8 7 16 0" />
       </>
     ),
   },
@@ -47,9 +37,7 @@ const ART = {
       <>
         <path className="ink-i" d="M46 10Q52 40 80 47Q52 54 46 84Q40 54 12 47Q40 40 46 10Z" />
         <path className="ink-y" d="M38 5Q44 34 72 41Q44 48 38 78Q32 48 4 41Q32 34 38 5Z" />
-        <path className="ink-d" d="M38 41H72Q44 48 38 78Z" />
-        <path className="ink-k" d="M36 20Q33 35 18 39L34 38Z" />
-        <path className="ink-t" d="M38 16V66M14 41H62" />
+        <path className="ink-s" d="M36 26Q34 34 27 37" />
       </>
     ),
   },
@@ -59,13 +47,10 @@ const ART = {
       <>
         <path className="ink-i" d="M114 8L42 55L48 86L60 63Z" />
         <path className="ink-w" d="M114 8L6 40L42 55Z" />
-        <path className="ink-d" d="M114 8L24 47L42 55Z" />
         <path className="ink-b" d="M114 8L59 62L88 82Z" />
-        <path className="ink-d" d="M114 8L74 72L88 82Z" />
-        <path className="ink-t" d="M100 14L26 45M106 22L76 68M30 40L44 36" />
       </>
     ),
-    bits: <path className="ink-s" d="M10 64Q18 64 24 60M14 83Q26 82 34 76" />,
+    bits: <path className="ink-s" d="M10 64L24 60M14 83L34 76" />,
   },
   Buddy: {
     box: [0, 4, 152, 130],
@@ -125,7 +110,7 @@ export function InkDefs() {
       {[3, 8, 14].map((seed, i) => (
         <filter key={seed} id={`ink-${i}`} x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="2" seed={seed} />
-          <feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       ))}
       <filter id="ink-cutout" x="-10%" y="-10%" width="120%" height="120%">

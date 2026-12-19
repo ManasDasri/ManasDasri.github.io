@@ -1318,21 +1318,15 @@ a.camp-who { cursor: pointer; }
 .ink-p { fill: #ffb59c; stroke: none; }
 .ink-sky { fill: #b4e1ff; }
 .ink-arm { transform-origin: 96px 112px; }
-.doodle { position: absolute; top: 2.3rem; right: 1rem; width: min(40%, 9.5rem); overflow: visible; fill: none; stroke: rgb(var(--c-text)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; --i: 2; --fine: 1.9; }
+.doodle { position: absolute; top: 2.3rem; right: 1rem; width: min(40%, 9.5rem); overflow: visible; fill: none; stroke: rgb(var(--c-text)); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; --i: 2; }
 .doodle-item { filter: url(#ink-0); }
 .doodle-p { fill: rgb(var(--c-paper)); }
 .doodle-i { fill: rgb(var(--c-text)); }
-.doodle-t, .doodle-k { stroke-width: var(--fine); }
-.doodle-m { stroke-width: calc(var(--fine) * 1.45); }
-.doodle-h { fill: url(#doodle-hatch); stroke: none; }
-.doodle-x { fill: url(#doodle-cross); stroke: none; }
-.doodle pattern path { stroke-width: calc(var(--fine) * 0.62); stroke-linecap: butt; }
-.doodle-l { stroke-width: 14; stroke-linecap: butt; }
+.doodle-l { stroke-width: 15; stroke-linecap: butt; }
 .doodle-lp { stroke: rgb(var(--c-paper)); stroke-width: 9; stroke-linecap: butt; }
-.doodle-lh { stroke: url(#doodle-hatch); stroke-width: 9; stroke-linecap: butt; }
 @media (min-width: 640px) {
-  .doodle { top: 50%; right: 2.25rem; width: 18rem; margin-top: -5.9rem; stroke-width: 2.1; --fine: 1.15; }
-  .doodle-l { stroke-width: 13; }
+  .doodle { top: 50%; right: 2.25rem; width: 18rem; margin-top: -5.9rem; stroke-width: 2.6; }
+  .doodle-l { stroke-width: 14; }
 }
 @keyframes ink-boil {
   0% { filter: url(#ink-0); }
