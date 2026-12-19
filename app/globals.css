@@ -278,6 +278,11 @@ body::before {
 .resource-print { width: 100%; aspect-ratio: 4 / 3; margin-bottom: 0.6rem; border: 1px solid rgb(var(--c-line)); }
 .resource:hover .cert-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
+.desk { position: absolute; top: 1.1rem; right: 1.5rem; width: 92px; overflow: visible; fill: none; stroke: rgb(var(--c-text)); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 640px) { .desk { top: 2.6rem; right: 2rem; width: 136px; } }
+.shipped-line { display: block; width: fit-content; margin-top: 0.9rem; font: 400 12px/1.5 'DM Mono', monospace; color: rgb(var(--c-text)); text-decoration: none; }
+.shipped-sha { border-bottom: 1px dashed rgb(var(--c-text) / 0.45); }
+.shipped-line:hover .shipped-sha { border-bottom-style: solid; border-color: currentColor; }
 .bot { position: absolute; right: 2.25rem; bottom: 0; width: 68px; height: 44px; border: 1px solid rgb(255 255 255 / 0.22); border-bottom: 0; border-radius: 28px 28px 6px 6px; background: radial-gradient(90% 70% at 50% 0, #3a3a3c, #161617 70%); transform-origin: 50% 100%; }
 .bot-eyes { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 9px; translate: var(--ex, 0) var(--ey, 0); transition: translate 0.14s ease-out; }
 .bot-eyes i { width: 8px; height: 15px; border-radius: 4px; background: #fff; animation: bot-blink 4.8s infinite; }

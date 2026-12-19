@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 
 const ITEMS = [
   '.about-list > li', '#open-source li', '.social-cell > *', '.cert > *', '.stack-block', '.project-cell > *', '.resource > *', '.paper-row > *',
-  '.post-row > *', '.latest > *', '.post-body > *', '.book', '.section-body > *', '.next-project > *', '#main > footer > *',
+  '.post-row > *', '.latest > *', '.post-body > *', '.book', '.section-body > *', '.next-project > *', '#main > footer > *', '.desk',
 ].join(',');
 const CARDS = '.resource, .project-cell';
 const ROWS = `.social-cell, .cert, .paper-row, .post-row, ${CARDS}`;
