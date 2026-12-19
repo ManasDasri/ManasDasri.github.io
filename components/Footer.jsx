@@ -106,7 +106,6 @@ export default function Footer() {
           })}
           <li><a href={bookCall} target="_blank" rel="noopener noreferrer" className="foot-link">Book a call</a></li>
           <li><a href="https://github.com/aeivrix" target="_blank" rel="noopener noreferrer" className="foot-link text-mute">alt: @aeivrix</a></li>
-          <li><a href="https://anushreekasturi.vercel.app/" target="_blank" rel="noopener noreferrer" className="foot-link text-mute">a friend’s site</a></li>
         </FooterCol>
         <FooterCol title="This site">
           <li><a href="/feed.xml" className="foot-link">RSS feed</a></li>
@@ -157,7 +156,8 @@ export default function Footer() {
         <a href="#top" className="hover:text-signal no-underline">back to top ↑</a>
       </div>
       <p className="mt-2 max-w-[34rem] font-mono text-[11px] leading-relaxed text-mute">
-        Below is a black hole. Your browser works out how light bends around it, then prints it in ASCII and dither. Tap to feed it.
+        Down by the fire are two AI personas, one of me and one of a friend, talking to each other. Stay a
+        moment and watch them talk; after a few minutes they sit quietly with the night, then start again. Her figure links to her site.
       </p>
     </footer>
     </>

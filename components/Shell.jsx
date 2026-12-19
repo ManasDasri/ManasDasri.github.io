@@ -1,7 +1,7 @@
 import RisoScene from './RisoScene';
-import BlackHole from './BlackHole';
-import ViewCount from './ViewCount';
+import Campfire from './Campfire';
 import TabTitle from './TabTitle';
+import talk from '@/lib/campTalk.json';
 import Footer from './Footer';
 import CommandPalette from './CommandPalette';
 import AiMode from './AiMode';
@@ -11,6 +11,7 @@ import EdgeBlur from './EdgeBlur';
 import Magnetic from './Magnetic';
 import LitLines from './LitLines';
 import HeaderClock from './HeaderClock';
+import ViewCount from './ViewCount';
 import { TopNav, IndexRail, ContactPill } from './HomeClient';
 import Popcon from './Popcon';
 import { bookCall, socials } from '@/lib/data';
@@ -33,13 +34,13 @@ export default function Shell({ tall = false, index, children }) {
         </RisoScene>
         {children}
         <Footer />
-        <BlackHole>
-          <p className="hole-pill">
-            <span className="hole-dot" aria-hidden="true" />
+        <Campfire sessions={talk.sessions}>
+          <p className="camp-pill">
+            <span className="camp-pill-fire" aria-hidden="true" />
             thanks for dropping by
             <ViewCount />
           </p>
-        </BlackHole>
+        </Campfire>
         <TabTitle />
         <CommandPalette />
         <AiMode />

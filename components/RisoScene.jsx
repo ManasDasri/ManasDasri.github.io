@@ -450,7 +450,7 @@ function setup(gl) {
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   return Object.fromEntries(['res', 'dpr', 't', 'scene', 'ink', 'pop', 'paper', 'seed', 'motif'].map((n) => [n, gl.getUniformLocation(prog, n)]));
 }
-export const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
+const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
 
 const MOTIFS = [
   ['nature', /nature|organic|evolution|biolog|plant|ecolog|emergen|garden|forest/],
