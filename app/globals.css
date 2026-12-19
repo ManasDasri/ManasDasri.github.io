@@ -1309,15 +1309,14 @@ a.camp-who { cursor: pointer; }
 .ink-g { fill: #a0db94; }
 .ink-n { stroke: none; }
 .ink-s { stroke-width: 3; }
-.ink-l { stroke-width: 17; }
-.ink-lw { stroke: #fff; stroke-width: 9; }
 .ink-t { stroke-width: 2; }
+.ink-x { stroke: #fff; stroke-opacity: 0.8; }
 .ink-d { fill: #111830; fill-opacity: 0.17; stroke: none; }
-.ink-k { fill: #fff; fill-opacity: 0.75; stroke: none; }
-.ink-k1 { fill-opacity: 1; }
-.ink-p { fill: #ffb59c; stroke: none; }
-.ink-sky { fill: #b4e1ff; }
-.ink-arm { transform-origin: 96px 112px; }
+.ink-k { fill: #fff; stroke: none; }
+.ink-hair { fill: #56505f; stroke: none; }
+.ink-lock { stroke-width: 3; stroke-linejoin: miter; }
+.contact-menu .ink-lines { filter: url(#ink-fine); }
+.ink-arm { transform-origin: 142px 168px; }
 .doodle { position: absolute; top: 2.3rem; right: 1rem; width: min(40%, 9.5rem); overflow: visible; fill: none; stroke: rgb(var(--c-text)); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; --i: 2; }
 .doodle-item { filter: url(#ink-0); }
 .doodle-p { fill: rgb(var(--c-paper)); }
@@ -1333,10 +1332,9 @@ a.camp-who { cursor: pointer; }
   33% { filter: url(#ink-1); }
   66%, 100% { filter: url(#ink-2); }
 }
-@keyframes ink-wave { 50% { transform: rotate(16deg); } }
+@keyframes ink-wave { 50% { transform: rotate(9deg); } }
 .sticker:hover .ink-lines, .doodle-item:hover { animation: ink-boil 0.42s step-end infinite; }
 .contact-buddy { position: absolute; bottom: calc(100% - 4px); right: 1.1rem; pointer-events: none; }
-.contact-menu:popover-open .ink-lines { animation: ink-boil 0.42s step-end 5; }
 .contact-menu:popover-open .ink-arm { animation: ink-wave 0.5s ease-in-out 0.25s 3; }
 
 .branch-tabs { position: relative; display: grid; grid-template-columns: 124px 162px; height: 60px; margin-bottom: 1.25rem; font-family: 'DM Mono', monospace; font-size: 12px; --track: 0.6s cubic-bezier(0.65, 0, 0.2, 1); }
@@ -1360,6 +1358,6 @@ a.camp-who { cursor: pointer; }
 .branch-tabs button:hover, .branch-tabs button[aria-selected='true'] { color: rgb(var(--c-text)); }
 .branch-tabs button:focus-visible { outline: 2px solid rgb(var(--c-text)); outline-offset: 2px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) {
-  .sticker:hover .ink-lines, .doodle-item:hover, .contact-menu:popover-open .ink-lines, .contact-menu:popover-open .ink-arm { animation: none; }
+  .sticker:hover .ink-lines, .doodle-item:hover, .contact-menu:popover-open .ink-arm { animation: none; }
   .branch-main, .branch-pr, .branch-head, .branch-tabs circle { transition: none; }
 }
