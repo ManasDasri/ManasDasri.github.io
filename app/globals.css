@@ -1313,6 +1313,7 @@ a.camp-who { cursor: pointer; }
 .contact-menu .ink-i { fill: #0e0e12; }
 .contact-menu .ink-x { stroke: #fff; stroke-width: 1.6; }
 .ink-arm { transform-origin: 174px 178px; }
+.page-aka { display: block; margin-top: 0.6rem; font-family: 'Shadows Into Light', cursive; font-size: 24px; line-height: 1.2; color: rgb(var(--c-text)); }
 .doodle { position: absolute; top: 2.3rem; right: 1rem; width: min(40%, 9.5rem); overflow: visible; fill: none; stroke: rgb(var(--c-text)); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; --i: 2; }
 .doodle-item { filter: url(#ink-0); }
 .doodle-p { fill: rgb(var(--c-paper)); }
