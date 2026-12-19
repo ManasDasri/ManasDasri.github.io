@@ -430,7 +430,7 @@ void main(){
 const SCENES = { sky: 0, nerv: 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, kairon: 10, unclaimed: 11, clouds: 12, linklab: 13 };
 export const hasArt = (key) => key in SCENES;
 
-function setup(gl) {
+export function setup(gl, frag = FRAG, names = ['res', 'dpr', 't', 'scene', 'ink', 'pop', 'paper', 'seed', 'motif']) {
   if (!gl || gl.isContextLost()) return null;
   const compile = (type, src) => {
     const s = gl.createShader(type);
@@ -441,16 +441,16 @@ function setup(gl) {
   };
   const prog = gl.createProgram();
   gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, frag));
   gl.linkProgram(prog);
   gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  return Object.fromEntries(['res', 'dpr', 't', 'scene', 'ink', 'pop', 'paper', 'seed', 'motif'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  return Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(prog, n)]));
 }
-const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
+export const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
 
 const MOTIFS = [
   ['nature', /nature|organic|evolution|biolog|plant|ecolog|emergen|garden|forest/],

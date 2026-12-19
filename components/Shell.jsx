@@ -1,5 +1,6 @@
 import RisoScene from './RisoScene';
-import Street from './Street';
+import BlackHole from './BlackHole';
+import ViewCount from './ViewCount';
 import TabTitle from './TabTitle';
 import Footer from './Footer';
 import CommandPalette from './CommandPalette';
@@ -32,7 +33,13 @@ export default function Shell({ tall = false, index, children }) {
         </RisoScene>
         {children}
         <Footer />
-        <Street />
+        <BlackHole>
+          <p className="hole-pill">
+            <span className="hole-dot" aria-hidden="true" />
+            thanks for dropping by
+            <ViewCount />
+          </p>
+        </BlackHole>
         <TabTitle />
         <CommandPalette />
         <AiMode />
