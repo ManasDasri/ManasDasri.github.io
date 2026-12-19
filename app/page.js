@@ -9,8 +9,8 @@ import ProofOfWork from '@/components/ProofOfWork';
 import TabbedSection from '@/components/TabbedSection';
 import { Greeting, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
-import { getContributions, getShipped, getTickerData, prDetails } from '@/lib/ticker';
-import { OpenNow, Receipt } from '@/components/Shipped';
+import { getContributions, getTickerData, prDetails } from '@/lib/ticker';
+import Bot from '@/components/Bot';
 import OssPeek from '@/components/OssPeek';
 import Certificates from '@/components/Certificates';
 import { SiCoursera, SiDatacamp } from 'react-icons/si';
@@ -73,7 +73,6 @@ const MERGED_PRS = 'https://github.com/search?q=author%3AManasDasri+is%3Apr+is%3
 const INDEX = [
   ['about', 'About'],
   ['work', 'Work'],
-  ['shipped', 'Shipped'],
   ['open-source', 'Contributions'],
   ['socials', 'Socials'],
   ['certificates', 'Certificates'],
@@ -101,11 +100,11 @@ export default async function Home() {
   const contributions = await getContributions();
   const prs = await prDetails(oss);
   const { mergedPRs } = await getTickerData();
-  const shipped = await getShipped();
 
   return (
     <Shell tall index={INDEX}>
-        <section className="px-6 sm:px-9 pt-8 pb-10">
+        <section className="relative px-6 sm:px-9 pt-8 pb-10">
+          <Bot />
           <div className="rise flex items-end gap-5" style={{ '--i': 1 }}>
             <Avatar />
             <div className="pb-1 min-w-0">
@@ -178,14 +177,6 @@ export default async function Home() {
             <a href="/projects/" className="sec-note hover:text-text no-underline">every project, with what it does →</a>
           </header>
           <Work years={byYear} />
-        </section>
-
-        <section id="shipped" className="hatch-top pt-8">
-          <h2 className="sec-title px-6 sm:px-9 mb-6">{shipped ? `Shipped in ${shipped.month}` : 'Shipped'}</h2>
-          <div className={`shipped ${shipped ? '' : 'no-receipt'}`}>
-            {shipped && <Receipt shipped={shipped} />}
-            <OpenNow />
-          </div>
         </section>
 
         <section id="open-source" className="hatch-top pt-8 pb-6">
