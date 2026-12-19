@@ -1,7 +1,6 @@
 'use client';
 
-import { createContext, useContext, useRef } from 'react';
-import { useInView } from 'framer-motion';
+import { createContext, useContext } from 'react';
 
 export const InTab = createContext(false);
 
@@ -10,8 +9,6 @@ export function Band({ className = '' }) {
 }
 
 export default function Section({ id, title, note, children }) {
-  const ref = useRef(null);
-  const seen = useInView(ref, { once: true, margin: '0px 0px -12% 0px' });
   if (useContext(InTab)) return children;
   return (
     <>
@@ -20,7 +17,7 @@ export default function Section({ id, title, note, children }) {
           <h2 className="sec-title">{title}</h2>
           {note && <p className="sec-note mt-2">{note}</p>}
         </header>
-        <div ref={ref} className={`reveal min-w-0 ${seen ? 'in' : ''}`}>
+        <div className="section-body min-w-0">
           {children}
         </div>
       </section>

@@ -52,28 +52,6 @@ const ART = {
     ),
     bits: <path className="ink-s" d="M10 64L24 60M14 83L34 76" />,
   },
-  Buddy: {
-    box: [0, 0, 140, 136],
-    art: (
-      <>
-        <path className="ink-i" d="M40 130C40 106 54 94 79 94C103 94 119 106 119 130Z" />
-        <g className="ink-arm">
-          <path className="ink-l ink-r" d="M94 108C112 106 120 90 117 68" />
-          <path className="ink-lw ink-r" d="M94 108C112 106 120 90 117 68" />
-        </g>
-        <path className="ink-w" d="M28 130C28 106 44 94 68 94C92 94 108 106 108 130Z" />
-        <path className="ink-lw ink-r" d="M96 109L100 107" />
-        <circle className="ink-w" cx="68" cy="60" r="32" />
-        <ellipse className="ink-i ink-n" cx="59" cy="58" rx="3.6" ry="5.6" />
-        <ellipse className="ink-i ink-n" cx="81" cy="58" rx="3.6" ry="5.6" />
-        <path className="ink-s" d="M60 72q10 9 20 0" />
-        <path className="ink-b" d="M8 92L58 86L63 121L13 127Z" />
-        <path className="ink-s" d="M9 93L37 109L58 87" />
-        <path className="ink-o ink-s" d="M38 117C28 111 28 102 33 101C36 100 38 103 38 105C39 102 43 100 46 103C49 107 45 113 38 117Z" />
-      </>
-    ),
-    bits: <path className="ink-s" d="M130 56L136 50M128 72H137" />,
-  },
 };
 
 export default function Ink({ name, size, rotate = 0 }) {

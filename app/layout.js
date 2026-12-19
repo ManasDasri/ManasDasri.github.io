@@ -18,7 +18,7 @@ export const metadata = {
   metadataBase: new URL(SITE),
   title: 'Manas Dasari · Systems engineer, developer tools and ML research',
   description,
-  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Manas Dasari · Writing' }], 'text/plain': [{ url: '/llms.txt', title: 'Manas Dasari, as plain text for AI agents' }] } },
+  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'braincache · Manas Dasari' }], 'text/plain': [{ url: '/llms.txt', title: 'Manas Dasari, as plain text for AI agents' }] } },
   openGraph: { title: 'Manas Dasari', description, url: '/', siteName: 'Manas Dasari', type: 'website' },
   twitter: { card: 'summary_large_image', creator: '@ManasDmg9' },
 };

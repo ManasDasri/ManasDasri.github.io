@@ -1,14 +1,18 @@
 import { reading } from '@/lib/data';
 
-const WEAVES = ['hatch', 'bars', 'cross', 'thin', 'rows'];
-const pick = (s, n) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % n;
-
-function Spine({ r }) {
+function Book({ r }) {
   return (
-    <li className="spine" style={{ '--tall': 78 + pick(r.title, 5) * 5.5, '--fat': r.title.length > 20 ? 16 : 9 + pick(r.author, 4) }}>
-      <span className={`spine-band weave-${WEAVES[pick(r.title + r.author, WEAVES.length)]}`} aria-hidden="true" />
-      <span className="spine-title">{r.title}</span>
-      <span className="spine-author">{r.author}{r.progress != null && `, ${r.progress}%`}</span>
+    <li className="book-slot">
+      <span className="book-stand">
+        <span className="book" style={{ '--spine': r.spine }}>
+          <span className="book-turn">
+            <i className="book-spine" aria-hidden="true" />
+            <img src={`/covers/${r.cover}.webp`} alt="" width="300" height="454" />
+          </span>
+        </span>
+      </span>
+      <span className="book-ledge" aria-hidden="true" />
+      <span className="book-name">{r.title}<span>{r.author}{r.progress != null && `, ${r.progress}%`}</span></span>
     </li>
   );
 }
@@ -20,8 +24,8 @@ export function ReadingGroups() {
     <>
       <section aria-labelledby="shelf" className="hatch-top pt-10">
         <h2 id="shelf" className="sec-title px-6 sm:px-9 mb-8">Read in 2026</h2>
-        <ul className="shelf">
-          {books.map((r) => <Spine key={r.title} r={r} />)}
+        <ul className="bookcase">
+          {books.map((r) => <Book key={r.title} r={r} />)}
         </ul>
       </section>
       <section aria-labelledby="papers" className="pt-12">

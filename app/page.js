@@ -9,7 +9,10 @@ import ProofOfWork from '@/components/ProofOfWork';
 import TabbedSection from '@/components/TabbedSection';
 import { Greeting, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
-import { getContributions, getTickerData, prDetails } from '@/lib/ticker';
+import { getContributions, getTickerData, latestCommit, prDetails } from '@/lib/ticker';
+import Bot from '@/components/Bot';
+import ShippedLine from '@/components/ShippedLine';
+import Desk from '@/components/Desk';
 import OssPeek from '@/components/OssPeek';
 import Certificates from '@/components/Certificates';
 import { SiCoursera, SiDatacamp } from 'react-icons/si';
@@ -94,15 +97,22 @@ const byYear = Object.entries(
   .map(([y, list]) => [y, list.sort((a, b) => (b.started ?? '').localeCompare(a.started ?? ''))]);
 
 
+const repos = projects.flatMap((p) => {
+  const repo = p.repo ?? p.repoUrl?.match(/github\.com\/([^/]+\/[^/]+)$/)?.[1];
+  return repo ? [[p.name, repo]] : [];
+});
+
 export default async function Home() {
   const leetcode = await getLeetCodeStats('ManasDasari');
   const contributions = await getContributions();
   const prs = await prDetails(oss);
   const { mergedPRs } = await getTickerData();
+  const commit = await latestCommit(repos);
 
   return (
     <Shell tall index={INDEX}>
-        <section className="px-6 sm:px-9 pt-8 pb-10">
+        <section className="relative px-6 sm:px-9 pt-8 pb-10">
+          <Bot />
           <div className="rise flex items-end gap-5" style={{ '--i': 1 }}>
             <Avatar />
             <div className="pb-1 min-w-0">
@@ -122,8 +132,10 @@ export default async function Home() {
           </div>
 
           <p className="rise mt-6 text-base sm:text-[1.1rem] leading-snug tracking-tight text-text max-w-[42ch]" style={{ '--i': 2 }}>
-            I build systems and developer tools, <span className="text-mute">and run machine learning experiments built to be checked.</span>
+            I build small tools, <img src="/computer.png" alt="" width="28" height="23" className="inline-block align-[-0.3em] mx-0.5 [image-rendering:pixelated]" /> <span className="text-mute">put them on the internet, and see what sticks.</span>
           </p>
+
+          {commit && <ShippedLine commit={commit} />}
 
           {status && (
             <a
@@ -148,6 +160,7 @@ export default async function Home() {
         </section>
 
         <section id="about" className="hatch-top px-6 sm:px-9 pt-10 pb-12">
+          <Desk />
           <h2 className="sec-title">
             <Greeting />!
           </h2>
@@ -232,7 +245,7 @@ export default async function Home() {
 
         <section id="stack" className="hatch-top pt-10">
           <h2 className="sec-title px-6 sm:px-9 mb-6">Stack</h2>
-          <div className="lit ruled">
+          <div className="stack-block lit ruled">
             {skills.map((group) => (
               <div key={group.group} className="stack-row">
                 <h3 className="stack-name">{group.group}</h3>

@@ -34,7 +34,7 @@ export function GET(_req, { params }) {
   }
   const p = getPost(slug);
   return shareCard({
-    kicker: 'Writing · Manas Dasari',
+    kicker: 'braincache · Manas Dasari',
     title: p.title.replace(/:.*$/, ''),
     subtitle: p.summary,
     meta: `${fmt(p.date)} · ${p.readMins} min read`,

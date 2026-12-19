@@ -141,18 +141,12 @@ export function CopyEmail({ className }) {
   );
 }
 
-const TICKS = 4;
 export function IndexRail({ items }) {
   const [active, setActive] = useState(0);
-  const [awake, setAwake] = useState(false);
-  const [view, setView] = useState({ y: 0, amp: 0 });
-  const target = useRef(null);
-  const kick = useRef(() => {});
-  const rail = useRef(null);
 
   useEffect(() => {
     const els = items.map(([id]) => document.getElementById(id));
-    let raf = 0, sleep = 0;
+    let raf = 0;
     const update = () => {
       raf = 0;
       let k = 0;
@@ -160,87 +154,22 @@ export function IndexRail({ items }) {
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) k = els.length - 1;
       setActive(k);
     };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-      setAwake(true);
-      clearTimeout(sleep);
-      sleep = setTimeout(() => setAwake(false), 1400);
-    };
+    const onScroll = () => (raf ||= requestAnimationFrame(update));
     update();
     addEventListener('scroll', onScroll, { passive: true });
     return () => {
       removeEventListener('scroll', onScroll);
       cancelAnimationFrame(raf);
-      clearTimeout(sleep);
     };
   }, [items]);
 
-  useEffect(() => {
-    let raf = 0;
-    const st = { y: 0, amp: 0 };
-    const tick = () => {
-      const t = target.current;
-      const goal = t == null ? 0 : 1;
-      if (t != null) st.y = st.amp < 0.05 ? t : st.y + (t - st.y) * 0.28;
-      st.amp += (goal - st.amp) * 0.2;
-      const moving = Math.abs(goal - st.amp) > 0.004 || (t != null && Math.abs(t - st.y) > 0.2);
-      if (!moving) st.amp = goal;
-      setView({ y: st.y, amp: st.amp });
-      raf = moving ? requestAnimationFrame(tick) : 0;
-    };
-    kick.current = () => raf || (raf = requestAnimationFrame(tick));
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  const rows = items.flatMap(([id, label], i) => [{ id, label, i, head: true }, ...Array.from({ length: TICKS }, (_, t) => ({ id, i, t }))]);
-  const ROW = 11;
-  const pull = (k) => view.amp * Math.exp(-(((k * ROW + 5 - view.y) / 32) ** 2));
-
   return (
-    <nav
-      aria-label="On this page"
-      ref={rail}
-      onPointerMove={(e) => {
-        target.current = e.clientY - rail.current.getBoundingClientRect().top;
-        kick.current();
-      }}
-      onPointerLeave={() => {
-        target.current = null;
-        kick.current();
-      }}
-      className={`hidden min-[1180px]:block fixed z-20 top-1/2 -translate-y-1/2 right-[calc(50%+25.25rem)] w-40 py-3 transition-opacity duration-500 ${awake || view.amp > 0.05 ? 'opacity-100' : 'opacity-50'}`}
-    >
-      <ul className="list-none p-0 m-0">
-        {rows.map((r, k) => {
-          const p = pull(k);
-          const on = r.i === active;
-          const base = r.head ? 28 : 15;
-          return (
-            <li key={`${r.id}-${r.t ?? 'h'}`} style={{ height: ROW }} className="relative flex items-center justify-end">
-              <a
-                href={`#${r.id}`}
-                tabIndex={r.head ? 0 : -1}
-                aria-hidden={r.head ? undefined : true}
-                aria-current={r.head && on ? 'true' : undefined}
-                className="group absolute inset-y-[-1px] right-0 left-0 flex items-center justify-end gap-2 no-underline"
-              >
-                {r.head && (
-                  <span
-                    className={`absolute right-[61px] font-mono text-[11px] whitespace-nowrap ${on ? 'text-text' : 'text-mute'}`}
-                    style={{ opacity: Math.max(p, on && awake ? 0.9 : 0), transform: `translateX(${-p * 4}px)` }}
-                  >
-                    {r.label}
-                  </span>
-                )}
-                <span
-                  className={`block h-px origin-right transition-colors duration-200 ${on ? (r.head ? 'bg-pop' : 'bg-text/70') : r.head ? 'bg-text/55' : 'bg-text/25'} group-focus-visible:bg-text`}
-                  style={{ width: base, transform: `scaleX(${1 + p * (r.head ? 0.9 : 1.2)})` }}
-                />
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+    <nav aria-label="On this page" className="page-tabs">
+      {items.map(([id, label], i) => (
+        <a key={id} href={`#${id}`} aria-current={i === active ? 'location' : undefined} style={{ '--i': Math.abs(i - active) }}>
+          <span><span>{label}</span></span>
+        </a>
+      ))}
     </nav>
   );
 }
@@ -350,10 +279,9 @@ export function ContactPill({ children }) {
         className="contact-menu"
         onClick={(e) => e.target.closest('a') && e.currentTarget.hidePopover()}
       >
-        <span className="contact-buddy"><Ink name="Buddy" size={92} /></span>
         <div className="contact-head">
           <p className="contact-hello">say hello!</p>
-          <span className="contact-stamp" aria-hidden="true"><img src="/pfp-112.jpg" alt="" /></span>
+          <img src="/pfp-112.jpg" alt="" className="contact-photo" />
         </div>
         {children}
       </div>

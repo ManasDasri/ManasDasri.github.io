@@ -5,6 +5,7 @@ import { body, drawKoi, makeFish, swim } from '../KoiPond';
 import SegmentedSwitch from '../SegmentedSwitch';
 
 const W = 600, H = 300;
+const PATHS = ['M1 10C5 1 17 1 21 10', 'M1 10C9 10 14 8 14 4.5C14 1 8 1 8 4.5C8 8 13 10 21 10', 'M1 2H16C21 2 21 10 16 10H5'];
 const MODES = [
   { id: 'koi', label: 'both rules', bend: 0.11, turning: 0.45, note: 'Wide, unhurried arcs; the body curves but never folds.' },
   { id: 'no-turn', label: 'no turning circle', bend: 0.11, turning: 0.04, note: 'It can turn on the spot, so it wheels round in tight little loops.' },
@@ -64,8 +65,9 @@ export default function KoiSwim() {
         <canvas ref={ref} className="block w-full h-auto" style={{ aspectRatio: `${W} / ${H}` }} aria-label={`A koi swimming: ${mode.note}`} role="img" />
       </div>
       <SegmentedSwitch
-        className="mt-3 max-w-full overflow-x-auto"
+        className="mt-4 max-w-full"
         label="Swimming rules"
+        icons={PATHS}
         options={MODES.map((m) => m.label)}
         value={mode.label}
         onChange={(l) => setMode(MODES.find((m) => m.label === l))}
