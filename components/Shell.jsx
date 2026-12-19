@@ -1,7 +1,7 @@
 import RisoScene from './RisoScene';
-import Campfire from './Campfire';
+import CoffeeShop from './CoffeeShop';
 import TabTitle from './TabTitle';
-import talk from '@/lib/campTalk.json';
+import talk from '@/lib/cafeTalk.json';
 import Footer from './Footer';
 import CommandPalette from './CommandPalette';
 import AiMode from './AiMode';
@@ -34,13 +34,13 @@ export default function Shell({ tall = false, index, children }) {
         </RisoScene>
         {children}
         <Footer />
-        <Campfire sessions={talk.sessions}>
-          <p className="camp-pill">
-            <span className="camp-pill-fire" aria-hidden="true" />
+        <CoffeeShop sessions={talk.sessions}>
+          <p className="cafe-pill">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 7h8.5v3.5a3 3 0 0 1-3 3H5.5a3 3 0 0 1-3-3zM11 8h1a1.7 1.7 0 0 1 0 3.4h-1" /><path className="cafe-pill-steam" d="M5.3 4.8c-.8-1 .8-1.5 0-2.6M8.3 4.8c-.8-1 .8-1.5 0-2.6" /></svg>
             thanks for dropping by
             <ViewCount />
           </p>
-        </Campfire>
+        </CoffeeShop>
         <TabTitle />
         <CommandPalette />
         <AiMode />

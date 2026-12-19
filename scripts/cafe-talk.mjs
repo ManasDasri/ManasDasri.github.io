@@ -6,7 +6,7 @@ const PROJECTS = [...readFileSync(new URL('../lib/data.js', import.meta.url), 'u
 const SESSIONS = 3;
 const TURNS = 36;
 const PERSONAS = {
-  me: 'Manas, a CS student in India who builds things and runs experiments. Curious about everything, asks a lot of "but why" questions, deadpan humour, overthinks, gets philosophical at night in plain words. His projects: ' + PROJECTS.map((p) => `${p.name} (${p.tagline})`).join('; ') + '.',
+  me: 'Manas, a CS student in India who builds things and runs experiments. Curious about everything, asks a lot of "but why" questions, deadpan humour, overthinks, gets philosophical over coffee in plain words. His projects: ' + PROJECTS.map((p) => `${p.name} (${p.tagline})`).join('; ') + '.',
   her: 'his close friend, a CS student from Bengaluru who does hackathons and tech quizzes. Sharp, funny, teases him, loves gossip and stories about people, has strong opinions, asks him questions back, and pokes holes in his big ideas with jokes or practical points. Talks about her own life, plans and what she is building too.',
 };
 const TOPICS = [
@@ -16,9 +16,9 @@ const TOPICS = [
   'who in their friend group is secretly the smartest', 'if they could only keep one app on their phone', 'whether the universe is a simulation',
   'the most overrated thing in tech', 'a rumour going around campus', 'what they would build with unlimited time', 'whether people change or just get better at hiding things',
   'the strangest dream one of them had', 'the hardest decision either of them has made', 'tabs versus spaces, and why people care so much', 'what they want to be known for',
-  'a friend who keeps falling for the wrong people', 'whether being busy means being productive', 'what a perfect saturday looks like', 'the cat by the fire, and whether it is judging them',
+  'a friend who keeps falling for the wrong people', 'whether being busy means being productive', 'what a perfect saturday looks like', 'the regular at the next table, and what they might be working on',
 ];
-const SCENE = 'Night. The two of you sit on logs by a small campfire next to a farmhouse at the edge of a lake, a cat asleep by the fire, fireflies over the grass.';
+const SCENE = 'The two of you sit across a small round table by the window of a cosy coffee shop. It is raining outside, the lamps are on, and you each have a coffee.';
 const FALLBACK = [
   [
     'do you think we’d still be friends if we met now',
@@ -36,9 +36,9 @@ const FALLBACK = [
     'wait. custom keyboards?',
     'custom keyboards. he’s making more than us',
     'i need to rethink my entire life',
-    'start tomorrow. tonight we sit',
+    'start tomorrow. today we sit',
     'deal. no laptops, just this',
-    'just this. look at the fire',
+    'just this. look at that rain',
   ],
   [
     'is it weird that i like bugs more than features',
@@ -46,9 +46,9 @@ const FALLBACK = [
     'a bug is a mystery. a feature is homework',
     'okay that’s actually kind of good',
     'i know, i’ve been saving it',
-    'for who, the cat?',
-    'the cat gets it. look at her',
-    'she’s asleep, she gets nothing',
+    'for who, the barista?',
+    'the barista gets it. look at them',
+    'they’re half asleep, they get nothing',
     'sleep is understanding everything at once',
     'that’s the most you thing you’ve ever said',
     'thank you',
@@ -58,7 +58,7 @@ const FALLBACK = [
     'does it work',
     'i stopped working on it, so yes',
     'haha. okay, let’s just be quiet for a bit',
-    'yeah. it’s a good night for that',
+    'yeah. it’s good weather for that',
   ],
 ];
 
@@ -79,7 +79,7 @@ async function talk([a, b, c]) {
 A: ${PERSONAS.me}
 B: ${PERSONAS.her}
 Write it like two real people who know each other well: casual, all lowercase, everyday words. They are curious about each other and about life, philosophy, code and other people (some light gossip). They ask real questions and actually answer them, follow up, tell small stories, disagree, make jokes and laugh at them ("haha", "lol", "wait that's so funny"). Mix line lengths, from quick reactions ("wait what", "no way", "hmm") to a couple of sentences. Each line replies to the one right before it. No metaphors, nothing poetic, no describing the scenery. Food and drinks only come up rarely, if at all.
-It starts on ${a}, drifts to how his project ${project?.name} is going (she teases him), then to ${b}, then ${c}. In the last four lines they wind down and agree to stop talking and just enjoy the night quietly for a while.
+It starts on ${a}, drifts to how his project ${project?.name} is going (she teases him), then to ${b}, then ${c}. In the last four lines they wind down and agree to stop talking and just watch the rain quietly for a while.
 ${TURNS} lines, alternating, A first. Each line under 70 characters, no names or labels, no emoji.
 Reply as JSON: {"lines": ["...", ...]}`,
       }],
@@ -99,8 +99,8 @@ let sessions = FALLBACK;
 if (process.env.GROQ_API_KEY) {
   const got = await Promise.allSettled(Array.from({ length: SESSIONS }, (_, i) => talk(topics.slice(i * 3, i * 3 + 3))));
   const fresh = got.filter((g) => g.status === 'fulfilled').map((g) => g.value);
-  got.filter((g) => g.status === 'rejected').forEach((g) => console.warn('camp-talk: a session failed:', g.reason?.message));
+  got.filter((g) => g.status === 'rejected').forEach((g) => console.warn('cafe-talk: a session failed:', g.reason?.message));
   if (fresh.length) sessions = fresh;
 }
-writeFileSync(new URL('../lib/campTalk.json', import.meta.url), JSON.stringify({ sessions }, null, 2) + '\n');
-console.log(`camp-talk: ${sessions === FALLBACK ? 'fallback' : 'fresh'} chat, ${sessions.length} sessions`);
+writeFileSync(new URL('../lib/cafeTalk.json', import.meta.url), JSON.stringify({ sessions }, null, 2) + '\n');
+console.log(`cafe-talk: ${sessions === FALLBACK ? 'fallback' : 'fresh'} chat, ${sessions.length} sessions`);

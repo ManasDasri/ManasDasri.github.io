@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function WritingIndex() {
   return (
-    <PageShell title="Writing" intro="Notes on developer tools, open source and machine learning, as I go." flush>
+    <PageShell title="Writing" intro="Notes on developer tools, open source and machine learning, as I go." doodle="writing" flush>
       <PostList />
     </PageShell>
   );

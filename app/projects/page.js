@@ -15,7 +15,7 @@ const textLink = 'font-mono text-[11px] text-mute hover:text-text no-underline';
 export default function Projects() {
   const list = [...projects].sort(byRank);
   return (
-    <PageShell title="Projects" intro="Everything I’ve built: ML research, developer tools, real-time apps and an applied AI studio." flush>
+    <PageShell title="Projects" intro="Everything I’ve built: ML research, developer tools, real-time apps and an applied AI studio." doodle="projects" flush>
       <ul className="lit ruled list-none m-0 p-0 sm:grid-cols-2">
         {list.map((p) => {
           const site = p.link && !p.link.includes('github.com') ? p.link : null;
