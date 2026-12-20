@@ -10,13 +10,14 @@ import TabbedSection from '@/components/TabbedSection';
 import { Greeting, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
 import { getContributions, getTickerData, latestCommit, prDetails } from '@/lib/ticker';
-import Bot from '@/components/Bot';
+import OpenTo from '@/components/OpenTo';
+import Xeno from '@/components/Xeno';
 import ShippedLine from '@/components/ShippedLine';
 import Desk from '@/components/Desk';
 import OssPeek from '@/components/OssPeek';
 import Certificates from '@/components/Certificates';
 import { SiCoursera, SiDatacamp } from 'react-icons/si';
-import { projects, socials, skills, status, oss, certificates, bookCall } from '@/lib/data';
+import { projects, socials, skills, oss, certificates, bookCall } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 import Popcon from '@/components/Popcon';
 
@@ -111,8 +112,8 @@ export default async function Home() {
 
   return (
     <Shell tall index={INDEX}>
-        <section className="relative px-6 sm:px-9 pt-8 pb-10">
-          <Bot />
+        <section className="relative px-6 sm:px-9 pt-8 pb-[4.5rem] sm:pb-10">
+          <Xeno />
           <div className="rise flex items-end gap-5" style={{ '--i': 1 }}>
             <Avatar />
             <div className="pb-1 min-w-0">
@@ -137,19 +138,7 @@ export default async function Home() {
 
           {commit && <ShippedLine commit={commit} />}
 
-          {status && (
-            <a
-              href="mailto:dasarimanas049@gmail.com"
-              className="rise mt-5 inline-flex items-center gap-2 rounded-2xl sm:rounded-full border border-line bg-raised/60 px-3 py-1 font-mono text-[11px] text-text no-underline hover:border-text/40"
-              style={{ '--i': 3 }}
-            >
-              <span className="relative flex w-1.5 h-1.5" aria-hidden="true">
-                <span className="absolute inset-0 rounded-full bg-text animate-ping opacity-60 motion-reduce:hidden" />
-                <span className="relative w-1.5 h-1.5 rounded-full bg-text" />
-              </span>
-              {status}
-            </a>
-          )}
+          <OpenTo />
 
           <div className="hero-actions rise flex gap-2.5 flex-wrap mt-6" style={{ '--i': 4 }}>
             <a href="mailto:dasarimanas049@gmail.com" className="btn btn-solid">Send an email</a>
