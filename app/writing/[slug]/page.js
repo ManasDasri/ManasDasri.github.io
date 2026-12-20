@@ -54,7 +54,7 @@ export default function PostPage({ params }) {
     <Shell>
         <article className="px-6 sm:px-9 pt-12 pb-16">
           <a href="/writing/" className="rise font-mono text-xs text-mute hover:text-text">
-            ← <img src="/braincache.webp" alt="" width="20" height="20" className="braincache-logo inline-block align-middle mx-0.5" /> braincache
+            ← <span className="braincache-logo is-small" aria-hidden="true" /> braincache
           </a>
           <header className="mt-8 mb-10 max-w-[68ch]">
             <h1 style={{ viewTransitionName: `post-${post.slug}`, '--i': 2 }} className="rise morph font-medium tracking-tight leading-[1.05] text-[clamp(2.2rem,6vw,3.2rem)]">
