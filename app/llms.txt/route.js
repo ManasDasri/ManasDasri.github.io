@@ -1,4 +1,4 @@
-import { SITE, projects, socials, status, oss, certificates, skills, reading, bookCall } from '@/lib/data';
+import { SITE, projects, socials, status, oss, certificates } from '@/lib/data';
 import { getPosts } from '@/lib/posts';
 
 export const dynamic = 'force-static';
@@ -12,14 +12,13 @@ export function GET() {
     '> Systems engineer and CS undergrad at Amrita School of Engineering (class of 2028) who builds developer tools in Rust, Go, Python and TypeScript and runs reproducible machine learning experiments. Based in India.',
     '',
     `Status: ${status}.`,
-    `Contact: dasarimanas049@gmail.com · Résumé and recruiter view: ${SITE}/recruiter/ · Book a call: ${bookCall}`,
-    `Stack: ${skills.map((g) => `${g.group}: ${g.items.map((i) => i.label).join(', ')}`).join('; ')}.`,
+    `Contact: dasarimanas049@gmail.com · Résumé and recruiter view: ${SITE}/recruiter/`,
     '',
     '## Projects',
     '',
     ...projects.map((p) => {
       const links = [p.slug && `[case study](${SITE}/projects/${p.slug}/)`, p.link && !p.link.includes('github.com') && `[site](${p.link})`, repoOf(p) && `[code](${repoOf(p)})`].filter(Boolean).join(' · ');
-      return `- **${p.name}** (${p.status}, started ${p.started}): ${p.tagline}${p.coCreator ? ` Co-created with ${p.coCreator.name}.` : ''}${p.problem ? ` Why: ${p.problem}` : ''}${p.proof ? ` Evidence: ${p.proof}.` : ''} ${links}`;
+      return `- **${p.name}** (${p.status}, started ${p.started}): ${p.tagline}${p.coCreator ? ` Co-created with ${p.coCreator.name}.` : ''}${p.proof ? ` Evidence: ${p.proof}.` : ''} ${links}`;
     }),
     '',
     '## Notable open source contributions',
@@ -33,11 +32,6 @@ export function GET() {
     '## Writing',
     '',
     ...getPosts().map((w) => `- [${w.title}](${SITE}/writing/${w.slug}/) (${w.date}): ${w.summary}`),
-    '',
-    '## Reading',
-    '',
-    `Books: ${reading.filter((r) => r.kind === 'read').map((r) => `${r.title} by ${r.author}`).join('; ')}.`,
-    `Papers: ${reading.filter((r) => r.kind === 'paper').map((r) => r.title).join('; ')}.`,
     '',
     '## Elsewhere',
     '',

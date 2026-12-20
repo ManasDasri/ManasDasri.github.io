@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import XenoChat, { Words } from './XenoChat';
 
 const STOPS = [
-  {},
-  { at: '#work', say: 'everything Manas has built, year by year. click any file to look inside.' },
+  { at: '#work', say: 'hi, i’m xeno! this is everything Manas has built. click any file to look inside.' },
   { at: '#open-source', say: 'fixes that got merged into other people’s projects. each one links to the real pull request.' },
   { at: '#activity', say: 'green squares are days with work on GitHub. greener means busier.' },
   { at: '#main > footer', say: 'Manas also writes a blog. it’s called braincache.', link: ['/writing/', 'read it'] },
@@ -18,9 +16,7 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export default function Xeno() {
   const [step, setStep] = useState(null);
   const [duck, setDuck] = useState(false);
-  const [log, setLog] = useState([]);
-  const [busy, setBusy] = useState(false);
-  const bot = useRef(null), next = useRef(null), open = useRef(false), joy = useRef(0);
+  const bot = useRef(null), next = useRef(null), open = useRef(false), joy = useRef(0), moving = useRef(false);
   const stop = STOPS[step];
   open.current = step !== null;
 
@@ -30,12 +26,14 @@ export default function Xeno() {
     mood('happy');
     joy.current = setTimeout(() => { joy.current = 0; mood('calm'); }, 1300);
   };
-  const go = (to) => {
-    if (duck) return;
-    setDuck(true);
-    setTimeout(() => { setDuck(false); setStep(to); }, still() ? 0 : 240);
+  const go = (to, wait = 0) => {
+    if (moving.current) return;
+    moving.current = true;
+    setTimeout(() => {
+      setDuck(true);
+      setTimeout(() => { moving.current = false; setDuck(false); setStep(to); }, still() ? 0 : 240);
+    }, still() ? 0 : wait);
   };
-  const leave = () => (step ? go(null) : setStep(null));
 
   useEffect(() => {
     let raf = 0, x = 0, y = 0, nap;
@@ -75,36 +73,33 @@ export default function Xeno() {
   useEffect(() => {
     if (step === null) return;
     next.current?.focus({ preventScroll: true });
-    if (stop.at) {
-      const r = document.querySelector(stop.at).getBoundingClientRect();
-      scrollTo({ top: scrollY + (stop.low ? r.bottom : r.top) - 306, behavior: still() ? 'instant' : 'smooth' });
-    }
-    const esc = (e) => e.key === 'Escape' && leave();
+    const r = document.querySelector(stop.at).getBoundingClientRect();
+    scrollTo({ top: scrollY + (stop.low ? r.bottom : r.top) - 306, behavior: still() ? 'instant' : 'smooth' });
+    const esc = (e) => e.key === 'Escape' && go(null);
     addEventListener('keydown', esc);
     return () => removeEventListener('keydown', esc);
   }, [step]);
 
-  const said = stop?.say ?? log.findLast((m) => m.who === 'xeno')?.say ?? 'hi, i’m xeno! ask me anything about Manas';
+  const words = stop?.say.split(' ') ?? [];
   const body = (
-    <div key={step || 0} className="xeno" data-step={step ?? undefined} data-duck={duck || undefined} data-think={(busy && step === 0) || undefined} data-on-top={(stop?.at && !stop.low) || undefined} style={{ '--n': Math.ceil(said.split(' ').length * 0.36) }}>
-      {step > 0 && (
+    <div key={step ?? 'home'} className="xeno" data-step={step ?? undefined} data-duck={duck || undefined} data-on-top={(stop && !stop.low) || undefined} style={{ '--n': Math.ceil(words.length * 0.36) }}>
+      {stop && (
         <div className="xeno-say" role="group" aria-label="Xeno, your tour guide">
-          <p aria-live="polite"><Words say={stop.say} /></p>
+          <p aria-live="polite">{words.map((w, i) => <span key={i} style={{ '--i': i }}>{w} </span>)}</p>
           <div className="xeno-acts">
             {step === LAST
               ? <button ref={next} type="button" className="xeno-go" onClick={() => { go(null); scrollTo({ top: 0, behavior: still() ? 'instant' : 'smooth' }); }}>back to the top</button>
               : <button ref={next} type="button" className="xeno-go" onClick={() => go(step + 1)}>next</button>}
             {stop.link && <a href={stop.link[0]} className="xeno-link">{stop.link[1]}</a>}
-            {step < LAST && <button type="button" className="xeno-no" onClick={leave}>stop</button>}
-            <span className="xeno-count">{step}/{LAST}</span>
+            {step < LAST && <button type="button" className="xeno-no" onClick={() => go(null)}>stop</button>}
+            <span className="xeno-count">{step + 1}/{STOPS.length}</span>
           </div>
         </div>
       )}
-      <button ref={bot} type="button" className="bot" aria-label="Text Xeno, the tour guide" aria-expanded={step !== null} onClick={() => { hi(); if (!step) setStep(step === null ? 0 : null); }}>
-        {step === null && <span className="xeno-hint" aria-hidden="true">text me!</span>}
-        {step === 0 && !busy && <svg key={log.length} className="xeno-voice" viewBox="0 0 24 34" aria-hidden="true"><path d="M20 4L12 1M16 15L4 14M18 27L9 32" /></svg>}
+      <button ref={bot} type="button" className="bot" aria-label={stop ? 'Xeno' : 'Take a tour with Xeno'} onClick={() => { hi(); if (!stop) go(0, 750); }}>
+        {!stop && <span className="xeno-hint" aria-hidden="true">want a tour?</span>}
         <span className="bot-clip" aria-hidden="true">
-          <span className="bot-head"><span className="bot-body"><span className="bot-eyes"><i /><i /><b key={log.length} /></span></span></span>
+          <span className="bot-head"><span className="bot-body"><span className="bot-eyes"><i /><i /><b /></span></span></span>
         </span>
         <span className="bot-paw" aria-hidden="true" />
         <span className="bot-paw" aria-hidden="true" />
@@ -112,10 +107,5 @@ export default function Xeno() {
       </button>
     </div>
   );
-  return (
-    <>
-      <XenoChat open={step === 0} log={log} setLog={setLog} busy={busy} setBusy={setBusy} onTour={() => go(1)} onClose={leave} />
-      {stop?.at ? createPortal(body, document.querySelector(stop.at)) : body}
-    </>
-  );
+  return stop ? createPortal(body, document.querySelector(stop.at)) : body;
 }
