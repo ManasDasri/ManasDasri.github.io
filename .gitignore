@@ -4,3 +4,5 @@ out/
 .DS_Store
 public/pdf.worker.min.mjs
 lib/campTalk.json
+.dev.vars
+.wrangler/

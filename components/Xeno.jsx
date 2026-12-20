@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import XenoChat, { Words } from './XenoChat';
 
 const STOPS = [
-  { say: 'hi, i’m xeno! i live here. want the tour?' },
+  {},
   { at: '#work', say: 'everything Manas has built, year by year. click any file to look inside.' },
   { at: '#open-source', say: 'fixes that got merged into other people’s projects. each one links to the real pull request.' },
   { at: '#activity', say: 'green squares are days with work on GitHub. greener means busier.' },
@@ -17,6 +18,8 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export default function Xeno() {
   const [step, setStep] = useState(null);
   const [duck, setDuck] = useState(false);
+  const [log, setLog] = useState([]);
+  const [busy, setBusy] = useState(false);
   const bot = useRef(null), next = useRef(null), open = useRef(false), joy = useRef(0);
   const stop = STOPS[step];
   open.current = step !== null;
@@ -81,26 +84,31 @@ export default function Xeno() {
     return () => removeEventListener('keydown', esc);
   }, [step]);
 
-  const words = stop?.say.split(' ') ?? [];
+  const said = stop?.say ?? log.findLast((m) => m.who === 'xeno')?.say ?? 'hi, i’m xeno! ask me anything about Manas';
   const body = (
-    <div key={step || 0} className="xeno" data-step={step ?? undefined} data-duck={duck || undefined} data-on-top={(stop?.at && !stop.low) || undefined} style={{ '--n': Math.ceil(words.length * 0.36) }}>
-      {stop && (
+    <div key={step || 0} className="xeno" data-step={step ?? undefined} data-duck={duck || undefined} data-think={(busy && step === 0) || undefined} data-on-top={(stop?.at && !stop.low) || undefined} style={{ '--n': Math.ceil(said.split(' ').length * 0.36) }}>
+      {step === 0 && (
+        <div className="xeno-say xeno-chat" role="group" aria-label="Chat with Xeno">
+          <XenoChat log={log} setLog={setLog} busy={busy} setBusy={setBusy} onTour={() => go(1)} onClose={leave} />
+        </div>
+      )}
+      {step > 0 && (
         <div className="xeno-say" role="group" aria-label="Xeno, your tour guide">
-          <p aria-live="polite">{words.map((w, i) => <span key={i} style={{ '--i': i }}>{w} </span>)}</p>
+          <p aria-live="polite"><Words say={stop.say} /></p>
           <div className="xeno-acts">
             {step === LAST
               ? <button ref={next} type="button" className="xeno-go" onClick={() => { go(null); scrollTo({ top: 0, behavior: still() ? 'instant' : 'smooth' }); }}>back to the top</button>
-              : <button ref={next} type="button" className="xeno-go" onClick={() => go(step + 1)}>{step ? 'next' : 'show me around'}</button>}
+              : <button ref={next} type="button" className="xeno-go" onClick={() => go(step + 1)}>next</button>}
             {stop.link && <a href={stop.link[0]} className="xeno-link">{stop.link[1]}</a>}
-            {step < LAST && <button type="button" className="xeno-no" onClick={leave}>{step ? 'stop' : 'not now'}</button>}
-            {step > 0 && <span className="xeno-count">{step}/{LAST}</span>}
+            {step < LAST && <button type="button" className="xeno-no" onClick={leave}>stop</button>}
+            <span className="xeno-count">{step}/{LAST}</span>
           </div>
         </div>
       )}
-      <button ref={bot} type="button" className="bot" aria-label="Xeno, the tour guide" aria-expanded={step !== null} onClick={() => { hi(); if (!step) setStep(step === null ? 0 : null); }}>
-        {step === null && <span className="xeno-hint" aria-hidden="true">want a tour?</span>}
+      <button ref={bot} type="button" className="bot" aria-label="Text Xeno, the tour guide" aria-expanded={step !== null} onClick={() => { hi(); if (!step) setStep(step === null ? 0 : null); }}>
+        {step === null && <span className="xeno-hint" aria-hidden="true">text me!</span>}
         <span className="bot-clip" aria-hidden="true">
-          <span className="bot-head"><span className="bot-body"><span className="bot-eyes"><i /><i /><b /></span></span></span>
+          <span className="bot-head"><span className="bot-body"><span className="bot-eyes"><i /><i /><b key={log.length} /></span></span></span>
         </span>
         <span className="bot-paw" aria-hidden="true" />
         <span className="bot-paw" aria-hidden="true" />

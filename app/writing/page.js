@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function WritingIndex() {
   return (
-    <PageShell title="Writing" intro={<>Notes on developer tools, open source and machine learning, as I go. <span className="page-aka"><img src="/braincache.webp" alt="" width="48" height="48" className="braincache-logo" />this is braincache, my blog.</span></>} doodle="writing" flush>
+    <PageShell title="Writing" intro={<>Notes on developer tools, open source and machine learning, as I go. <span className="page-aka"><span className="braincache-logo" aria-hidden="true" />this is braincache, my blog.</span></>} doodle="writing" flush>
       <PostList />
     </PageShell>
   );
