@@ -287,51 +287,45 @@ body::before {
 @property --ly { syntax: '<number>'; inherits: true; initial-value: 0; }
 .xeno { position: absolute; z-index: 1; right: 1.5rem; bottom: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 18px; pointer-events: none; }
 .xeno[data-step] { z-index: 24; }
-.xeno[data-tour] { bottom: calc(100% - var(--line, 0px)); will-change: translate; }
-.xeno[data-tour], .xeno[data-here] { --peek: none; --paw: none; }
+.xeno[data-on-top] { bottom: 100%; animation: xeno-hold calc(var(--wait) + 0.6s); }
 .xeno > * { pointer-events: auto; }
+body:has(.xeno[data-gliding]) #work { pointer-events: none; }
 .bot { --lx: 0; --ly: 0; position: relative; width: 88px; height: 54px; zoom: 0.78; transition: --lx 0.2s ease-out, --ly 0.2s ease-out; }
 @media (min-width: 640px) { .xeno { right: 2.25rem; } .bot { zoom: 1; } }
-.bot-clip { position: absolute; inset: -30px -12px 0; clip-path: inset(0); transition: clip-path 0.2s; }
-.xeno[data-air] .bot-clip { clip-path: inset(0 0 -24px); }
-.xeno[data-air] .bot-body { border-radius: 44px 44px 42px 42px / 40px 40px 30px 30px; }
-.xeno[data-air] .bot-paw { translate: 0 13px; }
-.xeno[data-air] .bot { --lx: 0 !important; --ly: 0.9 !important; }
-.xeno[data-air='up'] .bot { --ly: -1 !important; }
-.xeno[data-out] .xeno-say { opacity: 0; scale: 0.96; }
-.bot-head { position: absolute; inset: 30px 12px -16px; transform-origin: 50% 100%; rotate: calc(var(--lx) * 6deg); transition: translate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); animation: var(--peek, bot-peek) 0.6s 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
+.bot-clip { position: absolute; inset: -30px -12px 0; overflow: hidden; }
+.bot-head { position: absolute; inset: 30px 12px -16px; transform-origin: 50% 100%; rotate: calc(var(--lx) * 6deg); transition: translate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); animation: bot-peek 0.6s var(--wait, 0.6s) cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
 .bot-head::before, .bot-head::after { content: ''; position: absolute; top: -3px; left: 11px; width: 19px; height: 19px; border-radius: 50%; background: #39393d; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2), inset 0 1.5px 1px rgb(255 255 255 / 0.25); }
 .bot-head::after { left: auto; right: 11px; }
-.bot-body { position: absolute; z-index: 1; inset: 0; transition: border-radius 0.2s; border-radius: 44px 44px 0 0 / 40px 40px 0 0; background: radial-gradient(46px 30px at calc(50% + var(--lx) * 24px) calc(14% + var(--ly) * 8px), #5b5b61, transparent), linear-gradient(#2b2b2e, #0e0e0f 78%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13), inset 0 1.5px 1px rgb(255 255 255 / 0.3); }
+.bot-body { position: absolute; z-index: 1; inset: 0; border-radius: 44px 44px 0 0 / 40px 40px 0 0; background: radial-gradient(46px 30px at calc(50% + var(--lx) * 24px) calc(14% + var(--ly) * 8px), #5b5b61, transparent), linear-gradient(#2b2b2e, #0e0e0f 78%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13), inset 0 1.5px 1px rgb(255 255 255 / 0.3); }
 .bot-eyes { position: absolute; inset: 0 0 16px; display: flex; align-items: center; justify-content: center; gap: 20px; translate: calc(var(--lx) * 12px) calc(var(--ly) * 7px + 5px); }
 .bot-eyes i { --turn: calc(1 - max(0, var(--lx)) * 0.26); width: 13px; height: 18px; border: 0 solid #fff; border-radius: 7px; background: #fff; scale: var(--turn) 1; transition: width 0.18s, height 0.18s; animation: bot-blink 5.6s infinite; }
 .bot-eyes i:first-child { --turn: calc(1 + min(0, var(--lx)) * 0.26); }
 .bot-eyes b { position: absolute; top: calc(50% + 7px); left: calc(50% - 4px); width: 8px; height: 5px; border: 2px solid #fff; border-top: 0; border-radius: 0 0 6px 6px; opacity: 0; }
 .xeno[data-step] .bot-eyes b { opacity: 1; animation: xeno-talk 0.25s calc(var(--wait) + 0.15s) var(--n); }
-.bot-paw { position: absolute; left: 9px; bottom: -5px; width: 18px; height: 11px; border-radius: 7px 7px 6px 6px; background: linear-gradient(#3a3a3e, #1a1a1b); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); transform-origin: 50% 100%; transition: scale 0.2s, translate 0.25s; animation: var(--paw, bot-paw) 0.35s 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+.bot-paw { position: absolute; left: 9px; bottom: -5px; width: 18px; height: 11px; border-radius: 7px 7px 6px 6px; background: linear-gradient(#3a3a3e, #1a1a1b); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); transform-origin: 50% 100%; transition: scale 0.2s; animation: bot-paw 0.35s var(--wait, 0.45s) cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
 .bot-paw + .bot-paw { left: auto; right: 9px; }
 .bot-z { position: absolute; right: -4px; top: -8px; font: 400 17px/1 'Shadows Into Light', cursive; color: rgb(var(--c-text)); opacity: 0; }
 .bot[data-mood='near'] .bot-eyes i { width: 15px; height: 21px; }
 .bot[data-mood='near'] .bot-head { translate: 0 -4px; }
-.bot[data-mood='happy'] .bot-head { animation: var(--peek, bot-peek) 0.6s 0.6s backwards, bot-hop 0.5s cubic-bezier(0.3, 0.7, 0.4, 1) 2; }
+.bot[data-mood='happy'] .bot-head { animation: bot-peek 0.6s var(--wait, 0.6s) backwards, bot-hop 0.5s cubic-bezier(0.3, 0.7, 0.4, 1) 2; }
 .bot[data-mood='happy'] .bot-eyes i { width: 16px; height: 10px; border-width: 4px 4px 0; border-radius: 10px 10px 0 0; background: none; transition: none; animation: none; }
 .bot[data-mood='happy'] .bot-eyes b { opacity: 1; }
-.bot[data-mood='happy'] .bot-paw + .bot-paw { animation: var(--paw, bot-paw) 0.35s 0.45s backwards, bot-wave 1.2s ease-in-out; }
+.bot[data-mood='happy'] .bot-paw + .bot-paw { animation: bot-paw 0.35s var(--wait, 0.45s) backwards, bot-wave 1.2s ease-in-out; }
 .bot[data-mood='asleep'] { --lx: 0 !important; --ly: 0.5 !important; transition-duration: 0.8s; }
-.bot[data-mood='asleep'] .bot-head { translate: 0 9px; transition: translate 0.9s ease-in-out; animation: var(--peek, bot-peek) 0.6s 0.6s backwards, bot-breathe 3.6s 0.9s ease-in-out infinite; }
+.bot[data-mood='asleep'] .bot-head { translate: 0 9px; transition: translate 0.9s ease-in-out; animation: bot-peek 0.6s var(--wait, 0.6s) backwards, bot-breathe 3.6s 0.9s ease-in-out infinite; }
 .bot[data-mood='asleep'] .bot-eyes i { width: 14px; height: 3px; animation: none; }
 .bot[data-mood='asleep'] .bot-z { animation: bot-z 3.6s 1s ease-out infinite; }
 .bot:focus-visible { outline: 2px solid rgb(var(--c-text)); outline-offset: 6px; }
-.xeno[data-duck] .bot-head { translate: 0 80px; transition: translate 0.22s ease-in; }
+.xeno[data-duck] .bot-head { translate: 0 80px; transition: translate 0.26s cubic-bezier(0.5, 0, 0.9, 0.5); }
 .xeno[data-duck] .bot-paw { scale: 1 0; }
 .xeno-hint { position: absolute; right: calc(100% + 12px); bottom: 10px; white-space: nowrap; font: 400 17px/1 'Shadows Into Light', cursive; color: rgb(var(--c-text)); animation: hint-in 0.45s 1.2s backwards; }
 .bot:hover .xeno-hint { text-decoration: underline 1px; text-underline-offset: 4px; }
 @media (max-width: 639px) { .xeno-hint { font-size: 22px; } }
-.xeno-say { position: relative; width: max-content; max-width: 236px; padding: 0.7rem 0.9rem 0.75rem; border: 1px solid rgb(var(--c-text) / 0.28); border-radius: 18px; background: rgb(var(--c-paper)); box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.5); transform-origin: calc(100% - 44px) 100%; transition: opacity 0.15s, scale 0.15s; animation: xeno-say 0.45s var(--wait, 0s) cubic-bezier(0.34, 1.5, 0.64, 1) backwards; }
+.xeno-say { position: relative; width: max-content; max-width: 236px; padding: 0.7rem 0.9rem 0.75rem; border: 1px solid rgb(var(--c-text) / 0.28); border-radius: 18px; background: rgb(var(--c-paper)); box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.5); transform-origin: calc(100% - 44px) 100%; transition: opacity 0.15s; animation: xeno-say 0.45s calc(var(--wait) + 0.12s) cubic-bezier(0.34, 1.5, 0.64, 1) backwards; }
 .xeno-say::after { content: ''; position: absolute; right: 36px; bottom: -6px; width: 11px; height: 11px; rotate: 45deg; background: inherit; border: inherit; border-width: 0 1px 1px 0; border-radius: 0 0 3px 0; }
 .xeno[data-duck] .xeno-say { opacity: 0; }
 .xeno-say p { margin: 0; font-size: 14px; line-height: 1.45; color: rgb(var(--c-text)); }
-.xeno-say p span { animation: xeno-word 0.25s calc(var(--wait) + 0.12s + var(--i) * 0.05s) backwards; }
+.xeno-say p span { animation: xeno-word 0.25s calc(var(--wait) + 0.25s + var(--i) * 0.05s) backwards; }
 .xeno-acts { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.55rem; font-size: 12.5px; color: rgb(var(--c-mute)); }
 .xeno-acts button, .xeno-link { position: relative; white-space: nowrap; }
 .xeno-acts button::after, .xeno-link::after { content: ''; position: absolute; inset: -9px -5px; }
@@ -351,6 +345,7 @@ body::before {
 @keyframes open-tick-again { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
 @keyframes xeno-talk { 50% { height: 8px; border-top: 2px solid #fff; border-radius: 5px; } }
 @keyframes xeno-say { from { opacity: 0; transform: scale(0.7) translateY(10px); } }
+@keyframes xeno-hold { from, to { pointer-events: auto; } }
 @keyframes xeno-word { from { opacity: 0; } }
 @keyframes bot-peek { from { translate: 0 80px; } }
 @keyframes bot-paw { from { transform: scaleY(0); } }

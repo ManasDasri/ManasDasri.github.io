@@ -530,7 +530,7 @@ export default function RisoScene({ scene = 'sky', className = '', children }) {
     let raf = 0, last = 0, visible = true;
     const frame = (now) => {
       raf = 0;
-      if (document.querySelector('.xeno[data-air]')) return schedule();
+      if (document.querySelector('.xeno[data-gliding]')) return schedule();
       if (moving && now - last < 33) return schedule();
       last = now;
       gl.uniform1f(u.t, moving ? (now - start) / 1000 : 20);
