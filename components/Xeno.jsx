@@ -87,11 +87,6 @@ export default function Xeno() {
   const said = stop?.say ?? log.findLast((m) => m.who === 'xeno')?.say ?? 'hi, i’m xeno! ask me anything about Manas';
   const body = (
     <div key={step || 0} className="xeno" data-step={step ?? undefined} data-duck={duck || undefined} data-think={(busy && step === 0) || undefined} data-on-top={(stop?.at && !stop.low) || undefined} style={{ '--n': Math.ceil(said.split(' ').length * 0.36) }}>
-      {step === 0 && (
-        <div className="xeno-say xeno-chat" role="group" aria-label="Chat with Xeno">
-          <XenoChat log={log} setLog={setLog} busy={busy} setBusy={setBusy} onTour={() => go(1)} onClose={leave} />
-        </div>
-      )}
       {step > 0 && (
         <div className="xeno-say" role="group" aria-label="Xeno, your tour guide">
           <p aria-live="polite"><Words say={stop.say} /></p>
@@ -107,6 +102,7 @@ export default function Xeno() {
       )}
       <button ref={bot} type="button" className="bot" aria-label="Text Xeno, the tour guide" aria-expanded={step !== null} onClick={() => { hi(); if (!step) setStep(step === null ? 0 : null); }}>
         {step === null && <span className="xeno-hint" aria-hidden="true">text me!</span>}
+        {step === 0 && !busy && <svg key={log.length} className="xeno-voice" viewBox="0 0 24 34" aria-hidden="true"><path d="M20 4L12 1M16 15L4 14M18 27L9 32" /></svg>}
         <span className="bot-clip" aria-hidden="true">
           <span className="bot-head"><span className="bot-body"><span className="bot-eyes"><i /><i /><b key={log.length} /></span></span></span>
         </span>
@@ -116,5 +112,10 @@ export default function Xeno() {
       </button>
     </div>
   );
-  return stop?.at ? createPortal(body, document.querySelector(stop.at)) : body;
+  return (
+    <>
+      <XenoChat open={step === 0} log={log} setLog={setLog} busy={busy} setBusy={setBusy} onTour={() => go(1)} onClose={leave} />
+      {stop?.at ? createPortal(body, document.querySelector(stop.at)) : body}
+    </>
+  );
 }

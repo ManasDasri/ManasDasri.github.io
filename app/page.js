@@ -113,7 +113,6 @@ export default async function Home() {
   return (
     <Shell tall index={INDEX}>
         <section className="relative px-6 sm:px-9 pt-8 pb-[4.5rem] sm:pb-10">
-          <Xeno />
           <div className="rise flex items-end gap-5" style={{ '--i': 1 }}>
             <Avatar />
             <div className="pb-1 min-w-0">
@@ -146,6 +145,7 @@ export default async function Home() {
             <DocLink doc="resume" className="btn">Resume</DocLink>
             <a href="/recruiter/" className="btn">Recruiter view</a>
           </div>
+          <Xeno />
         </section>
 
         <section id="about" className="hatch-top px-6 sm:px-9 pt-10 pb-12">

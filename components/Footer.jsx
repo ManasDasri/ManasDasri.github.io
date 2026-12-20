@@ -28,6 +28,7 @@ const CREDITS = [
   ]],
   ['Sound', [
     ['Mechanical keyboard by haratman (CC0)', 'https://freesound.org/people/haratman/sounds/404493/'],
+    ['Light switch by ChrisTutorials (CC0)', 'https://freesound.org/people/ChrisTutorials/sounds/440499/'],
   ]],
   ['Data', [
     ['GitHub API', 'https://docs.github.com/en/rest'],

@@ -326,25 +326,37 @@ body::before {
 .xeno[data-duck] .xeno-say { opacity: 0; }
 .xeno-say p { margin: 0; font-size: 14px; line-height: 1.45; color: rgb(var(--c-text)); }
 .xeno-say p span { animation: xeno-word 0.18s calc(0.4s + var(--i) * 0.09s) backwards; }
-.xeno-chat { width: min(288px, calc(100vw - 3rem)); max-width: none; }
-.xeno-log { display: flex; flex-direction: column; gap: 0.5rem; max-height: min(232px, 34vh); margin-inline: -0.3rem; padding-inline: 0.3rem; overflow-y: auto; overscroll-behavior: contain; overflow-wrap: anywhere; scrollbar-width: thin; }
-.xeno-log .xeno-you { align-self: flex-end; max-width: 85%; padding: 0.3rem 0.7rem; border-radius: 14px 14px 4px 14px; background: rgb(var(--c-text) / 0.1); font-size: 13.5px; animation: hint-in 0.25s; }
-.xeno-dots { display: flex; gap: 4px; height: 20px; align-items: center; }
-.xeno-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgb(var(--c-text)); animation: xeno-dot 1s infinite; }
+.xeno-talk { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 0.45s cubic-bezier(0.3, 1, 0.4, 1), margin 0.45s cubic-bezier(0.3, 1, 0.4, 1), opacity 0.3s, visibility 0s 0.45s; }
+.xeno-talk[data-open] { grid-template-rows: 1fr; visibility: visible; opacity: 1; margin-bottom: -4.5rem; transition-delay: 0s; }
+body:has(.xeno[data-on-top]) .xeno-talk { transition: none; }
+.xeno-fold { min-height: 0; overflow: hidden; }
+.xeno-page { padding-top: 2.1rem; }
+.xeno-words { display: flex; flex-direction: column; gap: 0.35rem; max-width: 56ch; }
+.xeno-words[data-asked] { min-height: 6.6rem; }
+.xeno-words p { margin: 0; overflow-wrap: anywhere; }
+.xeno-asked { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 400 19px/1.25 'Shadows Into Light', cursive; color: rgb(var(--c-mute)); }
+.xeno-answer { font-size: 16.5px; line-height: 1.5; letter-spacing: -0.005em; color: rgb(var(--c-text)); }
+.xeno-answer span { animation: xeno-word 0.2s calc(0.2s + var(--i) * 0.03s) backwards; }
+.xeno-answer .xeno-link { animation: xeno-word 0.3s calc(0.25s + var(--i) * 0.03s) backwards; }
+.xeno-words .xeno-dots { display: flex; gap: 5px; height: 25px; align-items: center; }
+.xeno-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--c-text)); animation: xeno-dot 1s infinite; }
 .xeno-dots i:nth-child(2) { animation-delay: 0.15s; }
 .xeno-dots i:nth-child(3) { animation-delay: 0.3s; }
-.xeno-log p span { animation-delay: calc(0.15s + var(--i) * 0.05s); }
-.xeno-log .xeno-link { animation: xeno-word 0.3s calc(0.2s + var(--i) * 0.05s) backwards; }
-.xeno-ready { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
-.xeno-ready button { padding: 0.28rem 0.65rem; border: 1px solid rgb(var(--c-line)); border-radius: 99px; font-size: 12.5px; color: rgb(var(--c-text) / 0.85); }
-.xeno-ready button:hover { border-color: rgb(var(--c-text) / 0.5); }
-.xeno-ask { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.65rem; padding: 0.2rem 0.2rem 0.2rem 0.8rem; border: 1px solid rgb(var(--c-text) / 0.22); border-radius: 99px; }
-.xeno-ask:focus-within { border-color: rgb(var(--c-text) / 0.65); }
-.xeno-ask input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; font-size: 14px; color: rgb(var(--c-text)); }
-.xeno-ask input::placeholder { color: rgb(var(--c-mute)); }
-.xeno-ask button { flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgb(var(--c-text)); color: rgb(var(--c-paper)); font-size: 14px; line-height: 1; transition: opacity 0.15s; }
+.xeno-try { display: flex; flex-wrap: wrap; gap: 0.2rem 0.95rem; margin-top: 0.9rem; font-size: 13px; }
+.xeno-try button { padding: 0.25rem 0; color: rgb(var(--c-mute)); text-decoration: underline dashed 1px rgb(var(--c-text) / 0.3); text-underline-offset: 5px; transition: color 0.15s; }
+.xeno-try button:hover { color: rgb(var(--c-text)); text-decoration-style: solid; }
+.xeno-ask { display: flex; align-items: center; gap: 0.6rem; height: 50px; margin: 0.35rem 92px 0 0; scroll-margin: 8rem 0; }
+.xeno-ask input { flex: 1; min-width: 0; height: 100%; padding: 8px 0 0; border: 0; outline: 0; background: none; font: 400 23px/1 'Shadows Into Light', cursive; color: rgb(var(--c-text)); caret-color: rgb(var(--c-text)); }
+.xeno-ask input::placeholder { color: rgb(var(--c-mute)); opacity: 1; }
+.xeno-ask { background: linear-gradient(rgb(var(--c-text)), rgb(var(--c-text))) 0 100% / 0 1px no-repeat; transition: background-size 0.5s cubic-bezier(0.3, 1, 0.4, 1); }
+.xeno-ask:focus-within { background-size: 100% 1px; }
+.xeno-ask button { flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgb(var(--c-text)); color: rgb(var(--c-paper)); font-size: 15px; line-height: 1; }
 .xeno-ask button:disabled { opacity: 0.3; }
-.xeno-note { margin-left: auto; font-size: 11px; }
+.xeno-note { flex: none; padding-top: 10px; font-size: 11px; color: rgb(var(--c-mute)); }
+.xeno-voice { position: absolute; right: calc(100% + 5px); bottom: 24px; width: 19px; fill: none; stroke: rgb(var(--c-text)); stroke-width: 2.4; stroke-linecap: round; animation: xeno-voice 0.25s 0.2s steps(2) var(--n) both; }
+@media (min-width: 640px) { .xeno-talk[data-open] { margin-bottom: -2.5rem; } .xeno-try { padding-right: 128px; } .xeno-ask { margin-right: 124px; } }
+@media (max-width: 359px) { .xeno-ask .xeno-note { display: none; } }
+@media (hover: none) { .xeno-try button { padding-block: 0.5rem; } .xeno-ask button { width: 38px; height: 38px; } }
 .xeno[data-think] .bot { --lx: -0.45 !important; --ly: -1 !important; }
 @media (hover: none) { .xeno-ask input { font-size: 16px; } .xeno-ask button { width: 36px; height: 36px; } .xeno-ready button { padding-block: 0.45rem; } }
 .xeno-acts { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.55rem; font-size: 12.5px; color: rgb(var(--c-mute)); }
@@ -365,6 +377,7 @@ body::before {
 @keyframes open-tick-again { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
 @keyframes xeno-talk { 50% { height: 8px; border-top: 2px solid #fff; border-radius: 5px; } }
 @keyframes xeno-say { from { opacity: 0; transform: scale(0.7) translateY(10px); } }
+@keyframes xeno-voice { from { opacity: 1; } to { opacity: 0; } }
 @keyframes xeno-dot { 30% { translate: 0 -4px; } 60% { translate: none; } }
 @keyframes xeno-word { from { opacity: 0; } }
 @keyframes bot-peek { from { translate: 0 80px; } }
@@ -374,7 +387,7 @@ body::before {
 @keyframes bot-wave { 0%, 100% { transform: none; } 15%, 45%, 75% { transform: translate(9px, -25px) rotate(28deg); } 30%, 60% { transform: translate(5px, -25px) rotate(-12deg); } }
 @keyframes bot-breathe { 50% { transform: scale(1.02, 1.05); } }
 @keyframes bot-z { 0% { opacity: 0; transform: translate(-6px, 8px) scale(0.6); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translate(9px, -16px) scale(1.15); } }
-@media (prefers-reduced-motion: reduce) { .xeno *, .xeno *::before, .xeno *::after, .open-to-tick { transition: none !important; animation: none !important; } .bot, .bot *, .bot[data-mood] .bot-head, .bot[data-mood] .bot-paw, .bot[data-mood] .bot-eyes i, .bot[data-mood] .bot-z { transition: none; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .xeno *, .xeno *::before, .xeno *::after, .xeno-talk, .xeno-talk *, .open-to-tick { transition: none !important; animation: none !important; } .bot, .bot *, .bot[data-mood] .bot-head, .bot[data-mood] .bot-paw, .bot[data-mood] .bot-eyes i, .bot[data-mood] .bot-z { transition: none; animation: none !important; } }
 
 .bookcase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .book-slot { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }

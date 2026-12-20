@@ -6,7 +6,7 @@ import { Mail } from 'jiggicons-react';
 import { readTheme, setTheme } from '@/lib/themes';
 import Goo from './Goo';
 import Ink from './Ink';
-import { keySound, loadKeys } from './keysound';
+import { keySound, loadKeys, warmFlick } from './keysound';
 
 const EMAIL = 'dasarimanas049@gmail.com';
 
@@ -94,6 +94,9 @@ export function TopNav() {
         </a>
         <button
           type="button"
+          onPointerEnter={warmFlick}
+          onPointerDown={warmFlick}
+          onFocus={warmFlick}
           onClick={(e) => setTheme(dark ? 'light' : 'dark', e.currentTarget)}
           className="theme-bulb w-8 h-8 flex items-center justify-center rounded-full text-text/80 hover:bg-raised hover:text-text"
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
