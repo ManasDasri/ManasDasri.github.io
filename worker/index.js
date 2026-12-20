@@ -2,6 +2,7 @@ const SITE = 'https://www.nyxenn.xyz';
 const ORIGINS = [SITE, 'http://localhost:4173'];
 const MODELS = ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b'];
 const DAILY = 20;
+const TOTAL = 180;
 const EMAIL = 'mailto:dasarimanas049@gmail.com';
 const OFF_TOPIC = 'i only know Manas stuff. ask me about the projects, the open source work, or how to get in touch.';
 
@@ -26,13 +27,30 @@ const reply = (origin, status, body) =>
     headers: { 'content-type': 'application/json', 'cache-control': 'no-store', vary: 'origin', 'access-control-allow-origin': origin, 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' },
   });
 
-async function spend(ip) {
-  const key = new Request(`https://xeno.nyxenn.xyz/count/${encodeURIComponent(ip)}/${new Date().toISOString().slice(0, 10)}`);
-  const n = Number((await (await caches.default.match(key))?.text()) ?? 0);
-  if (n >= DAILY) return false;
-  await caches.default.put(key, new Response(String(n + 1), { headers: { 'cache-control': 'max-age=86400' } }));
-  return true;
+export function visitor(ip) {
+  if (!ip.includes(':')) return ip;
+  const [head, tail = []] = ip.split('::').map((part) => part.split(':').filter(Boolean));
+  return [...head, ...Array(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail].slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(':');
 }
+
+export class Door {
+  constructor(ctx) {
+    this.store = ctx.storage;
+  }
+  async fetch(req) {
+    const who = `ip ${await req.text()}`;
+    const mine = (await this.store.get(who)) ?? 0, all = (await this.store.get('all')) ?? 0;
+    if (mine >= DAILY || all >= TOTAL) return new Response(null, { status: 429 });
+    if ((await this.store.getAlarm()) === null) await this.store.setAlarm(new Date().setUTCHours(24, 0, 0, 0));
+    await this.store.put({ [who]: mine + 1, all: all + 1 });
+    return new Response(null, { status: 204 });
+  }
+  alarm() {
+    return this.store.deleteAll();
+  }
+}
+
+const spend = async (env, ip) => (await env.DOOR.get(env.DOOR.idFromName('door')).fetch('https://door/', { method: 'POST', body: visitor(ip) })).ok;
 
 async function ask(env, messages) {
   for (const model of MODELS) {
@@ -72,7 +90,7 @@ export default {
       .filter((m) => typeof m?.say === 'string')
       .map((m) => (m.who === 'xeno' ? { role: 'assistant', content: JSON.stringify({ about_manas: true, say: m.say.slice(0, 400), link: '' }) } : { role: 'user', content: m.say.slice(0, 300) }));
     try {
-      if (!(await spend(req.headers.get('cf-connecting-ip') ?? 'local'))) return reply(origin, 429, { error: 'limit' });
+      if (!(await spend(env, req.headers.get('cf-connecting-ip') ?? 'local'))) return reply(origin, 429, { error: 'limit' });
       const page = await fetch(`${SITE}/llms.txt`, { cf: { cacheTtl: 3600, cacheEverything: true } });
       if (!page.ok) throw new Error(`facts ${page.status}`);
       const facts = await page.text();
