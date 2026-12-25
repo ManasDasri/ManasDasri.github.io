@@ -59,15 +59,15 @@ export default async function Home() {
           </div>
         </header>
         <Surge>
-          <p>I’m a third-year CS student at Amrita. I like building developer tools, mostly in Rust, Go, Python and TypeScript, and I run machine learning experiments on the side.</p>
+          <p>I’m a third-year CS student at Amrita. The bobblehead was not an assignment. I mostly build developer tools in Rust, Go, Python and TypeScript, and run machine learning experiments on the side. The last one <a href="/projects/nerv/">came out backwards</a>, so I published that.</p>
           <p>
-            Right now it’s <a href="/projects/sprout/">Sprout</a>, which shows you and your AI agent how a codebase fits together, and <a href="/projects/atmos/">Atmos</a>, which tells you if the air outside is good enough for a walk, anywhere in India.
-            {mergedPRs ? <> I also enjoy fixing things in other people’s projects, and <a href={MERGED_PRS} {...out}>{mergedPRs} of those pull requests</a> have been merged.</> : null}
+            Right now it’s <a href="/projects/sprout/">Sprout</a>, which tells your AI agent what it’s about to break, and <a href="/projects/atmos/">Atmos</a>, which checks the air anywhere in India and tells you if the balcony is a good idea.
+            {mergedPRs ? <> I also fix things in other people’s projects. <a href={MERGED_PRS} {...out}>{mergedPRs} of those pull requests</a> have been merged, which I’m choosing to read as encouragement.</> : null}
           </p>
           <p className="intro-links">
             You can find me on {socials.slice(0, 3).map((s, i) => (
               <span key={s.label}>{['', ', ', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
-            ))}, read my <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>resume</a></span>, or just <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>book a call</a></span>.
+            ))}, read my <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>resume</a></span>, where I’m much more serious, or just <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>book a call</a></span>.
           </p>
         </Surge>
       </section>
