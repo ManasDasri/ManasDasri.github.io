@@ -76,8 +76,8 @@ const SOUNDS = {
     grain(to, t, 3400 * v, 2800 * v, 0.012, 0.1, 1.2);
     tone(to, t, 1500 * v, 1180 * v, 0.022, 0.02);
   },
-  press: (to, t, v) => snap(to, t, v, 0, 0.28),
-  release: (to, t, v) => snap(to, t, v, 0.07, 0.16),
+  press: (to, t, v) => snap(to, t, v, 0, 0.14),
+  release: (to, t, v) => snap(to, t, v, 0.07, 0.08),
   drop(to, t, v) {
     tone(to, t, 430 * v, 1150 * v, 0.09, 0.13);
     tone(to, t + 0.1, 720 * v, 1650 * v, 0.07, 0.06);
