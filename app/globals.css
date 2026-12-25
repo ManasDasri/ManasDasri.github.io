@@ -954,3 +954,12 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .hello h2 { height: 1.9rem; white-space: nowrap; }
 .hi-word { display: inline-block; letter-spacing: 0; line-height: 1.5; animation: hi 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes hi { from { opacity: 0; filter: blur(5px); transform: translateY(9px); } }
+
+.who h1 { display: flex; align-items: center; gap: 0.9rem; }
+.signature { flex: none; height: 2.9rem; width: auto; margin: -0.4rem 0; rotate: 4deg; stroke-width: 19; color: rgb(var(--c-text) / 0.8); }
+.signature path { stroke-dasharray: 1; animation: sign 2.4s 0.5s cubic-bezier(0.5, 0, 0.3, 1) backwards; }
+@keyframes sign { from { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } }
+.moons-badges { display: flex; gap: 0.7rem; margin-top: 1.1rem; animation: fade-in 0.5s ease-out; }
+.moons-badges[hidden] { display: none; }
+.moons-badges a { display: block; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); } .moons-badges a:hover { transform: translateY(-3px) scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .signature path, .moons-badges { animation: none; } }

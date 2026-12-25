@@ -59,6 +59,11 @@ export default function Moons({ years }) {
           {ring && <circle cx={ring[0]} cy={ring[1]} r={R + 1.5} />}
         </svg>
       </div>
+      {years.map((y, i) => (
+        <ul key={y.name} hidden={i !== tab} className="moons-badges" aria-label={`${y.name} badges`}>
+          {y.badges.map((b) => <li key={b.id}><a href={b.href} target="_blank" rel="noopener noreferrer" aria-label={b.name} data-tip={b.name}><img src={`/badges/${b.id}.webp`} width="44" height="44" alt="" /></a></li>)}
+        </ul>
+      ))}
     </figure>
   );
 }

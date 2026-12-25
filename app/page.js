@@ -2,6 +2,7 @@ import { GeistPixelSquare } from 'geist/font/pixel/square';
 import Shell from '@/components/Shell';
 import Bobble from '@/components/Bobble';
 import Glass from '@/components/Glass';
+import Signature from '@/components/Signature';
 import Folder, { keyOf } from '@/components/Folder';
 import Moons from '@/components/Moons';
 import Stack from '@/components/Stack';
@@ -24,11 +25,17 @@ const shown = SHOWN.map((k) => projects.find((p) => keyOf(p) === k));
 const day = (d) => new Date(d).toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const out = { target: '_blank', rel: 'noopener noreferrer' };
 
+const won = (id, name) => ({ id, name, href: `https://github.com/ManasDasri?achievement=${id}&tab=achievements` });
+const BADGES = {
+  github: [won('pull-shark', 'Pull Shark, silver'), won('pair-extraordinaire', 'Pair Extraordinaire, silver'), won('quickdraw', 'Quickdraw'), won('yolo', 'YOLO')],
+  leetcode: [{ id: 'leetcode-50', name: '50 Days Badge 2026', href: 'https://leetcode.com/u/ManasDasari/' }],
+};
+
 export default async function Home() {
   const [{ mergedPRs }, commits, leetcode] = await Promise.all([getTickerData(), getContributions(), getLeetCode('ManasDasari')]);
   const years = [
-    commits && { name: 'GitHub', icon: 'github', href: 'https://github.com/ManasDasri', unit: 'contribution', days: commits, note: `${commits.reduce((n, d) => n + d.count, 0).toLocaleString('en')} in the last year` },
-    leetcode && { name: 'LeetCode', icon: 'leetcode', href: 'https://leetcode.com/u/ManasDasari/', unit: 'submission', days: leetcode.days, note: `${leetcode.solved} problems solved` },
+    commits && { name: 'GitHub', icon: 'github', href: 'https://github.com/ManasDasri', unit: 'contribution', badges: BADGES.github, days: commits, note: `${commits.reduce((n, d) => n + d.count, 0).toLocaleString('en')} in the last year` },
+    leetcode && { name: 'LeetCode', icon: 'leetcode', href: 'https://leetcode.com/u/ManasDasari/', unit: 'submission', badges: BADGES.leetcode, days: leetcode.days, note: `${leetcode.solved} problems solved` },
   ].filter(Boolean);
 
   return (
@@ -38,7 +45,7 @@ export default async function Home() {
         <header className="who">
           <Bobble />
           <div>
-            <h1 className={GeistPixelSquare.className}>Manas Dasari</h1>
+            <h1 className={GeistPixelSquare.className}>Manas Dasari<Signature className="signature" /></h1>
             <p>Systems engineer · Bengaluru · <a href="mailto:dasarimanas049@gmail.com">dasarimanas049@gmail.com</a><CopyEmail email="dasarimanas049@gmail.com" /></p>
             <LastPlayed />
           </div>
