@@ -24,7 +24,7 @@ export function wake() {
     const data = noise.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
   }
-  return ctx.resume();
+  return Promise.all([ctx.resume(), click ?? loadClick().then((b) => b && ctx.decodeAudioData(b.slice(0))).then((b) => (click ??= b))]);
 }
 
 function shape(gain, t, attack, length, peak) {
@@ -55,19 +55,25 @@ function grain(to, t, from, end, length, peak, q = 1, attack = 0.002) {
   src.start(t, Math.random() * 0.6, length + 0.02);
 }
 
+let file, click;
+const loadClick = () => (file ??= fetch('/sounds/click.wav').then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())).catch(() => (file = null)));
+function snap(to, t, v, from, peak) {
+  if (!click) return;
+  const src = ctx.createBufferSource(), g = ctx.createGain();
+  src.buffer = click;
+  src.playbackRate.value = v;
+  g.gain.value = peak;
+  src.connect(g).connect(to);
+  src.start(t, from, 0.03);
+}
+
 const SOUNDS = {
   hover(to, t, v) {
     grain(to, t, 3400 * v, 2800 * v, 0.012, 0.1, 1.2);
     tone(to, t, 1500 * v, 1180 * v, 0.022, 0.02);
   },
-  press(to, t, v) {
-    grain(to, t, 1700 * v, 1100 * v, 0.018, 0.34);
-    tone(to, t, 230 * v, 120 * v, 0.06, 0.2);
-  },
-  release(to, t, v) {
-    grain(to, t, 3900 * v, 3300 * v, 0.01, 0.2, 1.4);
-    tone(to, t, 390 * v, 330 * v, 0.03, 0.06);
-  },
+  press: (to, t, v) => snap(to, t, v, 0, 0.42),
+  release: (to, t, v) => snap(to, t, v, 0.05, 0.24),
   drop(to, t, v) {
     tone(to, t, 430 * v, 1150 * v, 0.09, 0.13);
     tone(to, t + 0.1, 720 * v, 1650 * v, 0.07, 0.06);
@@ -103,11 +109,12 @@ export function play(name, x = innerWidth / 2) {
   setTimeout(() => pan.disconnect(), 900);
 }
 
-const HIT = 'a, button, summary, [cmdk-item], .art-ray, .art-turtle, .art-shark';
+const HIT = 'a, button, summary, label, input, [cmdk-item], .art-ray, .art-turtle, .art-shark';
 const nameOf = (el) => (el.matches('i') ? 'drop' : 'hover');
 
 export default function Sounds() {
   useEffect(() => {
+    loadClick();
     let over = null;
     const hit = (e) => e.target.closest?.(HIT);
     const enter = (e) => {

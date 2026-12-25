@@ -14,11 +14,12 @@ const TYPE = { sprout: 'tool', atmos: 'app', flow: 'app', forme: 'library', 'cla
 
 export default function Folder({ p, children }) {
   const key = keyOf(p);
+  const wide = Math.max(0, Math.min(76, Math.round((TYPE[key].length + p.name.length) * 8.4 - 112)));
   return (
     <li className="folder">
       <a href={p.slug ? `/projects/${p.slug}/` : p.link}>
         <span className="folder-box">
-          <svg viewBox="0 0 340 250" aria-hidden="true"><path d="M14.500.500H197c7 0 11 3.500 14 9.500l9 18c3 6 7 9.500 14 9.500h91.500a14 14 0 0 1 14 14v184a14 14 0 0 1-14 14h-311a14 14 0 0 1-14-14v-221a14 14 0 0 1 14-14z" /></svg>
+          <svg viewBox="0 0 340 250" aria-hidden="true"><path d={`M14.5.5H${197 + wide}c7 0 11 3.5 14 9.5l9 18c3 6 7 9.5 14 9.5h${91.5 - wide}a14 14 0 0 1 14 14v184a14 14 0 0 1-14 14h-311a14 14 0 0 1-14-14v-221a14 14 0 0 1 14-14z`} /></svg>
           <span className="folder-name">
             <Logo id={key} /><span>{TYPE[key]} /</span><b data-vt="title">{p.name}</b>
             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 9.500l7-7M3.800 2.500h5.700v5.700" /></svg>
