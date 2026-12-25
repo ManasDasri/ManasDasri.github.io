@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { hourIn, skyAt } from '@/lib/sky';
 
 
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
@@ -16,6 +17,8 @@ uniform vec3 pop;
 uniform vec3 paper;
 uniform float seed;
 uniform float motif;
+uniform vec3 pal[5];
+uniform float night;
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){
@@ -254,11 +257,13 @@ vec3 clouds(vec2 p, vec2 size){
   vec2 q = uv * 2.2 + vec2(t * .075, t * .012);
   vec2 w = vec2(fbm(q + vec2(0., t * .045)), fbm(q + vec2(5.2, 1.3) - t * .035));
   float v = fbm(q + 1.8 * w) * 1.35 - (p.y / size.y) * .55 + .02;
-  vec3 col = vec3(.039, .043, .2);
-  col = mix(col, vec3(.2, .251, .431), smoothstep(.05, .3, v));
-  col = mix(col, vec3(.29, .353, .627), smoothstep(.28, .5, v));
-  col = mix(col, vec3(.431, .498, .749), smoothstep(.48, .7, v));
-  col = mix(col, vec3(.725, .784, .949), smoothstep(.68, .95, v));
+  vec3 col = pal[0];
+  col = mix(col, pal[1], smoothstep(.05, .3, v));
+  col = mix(col, pal[2], smoothstep(.28, .5, v));
+  float clear = max(step(p.x, size.x - 255.), step(p.y, size.y * .55));
+  col += stars(p, 17., .2) * smoothstep(.42, .16, v) * night * clear * .8;
+  col = mix(col, pal[3], smoothstep(.48, .7, v));
+  col = mix(col, pal[4], smoothstep(.68, .95, v));
   return col;
 }
 
@@ -448,7 +453,7 @@ function setup(gl) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  return Object.fromEntries(['res', 'dpr', 't', 'scene', 'ink', 'pop', 'paper', 'seed', 'motif'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  return Object.fromEntries(['res', 'dpr', 't', 'scene', 'ink', 'pop', 'paper', 'seed', 'motif', 'pal', 'night'].map((n) => [n, gl.getUniformLocation(prog, n)]));
 }
 const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
 
@@ -530,7 +535,6 @@ export default function RisoScene({ scene = 'sky', className = '', children }) {
     let raf = 0, last = 0, visible = true;
     const frame = (now) => {
       raf = 0;
-      if (document.querySelector('.xeno[data-gliding]')) return schedule();
       if (moving && now - last < 33) return schedule();
       last = now;
       gl.uniform1f(u.t, moving ? (now - start) / 1000 : 20);
@@ -550,6 +554,9 @@ export default function RisoScene({ scene = 'sky', className = '', children }) {
       gl.uniform3fv(u.ink, token('text'));
       gl.uniform3fv(u.pop, token('pop'));
       gl.uniform3fv(u.paper, token('paper'));
+      const sky = skyAt(hourIn('Asia/Kolkata'));
+      gl.uniform3fv(u.pal, sky.colors);
+      gl.uniform1f(u.night, sky.night);
       last = 0;
       schedule();
     };

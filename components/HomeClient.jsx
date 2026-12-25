@@ -108,9 +108,20 @@ export function TopNav() {
   );
 }
 
+const SENDERS = [
+  [/chatgpt|openai/, 'ChatGPT'], [/claude\.ai/, 'Claude'], [/perplexity/, 'Perplexity'], [/gemini\.google/, 'Gemini'],
+  [/github\.com/, 'GitHub'], [/linkedin|lnkd\.in/, 'LinkedIn'], [/^t\.co$|^x\.com$|twitter\.com/, 'X'], [/reddit/, 'Reddit'], [/ycombinator/, 'Hacker News'],
+];
+const sender = () => {
+  const from = new URLSearchParams(location.search).get('utm_source') || (document.referrer && new URL(document.referrer).hostname) || '';
+  return SENDERS.find(([re]) => re.test(from.toLowerCase()))?.[1];
+};
+
 export function Greeting() {
   const [word, setWord] = useState(null);
   useEffect(() => {
+    const who = sender();
+    if (who) return setWord(`${who} sent you? Hi`);
     const h = new Date().getHours();
     setWord(h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening');
   }, []);

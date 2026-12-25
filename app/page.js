@@ -1,4 +1,5 @@
-import { Brain, Sprout } from 'kubai-icons-react';
+import Brain from 'kubai-icons-react/icons/brain';
+import Sprout from 'kubai-icons-react/icons/sprout';
 import Shell from '@/components/Shell';
 import Avatar from '@/components/Avatar';
 import Signature from '@/components/Signature';
@@ -11,7 +12,6 @@ import { Greeting, CopyEmail } from '@/components/HomeClient';
 import { getLeetCodeStats } from '@/lib/leetcode';
 import { getContributions, getTickerData, latestCommit, prDetails } from '@/lib/ticker';
 import OpenTo from '@/components/OpenTo';
-import Xeno from '@/components/Xeno';
 import ShippedLine from '@/components/ShippedLine';
 import Desk from '@/components/Desk';
 import OssPeek from '@/components/OssPeek';
@@ -112,7 +112,7 @@ export default async function Home() {
 
   return (
     <Shell tall index={INDEX}>
-        <section className="relative px-6 sm:px-9 pt-8 pb-[4.5rem] sm:pb-10">
+        <section className="relative px-6 sm:px-9 pt-8 pb-9 sm:pb-10">
           <div className="rise flex items-end gap-5" style={{ '--i': 1 }}>
             <Avatar />
             <div className="pb-1 min-w-0">
@@ -145,12 +145,11 @@ export default async function Home() {
             <DocLink doc="resume" className="btn">Resume</DocLink>
             <a href="/recruiter/" className="btn">Recruiter view</a>
           </div>
-          <Xeno />
         </section>
 
         <section id="about" className="hatch-top px-6 sm:px-9 pt-10 pb-12">
           <Desk />
-          <h2 className="sec-title">
+          <h2 className="sec-title text-balance max-sm:pr-24">
             <Greeting />!
           </h2>
           <ul className="about-list mt-5 space-y-3 text-[14.5px] leading-[1.8] text-text/85 max-w-[58ch]">
