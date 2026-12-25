@@ -18,7 +18,7 @@ export const metadata = {
   alternates: { canonical: '/', types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Manas Dasari · Writing' }] } },
 };
 
-const MERGED_PRS = 'https://github.com/search?q=author%3AManasDasri+is%3Apr+is%3Amerged+-user%3AManasDasri+-user%3ASprout-DevLabs+-user%3AFieldLensAI&type=pullrequests';
+const MERGED_PRS = 'https://github.com/search?q=author%3AManasDasri+is%3Apr+is%3Amerged+-user%3AManasDasri+-user%3ASprout-DevLabs+-user%3AFieldLensAI+-user%3AAnushreeKasturi+-user%3Aaeivrix+-user%3Arohan1-alt&type=pullrequests';
 const SHOWN = ['numo', 'sprout', 'atmos', 'flow'];
 const shown = SHOWN.map((k) => projects.find((p) => keyOf(p) === k));
 const day = (d) => new Date(d).toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -103,7 +103,7 @@ export default async function Home() {
 
       <section id="writing" className="part">
         <header className="part-head"><h2><Glass name="pen" />Writing</h2></header>
-        <Posts posts={postCards()} preview />
+        <Posts posts={postCards().slice(0, 4)} preview />
         <a href="/writing/" className="more">Open braincache, my blog</a>
       </section>
     </Shell>

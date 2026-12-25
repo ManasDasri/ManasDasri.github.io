@@ -6,7 +6,6 @@ import Glass from './Glass';
 import { Logo } from './Folder';
 import { commands } from '@/lib/data';
 import { BLURBS } from '@/lib/marks';
-import { toggleMotion } from './KoiPond';
 import { setTheme } from '@/lib/themes';
 
 const SECTIONS = { work: 'folder', 'open-source': 'merge', writing: 'pen', hello: 'mail' };
@@ -41,9 +40,7 @@ export default function CommandPalette() {
 
   function runCommand(cmd) {
     setOpen(false);
-    if (cmd.motion) {
-      toggleMotion();
-    } else if (cmd.theme) {
+    if (cmd.theme) {
       setTheme(cmd.theme);
     } else if (cmd.terminal) {
       const term = document.getElementById('terminal');
