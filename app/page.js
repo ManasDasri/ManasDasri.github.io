@@ -2,7 +2,7 @@ import Shell from '@/components/Shell';
 import Bobble from '@/components/Bobble';
 import Glass from '@/components/Glass';
 import Folder, { keyOf } from '@/components/Folder';
-import Tide from '@/components/Tide';
+import Moons from '@/components/Moons';
 import Stack from '@/components/Stack';
 import Wet from '@/components/Wet';
 import LastPlayed from '@/components/LastPlayed';
@@ -25,6 +25,10 @@ const out = { target: '_blank', rel: 'noopener noreferrer' };
 
 export default async function Home() {
   const [{ mergedPRs }, commits, leetcode] = await Promise.all([getTickerData(), getContributions(), getLeetCode('ManasDasari')]);
+  const years = [
+    commits && { name: 'GitHub', icon: 'github', href: 'https://github.com/ManasDasri', unit: 'contribution', days: commits, note: `${commits.reduce((n, d) => n + d.count, 0).toLocaleString('en')} in the last year` },
+    leetcode && { name: 'LeetCode', icon: 'leetcode', href: 'https://leetcode.com/u/ManasDasari/', unit: 'submission', days: leetcode.days, note: `${leetcode.solved} problems solved` },
+  ].filter(Boolean);
 
   return (
     <Shell art={['clouds', 'branch', 'branch-right', 'ray', 'shark', 'turtle']}>
@@ -65,7 +69,7 @@ export default async function Home() {
 
       <section id="open-source" className="part">
         <header className="part-head"><h2><Glass name="merge" />Open source</h2></header>
-        {commits && <Tide commits={commits} solves={leetcode?.days} solved={leetcode?.solved} />}
+        {years.length > 0 && <Moons years={years} />}
         <ul className="rows">
           {oss.slice(0, 5).map((o) => (
             <li key={o.repo}>

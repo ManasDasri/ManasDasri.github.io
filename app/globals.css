@@ -866,21 +866,16 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 @media (hover: none) { .tip { display: none; } }
 @media (prefers-reduced-motion: reduce) { .tip, .tip > span { transition: none; } }
 
-.tide { position: relative; margin: 0 0 1.8rem; }
-.tide-view { overflow: auto hidden; direction: rtl; scrollbar-width: none; border-radius: 16px; background: #0d1a34 url(/art/sky.webp) 0 0 / max(100%, 620px) auto no-repeat; box-shadow: 0 0 0 1px rgb(var(--c-line)), 0 22px 36px -28px rgb(10 30 70 / 0.7); }
-.tide-view svg { display: block; width: 100%; min-width: 620px; height: auto; direction: ltr; cursor: crosshair; }
-.tide-month { font-size: 9.5px; fill: rgb(200 215 242 / 0.6); }
-.tide-dark { fill: rgb(190 210 250 / 0.085); }
-.tide-moon.is-1 { fill: #9db5e2; } .tide-moon.is-2 { fill: #c3d3f0; } .tide-moon.is-3 { fill: #e6ecf8; } .tide-moon.is-4 { fill: #fffaea; filter: drop-shadow(0 0 3px rgb(205 222 255 / 0.95)); }
-.tide-deep { fill: rgb(8 20 50 / 0.62); }
-.tide-glint { fill: #ffd27a; } .tide-glint.is-0 { fill: rgb(214 228 255 / 0.2); } .tide-glint.is-1 { opacity: 0.75; } .tide-glint:is(.is-3, .is-4) { fill: #ffe3a3; filter: drop-shadow(0 0 3px rgb(255 200 100 / 0.9)); }
-.tide-ring { fill: none; stroke: #fff; stroke-width: 1.1; }
-.tide-foam { fill: none; stroke: rgb(240 246 255 / 0.5); stroke-width: 1; stroke-linejoin: round; } .tide-foam.is-soft { stroke: rgb(232 241 255 / 0.7); stroke-width: 5; filter: blur(3px); }
-.tide-boat { transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); } .tide-bob { animation: bob 4s ease-in-out infinite; }
-.tide-log { position: absolute; top: 0.85rem; left: 1rem; margin: 0; font-size: 13px; line-height: 1.4; color: rgb(214 226 246 / 0.85); pointer-events: none; } .tide-log b { margin-right: 0.3rem; font-weight: 600; color: #fff; }
-.tide figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem 1.5rem; margin-top: 0.8rem; font-size: 13.5px; color: rgb(var(--c-text) / 0.72); } .tide figcaption .glass { margin-right: 0.15rem; vertical-align: -0.22em; } .tide figcaption a { color: rgb(var(--c-text)); font-weight: 600; text-decoration: none; } .tide figcaption a:hover { color: rgb(var(--c-pop)); }
-@keyframes bob { 0%, 100% { transform: rotate(-4deg); } 50% { transform: translateY(-1.5px) rotate(4deg); } }
-@media (prefers-reduced-motion: reduce) { .tide-bob { animation: none; } .tide-boat { transition: none; } }
+.moons { margin: 0 0 1.8rem; }
+.moons figcaption { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1rem; font-size: 14px; }
+.moons button { display: inline-flex; align-items: center; gap: 0.4rem; color: rgb(var(--c-mute)); transition: color 0.2s; } .moons button .glass { vertical-align: 0; opacity: 0.55; transition: opacity 0.2s; }
+.moons button:is(:hover, [aria-pressed='true']) { color: rgb(var(--c-text)); } .moons [aria-pressed='true'] { font-weight: 600; } .moons button:is(:hover, [aria-pressed='true']) .glass { opacity: 1; }
+.moons figcaption :is(a, span) { margin-left: auto; font-size: 13px; color: rgb(var(--c-mute)); text-decoration: none; text-align: right; } .moons figcaption a:hover { color: rgb(var(--c-pop)); }
+.moons-year { overflow: auto hidden; direction: rtl; scrollbar-width: none; }
+.moons svg:not(.glass) { display: block; width: 100%; min-width: 600px; height: auto; overflow: visible; direction: ltr; fill: rgb(var(--c-pop)); }
+.moons text { font-size: 9.5px; fill: rgb(var(--c-mute)); } .moons-quiet { fill: rgb(var(--c-text) / 0.17); }
+.moons g { animation: fade-in 0.5s ease-out; } .moons circle { fill: none; stroke: rgb(var(--c-text) / 0.6); }
+@media (prefers-reduced-motion: reduce) { .moons g { animation: none; } }
 
 .wet { animation: wet 1.3s cubic-bezier(0.3, 0.1, 0.2, 1) calc(var(--w) * 30ms + 150ms) backwards; }
 @keyframes wet { from { opacity: 0; filter: blur(7px); color: rgb(var(--c-pop)); } 35% { opacity: 0.75; filter: blur(2.2px); color: rgb(var(--c-pop)); } 60% { opacity: 1; filter: blur(0); color: rgb(var(--c-pop)); } }

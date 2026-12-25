@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 
 const ITEMS = [
-  '.folders > li', '.posts li', '.mounts > li', '.rows > li', '.stack > div', '.tide', '.hello > *', '.foot-fire', '.post-body > *', '.book', '.section-body > *', '.next-project > *',
+  '.folders > li', '.posts li', '.mounts > li', '.rows > li', '.stack > div', '.moons', '.hello > *', '.foot-fire', '.post-body > *', '.book', '.section-body > *', '.next-project > *',
 ].join(',');
 
 export default function Reveals() {
