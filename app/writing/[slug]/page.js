@@ -58,7 +58,7 @@ export default function PostPage({ params }) {
             ← <span className="braincache-logo is-small" aria-hidden="true" /> braincache
           </a>
           <header className="mt-8 mb-10 max-w-[68ch]">
-            <h1 style={{ viewTransitionName: `post-${post.slug}`, '--i': 2 }} className="rise morph page-title">
+            <h1 data-vt="title" style={{ '--i': 2 }} className="rise morph page-title">
               {post.title}
             </h1>
             <p className="post-lede"><Wet>{post.summary}</Wet></p>
@@ -101,13 +101,13 @@ export default function PostPage({ params }) {
               {older ? (
                 <a href={`/writing/${older.slug}/`} className="group no-underline">
                   <span className="text-[13px] text-mute">← older</span>
-                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1">{older.title}</span>
+                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1" data-vt="title">{older.title}</span>
                 </a>
               ) : <span />}
               {newer && (
                 <a href={`/writing/${newer.slug}/`} className="group no-underline sm:text-right">
                   <span className="text-[13px] text-mute">newer →</span>
-                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1">{newer.title}</span>
+                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1" data-vt="title">{newer.title}</span>
                 </a>
               )}
             </nav>

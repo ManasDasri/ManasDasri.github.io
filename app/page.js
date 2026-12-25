@@ -3,6 +3,7 @@ import Bobble from '@/components/Bobble';
 import Glass from '@/components/Glass';
 import Folder, { keyOf } from '@/components/Folder';
 import Heatmap from '@/components/Heatmap';
+import Stack from '@/components/Stack';
 import Wet from '@/components/Wet';
 import LastPlayed from '@/components/LastPlayed';
 import CopyEmail from '@/components/CopyEmail';
@@ -55,6 +56,11 @@ export default async function Home() {
         <header className="part-head"><h2><Glass name="folder" />Projects</h2></header>
         <ul className="folders">{shown.map((p) => <Folder key={p.name} p={p} />)}</ul>
         <a href="/projects/" className="more">Show all {projects.length} projects</a>
+      </section>
+
+      <section id="stack" className="part">
+        <header className="part-head"><h2><Glass name="stack" />Stack</h2></header>
+        <Stack />
       </section>
 
       <section id="open-source" className="part">

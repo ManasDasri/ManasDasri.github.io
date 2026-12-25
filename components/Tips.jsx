@@ -10,10 +10,13 @@ const LINKS = [
   [/linkedin\.com/, 'linkedin'], [/leetcode\.com/, 'leetcode'], [/^\/writing\//, 'pen'], [/^https:\/\/github\.com\/ManasDasri/, 'github'],
 ];
 
+const LONGEST = 32;
+const labelled = (label) => (label && label.length <= LONGEST ? { label } : null);
+
 function tipFor(el) {
-  if (el.dataset.tip) return { label: el.dataset.tip };
+  if (el.dataset.tip) return labelled(el.dataset.tip);
   if (el.matches(SKIP)) return null;
-  if (!el.textContent.trim()) return el.getAttribute('aria-label') ? { label: el.getAttribute('aria-label') } : null;
+  if (!el.textContent.trim()) return labelled(el.getAttribute('aria-label'));
   const href = el.getAttribute('href') ?? '';
   const project = href.match(/^\/projects\/([\w-]+)/)?.[1];
   if (project) return { project };

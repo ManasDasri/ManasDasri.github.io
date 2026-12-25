@@ -6,9 +6,8 @@ import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/shadows-into-light/latin-400.css';
 import './popconui.css';
 import { SITE, socials } from '@/lib/data';
+import { PAGE_TURN, PREFETCH } from '@/lib/pageturn';
 import { THEME_SCRIPT } from '@/lib/themes';
-
-const NO_RISE_AFTER_MORPH = `addEventListener('pagereveal',function(e){if(e.viewTransition){var s=new CSSStyleSheet();s.replaceSync('.morph{animation:none}');document.adoptedStyleSheets=document.adoptedStyleSheets.concat(s)}})`;
 
 const description =
   'Systems engineer and CS undergrad at Amrita, building developer tools (Sprout) and running reproducible machine learning experiments (Clause Risk Review, NERV).';
@@ -38,7 +37,8 @@ export default function RootLayout({ children }) {
         <script data-goatcounter="https://manas049.goatcounter.com/count" async src="https://gc.zgo.at/count.js" />
         <script src="/posthog.js" defer />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: NO_RISE_AFTER_MORPH }} />
+        <script dangerouslySetInnerHTML={{ __html: PAGE_TURN }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: PREFETCH }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PERSON }} />
       </head>
       <body className="font-body">

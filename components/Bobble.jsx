@@ -5,6 +5,7 @@ import { play, wake } from './Sounds';
 
 const POKES = ['wow', 'laugh', 'sulk', 'dizzy'];
 const SLEEP_AFTER = 25000;
+const LEAN = 8;
 const popup = () => document.querySelector('[role="dialog"], dialog[open]');
 
 export default function Bobble() {
@@ -40,7 +41,7 @@ export default function Bobble() {
       then = now;
       if (s.held === null) {
         s.spin += ((s.to - s.turn) * 170 - s.spin * 3.4) * dt;
-        s.turn = Math.max(-26, Math.min(26, s.turn + s.spin * dt));
+        s.turn = Math.max(-LEAN, Math.min(LEAN, s.turn + s.spin * dt));
       }
       s.vy += (-s.y * 300 - s.vy * 7) * dt;
       s.y += s.vy * dt;
@@ -60,7 +61,7 @@ export default function Bobble() {
         clearTimeout(calm.current);
         setFace('c-c');
         setMood('sleep');
-        s.to = 7;
+        s.to = 3;
         run.current();
       }, SLEEP_AFTER);
       if (!asleep.current) return;
@@ -82,7 +83,7 @@ export default function Bobble() {
       const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
       const near = Math.hypot(dx, dy) < 50, angle = Math.atan2(dy, dx);
       setFace(near ? 'c-c' : `${Math.sin(angle) < -0.38 ? 'u' : Math.sin(angle) > 0.38 ? 'd' : 'c'}-${Math.cos(angle) < -0.38 ? 'l' : Math.cos(angle) > 0.38 ? 'r' : 'c'}`);
-      s.to = (dx / (Math.abs(dx) + 260)) * 5;
+      s.to = (dx / (Math.abs(dx) + 260)) * 2;
       run.current();
     };
     const blink = setInterval(() => {
@@ -116,7 +117,7 @@ export default function Bobble() {
     const s = sim.current;
     if (s.held === null || (!s.moved && Math.abs(e.clientX - s.held) < 5)) return;
     s.moved = true;
-    s.turn = Math.max(-26, Math.min(26, s.from + (e.clientX - s.held) * 0.35));
+    s.turn = Math.max(-LEAN, Math.min(LEAN, s.from + (e.clientX - s.held) * 0.12));
     s.spin = 0;
     run.current();
   };
@@ -125,7 +126,7 @@ export default function Bobble() {
     if (s.held === null) return;
     s.held = null;
     if (!s.moved) return;
-    if (Math.abs(s.turn) > 14) show('dizzy', 1500);
+    if (Math.abs(s.turn) > 6) show('dizzy', 1500);
     play('boing', e.clientX);
     run.current();
   };
@@ -136,7 +137,7 @@ export default function Bobble() {
       return;
     }
     const r = e.currentTarget.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2;
-    s.spin += x > r.left + r.width / 2 ? -190 : 190;
+    s.spin += x > r.left + r.width / 2 ? -60 : 60;
     s.vy += 150;
     run.current();
     wake().then(() => play('boing', x), () => {});

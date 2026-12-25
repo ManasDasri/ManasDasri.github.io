@@ -66,7 +66,8 @@ export default async function ProjectPage({ params }) {
           </div>
           <h1
             className="rise morph page-title flex items-center gap-4"
-            style={{ viewTransitionName: `project-${p.slug}`, '--i': 2 }}
+            data-vt="title"
+            style={{ '--i': 2 }}
           >
             <Logo id={p.slug} />{p.name}
           </h1>
@@ -94,7 +95,7 @@ export default async function ProjectPage({ params }) {
               <RepoStats repo={p.repo} stats={stats} />
             </div>
           )}
-          {cardOf(p) && <img src={cardOf(p)} alt={`${p.name}’s social preview card`} width="800" height="420" className="rise cover" style={{ '--i': 6 }} />}
+          {cardOf(p) && <img src={cardOf(p)} alt={`${p.name}’s social preview card`} width="800" height="420" data-vt="cover" className="rise morph cover" style={{ '--i': 6 }} />}
         </header>
 
         {p.problem && (
@@ -113,7 +114,7 @@ export default async function ProjectPage({ params }) {
 
         {p.screenshots && (
           <div className="part">
-            <Gallery shots={p.screenshots} />
+            <Gallery shots={p.screenshots} cover={!cardOf(p)} />
           </div>
         )}
 
@@ -182,7 +183,7 @@ export default async function ProjectPage({ params }) {
           <span className="text-[13px] text-mute">Next project</span>
           <span
             className="flex items-center gap-3 w-fit mt-2 page-title"
-            style={{ viewTransitionName: `project-${next.slug}` }}
+            data-vt="title"
           >
             <Logo id={next.slug} />{next.name}
           </span>

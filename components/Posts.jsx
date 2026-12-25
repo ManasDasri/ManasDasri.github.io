@@ -17,7 +17,7 @@ export default function Posts({ posts }) {
         {posts.map((p) => (
           <li key={p.slug} onPointerEnter={(e) => e.pointerType === 'mouse' && setHot(p.slug)}>
             <a href={`/writing/${p.slug}/`}>
-              <b style={{ viewTransitionName: `post-${p.slug}` }}>{p.title}</b>
+              <b data-vt="title">{p.title}</b>
               <span className="post-sum">{p.summary}</span>
               <span className="chips">{p.tags.map((t) => <span key={t}>{t}</span>)}</span>
               <span className="post-foot">
