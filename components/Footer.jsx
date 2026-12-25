@@ -15,7 +15,7 @@ const CREDITS = [
     ['react-icons', 'https://react-icons.github.io/react-icons/'],
   ]],
   ['Type', [
-    ['Instrument Serif', 'https://fonts.google.com/specimen/Instrument+Serif'],
+    ['Gloock', 'https://fonts.google.com/specimen/Gloock'],
     ['Mona Sans', 'https://github.com/github/mona-sans'],
     ['DM Mono', 'https://fonts.google.com/specimen/DM+Mono'],
     ['Shadows Into Light', 'https://fonts.google.com/specimen/Shadows+Into+Light'],

@@ -2,7 +2,7 @@ import './globals.css';
 import '@fontsource-variable/mona-sans/wdth.css';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
-import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/gloock/latin-400.css';
 import '@fontsource/shadows-into-light/latin-400.css';
 import './popconui.css';
 import { SITE, socials } from '@/lib/data';

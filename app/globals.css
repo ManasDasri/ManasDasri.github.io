@@ -788,7 +788,7 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .intro .avatar { width: 5.25rem; height: 5.25rem; }
 .intro .avatar-wrap { width: fit-content; }
 .who { display: flex; align-items: center; gap: 1.35rem; margin-bottom: 1.6rem; }
-.who h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 2.9rem; line-height: 1; letter-spacing: -0.012em; color: rgb(var(--c-pop)); }
+.who h1 { font-family: Gloock, Georgia, serif; font-weight: 400; font-size: 2.6rem; line-height: 1.08; letter-spacing: -0.005em; color: rgb(var(--c-pop)); }
 .intro .who p { margin-top: 0.4rem; font-size: 14.5px; line-height: 1.5; color: rgb(var(--c-mute)); } .intro .who p a { font-weight: 400; color: inherit; text-decoration: none; } .intro .who p a:hover { color: rgb(var(--c-pop)); }
 .intro p { max-width: 41.5rem; margin-top: 0.8rem; font-size: 15.5px; line-height: 1.72; color: rgb(var(--c-text) / 0.78); }
 .intro p a, .hello p a { color: rgb(var(--c-text)); font-weight: 500; text-decoration: underline; text-decoration-color: rgb(var(--c-pop) / 0.45); text-underline-offset: 4px; transition: color 0.2s; }
