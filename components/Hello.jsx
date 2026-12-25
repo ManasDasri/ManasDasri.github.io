@@ -17,8 +17,8 @@ export default function Hello() {
   const [lang, word] = HELLOS[i];
   return (
     <>
-      <span className="sr-only">Say hello</span>
-      <span aria-hidden="true">Say <span key={lang} lang={lang} className={i ? 'hi-word' : undefined}>{word}</span></span>
+      <span className="sr-only">Say hello!</span>
+      <span aria-hidden="true">Say <span key={lang} lang={lang} className={i ? 'hi-word' : undefined}>{word}!</span></span>
     </>
   );
 }
