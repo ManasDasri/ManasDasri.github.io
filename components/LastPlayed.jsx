@@ -22,8 +22,11 @@ export default function LastPlayed() {
       document.removeEventListener('visibilitychange', ask);
     };
   }, []);
+  const live = String(track?.['@attr']?.nowplaying) === 'true';
+  useEffect(() => {
+    dispatchEvent(new CustomEvent('music', { detail: live }));
+  }, [live]);
   if (!track) return null;
-  const live = String(track['@attr']?.nowplaying) === 'true';
   return (
     <p className="last-played">
       {live ? <span className="eq" aria-hidden="true"><i /><i /><i /><i /><i /></span> : <Glass name="music" size={19} />} {live ? 'Now playing' : 'Last played'} <span aria-hidden="true">—</span>{' '}

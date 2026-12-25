@@ -1,7 +1,7 @@
 import { BLURBS } from '@/lib/marks';
 
 const CARDS = ['sprout', 'atmos', 'flow', 'forme', 'gradient-works', 'unclaimed'];
-const VECTOR = ['kairon', 'sprout', 'flow', 'forme', 'gradient-works', 'unclaimed', 'velora'];
+const VECTOR = ['kairon', 'sprout', 'flow', 'forme', 'gradient-works', 'unclaimed', 'velora', 'numo'];
 
 export const keyOf = (p) => p.slug ?? p.name;
 export const cardOf = (p) => (CARDS.includes(keyOf(p)) ? `/previews/${keyOf(p)}.webp` : null);
@@ -10,7 +10,7 @@ export function Logo({ id }) {
   return <img src={`/previews/${id}-icon.${VECTOR.includes(id) ? 'svg' : 'webp'}`} alt="" className="logo" />;
 }
 
-const TYPE = { sprout: 'tool', atmos: 'app', flow: 'app', forme: 'library', 'clause-risk-review': 'ml', nerv: 'research', kairon: 'research', velora: 'app', 'gradient-works': 'studio', unclaimed: 'tool', linklab: 'rust' };
+const TYPE = { numo: 'app', sprout: 'tool', atmos: 'app', flow: 'app', forme: 'library', 'clause-risk-review': 'ml', nerv: 'research', kairon: 'research', velora: 'app', 'gradient-works': 'studio', unclaimed: 'tool', linklab: 'rust' };
 
 export default function Folder({ p, children }) {
   const key = keyOf(p);
@@ -24,7 +24,7 @@ export default function Folder({ p, children }) {
             <Logo id={key} /><span>{TYPE[key]} /</span><b data-vt="title">{p.name}</b>
             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 9.500l7-7M3.800 2.500h5.700v5.700" /></svg>
           </span>
-          <span className="folder-sheet"><img src={`/folders/${key}.webp`} alt="" loading="lazy" data-vt="cover" /></span>
+          <span className="folder-sheet"><img src={`/folders/${key}.webp`} alt="" loading="lazy" data-vt="cover" />{p.building && <span className="building"><i />Under construction<b>{p.badge}</b></span>}</span>
         </span>
         {!children && <span className="folder-about">{BLURBS[key] ?? p.tagline}</span>}
       </a>

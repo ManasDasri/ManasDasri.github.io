@@ -4,6 +4,7 @@ import Shell from '@/components/Shell';
 import { DEMOS } from '@/components/demos';
 import { Byline } from '@/components/Writing';
 import Surge from '@/components/kit/Surge';
+import Newsletter from '@/components/Newsletter';
 import CodeCopy from '@/components/CodeCopy';
 import ReadingPill from '@/components/ReadingPill';
 
@@ -96,6 +97,7 @@ export default function PostPage({ params }) {
               .
             </p>
           )}
+          <div className="max-w-[68ch]"><Newsletter /></div>
           {(newer || older) && (
             <nav aria-label="More writing" className="grid gap-4 sm:grid-cols-2 mt-14 pt-8 border-t border-line max-w-[68ch]">
               {older ? (

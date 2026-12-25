@@ -14,6 +14,7 @@ SHOTS = {
     'velora': ('velora', 0, 0, 1160),
     'kairon': ('kairon-chart', 0, 0, 1000),
     'unclaimed': ('unclaimed-clean', 0, 0, 1110),
+    'numo': ('numo-hills', 170, 60, 840),
     'linklab': ('linklab', 10, 118, 1000),
 }
 W, H = 800, 516

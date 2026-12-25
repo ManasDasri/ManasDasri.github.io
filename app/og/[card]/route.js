@@ -36,7 +36,6 @@ export function GET(_req, { params }) {
   return shareCard({
     kicker: 'braincache · Manas Dasari',
     title: p.title.replace(/:.*$/, ''),
-    subtitle: p.summary,
     meta: `${fmt(p.date)} · ${p.readMins} min read`,
     path: `/writing/${p.slug}/`,
   });

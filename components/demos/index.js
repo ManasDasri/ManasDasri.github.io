@@ -1,6 +1,5 @@
 import SproutTerminal from '../SproutTerminal';
 import GradientDescent from './GradientDescent';
-import KoiSwim from './KoiSwim';
 
 function SproutEntry() {
   return (
@@ -10,4 +9,4 @@ function SproutEntry() {
   );
 }
 
-export const DEMOS = { 'koi-swim': KoiSwim, 'gradient-descent': GradientDescent, 'sprout-entry': SproutEntry };
+export const DEMOS = { 'gradient-descent': GradientDescent, 'sprout-entry': SproutEntry };
