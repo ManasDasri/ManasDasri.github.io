@@ -22,20 +22,20 @@ export function ReadingGroups() {
   const papers = reading.filter((r) => r.kind === 'paper');
   return (
     <>
-      <section aria-labelledby="shelf" className="hatch-top pt-10">
-        <h2 id="shelf" className="sec-title px-6 sm:px-9 mb-8">Read in 2026</h2>
+      <section aria-labelledby="shelf" className="part">
+        <h2 id="shelf" className="sec-title mb-4">Read in 2026</h2>
         <ul className="bookcase">
           {books.map((r) => <Book key={r.title} r={r} />)}
         </ul>
       </section>
-      <section aria-labelledby="papers" className="pt-12">
-        <h2 id="papers" className="sec-title px-6 sm:px-9 mb-6">Papers</h2>
-        <ul className="lit ruled list-none m-0 p-0">
+      <section aria-labelledby="papers" className="part">
+        <h2 id="papers" className="sec-title mb-4">Papers</h2>
+        <ul className="rows rows-two">
           {papers.map((r) => (
-            <li key={r.title} className="grid">
-              <a href={r.href} target="_blank" rel="noopener noreferrer" className="paper-row">
-                <span>{r.title}</span>
-                <span className="font-mono text-[11px] opacity-60 shrink-0">{r.author}</span>
+            <li key={r.title}>
+              <a href={r.href} target="_blank" rel="noopener noreferrer">
+                <b>{r.title}</b>
+                <span className="row-end">{r.author}</span>
               </a>
             </li>
           ))}

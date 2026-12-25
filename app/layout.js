@@ -7,7 +7,6 @@ import '@fontsource/shadows-into-light/latin-400.css';
 import './popconui.css';
 import { SITE, socials } from '@/lib/data';
 import { THEME_SCRIPT } from '@/lib/themes';
-import DocViewer from '@/components/DocViewer';
 
 const NO_RISE_AFTER_MORPH = `addEventListener('pagereveal',function(e){if(e.viewTransition){var s=new CSSStyleSheet();s.replaceSync('.morph{animation:none}');document.adoptedStyleSheets=document.adoptedStyleSheets.concat(s)}})`;
 
@@ -50,7 +49,6 @@ export default function RootLayout({ children }) {
           Skip to content
         </a>
         {children}
-        <DocViewer />
       </body>
     </html>
   );

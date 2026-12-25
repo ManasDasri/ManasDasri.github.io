@@ -1,9 +1,7 @@
-import DocLink from '@/components/DocLink';
 import { projects, socials, certificates, oss as OSS } from '@/lib/data';
 import Certificates from '@/components/Certificates';
 import { getTickerData } from '@/lib/ticker';
 import PrintButton from '@/components/PrintButton';
-import LitLines from '@/components/LitLines';
 
 export const metadata = {
   title: 'Recruiter view · Manas Dasari',
@@ -31,10 +29,10 @@ const WRITING = [
   { title: 'Starting AI/ML from zero (again)', href: '/writing/starting-ai-ml-from-zero-again/' },
 ];
 
-const btn = 'inline-flex items-center rounded-md px-3.5 py-2 font-head text-sm font-medium no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal focus-visible:outline-offset-2';
-const primary = `${btn} bg-signal text-ink hover:brightness-110`;
-const secondary = `${btn} border border-line text-text hover:border-signal hover:text-signal`;
-const link = 'text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal';
+const btn = 'inline-flex items-center rounded-md px-3.5 py-2 font-head text-sm font-medium no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-pop focus-visible:outline-offset-2';
+const primary = `${btn} bg-pop text-ink hover:brightness-110`;
+const secondary = `${btn} border border-line text-text hover:border-pop hover:text-pop`;
+const link = 'text-pop underline decoration-pop/40 underline-offset-4 hover:decoration-pop';
 const h2 = 'sec-title mb-6';
 
 export default async function Recruiter() {
@@ -44,22 +42,21 @@ export default async function Recruiter() {
   const linkedin = socials.find((s) => s.label === 'LinkedIn').href;
 
   return (
-    <main id="main" className="recruiter relative max-w-[47rem] mx-auto px-6 sm:px-9 py-10 sm:py-14 border-x border-dashed border-line">
-      <LitLines />
+    <main id="main" className="recruiter relative max-w-[43.75rem] mx-auto px-5 md:px-0 py-10 sm:py-14">
       <nav aria-label="Site" className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-mute print:hidden">
-        <a href="/" className="hover:text-signal">← explore the full portfolio</a>
-        <PrintButton className="hover:text-signal" />
+        <a href="/" className="hover:text-pop">← explore the full portfolio</a>
+        <PrintButton className="hover:text-pop" />
       </nav>
 
       <header className="mt-10">
-        <h1 className="text-[2.6rem] sm:text-[3.2rem] leading-none m-0">Manas Dasari</h1>
+        <h1 className="page-title">Manas Dasari</h1>
         <p className="font-head text-lg sm:text-xl text-text mt-4 mb-0">AI/ML engineering · research · applied AI internships, and freelance work</p>
         <p className="text-mute mt-2 mb-0">CSE undergraduate (5th semester, class of 2028), Amrita School of Engineering · Bangalore, Karnataka, India</p>
         <p className="text-text/90 leading-relaxed mt-5 max-w-[60ch]">
           I run machine learning experiments built to be checked (held-out tests, baselines, null results reported) and build the tools around them.
         </p>
         <div className="flex flex-wrap gap-2.5 mt-6">
-          <DocLink doc="resume" className={primary}>Resume</DocLink>
+          <a href="/Manas_resume.pdf" target="_blank" rel="noopener noreferrer" className={primary}>Resume</a>
           <a href={`mailto:${EMAIL}`} className={secondary}>Email</a>
           <a href={github} className={secondary}>GitHub</a>
           <a href={linkedin} className={secondary}>LinkedIn</a>
@@ -68,11 +65,11 @@ export default async function Recruiter() {
 
       <section aria-labelledby="evidence" className="mt-14">
         <h2 id="evidence" className={h2}>Selected evidence</h2>
-        <ol className="lit ruled bleed list-none p-0 m-0">
+        <ol className="list-none p-0 m-0 grid gap-5">
           {featured.map((p) => {
             const repo = p.repoUrl ?? (p.repo && `https://github.com/${p.repo}`);
             return (
-              <li key={p.slug} className="bg-paper px-6 sm:px-9 py-7 break-inside-avoid">
+              <li key={p.slug} className="card break-inside-avoid">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 className="text-[1.55rem] leading-none m-0">{p.name}</h3>
                   <span className="font-mono text-xs text-mute">
@@ -108,7 +105,7 @@ export default async function Recruiter() {
                 {g.items.map(([label, slug], i) => (
                   <span key={label}>
                     {i > 0 && <span className="text-mute"> · </span>}
-                    {slug ? <a href={`/projects/${slug}/`} className="text-text underline decoration-mute/50 underline-offset-4 hover:text-signal">{label}</a> : label}
+                    {slug ? <a href={`/projects/${slug}/`} className="text-text underline decoration-mute/50 underline-offset-4 hover:text-pop">{label}</a> : label}
                   </span>
                 ))}
               </dd>
@@ -131,7 +128,7 @@ export default async function Recruiter() {
 
       <section aria-labelledby="certificates" className="mt-14">
         <h2 id="certificates" className={h2}>Certificates</h2>
-        <div className="bleed"><Certificates items={certificates} /></div>
+        <Certificates items={certificates} />
       </section>
 
       <section aria-labelledby="writing" className="mt-14">
@@ -147,7 +144,7 @@ export default async function Recruiter() {
         <p className="font-head text-lg text-text m-0">Get in touch</p>
         <div className="flex flex-wrap gap-2.5 mt-4">
           <a href={`mailto:${EMAIL}`} className={primary}>{EMAIL}</a>
-          <DocLink doc="resume" className={secondary}>Resume</DocLink>
+          <a href="/Manas_resume.pdf" target="_blank" rel="noopener noreferrer" className={secondary}>Resume</a>
           <a href={github} className={secondary}>GitHub</a>
         </div>
         <p className="font-mono text-[11px] text-mute mt-8 mb-0">

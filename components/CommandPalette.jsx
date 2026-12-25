@@ -1,26 +1,22 @@
 'use client';
 
-import { openDoc } from '@/lib/docs';
 import { Command } from 'cmdk';
 import { useEffect, useState } from 'react';
 import Glass from './Glass';
+import { Logo } from './Folder';
 import { commands } from '@/lib/data';
 import { MARKS } from '@/lib/marks';
 import { toggleMotion } from './KoiPond';
 import { setTheme } from '@/lib/themes';
 
+const SECTIONS = { work: 'folder', 'open-source': 'merge', writing: 'pen', hello: 'mail' };
 const GROUPS = [...new Set(commands.map((c) => c.group))];
 
 function Mark({ cmd }) {
-  if (cmd.project) {
-    const [color, d] = MARKS[cmd.project] ?? ['currentColor', 'M4 4h16v16H4z'];
-    return (
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
-    );
-  }
-  if (cmd.icon === 'hash') return <span className="font-mono text-[13px]">#</span>;
+  if (cmd.project) return <Logo id={cmd.project} />;
+  if (cmd.icon === 'hash') return <Glass name={SECTIONS[cmd.section] ?? 'bookmark'} size={21} />;
   if (cmd.icon === 'prompt') return <span className="font-mono text-[13px] text-pop">❯</span>;
-  return cmd.icon ? <Glass name={cmd.icon} size={19} /> : null;
+  return cmd.icon ? <Glass name={cmd.icon} size={21} /> : null;
 }
 
 export default function CommandPalette() {
@@ -49,14 +45,12 @@ export default function CommandPalette() {
       toggleMotion();
     } else if (cmd.theme) {
       setTheme(cmd.theme);
-    } else if (cmd.doc) {
-      openDoc(cmd.doc);
     } else if (cmd.terminal) {
       const term = document.getElementById('terminal');
       if (!term) return (location.href = '/projects/sprout/#try');
       term.scrollIntoView({ behavior: 'smooth', block: 'center' });
       window.dispatchEvent(new CustomEvent('terminal-run', { detail: cmd.terminal }));
-    } else if (cmd.href?.startsWith('/')) {
+    } else if (cmd.href?.startsWith('/') && !cmd.href.endsWith('.pdf')) {
       window.location.href = cmd.href;
     } else if (cmd.href) {
       window.open(cmd.href, '_blank', 'noopener');
@@ -69,13 +63,13 @@ export default function CommandPalette() {
   return (
     <Command.Dialog open={open} onOpenChange={setOpen} label="Command palette">
       <div className="cmd-head">
-        <span className="cmd-prompt" aria-hidden="true">⌘</span>
+        <Glass name="search" size={24} />
         <Command.Input placeholder="Where to?" />
         <kbd className="cmd-key">esc</kbd>
       </div>
       <Command.List>
         <Command.Empty>
-          <span className="font-fancy text-2xl text-text block">Nothing here.</span>
+          <b>Nothing here.</b>
           Try a project, a page or “theme”.
         </Command.Empty>
         {GROUPS.map((g) => (

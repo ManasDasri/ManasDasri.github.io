@@ -7,10 +7,7 @@ const EMAIL = 'dasarimanas049@gmail.com';
 const CREDITS = [
   ['Icons & art', [
     ['popconui', 'https://github.com/aeivrix/popconui'],
-    ['The Great Wave, Hokusai (The Met)', 'https://www.metmuseum.org/art/collection/search/45434'],
-    ['Koi, Keisai Eisen (The Met)', 'https://www.metmuseum.org/art/collection/search/36696'],
-    ['Wild Geese and Flying Fish, Hiroshige (The Met)', 'https://www.metmuseum.org/art/collection/search/36742'],
-    ['Carp Swimming by Water Weeds, Hokusai (Cleveland Museum of Art)', 'https://www.clevelandart.org/art/1943.3'],
+    ['Paintings made with an AI image model, after Van Gogh’s The Starry Night', 'https://www.moma.org/collection/works/79802'],
     ['Jiggicons', 'https://jiggicons.com'],
     ['Kubai icons', 'https://icons.kubai.design'],
     ['Simple Icons', 'https://simpleicons.org'],
@@ -37,7 +34,6 @@ const CREDITS = [
     ['Tailwind CSS', 'https://tailwindcss.com'],
     ['cmdk', 'https://github.com/pacocoursey/cmdk'],
     ['GSAP', 'https://gsap.com'],
-    ['PDF.js', 'https://mozilla.github.io/pdf.js/'],
     ['marked', 'https://marked.js.org'],
     ['Fontsource', 'https://fontsource.org'],
   ]],
@@ -68,15 +64,6 @@ export default function Footer({ children }) {
       </section>
       <div className="foot-fire">{children}</div>
       <p className="foot-fire-note">Down by the fire are two AI personas, one of me and one of a friend, talking to each other. Her figure links to her site.</p>
-      <div className="foot-end">
-        <span>Manas Dasari, India</span>
-        <a href="/recruiter/">Recruiter view</a>
-        <a href="/feed.xml">RSS</a>
-        <a href="/llms.txt">llms.txt</a>
-        <a href={REPO} target="_blank" rel="noopener noreferrer">Source</a>
-        {sha && <a href={`${REPO}/commit/${sha}`} target="_blank" rel="noopener noreferrer">{sha.slice(0, 7)}</a>}
-        <a href="#top">Back to top</a>
-      </div>
       <details className="credits">
         <summary><span className="credits-plus" aria-hidden="true" />Credits<span className="text-mute"> · {CREDIT_COUNT} things this site is made with</span></summary>
         <div className="credits-body">
@@ -88,6 +75,20 @@ export default function Footer({ children }) {
           ))}
         </div>
       </details>
+      <div className="shore">
+        <div className="foot-end">
+          <span>Manas Dasari, India</span>
+          <a href="/recruiter/">Recruiter view</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href={REPO} target="_blank" rel="noopener noreferrer">Source</a>
+        {sha && <a href={`${REPO}/commit/${sha}`} target="_blank" rel="noopener noreferrer">{sha.slice(0, 7)}</a>}
+          <a href="#top">Back to top ↑</a>
+        </div>
+        <i className="shore-reef" aria-hidden="true" /><i className="shore-gate" aria-hidden="true" />
+        <i className="find-conch" aria-hidden="true" /><i className="find-shell" aria-hidden="true" /><i className="find-star" aria-hidden="true" /><i className="find-pearl" aria-hidden="true" />
+        <a href="/Manas_resume.pdf" target="_blank" rel="noopener noreferrer" className="bottle"><span>my resume</span></a>
+      </div>
     </footer>
   );
 }

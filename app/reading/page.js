@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function ReadingIndex() {
   return (
-    <PageShell title="Reading" intro="Books I’ve finished this year, and papers worth your time." doodle="reading" flush>
+    <PageShell title="Reading" intro="Books I’ve finished this year, and papers worth your time." art={['branch', 'turtle']}>
       <ReadingGroups />
     </PageShell>
   );

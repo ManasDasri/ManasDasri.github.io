@@ -1,5 +1,6 @@
 import PageShell from '@/components/PageShell';
-import { PostList } from '@/components/Writing';
+import Posts from '@/components/Posts';
+import { postCards } from '@/lib/posts';
 
 export const metadata = {
   title: 'braincache · Manas Dasari',
@@ -9,8 +10,8 @@ export const metadata = {
 
 export default function WritingIndex() {
   return (
-    <PageShell title="Writing" intro={<>Notes on developer tools, open source and machine learning, as I go. <span className="page-aka"><span className="braincache-logo" aria-hidden="true" />this is braincache, my blog.</span></>} doodle="writing" flush>
-      <PostList />
+    <PageShell title="Writing" intro={<>This is <span className="braincache-logo is-small" aria-hidden="true" /> braincache, my blog: notes on developer tools, open source and machine learning, as I go. <a href="/feed.xml">Follow it by RSS</a>.</>} art={['ray']}>
+      <section className="part"><Posts posts={postCards()} /></section>
     </PageShell>
   );
 }

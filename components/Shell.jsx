@@ -3,22 +3,22 @@ import Footer from './Footer';
 import Campfire from './Campfire';
 import TabTitle from './TabTitle';
 import CommandPalette from './CommandPalette';
-import LitLines from './LitLines';
+import Art from './Art';
+import Sounds from './Sounds';
+import Tips from './Tips';
 import Reveals from './Reveals';
 import ViewCount from './ViewCount';
-import { InkDefs } from './Ink';
 import talk from '@/lib/campTalk.json';
 
-export default function Shell({ wide = false, children }) {
+export default function Shell({ art = ['turtle'], children }) {
   return (
     <>
-      <InkDefs />
       <Reveals />
       <span id="top" />
       <Nav />
-      <main id="main" className={wide ? 'sheet' : 'column'}>
+      <main id="main" className="sheet">
+        <Art show={art} />
         {children}
-        {!wide && <LitLines />}
       </main>
       <Footer>
         <Campfire sessions={talk.sessions}>
@@ -31,6 +31,8 @@ export default function Shell({ wide = false, children }) {
       </Footer>
       <TabTitle />
       <CommandPalette />
+      <Sounds />
+      <Tips />
     </>
   );
 }

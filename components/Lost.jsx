@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Art from './Art';
 import Popcon from './Popcon';
 import { readTheme, setTheme } from '@/lib/themes';
 
@@ -8,7 +9,7 @@ const PIECES = [
   { id: 'a', text: '4', x: -0.27, y: -0.06, r: -8 },
   { id: 'b', text: '0', x: 0, y: 0.02, r: 5 },
   { id: 'c', text: '4', x: 0.26, y: -0.04, r: 11 },
-  { id: 'd', text: '?', x: 0.38, y: -0.32, r: -14, small: true },
+  { id: 'd', text: '?', x: 0.4, y: 0.27, r: -14, small: true },
   { id: 'e', text: '●', x: -0.4, y: 0.3, r: 0, small: true },
 ];
 
@@ -48,6 +49,7 @@ export default function Lost() {
 
   return (
     <main id="main" className="lost-table relative h-[100svh] overflow-hidden select-none" ref={table} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+      <Art show={['clouds']} />
       <a href="/" className="absolute left-4 top-4 z-20 flex items-center gap-2 rounded-full border border-line bg-paper pl-1 pr-3.5 py-1 text-sm text-text no-underline shadow-[0_6px_20px_-12px_rgb(0_0_0/0.4)]">
         <img src="/pfp-112.jpg" alt="" className="w-7 h-7 rounded-full object-cover" />
         Manas Dasari

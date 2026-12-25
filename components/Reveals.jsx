@@ -3,11 +3,8 @@
 import { useEffect } from 'react';
 
 const ITEMS = [
-  '.mounts > li', '.rows > li', '.hello > *', '.foot-fire', '.project-cell > *', '.resource > *', '.paper-row > *',
-  '.post-row > *', '.latest > *', '.post-body > *', '.book', '.section-body > *', '.next-project > *',
+  '.folders > li', '.posts li', '.mounts > li', '.rows > li', '.hello > *', '.foot-fire', '.post-body > *', '.book', '.section-body > *', '.next-project > *',
 ].join(',');
-const CARDS = '.resource, .project-cell';
-const ROWS = `.paper-row, .post-row, ${CARDS}`;
 
 export default function Reveals() {
   useEffect(() => {
@@ -22,15 +19,13 @@ export default function Reveals() {
         return r.height && r.top > innerHeight;
       });
       const items = below(ITEMS).filter((e) => !e.parentElement.closest(ITEMS));
-      const heads = below('.sec-title, .part-head h2, .hello h2'), rules = below('.hatch-top');
-      const all = [...items, ...heads, ...rules];
+      const heads = below('.sec-title, .part-head h2, .hello h2');
+      const all = [...items, ...heads];
       const shut = (e) => (e.matches('.book') ? { opacity: 0, y: -46, rotate: -5 } : { opacity: 0, y: 26 });
       items.forEach((e) => gsap.set(e, { ...shut(e), transition: 'none' }));
       gsap.set(heads, { opacity: 0 });
-      gsap.set(rules, { '--draw': 0 });
 
       const show = (e, delay) => {
-        if (rules.includes(e)) return gsap.to(e, { '--draw': 1, duration: 1.3, ease: 'expo.out', clearProps: '--draw' });
         if (heads.includes(e)) {
           const split = new SplitText(e, { type: 'lines', mask: 'lines', linesClass: 'ln' });
           gsap.set(e, { opacity: 1 });
@@ -42,27 +37,20 @@ export default function Reveals() {
           delay, duration: 0.95, ease: book ? 'bounce.out' : 'expo.out', clearProps: 'opacity,transform,translate,rotate,scale,transition',
         });
       };
-      const groups = new Map();
-      all.forEach((e) => {
-        const key = e.parentElement.matches(ROWS) ? e.parentElement : e;
-        groups.set(key, [...(groups.get(key) ?? []), e]);
-      });
       const io = new IntersectionObserver((seen) => {
         let n = 0;
         seen.filter((s) => s.isIntersecting).forEach(({ target }) => {
           io.unobserve(target);
-          const group = groups.get(target), wait = items.includes(group[0]) ? Math.min(n++ * 0.07, 0.6) : 0;
-          group.forEach((e, i) => show(e, wait + (target.matches(CARDS) ? 0 : i * 0.05)));
+          show(target, items.includes(target) ? Math.min(n++ * 0.07, 0.6) : 0);
         });
       }, { rootMargin: '1000000px 0px -14% 0px' });
-      groups.forEach((_, e) => io.observe(e));
+      all.forEach((e) => io.observe(e));
 
       const open = () => {
         io.disconnect();
         gsap.killTweensOf(all);
         gsap.set(items, { clearProps: 'opacity,transform,translate,rotate,scale,transition' });
         gsap.set(heads, { clearProps: 'opacity' });
-        gsap.set(rules, { clearProps: '--draw' });
       };
       addEventListener('beforeprint', open);
       undo = () => { removeEventListener('beforeprint', open); open(); };
