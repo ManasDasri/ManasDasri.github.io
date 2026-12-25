@@ -24,7 +24,7 @@ export default function Folder({ p, children }) {
             <Logo id={key} /><span>{TYPE[key]} /</span><b data-vt="title">{p.name}</b>
             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 9.500l7-7M3.800 2.500h5.700v5.700" /></svg>
           </span>
-          <span className="folder-sheet"><img src={`/folders/${key}.webp`} alt="" loading="lazy" data-vt="cover" />{p.building && <span className="building"><i />Under construction<b>{p.badge}</b></span>}</span>
+          <span className="folder-sheet" data-vt="cover"><img src={`/folders/${key}.webp`} alt="" loading="lazy" />{p.building && <span className="building"><i />Under construction<b>{p.badge}</b></span>}</span>
         </span>
         {!children && <span className="folder-about">{BLURBS[key] ?? p.tagline}</span>}
       </a>
