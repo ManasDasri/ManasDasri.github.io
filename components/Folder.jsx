@@ -1,7 +1,7 @@
 import { BLURBS } from '@/lib/marks';
 
 const CARDS = ['sprout', 'atmos', 'flow', 'forme', 'gradient-works', 'unclaimed'];
-const VECTOR = ['sprout', 'flow', 'forme', 'gradient-works', 'unclaimed', 'velora'];
+const VECTOR = ['kairon', 'sprout', 'flow', 'forme', 'gradient-works', 'unclaimed', 'velora'];
 
 export const keyOf = (p) => p.slug ?? p.name;
 export const cardOf = (p) => (CARDS.includes(keyOf(p)) ? `/previews/${keyOf(p)}.webp` : null);
@@ -10,15 +10,20 @@ export function Logo({ id }) {
   return <img src={`/previews/${id}-icon.${VECTOR.includes(id) ? 'svg' : 'webp'}`} alt="" className="logo" />;
 }
 
+const TYPE = { sprout: 'tool', atmos: 'app', flow: 'app', forme: 'library', 'clause-risk-review': 'ml', nerv: 'research', kairon: 'research', velora: 'app', 'gradient-works': 'studio', unclaimed: 'tool', linklab: 'rust' };
+
 export default function Folder({ p, children }) {
-  const key = keyOf(p), src = cardOf(p) ?? p.screenshots?.[0]?.src ?? `/og/project-${key}.png`;
+  const key = keyOf(p);
   return (
     <li className="folder">
       <a href={p.slug ? `/projects/${p.slug}/` : p.link}>
         <span className="folder-box">
-          <svg viewBox="0 0 340 250" aria-hidden="true"><path d="M14.500.500H182c7 0 11 3.500 14 9.500l9 18c3 6 7 9.500 14 9.500h106.500a14 14 0 0 1 14 14v184a14 14 0 0 1-14 14h-311a14 14 0 0 1-14-14v-221a14 14 0 0 1 14-14z" /></svg>
-          <span className="folder-name" data-vt="title"><Logo id={key} /><b>{p.name}</b></span>
-          <span className="folder-sheet"><img src={src} alt="" loading="lazy" data-vt="cover" /></span>
+          <svg viewBox="0 0 340 250" aria-hidden="true"><path d="M14.500.500H197c7 0 11 3.500 14 9.500l9 18c3 6 7 9.500 14 9.500h91.500a14 14 0 0 1 14 14v184a14 14 0 0 1-14 14h-311a14 14 0 0 1-14-14v-221a14 14 0 0 1 14-14z" /></svg>
+          <span className="folder-name">
+            <Logo id={key} /><span>{TYPE[key]} /</span><b data-vt="title">{p.name}</b>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 9.500l7-7M3.800 2.500h5.700v5.700" /></svg>
+          </span>
+          <span className="folder-sheet"><img src={`/folders/${key}.webp`} alt="" loading="lazy" data-vt="cover" /></span>
         </span>
         {!children && <span className="folder-about">{BLURBS[key] ?? p.tagline}</span>}
       </a>

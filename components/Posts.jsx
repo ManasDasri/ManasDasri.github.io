@@ -3,11 +3,11 @@
 import { useRef, useState } from 'react';
 import Glass from './Glass';
 
-export default function Posts({ posts }) {
+export default function Posts({ posts, preview }) {
   const [hot, setHot] = useState(null);
   const peek = useRef(null);
   const aim = (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (!preview || e.pointerType !== 'mouse') return;
     const box = e.currentTarget.getBoundingClientRect();
     peek.current.style.translate = `${(e.clientX - box.left) * 0.25 + box.width * 0.42}px ${e.clientY - box.top}px`;
   };
@@ -28,9 +28,9 @@ export default function Posts({ posts }) {
           </li>
         ))}
       </ul>
-      <div ref={peek} className="peek" data-on={hot !== null || undefined} aria-hidden="true">
+      {preview && <div ref={peek} className="peek" data-on={hot !== null || undefined} aria-hidden="true">
         {posts.map((p) => <img key={p.slug} src={`/og/post-${p.slug}.png`} alt="" loading="lazy" data-on={hot === p.slug || undefined} />)}
-      </div>
+      </div>}
     </div>
   );
 }

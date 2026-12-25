@@ -2,7 +2,7 @@ import Shell from '@/components/Shell';
 import Bobble from '@/components/Bobble';
 import Glass from '@/components/Glass';
 import Folder, { keyOf } from '@/components/Folder';
-import Heatmap from '@/components/Heatmap';
+import Tide from '@/components/Tide';
 import Stack from '@/components/Stack';
 import Wet from '@/components/Wet';
 import LastPlayed from '@/components/LastPlayed';
@@ -65,10 +65,7 @@ export default async function Home() {
 
       <section id="open-source" className="part">
         <header className="part-head"><h2><Glass name="merge" />Open source</h2></header>
-        <div className="heats">
-          {commits && <Heatmap icon="github" name="GitHub" href="https://github.com/ManasDasri" unit="contribution" days={commits} note={`${commits.reduce((n, d) => n + d.count, 0).toLocaleString('en')} contributions in the last year`} />}
-          {leetcode && <Heatmap icon="leetcode" name="LeetCode" href="https://leetcode.com/u/ManasDasari/" unit="submission" days={leetcode.days} note={`${leetcode.solved} problems solved`} />}
-        </div>
+        {commits && <Tide commits={commits} solves={leetcode?.days} solved={leetcode?.solved} />}
         <ul className="rows">
           {oss.slice(0, 5).map((o) => (
             <li key={o.repo}>
@@ -86,7 +83,7 @@ export default async function Home() {
 
       <section id="writing" className="part">
         <header className="part-head"><h2><Glass name="pen" />Writing</h2></header>
-        <Posts posts={postCards()} />
+        <Posts posts={postCards()} preview />
         <a href="/writing/" className="more">Open braincache, my blog</a>
       </section>
     </Shell>
