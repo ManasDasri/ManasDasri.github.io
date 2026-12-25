@@ -43,7 +43,7 @@ export default function Gallery({ shots, cover }) {
       <div ref={grid} className="grid gap-4 sm:grid-cols-2">
         {shots.map((s, k) => (
           <figure key={s.src} className={`m-0 ${k === 0 ? 'sm:col-span-2' : ''}`}>
-            <button type="button" onClick={() => zoom(k)} className="block w-full cursor-zoom-in rounded-lg focus-visible:outline-offset-4" aria-label={`Enlarge: ${s.alt}`}>
+            <button type="button" onClick={() => zoom(k)} className="block w-full rounded-lg focus-visible:outline-offset-4" aria-label={`Enlarge: ${s.alt}`}>
               <img src={s.src} alt={s.alt} loading="lazy" data-vt={cover && k === 0 ? 'cover' : undefined} className="w-full rounded-lg border border-line hover:border-signal/50 transition-colors" />
             </button>
             <figcaption className="font-mono text-xs text-mute mt-2">{s.alt}</figcaption>

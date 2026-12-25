@@ -2,20 +2,20 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { play, wake } from './Sounds';
-import { paintHead, stay } from './Head';
 
 const POKES = ['wow', 'laugh', 'cheeky', 'shy', 'love', 'cool', 'starry', 'wink', 'hum', 'star', 'sweat'];
 const FED_UP = ['sulk', 'cry', 'dizzy'];
-const LEAN = 8;
-const FACES = ['blink', 'wow', 'laugh', 'dizzy', 'wink', 'star', 'sulk', 'love', 'shy', 'cry', 'cheeky', 'hum', 'cool', 'sweat', 'starry'];
-const BLINK = 15;
+const MOODS = ['wow', 'laugh', 'dizzy', 'wink', 'star', 'sulk', 'love', 'shy', 'cry', 'cheeky', 'hum', 'cool', 'sweat', 'starry'];
+const LEAN = 8, WAYS = 16, REST = 16, SLICE = (Math.PI * 2) / WAYS;
+const cell = (i, cols, rows) => `${((i % cols) * 100) / (cols - 1)}% ${(Math.floor(i / cols) * 100) / (rows - 1)}%`;
 const popup = () => document.querySelector('[role="dialog"], dialog[open]');
 
 export default function Bobble() {
-  const root = useRef(null), head = useRef(null), canvas = useRef(null);
-  const sim = useRef({ turn: 0, spin: 0, y: 0, vy: 0, held: null, moved: false, lx: 0, ly: 0, hx: 0, hy: 0, hvx: 0, hvy: 0, col: 2, row: 1, past: 7, seen: 7, fade: 1, was: 0, is: 0, mix: 1 });
+  const root = useRef(null), head = useRef(null);
+  const sim = useRef({ turn: 0, spin: 0, y: 0, vy: 0, x: 0, vx: 0, to: 0, lift: 0, held: null, moved: false });
   const run = useRef(() => {});
   const calm = useRef(0), pokes = useRef(0), first = useRef(0);
+  const [way, setWay] = useState(REST);
   const [mood, setMood] = useState(null);
 
   const show = (name, ms = 1100) => {
@@ -29,87 +29,66 @@ export default function Bobble() {
   };
 
   useEffect(() => {
+    new Image().src = '/art/bob-moods.webp';
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const s = sim.current;
-    const paint = paintHead(canvas.current, () => {
-      paint(s);
-      head.current.dataset.live = '';
-    });
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      run.current = () => {
-        s.mix = 1;
-        paint(s);
-      };
-      return undefined;
-    }
-
     let raf = 0, then = 0, shut = 0, nextBlink = 0;
     const tick = (now) => {
       const dt = Math.min(0.032, (now - then) / 1000);
       then = now;
-      const face = s.is > BLINK ? 0 : 1;
-      s.col = stay((s.lx * face + 1) * 2, s.col);
-      s.row = stay(s.ly * face + 1, s.row);
-      const tx = s.col / 2 - 1, ty = s.row - 1;
-      s.hvx += ((tx - s.hx) * 70 - s.hvx * 12.5) * dt;
-      s.hvy += ((ty - s.hy) * 70 - s.hvy * 12.5) * dt;
-      s.hx += s.hvx * dt;
-      s.hy += s.hvy * dt;
-      s.mix = Math.min(1, s.mix + dt * 11);
-      s.fade = Math.min(1, s.fade + dt * 14);
-      const lean = s.lx * 4;
       if (s.held === null) {
-        s.spin += ((lean - s.turn) * 170 - s.spin * 3.4) * dt;
+        s.spin += ((s.to * 3 - s.turn) * 170 - s.spin * 6) * dt;
         s.turn = Math.max(-LEAN, Math.min(LEAN, s.turn + s.spin * dt));
       }
-      s.vy += (-s.y * 300 - s.vy * 7) * dt;
+      s.vx += ((s.to * 3.5 - s.x) * 150 - s.vx * 14) * dt;
+      s.x += s.vx * dt;
+      s.vy += ((s.lift * 2.5 - s.y) * 260 - s.vy * 9) * dt;
       s.y += s.vy * dt;
-      paint(s);
-      const busy = Math.abs(s.spin) + Math.abs(s.vy) + Math.abs(lean - s.turn) + 9 * (Math.abs(s.hvx) + Math.abs(s.hvy) + Math.abs(tx - s.hx) + Math.abs(ty - s.hy));
-      raf = s.held !== null || s.mix < 1 || s.fade < 1 || busy > 0.04 ? requestAnimationFrame(tick) : 0;
+      head.current.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${s.turn}deg)`;
+      const busy = Math.abs(s.spin) + Math.abs(s.vx) + Math.abs(s.vy) + Math.abs(s.to * 3 - s.turn) + Math.abs(s.to * 3.5 - s.x) + Math.abs(s.lift * 2.5 - s.y);
+      raf = s.held !== null || busy > 0.04 ? requestAnimationFrame(tick) : 0;
     };
-    run.current = () => {
+    if (!still) run.current = () => {
       if (raf) return;
       then = performance.now();
       raf = requestAnimationFrame(tick);
     };
-    const aim = (x, y) => {
-      s.lx = x;
-      s.ly = y;
+    const rest = () => {
+      s.to = s.lift = 0;
+      setWay(REST);
       run.current();
     };
     const look = (e) => {
-      if (popup()) return aim(0, 0);
+      if (popup()) return rest();
       if (e.pointerType !== 'mouse' || s.held !== null) return;
       const r = root.current.getBoundingClientRect();
       const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, far = Math.hypot(dx, dy);
-      aim(dx / (far + 45), dy / (far + 45));
+      s.to = dx / Math.hypot(dx, dy, 150);
+      s.lift = dy / Math.hypot(dx, dy, 150);
+      const angle = Math.atan2(dy, dx) / SLICE;
+      setWay((old) => {
+        if (far < (old === REST ? 52 : 40)) return REST;
+        const off = Math.abs(((angle - old + WAYS * 1.5) % WAYS) - WAYS / 2);
+        return old !== REST && off < 0.6 ? old : (Math.round(angle) + WAYS) % WAYS;
+      });
+      run.current();
     };
-    const away = () => aim(0, 0);
     const blink = () => {
       nextBlink = setTimeout(blink, 2200 + Math.random() * 4200);
       if (popup()) return;
       setMood((m) => m ?? 'blink');
-      shut = setTimeout(() => setMood((m) => (m === 'blink' ? null : m)), 160);
+      shut = setTimeout(() => setMood((m) => (m === 'blink' ? null : m)), 130);
     };
-    nextBlink = setTimeout(blink, 3000);
+    if (!still) nextBlink = setTimeout(blink, 3000);
     addEventListener('pointermove', look, { passive: true });
-    document.addEventListener('pointerleave', away);
+    document.addEventListener('pointerleave', rest);
     return () => {
       [shut, nextBlink, calm.current].forEach(clearTimeout);
       cancelAnimationFrame(raf);
       removeEventListener('pointermove', look);
-      document.removeEventListener('pointerleave', away);
+      document.removeEventListener('pointerleave', rest);
     };
   }, []);
-
-  useEffect(() => {
-    const s = sim.current, next = mood ? BLINK + FACES.indexOf(mood) : 0;
-    if (next === s.is) return;
-    s.was = s.is;
-    s.is = next;
-    s.mix = 0;
-    run.current();
-  }, [mood]);
 
   const grab = (e) => {
     const s = sim.current;
@@ -149,9 +128,13 @@ export default function Bobble() {
     show(mad ? FED_UP[(n % 14) - 11] : POKES[(first.current + n) % POKES.length], 1400);
   };
 
+  const face = MOODS.indexOf(mood);
   return (
     <button ref={root} type="button" className="bobble" onClick={poke} onPointerDown={grab} onPointerMove={drag} onPointerUp={drop} onPointerCancel={drop} aria-label="Bobblehead of me. Boop it">
-      <span ref={head} className="bobble-head" data-mood={mood ?? undefined}><canvas ref={canvas} width="300" height="300" /></span>
+      <span ref={head} className="bobble-head" data-mood={mood ?? undefined}>
+        <i style={{ backgroundPosition: cell(way + (mood === 'blink' ? 18 : 0), 6, 6), opacity: face < 0 ? 1 : 0 }} />
+        {face >= 0 && <i className="bobble-mood" style={{ backgroundPosition: cell(face, 5, 3) }} />}
+      </span>
       <span className="bobble-hint" aria-hidden="true">boop me</span>
     </button>
   );

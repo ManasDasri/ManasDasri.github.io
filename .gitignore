@@ -6,3 +6,6 @@ out/
 public/pdf.worker.min.mjs
 lib/campTalk.json
 .env*.local
+packages/*/dist/
+packages/*/kit/
+packages/*/*.tgz

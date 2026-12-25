@@ -32,26 +32,42 @@ export default function Tips() {
   const box = useRef(null);
 
   useEffect(() => {
-    let over = null;
+    let over = null, soon = 0;
     const move = (e) => {
       if (e.pointerType !== 'mouse') return;
       const el = e.target.closest?.('a, button, [data-tip]') ?? null;
       if (el !== over) {
         over = el;
+        clearTimeout(soon);
         const next = el && tipFor(el);
         if (next) setTip(next);
         setOn(Boolean(next));
       }
-      if (over) box.current.style.translate = `${Math.max(40, Math.min(innerWidth - 40, e.clientX))}px ${e.clientY}px`;
+      box.current.style.translate = `${Math.max(40, Math.min(innerWidth - 40, e.clientX))}px ${e.clientY}px`;
     };
     const hide = () => {
       over = null;
       setOn(false);
     };
+    const cheer = () => {
+      if (!matchMedia('(hover: hover)').matches) return;
+      const el = over;
+      clearTimeout(soon);
+      setTip({ label: 'copieeed!' });
+      setOn(true);
+      soon = setTimeout(() => {
+        const next = over === el && tipFor(el);
+        if (next) setTip(next);
+        setOn(Boolean(next));
+      }, 1600);
+    };
+    addEventListener('copied', cheer);
     addEventListener('pointermove', move, { passive: true });
     addEventListener('scroll', hide, { passive: true });
     document.addEventListener('pointerleave', hide);
     return () => {
+      clearTimeout(soon);
+      removeEventListener('copied', cheer);
       removeEventListener('pointermove', move);
       removeEventListener('scroll', hide);
       document.removeEventListener('pointerleave', hide);

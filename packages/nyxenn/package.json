@@ -1,0 +1,19 @@
+{
+  "name": "nyxenn",
+  "version": "0.1.0",
+  "description": "Text surge and glass icons for React, from nyxenn.xyz",
+  "keywords": ["react", "components", "animation", "text", "icons", "svg"],
+  "homepage": "https://www.nyxenn.xyz/components/",
+  "repository": { "type": "git", "url": "git+https://github.com/ManasDasri/ManasDasri.github.io.git", "directory": "packages/nyxenn" },
+  "author": "Manas Dasari (https://www.nyxenn.xyz)",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "nyxenn": "cli.js" },
+  "exports": { ".": { "types": "./index.d.ts", "default": "./dist/index.js" }, "./surge.css": "./dist/surge.css" },
+  "types": "./index.d.ts",
+  "sideEffects": ["**/*.css", "./dist/Surge.js"],
+  "files": ["cli.js", "index.d.ts", "dist", "kit"],
+  "scripts": { "prepack": "node build.mjs" },
+  "peerDependencies": { "react": ">=18" },
+  "engines": { "node": ">=18" }
+}
