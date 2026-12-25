@@ -1,3 +1,4 @@
+import ViewCount from './ViewCount';
 import { execSync } from 'node:child_process';
 import Glass from './Glass';
 import Hello from './Hello';
@@ -22,6 +23,7 @@ const CREDITS = [
   ]],
   ['Sound', [
     ['Mechanical keyboard by haratman (CC0)', 'https://freesound.org/people/haratman/sounds/404493/'],
+    ['Mouse click by HunteR4708 (CC0)', 'https://freesound.org/people/HunteR4708/sounds/256455/'],
     ['Light switch by ChrisTutorials (CC0)', 'https://freesound.org/people/ChrisTutorials/sounds/440499/'],
   ]],
   ['Data', [
@@ -54,7 +56,7 @@ function buildCommit() {
   }
 }
 
-export default function Footer({ children }) {
+export default function Footer() {
   const sha = buildCommit();
   return (
     <footer className="foot">
@@ -65,8 +67,6 @@ export default function Footer({ children }) {
         </div>
         <NoteBox />
       </section>
-      <div className="foot-fire">{children}</div>
-      <p className="foot-fire-note">Down by the fire are two AI personas, one of me and one of a friend, talking to each other. Her figure links to her site.</p>
       <details className="credits">
         <summary><span className="credits-plus" aria-hidden="true" />Credits<span className="text-mute"> · {CREDIT_COUNT} things this site is made with</span></summary>
         <div className="credits-body">
@@ -86,6 +86,7 @@ export default function Footer({ children }) {
           <a href="/llms.txt">llms.txt</a>
           <a href={REPO} target="_blank" rel="noopener noreferrer">Source</a>
         {sha && <a href={`${REPO}/commit/${sha}`} target="_blank" rel="noopener noreferrer">{sha.slice(0, 7)}</a>}
+          <ViewCount />
           <a href="#top">Back to top ↑</a>
         </div>
         <i className="shore-marble" aria-hidden="true" /><i className="shore-turtle" aria-hidden="true" /><i className="shore-lighthouse" aria-hidden="true" />

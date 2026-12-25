@@ -24,7 +24,7 @@ export function wake() {
     const data = noise.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
   }
-  return Promise.all([ctx.resume(), click ?? loadClick().then((b) => b && ctx.decodeAudioData(b.slice(0))).then((b) => (click ??= b))]);
+  return Promise.all([ctx.resume(), loadClick()]);
 }
 
 function shape(gain, t, attack, length, peak) {
@@ -56,7 +56,11 @@ function grain(to, t, from, end, length, peak, q = 1, attack = 0.002) {
 }
 
 let file, click;
-const loadClick = () => (file ??= fetch('/sounds/click.wav').then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())).catch(() => (file = null)));
+const loadClick = () => (file ??= fetch('/sounds/click.wav')
+  .then((r) => r.arrayBuffer())
+  .then((b) => new OfflineAudioContext(1, 1, 44100).decodeAudioData(b))
+  .then((b) => (click = b))
+  .catch(() => (file = null)));
 function snap(to, t, v, from, peak) {
   if (!click) return;
   const src = ctx.createBufferSource(), g = ctx.createGain();
@@ -64,7 +68,7 @@ function snap(to, t, v, from, peak) {
   src.playbackRate.value = v;
   g.gain.value = peak;
   src.connect(g).connect(to);
-  src.start(t, from, 0.03);
+  src.start(t, from, 0.07);
 }
 
 const SOUNDS = {
@@ -73,7 +77,7 @@ const SOUNDS = {
     tone(to, t, 1500 * v, 1180 * v, 0.022, 0.02);
   },
   press: (to, t, v) => snap(to, t, v, 0, 0.42),
-  release: (to, t, v) => snap(to, t, v, 0.05, 0.24),
+  release: (to, t, v) => snap(to, t, v, 0.07, 0.24),
   drop(to, t, v) {
     tone(to, t, 430 * v, 1150 * v, 0.09, 0.13);
     tone(to, t + 0.1, 720 * v, 1650 * v, 0.07, 0.06);

@@ -4,7 +4,6 @@ node_modules/
 out/
 .DS_Store
 public/pdf.worker.min.mjs
-lib/campTalk.json
 .env*.local
 packages/*/dist/
 packages/*/kit/
