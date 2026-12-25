@@ -7,7 +7,7 @@ const EMAIL = 'dasarimanas049@gmail.com';
 const CREDITS = [
   ['Icons & art', [
     ['popconui', 'https://github.com/aeivrix/popconui'],
-    ['Oil paintings, made with an AI image model', 'https://openai.com/codex/'],
+    ['Paintings, made with an AI image model', 'https://openai.com/codex/'],
     ['Jiggicons', 'https://jiggicons.com'],
     ['Kubai icons', 'https://icons.kubai.design'],
     ['Simple Icons', 'https://simpleicons.org'],
