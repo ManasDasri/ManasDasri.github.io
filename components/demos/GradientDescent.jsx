@@ -82,7 +82,7 @@ export default function GradientDescent() {
       <svg
         ref={svgRef}
         viewBox={`0 0 ${VW} ${VH}`}
-        className="w-full h-auto cursor-crosshair select-none"
+        className="w-full h-auto select-none"
         onClick={pickStart}
         role="img"
         aria-label={`Loss curve with gradient descent path. ${status}`}

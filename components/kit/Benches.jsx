@@ -16,6 +16,7 @@ function useCopy() {
       return;
     }
     clearTimeout(timer.current);
+    dispatchEvent(new Event('copied'));
     setDone(key);
     timer.current = setTimeout(() => setDone(null), 1600);
   };
@@ -54,17 +55,12 @@ export function SurgeBench() {
 export function IconBench() {
   const [metal, setMetal] = useState();
   const [done, copy] = useCopy();
-  const take = (name) => (e) => {
-    const svg = e.currentTarget.querySelector('svg').cloneNode(true);
-    ['class', 'focusable'].forEach((a) => svg.removeAttribute(a));
-    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    copy(name, svg.outerHTML);
-  };
+  const take = (name) => copy(name, `<Glass name="${name}"${metal ? ` tone="${metal}"` : ''} />`);
   return (
     <div className="kit">
       <div className="kit-icons">
         {names.map((name) => (
-          <button key={name} type="button" aria-label={`Copy the ${name} icon`} onClick={take(name)}><Glass name={name} size={44} tone={metal} /><span aria-live="polite">{done === name ? 'Copied' : name}</span></button>
+          <button key={name} type="button" aria-label={`Copy the ${name} tag`} onClick={() => take(name)}><Glass name={name} size={44} tone={metal} /><span aria-live="polite">{done === name ? 'Copied' : name}</span></button>
         ))}
       </div>
       <div className="kit-bar">Metal <Dots label="Metal" items={METALS} value={metal} onPick={setMetal} /></div>
@@ -72,20 +68,18 @@ export function IconBench() {
   );
 }
 
-export function Source({ files, font, run }) {
-  const [at, setAt] = useState(0);
+export function Install({ font, runs }) {
+  const [way, setWay] = useState('npx');
   const [done, copy] = useCopy();
   return (
     <div className="kit kit-code">
       <div className="kit-bar kit-run">
-        <code className={font}>{run}</code>
-        <button type="button" className="kit-btn" onClick={() => copy('run', run)}>{done === 'run' ? 'Copied' : 'Copy'}</button>
+        <div className="kit-ways" role="group" aria-label="Install with">
+          {Object.keys(runs).map((name) => <button key={name} type="button" className={`kit-tab ${font}`} aria-pressed={name === way} onClick={() => setWay(name)}>{name}</button>)}
+        </div>
+        <code className={font}>{runs[way].split(' ').map((word, i) => <span key={word} className={`t-${i === 0 ? 'key' : /nyxenn/.test(word) ? 'str' : i === 1 ? 'prop' : 'fun'}`}>{i ? ` ${word}` : word}</span>)}</code>
+        <button type="button" className="kit-btn" onClick={() => copy('run', runs[way])}>{done === 'run' ? 'Copied' : 'Copy'}</button>
       </div>
-      <div className="kit-bar">
-        {files.map((f, i) => <button key={f.name} type="button" className={`kit-tab ${font}`} aria-pressed={i === at} onClick={() => setAt(i)}>{f.name}</button>)}
-        <button type="button" className="kit-btn" onClick={() => copy(at, files[at].code)}>{done === at ? 'Copied' : 'Copy'}</button>
-      </div>
-      <pre tabIndex="0" className={font}><code>{files[at].parts.map(([kind, text], i) => (kind ? <span key={i} className={`t-${kind}`}>{text}</span> : text))}</code></pre>
     </div>
   );
 }

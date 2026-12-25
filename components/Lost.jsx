@@ -68,7 +68,7 @@ export default function Lost() {
             type="button"
             aria-label={`drag the ${p.text}`}
             onPointerDown={down(p.id)}
-            className={`lost-piece absolute left-1/2 top-[55%] touch-none cursor-grab active:cursor-grabbing ${p.small ? 'text-[7rem]' : 'text-[clamp(9rem,22vw,17rem)]'} ${dragging === p.id ? '' : 'transition-transform duration-500'}`}
+            className={`lost-piece absolute left-1/2 top-[55%] touch-none ${p.small ? 'text-[7rem]' : 'text-[clamp(9rem,22vw,17rem)]'} ${dragging === p.id ? '' : 'transition-transform duration-500'}`}
             style={{
               transform: `translate(-50%, -50%) translate(${s.x * 100}vw, ${s.y * 100}svh) rotate(${s.r}deg)`,
               zIndex: top === p.id ? 10 : 1,

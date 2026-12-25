@@ -15,6 +15,7 @@ export default function CodeCopy() {
       btn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? pre.innerText);
+          dispatchEvent(new Event('copied'));
           btn.textContent = 'copied ✓';
           setTimeout(() => (btn.textContent = 'copy'), 1600);
         } catch {}
