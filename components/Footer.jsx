@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
 import Glass from './Glass';
+import Hello from './Hello';
 import { NoteBox } from './HomeClient';
 
 const EMAIL = 'dasarimanas049@gmail.com';
@@ -57,7 +58,7 @@ export default function Footer({ children }) {
     <footer className="foot">
       <section id="hello" className="hello">
         <div>
-          <h2><Glass name="mail" />Say hello</h2>
+          <h2><Glass name="mail" /><Hello /></h2>
           <p>Internships, freelance work, or a bug in something I made: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
         </div>
         <NoteBox />

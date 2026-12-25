@@ -19,7 +19,7 @@ export default function Reveals() {
         return r.height && r.top > innerHeight;
       });
       const items = below(ITEMS).filter((e) => !e.parentElement.closest(ITEMS));
-      const heads = below('.sec-title, .part-head h2, .hello h2');
+      const heads = below('.sec-title, .part-head h2');
       const all = [...items, ...heads];
       const shut = (e) => (e.matches('.book') ? { opacity: 0, y: -46, rotate: -5 } : { opacity: 0, y: 26 });
       items.forEach((e) => gsap.set(e, { ...shut(e), transition: 'none' }));
