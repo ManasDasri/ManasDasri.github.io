@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
@@ -9,7 +9,6 @@ const FRAG = `
 precision highp float;
 uniform vec2 res;
 uniform float dpr;
-uniform float t;
 uniform int scene;
 uniform vec3 ink;
 uniform vec3 pop;
@@ -249,19 +248,6 @@ vec2 issues(vec2 p, vec2 size){
   return vec2(inkC, popC);
 }
 
-vec3 clouds(vec2 p, vec2 size){
-  vec2 uv = p / size.y;
-  vec2 q = uv * 2.2 + vec2(t * .075, t * .012);
-  vec2 w = vec2(fbm(q + vec2(0., t * .045)), fbm(q + vec2(5.2, 1.3) - t * .035));
-  float v = fbm(q + 1.8 * w) * 1.35 - (p.y / size.y) * .55 + .02;
-  vec3 col = vec3(.039, .043, .2);
-  col = mix(col, vec3(.2, .251, .431), smoothstep(.05, .3, v));
-  col = mix(col, vec3(.29, .353, .627), smoothstep(.28, .5, v));
-  col = mix(col, vec3(.431, .498, .749), smoothstep(.48, .7, v));
-  col = mix(col, vec3(.725, .784, .949), smoothstep(.68, .95, v));
-  return col;
-}
-
 vec2 links(vec2 p, vec2 size){
   vec2 c = size * vec2(.47, .5);
   float s = size.y * .21;
@@ -414,7 +400,6 @@ vec2 pick(vec2 p, vec2 size){
 void main(){
   vec2 px = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y);
   vec2 p = px / dpr, size = res / dpr;
-  if (scene == 12){ gl_FragColor = vec4(clouds(p, size) + (hash(px) - .5) * .08, 1.); return; }
   vec2 o = vec2(1.1, .8);
   vec2 a = pick(p, size), b = pick(p + o, size);
   float cell = 3. * dpr;
@@ -427,7 +412,7 @@ void main(){
   gl_FragColor = vec4(col, 1.);
 }`;
 
-const SCENES = { sky: 0, nerv: 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, kairon: 10, unclaimed: 11, clouds: 12, linklab: 13 };
+const SCENES = { sky: 0, nerv: 2, forme: 3, 'clause-risk-review': 4, sprout: 5, 'gradient-works': 6, flow: 7, atmos: 8, velora: 9, kairon: 10, unclaimed: 11, linklab: 13 };
 export const hasArt = (key) => key in SCENES;
 
 function setup(gl) {
@@ -448,7 +433,7 @@ function setup(gl) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  return Object.fromEntries(['res', 'dpr', 't', 'scene', 'ink', 'pop', 'paper', 'seed', 'motif'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  return Object.fromEntries(['res', 'dpr', 'scene', 'ink', 'pop', 'paper', 'seed', 'motif'].map((n) => [n, gl.getUniformLocation(prog, n)]));
 }
 const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(`--c-${n}`).trim().split(/\s+/).map((v) => v / 255);
 
@@ -467,9 +452,11 @@ const motifFor = (r) => {
   return i < 0 ? MOTIFS.length : i;
 };
 
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+
 let shared;
-function print(seed, motif, w, h) {
-  if (!shared) {
+function print({ scene, seed = '', motif = 0, inks }, w, h) {
+  if (!shared || shared.gl.isContextLost()) {
     const c = document.createElement('canvas');
     const gl = c.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
     const u = setup(gl);
@@ -477,106 +464,51 @@ function print(seed, motif, w, h) {
     shared = { c, gl, u };
   }
   const { c, gl, u } = shared;
-  if (gl.isContextLost()) {
-    shared = null;
-    return null;
-  }
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   c.width = Math.round(w * dpr);
   c.height = Math.round(h * dpr);
   gl.viewport(0, 0, c.width, c.height);
   gl.uniform2f(u.res, c.width, c.height);
   gl.uniform1f(u.dpr, dpr);
-  gl.uniform1f(u.t, 20);
-  gl.uniform1i(u.scene, 14);
+  gl.uniform1i(u.scene, scene ? SCENES[scene] : 14);
   gl.uniform1f(u.motif, motif);
   gl.uniform1f(u.seed, [...seed].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) / 4294967296);
-  gl.uniform3fv(u.ink, token('text'));
-  gl.uniform3fv(u.pop, token('pop'));
-  gl.uniform3fv(u.paper, token('paper'));
+  ['paper', 'ink', 'pop'].forEach((n, i) => gl.uniform3fv(u[n], inks ? rgb(inks[i]) : token(n === 'ink' ? 'text' : n)));
   gl.drawArrays(gl.TRIANGLES, 0, 3);
-  return c.toDataURL();
+  return c;
 }
 
-export function RisoPrint({ seed, about, className = '' }) {
-  const motif = motifFor(about);
-  const box = useRef(null);
-  const [src, setSrc] = useState(null);
-  useEffect(() => {
-    const draw = () => box.current && setSrc(print(seed, motif, box.current.clientWidth, box.current.clientHeight));
-    draw();
-    window.addEventListener('theme-change', draw);
-    return () => window.removeEventListener('theme-change', draw);
-  }, [seed, motif]);
-  return (
-    <span ref={box} aria-hidden="true" className={`block overflow-hidden bg-paper ${className}`}>
-      {src && <img src={src} alt="" className="block w-full h-full" />}
-    </span>
-  );
-}
-
-export default function RisoScene({ scene = 'sky', className = '', children }) {
+export function RisoPrint({ scene, seed, about, inks, className = '' }) {
+  const motif = about ? motifFor(about) : 0;
   const canvas = useRef(null);
-
+  const key = inks?.join();
   useEffect(() => {
     const el = canvas.current;
-    const gl = el.getContext('webgl', { antialias: false });
-    const u = setup(gl);
-    if (!u) return;
-    gl.uniform1i(u.scene, SCENES[scene] ?? 0);
-
-    const moving = scene === 'clouds' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const start = performance.now() - 20000;
-    let raf = 0, last = 0, visible = true;
-    const frame = (now) => {
-      raf = 0;
-      if (document.querySelector('.xeno[data-gliding]')) return schedule();
-      if (moving && now - last < 33) return schedule();
-      last = now;
-      gl.uniform1f(u.t, moving ? (now - start) / 1000 : 20);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (moving) schedule();
-    };
-    function schedule() {
-      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
-    }
+    let seen = false;
     const draw = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      el.width = Math.round(el.clientWidth * dpr);
-      el.height = Math.round(el.clientHeight * dpr);
-      gl.viewport(0, 0, el.width, el.height);
-      gl.uniform2f(u.res, el.width, el.height);
-      gl.uniform1f(u.dpr, dpr);
-      gl.uniform3fv(u.ink, token('text'));
-      gl.uniform3fv(u.pop, token('pop'));
-      gl.uniform3fv(u.paper, token('paper'));
-      last = 0;
-      schedule();
+      if (!seen || !el.clientWidth) return;
+      const from = print({ scene, seed, motif, inks }, el.clientWidth, el.clientHeight);
+      if (!from) return;
+      el.width = from.width;
+      el.height = from.height;
+      el.getContext('2d').drawImage(from, 0, 0);
+      el.dataset.done = '';
     };
-
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen = true;
+      io.disconnect();
+      draw();
+    }, { rootMargin: '600px' });
+    io.observe(el);
     const ro = new ResizeObserver(draw);
     ro.observe(el);
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      schedule();
-    });
-    io.observe(el);
-    window.addEventListener('theme-change', draw);
-    document.addEventListener('visibilitychange', schedule);
+    if (!key) window.addEventListener('theme-change', draw);
     return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
       io.disconnect();
+      ro.disconnect();
       window.removeEventListener('theme-change', draw);
-      document.removeEventListener('visibilitychange', schedule);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, [scene]);
-
-  return (
-    <div className={`relative select-none overflow-hidden ${className}`}>
-      <canvas ref={canvas} aria-hidden="true" className="block w-full h-full bg-paper" />
-      {children}
-    </div>
-  );
+  }, [scene, seed, motif, key]);
+  return <canvas ref={canvas} aria-hidden="true" className={`riso-print block ${className}`} />;
 }

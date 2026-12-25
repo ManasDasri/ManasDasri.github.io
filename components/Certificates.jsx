@@ -38,7 +38,7 @@ export default function Certificates({ items }) {
 
   return (
     <div ref={list} className="certs" data-on={on !== null || undefined} onPointerMove={follow} onPointerLeave={() => setOn(null)}>
-      <ul className="lit ruled list-none m-0 p-0">
+      <ul className="list-none m-0 p-0">
         {items.map((c, i) => (
           <li key={c.title} className="grid">
             <a

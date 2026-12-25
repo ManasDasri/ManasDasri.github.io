@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation';
-import { projects } from '@/lib/data';
+import { projects, tints } from '@/lib/data';
 import Shell from '@/components/Shell';
-import RisoScene from '@/components/RisoScene';
+import { cardOf, Logo } from '@/components/Folder';
 import ReadingPill from '@/components/ReadingPill';
 import Section from '@/components/Section';
 import Diagram from '@/components/Diagram';
+import Surge from '@/components/kit/Surge';
 import LiveStatus from '@/components/LiveStatus';
 import Gallery from '@/components/Gallery';
 import RepoStats from '@/components/RepoStats';
@@ -45,9 +46,9 @@ export default async function ProjectPage({ params }) {
   const commits = repoName ? await recentCommits(repoName) : null;
 
   return (
-    <Shell>
-        <header className="px-6 sm:px-9 pt-8 pb-14">
-          <nav aria-label="Projects" className="rise flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-mute">
+    <Shell art={['ray', 'turtle-left']} pill={<ReadingPill />}>
+        <header className="page-head">
+          <nav aria-label="Projects" className="rise flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-mute">
             <a href="/projects/" className="hover:text-text">
               ← all projects
             </a>
@@ -56,27 +57,27 @@ export default async function ProjectPage({ params }) {
               <a href={`/projects/${next.slug}/`} className="hover:text-text">{next.name} ›</a>
             </span>
           </nav>
-          <RisoScene scene={p.slug} className="rise mt-7 h-[140px] sm:h-[170px] rounded-xl border border-line" />
-          <div className="rise morph flex items-center gap-5 mt-8 mb-4" style={{ '--i': 1 }}>
+          <div className="rise morph flex items-center gap-5 mt-10 mb-3" style={{ '--i': 1 }}>
             {p.statusUrl ? (
               <LiveStatus url={p.statusUrl} label={p.status} />
             ) : (
-              <span className="font-mono text-xs text-mute">{p.status}</span>
+              <span className="text-[13px] text-mute">{p.status}</span>
             )}
           </div>
           <h1
-            className="rise morph font-medium tracking-tight leading-[0.95] text-[clamp(2.1rem,7vw,3.2rem)] w-fit"
-            style={{ viewTransitionName: `project-${p.slug}`, '--i': 2 }}
+            className="rise morph page-title flex items-center gap-4"
+            data-vt="title"
+            style={{ '--i': 2 }}
           >
-            {p.name}
+            <Logo id={p.slug} />{p.name}
           </h1>
-          {p.tagline && <p className="rise font-head text-base sm:text-lg text-text mt-3" style={{ '--i': 3 }}>{p.tagline}</p>}
+          {p.tagline && <p className="rise text-[17px] font-medium text-text mt-4" style={{ '--i': 3 }}>{p.tagline}</p>}
           {p.coCreator && (
             <p className="rise text-sm text-mute mt-2" style={{ '--i': 3 }}>
               Created by Manas Dasari and <a href={p.coCreator.href} target="_blank" rel="noopener noreferrer" className="ink-link">{p.coCreator.name}</a>
             </p>
           )}
-          <p className="rise text-mute leading-relaxed mt-5 max-w-[68ch]" style={{ '--i': 4 }}>{p.description}</p>
+          <p className="post-lede"><Surge>{p.description}</Surge></p>
           <div className="rise flex flex-wrap gap-x-6 gap-y-2 mt-6" style={{ '--i': 5 }}>
             {p.link && !p.link.includes('github.com') && (
               <a href={p.link} target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -94,16 +95,17 @@ export default async function ProjectPage({ params }) {
               <RepoStats repo={p.repo} stats={stats} />
             </div>
           )}
+          {cardOf(p) && <img src={cardOf(p)} alt={`${p.name}’s social preview card`} width="800" height="420" data-vt="cover" className="rise morph cover" style={{ '--i': 6 }} />}
         </header>
 
         {p.problem && (
-          <dl className="lit ruled sm:grid-cols-2 m-0 mb-14">
+          <dl className="grid gap-5 sm:grid-cols-2 m-0 mb-14">
             {[
-              ['the problem', p.problem],
-              [p.coCreator ? 'what we built' : 'what I built', p.built],
+              ['The problem', p.problem],
+              [p.coCreator ? 'What we built' : 'What I built', p.built],
             ].map(([k, v]) => (
-              <div key={k} className="bg-paper px-6 sm:px-9 py-7">
-                <dt className="font-fancy text-[1.25rem] leading-none text-text">{k}</dt>
+              <div key={k} className="card">
+                <dt className="font-semibold text-[15px] leading-none text-text first-letter:uppercase">{k}</dt>
                 <dd className="m-0 mt-3 text-sm leading-relaxed text-text/85">{v}</dd>
               </div>
             ))}
@@ -111,8 +113,8 @@ export default async function ProjectPage({ params }) {
         )}
 
         {p.screenshots && (
-          <div className="px-6 sm:px-9 pb-14">
-            <Gallery shots={p.screenshots} />
+          <div className="part">
+            <Gallery shots={p.screenshots} cover={!cardOf(p)} />
           </div>
         )}
 
@@ -128,7 +130,7 @@ export default async function ProjectPage({ params }) {
           <ul className="list-none p-0 m-0 flex flex-col gap-3 max-w-[68ch]">
             {p.features.map((f) => (
               <li key={f} className="flex gap-3 text-sm leading-relaxed text-text/90">
-                <span className="mt-[7px] w-[7px] h-[7px] rounded-[1px] bg-signal flex-shrink-0" aria-hidden="true" />
+                <span className="mt-[7px] w-[7px] h-[7px] rounded-[1px] bg-pop flex-shrink-0" aria-hidden="true" />
                 {f}
               </li>
             ))}
@@ -142,7 +144,7 @@ export default async function ProjectPage({ params }) {
               const Icon = t.icon;
               return (
                 <span key={t.label} className="stack-pill">
-                  {Icon && <Icon className="w-3 h-3" aria-hidden="true" />}
+                  {Icon && <Icon className="w-3.5 h-3.5" style={{ color: tints[t.label] }} aria-hidden="true" />}
                   {t.label}
                 </span>
               );
@@ -151,7 +153,7 @@ export default async function ProjectPage({ params }) {
         </Section>
 
         {commits?.length > 0 && (
-          <section className="hatch-top px-6 sm:px-9 pt-10 pb-12" aria-labelledby="activity">
+          <section className="part" aria-labelledby="activity">
             <h2 id="activity" className="sec-title mb-4">Activity</h2>
             <ol className="list-none m-0 p-0">
               {commits.map((c) => (
@@ -172,18 +174,16 @@ export default async function ProjectPage({ params }) {
           </section>
         )}
 
-        <ReadingPill />
-
         <a
           href={`/projects/${next.slug}/`}
-          className="next-project hatch-top group no-underline"
+          className="next-project group no-underline"
         >
-          <span className="font-mono text-xs text-mute">next project</span>
+          <span className="text-[13px] text-mute">Next project</span>
           <span
-            className="block w-fit mt-2 font-fancy text-[clamp(2.1rem,7vw,3.2rem)] leading-none text-text group-hover:translate-x-1 transition-transform"
-            style={{ viewTransitionName: `project-${next.slug}` }}
+            className="flex items-center gap-3 w-fit mt-2 page-title"
+            data-vt="title"
           >
-            {next.name}
+            <Logo id={next.slug} />{next.name}
           </span>
         </a>
 

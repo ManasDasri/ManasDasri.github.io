@@ -1,272 +1,103 @@
-import { Brain, Sprout } from 'kubai-icons-react';
+import { GeistPixelSquare } from 'geist/font/pixel/square';
 import Shell from '@/components/Shell';
-import Avatar from '@/components/Avatar';
+import Bobble from '@/components/Bobble';
+import Glass from '@/components/Glass';
 import Signature from '@/components/Signature';
-import Work from '@/components/Work';
-import DocLink from '@/components/DocLink';
-import GithubActivity from '@/components/GithubActivity';
-import ProofOfWork from '@/components/ProofOfWork';
-import TabbedSection from '@/components/TabbedSection';
-import { Greeting, CopyEmail } from '@/components/HomeClient';
-import { getLeetCodeStats } from '@/lib/leetcode';
-import { getContributions, getTickerData, latestCommit, prDetails } from '@/lib/ticker';
-import OpenTo from '@/components/OpenTo';
-import Xeno from '@/components/Xeno';
-import ShippedLine from '@/components/ShippedLine';
-import Desk from '@/components/Desk';
-import OssPeek from '@/components/OssPeek';
-import Certificates from '@/components/Certificates';
-import { SiCoursera, SiDatacamp } from 'react-icons/si';
-import { projects, socials, skills, oss, certificates, bookCall } from '@/lib/data';
+import Folder, { keyOf } from '@/components/Folder';
+import Moons from '@/components/Moons';
+import Stack from '@/components/Stack';
+import Surge from '@/components/kit/Surge';
+import LastPlayed from '@/components/LastPlayed';
+import CopyEmail from '@/components/CopyEmail';
+import Posts from '@/components/Posts';
+import { getContributions, getLeetCode, getTickerData } from '@/lib/ticker';
+import { postCards } from '@/lib/posts';
+import { bookCall, oss, projects, socials } from '@/lib/data';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
-import Popcon from '@/components/Popcon';
 
 export const metadata = {
   alternates: { canonical: '/', types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Manas Dasari · Writing' }] } },
 };
 
-const BRAND = { LinkedIn: '#0A66C2', LeetCode: '#FFA116', Reddit: '#FF4500' };
-const STACK_COLOUR = {
-  Python: '#3776AB', Go: '#00ADD8', TypeScript: '#3178C6', JavaScript: '#E8C21A', 'VB.NET': '#512BD4', Java: '#E76F00', C: '#5C6BC0',
-  PyTorch: '#EE4C2C', Transformers: '#FFB000', 'scikit-learn': '#F7931E', NumPy: '#4D77CF', Pandas: '#7A62D3',
-  React: '#149ECA', 'Express.js': null, FastAPI: '#009688', Supabase: '#3ECF8E', PostgreSQL: '#4169E1',
-  Git: '#F05032', Linux: '#E8A317', Docker: '#2496ED',
-};
-const HANDLE = { GitHub: '@ManasDasri', LinkedIn: 'manas-dasari' };
-
-function Chip({ href, icon: Icon, color, children }) {
-  return (
-    <a href={href} data-kubai-trigger className="chip-link">
-      <Icon size={15} color={color} trigger="parent" />
-      {children}
-    </a>
-  );
-}
-
-const REPO_OWNERS = [...new Set(oss.map((o) => o.repo.split('/')[0]))].slice(0, 5);
-
-function RepoStack() {
-  return (
-    <a href="#open-source" className="repo-stack" aria-label="See the open source contributions">
-      {REPO_OWNERS.map((o) => <img key={o} src={`https://github.com/${o}.png?size=48`} alt="" />)}
-    </a>
-  );
-}
-
-function Lang({ name }) {
-  const Icon = skills[0].items.find((s) => s.label === name).icon;
-  return (
-    <span className="whitespace-nowrap">
-      <Icon className="inline-block w-[0.95em] h-[0.95em] mr-[0.3em] align-[-0.12em]" style={{ color: STACK_COLOUR[name] }} aria-hidden="true" />
-      {name}
-    </span>
-  );
-}
-
-const CERT_LOGOS = {
-  Coursera: <SiCoursera className="w-4 h-4 text-[#0056D2]" aria-hidden="true" />,
-  DataCamp: <SiDatacamp className="w-4 h-4 text-[#03EF62]" aria-hidden="true" />,
-  IBM: <i className="w-4 h-4 bg-[repeating-linear-gradient(#0F62FE_0_1.5px,transparent_1.5px_3px)]" aria-hidden="true" />,
-};
-const CellArrow = () => (
-  <span className="cell-arrow ml-auto" aria-hidden="true"><span>↗</span><span>↗</span></span>
-);
 const MERGED_PRS = 'https://github.com/search?q=author%3AManasDasri+is%3Apr+is%3Amerged+-user%3AManasDasri+-user%3ASprout-DevLabs+-user%3AFieldLensAI&type=pullrequests';
+const SHOWN = ['sprout', 'atmos', 'flow', 'forme'];
+const shown = SHOWN.map((k) => projects.find((p) => keyOf(p) === k));
+const day = (d) => new Date(d).toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const out = { target: '_blank', rel: 'noopener noreferrer' };
 
-const INDEX = [
-  ['about', 'About'],
-  ['work', 'Work'],
-  ['open-source', 'Contributions'],
-  ['socials', 'Socials'],
-  ['certificates', 'Certificates'],
-  ['stack', 'Stack'],
-  ['activity', 'Activity'],
-  ['footer', 'Footer'],
-];
-
-const byYear = Object.entries(
-  projects.reduce((acc, p) => {
-    const y = (p.started ?? '').slice(0, 4) || 'earlier';
-    const { name, slug, link, tagline, status, started, screenshots } = p;
-    const site = link && !link.includes('github.com') ? link : null;
-    const repo = p.repoUrl ?? (p.repo ? `https://github.com/${p.repo}` : link?.includes('github.com') ? link : null);
-    (acc[y] ??= []).push({ name, slug, site, repo, tagline, status, started, screenshots: screenshots?.slice(0, 1) });
-    return acc;
-  }, {}),
-)
-  .sort(([a], [b]) => b.localeCompare(a))
-  .map(([y, list]) => [y, list.sort((a, b) => (b.started ?? '').localeCompare(a.started ?? ''))]);
-
-
-const repos = projects.flatMap((p) => {
-  const repo = p.repo ?? p.repoUrl?.match(/github\.com\/([^/]+\/[^/]+)$/)?.[1];
-  return repo ? [[p.name, repo]] : [];
-});
+const won = (id, name) => ({ id, name, href: `https://github.com/ManasDasri?achievement=${id}&tab=achievements` });
+const BADGES = {
+  github: [won('pull-shark', 'Pull Shark, silver'), won('pair-extraordinaire', 'Pair Extraordinaire, silver'), won('quickdraw', 'Quickdraw'), won('yolo', 'YOLO')],
+  leetcode: [{ id: 'leetcode-50', name: '50 Days Badge 2026', href: 'https://leetcode.com/u/ManasDasari/' }],
+};
 
 export default async function Home() {
-  const leetcode = await getLeetCodeStats('ManasDasari');
-  const contributions = await getContributions();
-  const prs = await prDetails(oss);
-  const { mergedPRs } = await getTickerData();
-  const commit = await latestCommit(repos);
+  const [{ mergedPRs }, commits, leetcode] = await Promise.all([getTickerData(), getContributions(), getLeetCode('ManasDasari')]);
+  const years = [
+    commits && { name: 'GitHub', icon: 'github', href: 'https://github.com/ManasDasri', unit: 'contribution', badges: BADGES.github, days: commits, note: `${commits.reduce((n, d) => n + d.count, 0).toLocaleString('en')} in the last year` },
+    leetcode && { name: 'LeetCode', icon: 'leetcode', href: 'https://leetcode.com/u/ManasDasari/', unit: 'submission', badges: BADGES.leetcode, days: leetcode.days, note: `${leetcode.solved} problems solved` },
+  ].filter(Boolean);
 
   return (
-    <Shell tall index={INDEX}>
-        <section className="relative px-6 sm:px-9 pt-8 pb-[4.5rem] sm:pb-10">
-          <div className="rise flex items-end gap-5" style={{ '--i': 1 }}>
-            <Avatar />
-            <div className="pb-1 min-w-0">
-              <div className="flex items-end gap-2.5">
-                <h1 className="!font-['Shadows_Into_Light',cursive] text-[1.9rem] sm:text-[2.1rem] leading-none">Manas Dasari</h1>
-                <Signature className="relative top-2 z-10 h-[4.4rem] w-auto shrink-0 -mt-12 -mb-1.5 text-text" />
-              </div>
-              <p className="mt-2 text-[14px] leading-snug text-text/80">
-                Systems engineer
-                <span className="text-mute"> · </span><a href="#open-source" className="text-text no-underline hover:underline underline-offset-4">open source contributor</a>
-                <span className="text-mute"> · </span>shipping AI and developer tools
-              </p>
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 font-mono text-[11px] text-mute">
-                <span>CSE, Amrita School of Engineering, class of 2028</span>
-              </p>
-            </div>
-          </div>
+    <Shell art={['clouds', 'branch', 'branch-right', 'ray', 'shark', 'turtle']}>
 
-          <p className="rise mt-6 text-base sm:text-[1.1rem] leading-snug tracking-tight text-text max-w-[42ch]" style={{ '--i': 2 }}>
-            I build small tools, <img src="/computer.png" alt="" width="28" height="23" className="inline-block align-[-0.3em] mx-0.5 [image-rendering:pixelated]" /> <span className="text-mute">put them on the internet, and see what sticks.</span>
+      <section id="about" className="intro">
+        <header className="who">
+          <Bobble />
+          <div>
+            <h1 className={GeistPixelSquare.className}>Manas Dasari<Signature className="signature" /></h1>
+            <p>Systems engineer · Bengaluru · <a href="mailto:dasarimanas049@gmail.com">dasarimanas049@gmail.com</a><CopyEmail email="dasarimanas049@gmail.com" /></p>
+            <LastPlayed />
+          </div>
+        </header>
+        <Surge>
+          <p>I’m a third-year CS student at Amrita. I like building developer tools, mostly in Rust, Go, Python and TypeScript, and I run machine learning experiments on the side.</p>
+          <p>
+            Right now it’s <a href="/projects/sprout/">Sprout</a>, which shows you and your AI agent how a codebase fits together, and <a href="/projects/atmos/">Atmos</a>, which tells you if the air outside is good enough for a walk, anywhere in India.
+            {mergedPRs ? <> I also enjoy fixing things in other people’s projects, and <a href={MERGED_PRS} {...out}>{mergedPRs} of those pull requests</a> have been merged.</> : null}
           </p>
+          <p className="intro-links">
+            You can find me on {socials.slice(0, 3).map((s, i) => (
+              <span key={s.label}>{['', ', ', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
+            ))}, read my <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>resume</a></span>, or just <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>book a call</a></span>.
+          </p>
+        </Surge>
+      </section>
 
-          {commit && <ShippedLine commit={commit} />}
+      <section id="work" className="part">
+        <header className="part-head"><h2><Glass name="folder" />Projects</h2></header>
+        <ul className="folders">{shown.map((p) => <Folder key={p.name} p={p} />)}</ul>
+        <a href="/projects/" className="more">Show all {projects.length} projects</a>
+      </section>
 
-          <OpenTo />
+      <section id="stack" className="part">
+        <header className="part-head"><h2><Glass name="stack" />Stack</h2></header>
+        <Stack />
+      </section>
 
-          <div className="hero-actions rise flex gap-2.5 flex-wrap mt-6" style={{ '--i': 4 }}>
-            <a href="mailto:dasarimanas049@gmail.com" className="btn btn-solid">Send an email</a>
-            <a href={bookCall} target="_blank" rel="noopener noreferrer" className="btn">Book a call ↗</a>
-            <DocLink doc="resume" className="btn">Resume</DocLink>
-            <a href="/recruiter/" className="btn">Recruiter view</a>
-          </div>
-          <Xeno />
-        </section>
-
-        <section id="about" className="hatch-top px-6 sm:px-9 pt-10 pb-12">
-          <Desk />
-          <h2 className="sec-title">
-            <Greeting />!
-          </h2>
-          <ul className="about-list mt-5 space-y-3 text-[14.5px] leading-[1.8] text-text/85 max-w-[58ch]">
-            <li>
-              I&rsquo;m a third-year CS student in Bengaluru, building <strong className="font-medium text-text">systems and developer tools</strong> in <Lang name="Rust" />, <Lang name="Go" />, <Lang name="Python" /> and <Lang name="TypeScript" />.
+      <section id="open-source" className="part">
+        <header className="part-head"><h2><Glass name="merge" />Open source</h2></header>
+        {years.length > 0 && <Moons years={years} />}
+        <ul className="rows">
+          {oss.slice(0, 5).map((o) => (
+            <li key={o.repo}>
+              <a href={o.href} {...out}>
+                <span className="row-when">{day(o.merged)}</span>
+                <b>{o.name}</b>
+                <span className="row-end">{o.pr}</span>
+                <span className="row-what">{o.about}</span>
+              </a>
             </li>
-            <li>
-              I like making things from the ground up. <Chip href="/projects/sprout/" icon={Sprout} color="#16A34A">Sprout</Chip> maps a codebase for developers and AI agents, and <a href="/projects/linklab/" className="ink-link">LinkLab</a> is a link shortener I&rsquo;m writing by hand, because apparently the world needed one more.
-            </li>
-            <li>
-              I run machine learning experiments too, and publish the answer even when it&rsquo;s no. <Chip href="/projects/nerv/" icon={Brain} color="#EC4899">NERV</Chip> checks if your brainwaves give you away when you zone out. So far: maybe.
-            </li>
-            {mergedPRs ? (
-              <li>
-                <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="ink-link">{mergedPRs} of my pull requests</a> have been merged into other people&rsquo;s projects, Zed and Gleam included. <RepoStack />
-              </li>
-            ) : null}
-          </ul>
-        </section>
+          ))}
+        </ul>
+        <a href={MERGED_PRS} {...out} className="more">Show every merged pull request</a>
+      </section>
 
-        <section id="work" className="hatch-top pt-8 pb-8">
-          <header className="px-6 sm:px-9 mb-2 flex items-baseline justify-between">
-            <h2 className="sec-title">Work</h2>
-            <a href="/projects/" className="sec-note hover:text-text no-underline">every project, with what it does →</a>
-          </header>
-          <Work years={byYear} />
-        </section>
-
-        <section id="open-source" className="hatch-top pt-8 pb-6">
-          <div className="px-6 sm:px-9 flex items-baseline justify-between gap-4 mb-3">
-            <h2 className="sec-title">Open source</h2>
-            <a href={MERGED_PRS} target="_blank" rel="noopener noreferrer" className="sec-note hover:text-text no-underline">every merged PR ↗</a>
-          </div>
-          <ul className="list-none m-0 px-6 sm:px-9">
-            {oss.map((o) => {
-              const [owner] = o.repo.split('/');
-              return (
-                <li key={o.repo + o.pr}>
-                  <OssPeek o={o} pr={prs[o.repo + o.pr]} href={o.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 py-1.5 no-underline">
-                    <img src={`https://github.com/${owner}.png?size=40`} alt="" loading="lazy" className="shrink-0 w-5 h-5 rounded-[5px]" />
-                    <span className="text-[13.5px] text-text border-b border-dashed border-text/35 group-hover:border-text transition-colors">{o.name}</span>
-                    {o.stars && <span className="font-mono text-[10px] text-mute">★ {o.stars}</span>}
-                    <span className="ml-auto font-mono text-[12px] text-mute whitespace-nowrap group-hover:text-text transition-colors">
-                      {o.pr} · <span className="text-[#8957E5]">Merged</span>
-                    </span>
-                  </OssPeek>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section id="socials" className="hatch-top pt-8">
-          <h2 className="sec-title px-6 sm:px-9 mb-4">Socials</h2>
-          <div className="lit ruled sm:grid-cols-2">
-            {socials.map((s) => {
-              return (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-cell" style={BRAND[s.label] ? { '--brand': BRAND[s.label] } : undefined}>
-                  <span className="social-chip" style={{ color: BRAND[s.label] }}>
-                    <Popcon name={SOCIAL_ICONS[s.label]} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="cell-title block text-sm text-text">{s.label}</span>
-                    <span className="cell-roll font-mono text-[11px] text-mute">
-                      <span>{HANDLE[s.label] ?? s.handle}</span>
-                      <span>{s.href.replace(/^https?:\/\/(www\.)?/, '')}</span>
-                    </span>
-                  </span>
-                  <CellArrow />
-                </a>
-              );
-            })}
-            <CopyEmail className="social-cell" />
-          </div>
-        </section>
-
-        <section id="certificates" className="hatch-top pt-10">
-          <h2 className="sec-title px-6 sm:px-9 mb-6">Certificates</h2>
-          <Certificates items={certificates.map((c) => ({ ...c, logo: CERT_LOGOS[c.issuer] }))} />
-        </section>
-
-        <section id="stack" className="hatch-top pt-10">
-          <h2 className="sec-title px-6 sm:px-9 mb-6">Stack</h2>
-          <div className="stack-block lit ruled">
-            {skills.map((group) => (
-              <div key={group.group} className="stack-row">
-                <h3 className="stack-name">{group.group}</h3>
-                <ul className="stack-cells">
-                  {group.items.map((item) => {
-                    const Icon = item.icon;
-                    const Tag = item.href ? 'a' : 'span';
-                    return (
-                      <li key={item.label}>
-                        <Tag href={item.href} className="stack-cell">
-                          {Icon ? <Icon className="stack-icon" style={{ color: STACK_COLOUR[item.label] ?? undefined }} aria-hidden="true" /> : <i className="stack-icon" aria-hidden="true" />}
-                          {item.label}
-                        </Tag>
-                      </li>
-                    );
-                  })}
-                  {group.items.length % 4 > 0 && <li className="bg-paper stack-rest" style={{ '--span': 4 - (group.items.length % 4) }} aria-hidden="true" />}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <TabbedSection
-          id="activity"
-          title="Activity"
-          tabs={[
-            { id: 'contributions', label: 'contributions', note: 'GitHub numbers live; calendars as of the last build', content: <GithubActivity leetcode={leetcode} contributions={contributions} /> },
-            { id: 'proof-of-work', label: 'pull requests', note: 'my pull requests, live from GitHub', content: <ProofOfWork /> },
-          ]}
-        />
-
+      <section id="writing" className="part">
+        <header className="part-head"><h2><Glass name="pen" />Writing</h2></header>
+        <Posts posts={postCards()} preview />
+        <a href="/writing/" className="more">Open braincache, my blog</a>
+      </section>
     </Shell>
   );
 }

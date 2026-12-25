@@ -40,6 +40,7 @@ export function warmFlick() {
 }
 export function flick(on) {
   try {
+    if (localStorage.getItem('sound') === 'off') return;
     const c = (room ??= new AudioContext());
     c.resume();
     const play = () => {

@@ -1,27 +1,21 @@
 import { execSync } from 'node:child_process';
+import Glass from './Glass';
+import Hello from './Hello';
 import { NoteBox } from './HomeClient';
-import { bookCall, projects, socials } from '@/lib/data';
-import { SOCIAL_ICONS } from '@/lib/socialIcons';
-import Popcon from './Popcon';
 
-const site = (slug) => projects.find((p) => p.slug === slug);
-const products = [
-  ['Forme', site('forme').link, site('forme').tagline],
-  ['popconui', 'https://aeivrix.github.io/popconui', 'Outline icons that hop when you hover them'],
-  ['Sprout', site('sprout').link, site('sprout').tagline],
-  ['unclaimed', 'https://unclaimed.nyxenn.xyz/', 'Open source issues nobody has claimed yet'],
-];
+const EMAIL = 'dasarimanas049@gmail.com';
 
 const CREDITS = [
   ['Icons & art', [
     ['popconui', 'https://github.com/aeivrix/popconui'],
+    ['Paintings, made with an AI image model', 'https://openai.com/codex/'],
     ['Jiggicons', 'https://jiggicons.com'],
     ['Kubai icons', 'https://icons.kubai.design'],
     ['Simple Icons', 'https://simpleicons.org'],
     ['react-icons', 'https://react-icons.github.io/react-icons/'],
   ]],
   ['Type', [
-    ['Instrument Serif', 'https://fonts.google.com/specimen/Instrument+Serif'],
+    ['Geist Pixel', 'https://vercel.com/font'],
     ['Mona Sans', 'https://github.com/github/mona-sans'],
     ['DM Mono', 'https://fonts.google.com/specimen/DM+Mono'],
     ['Shadows Into Light', 'https://fonts.google.com/specimen/Shadows+Into+Light'],
@@ -33,7 +27,8 @@ const CREDITS = [
   ['Data', [
     ['GitHub API', 'https://docs.github.com/en/rest'],
     ['GitHub Contributions API', 'https://github.com/grubersjoe/github-contributions-api'],
-    ['LeetCode', 'https://leetcode.com'],
+    ['Last.fm', 'https://www.last.fm'],
+    ['lastfm-last-played by Bianca Rosa', 'https://github.com/biancarosa/lastfm-last-played'],
     ['cal.com', 'https://cal.com'],
     ['Open Library, for book covers', 'https://openlibrary.org'],
   ]],
@@ -42,8 +37,6 @@ const CREDITS = [
     ['Tailwind CSS', 'https://tailwindcss.com'],
     ['cmdk', 'https://github.com/pacocoursey/cmdk'],
     ['GSAP', 'https://gsap.com'],
-    ['React Activity Calendar', 'https://grubersjoe.github.io/react-activity-calendar/'],
-    ['PDF.js', 'https://mozilla.github.io/pdf.js/'],
     ['marked', 'https://marked.js.org'],
     ['Fontsource', 'https://fontsource.org'],
   ]],
@@ -61,107 +54,43 @@ function buildCommit() {
   }
 }
 
-function FooterCol({ title, children }) {
-  return (
-    <div>
-      <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-mute mb-3">{title}</p>
-      <ul className="list-none p-0 m-0 flex flex-col gap-2">{children}</ul>
-    </div>
-  );
-}
-
-export default function Footer() {
+export default function Footer({ children }) {
   const sha = buildCommit();
-  const built = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-
   return (
-    <>
-    <footer className="hatch-top px-6 sm:px-9 pt-14 pb-10">
-      <div className="text-center">
-        <p className="font-fancy text-[1.35rem] sm:text-[1.6rem] text-text leading-tight max-w-md mx-auto text-balance m-0">
-          “You have power over your mind, not outside events.”
-        </p>
-        <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-mute mt-3">Marcus Aurelius</p>
-      </div>
-
-      <div className="mt-12">
-        <p className="text-sm text-text mb-2 max-sm:max-w-[11rem]">Away from the keyboard? Leave a note.</p>
+    <footer className="foot">
+      <section id="hello" className="hello">
+        <div>
+          <h2><Glass name="mail" /><Hello /></h2>
+          <p>Internships, freelance work, or a bug in something I made: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        </div>
         <NoteBox />
-      </div>
-
-      <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-8">
-        <FooterCol title="Pages">
-          {[['/projects/', 'Projects'], ['/writing/', 'Writing'], ['/reading/', 'Reading'], ['/resources/', 'Resources'], ['/recruiter/', 'Recruiter view']].map(([href, label]) => (
-            <li key={href}><a href={href} className="foot-link">{label}</a></li>
-          ))}
-        </FooterCol>
-        <FooterCol title="Elsewhere">
-          {socials.map((s) => {
-            return (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="foot-link">
-                  <Popcon name={SOCIAL_ICONS[s.label]} size={15} />
-                  {s.label}
-                </a>
-              </li>
-            );
-          })}
-          <li><a href={bookCall} target="_blank" rel="noopener noreferrer" className="foot-link">Book a call</a></li>
-          <li><a href="https://github.com/aeivrix" target="_blank" rel="noopener noreferrer" className="foot-link text-mute">alt: @aeivrix</a></li>
-        </FooterCol>
-        <FooterCol title="This site">
-          <li><a href="/feed.xml" className="foot-link">RSS feed</a></li>
-          <li><a href="/llms.txt" className="foot-link">llms.txt, for AI</a></li>
-          <li><a href={REPO} target="_blank" rel="noopener noreferrer" className="foot-link">Source</a></li>
-          {sha && (
-            <li className="font-mono text-[11px] text-mute pt-1">
-              built {built} from{' '}
-              <a href={`${REPO}/commit/${sha}`} target="_blank" rel="noopener noreferrer" className="text-text/80 hover:text-signal underline decoration-line underline-offset-4">{sha.slice(0, 7)}</a>
-            </li>
-          )}
-        </FooterCol>
-      </div>
-
-      <details className="credits mt-10">
-        <summary>
-          <span className="credits-plus" aria-hidden="true" />
-          Credits
-          <span className="text-mute"> · {CREDIT_COUNT} things this site is made with</span>
-        </summary>
+      </section>
+      <div className="foot-fire">{children}</div>
+      <p className="foot-fire-note">Down by the fire are two AI personas, one of me and one of a friend, talking to each other. Her figure links to her site.</p>
+      <details className="credits">
+        <summary><span className="credits-plus" aria-hidden="true" />Credits<span className="text-mute"> · {CREDIT_COUNT} things this site is made with</span></summary>
         <div className="credits-body">
           {CREDITS.map(([group, list]) => (
             <div key={group} className="credits-row">
               <p className="credits-group">{group}</p>
-              <ul>
-                {list.map(([name, href], i) => (
-                  <li key={name} style={{ '--i': i }}>
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="credit-chip">{name}</a>
-                  </li>
-                ))}
-              </ul>
+              <ul>{list.map(([name, href], i) => <li key={name} style={{ '--i': i }}><a href={href} target="_blank" rel="noopener noreferrer" className="credit-chip">{name}</a></li>)}</ul>
             </div>
           ))}
         </div>
       </details>
-
-      <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[11px] text-mute">
-        <span className="uppercase tracking-wider text-[10px]">also by me</span>
-        {products.map(([name, href, what]) => (
-          <a key={name} href={href} target="_blank" rel="noopener noreferrer" title={what} className="text-text/80 hover:text-text no-underline">
-            {name} <span aria-hidden="true" className="text-mute">↗</span>
-          </a>
-        ))}
-      </p>
-
-      <div className="mt-8 flex items-center justify-between gap-4 font-mono text-[11px] text-mute">
-        <span>Manas Dasari · India</span>
-        <a href="#top" className="hover:text-signal no-underline">back to top ↑</a>
+      <div className="shore">
+        <div className="foot-end">
+          <span>© {new Date().getFullYear()} Manas Dasari</span>
+          <a href="/recruiter/">Recruiter view</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href={REPO} target="_blank" rel="noopener noreferrer">Source</a>
+        {sha && <a href={`${REPO}/commit/${sha}`} target="_blank" rel="noopener noreferrer">{sha.slice(0, 7)}</a>}
+          <a href="#top">Back to top ↑</a>
+        </div>
+        <i className="shore-marble" aria-hidden="true" /><i className="shore-turtle" aria-hidden="true" /><i className="shore-lighthouse" aria-hidden="true" />
+        <i className="find-conch" aria-hidden="true" /><i className="find-shell" aria-hidden="true" /><i className="find-star" aria-hidden="true" /><i className="find-aqua" aria-hidden="true" /><i className="find-pearl" aria-hidden="true" /><i className="bottle" aria-hidden="true" />
       </div>
-      <p className="mt-2 max-w-[34rem] font-mono text-[11px] leading-relaxed text-mute">
-        Down by the fire are two AI personas, one of me and one of a friend, talking to each other. Stay a
-        moment and watch them talk; after a few minutes they sit quietly with the night, then start again. Her figure links to her site.
-      </p>
     </footer>
-    </>
   );
 }

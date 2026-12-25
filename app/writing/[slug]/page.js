@@ -3,6 +3,7 @@ import { getPost, getPosts } from '@/lib/posts';
 import Shell from '@/components/Shell';
 import { DEMOS } from '@/components/demos';
 import { Byline } from '@/components/Writing';
+import Surge from '@/components/kit/Surge';
 import CodeCopy from '@/components/CodeCopy';
 import ReadingPill from '@/components/ReadingPill';
 
@@ -11,7 +12,7 @@ function Toc({ toc }) {
     <ol className="list-none p-0 m-0 mt-2 flex flex-col gap-1.5">
       {toc.map((h) => (
         <li key={h.id} className={h.level === 3 && toc.some((t) => t.level === 2) ? 'pl-3' : ''}>
-          <a href={`#${h.id}`} className="font-mono text-xs text-mute hover:text-text no-underline leading-snug">
+          <a href={`#${h.id}`} className="text-[13px] text-mute hover:text-text no-underline leading-snug">
             {h.text}
           </a>
         </li>
@@ -51,20 +52,20 @@ export default function PostPage({ params }) {
   const showToc = post.toc.length >= 3;
 
   return (
-    <Shell>
-        <article className="px-6 sm:px-9 pt-12 pb-16">
-          <a href="/writing/" className="rise font-mono text-xs text-mute hover:text-text">
+    <Shell art={['ray', 'turtle-left']} pill={<ReadingPill headings="#main article .post-body h3, #main article .post-body h2" />}>
+        <article className="post">
+          <a href="/writing/" className="rise back">
             ← <span className="braincache-logo is-small" aria-hidden="true" /> braincache
           </a>
           <header className="mt-8 mb-10 max-w-[68ch]">
-            <h1 style={{ viewTransitionName: `post-${post.slug}`, '--i': 2 }} className="rise morph font-medium tracking-tight leading-[1.05] text-[clamp(2.2rem,6vw,3.2rem)]">
+            <h1 data-vt="title" style={{ '--i': 2 }} className="rise morph page-title">
               {post.title}
             </h1>
-            <p className="rise text-mute leading-relaxed mt-5" style={{ '--i': 3 }}>{post.summary}</p>
+            <p className="post-lede"><Surge>{post.summary}</Surge></p>
             <div className="rise mt-6" style={{ '--i': 3 }}><Byline post={post} /></div>
-            <div className="rise flex flex-wrap gap-2 mt-5" style={{ '--i': 4 }}>
+            <div className="rise chips mt-5" style={{ '--i': 4 }}>
               {post.tags.map((t) => (
-                <span key={t} className="stack-pill">
+                <span key={t}>
                   {t}
                 </span>
               ))}
@@ -73,8 +74,8 @@ export default function PostPage({ params }) {
 
           <div className="max-w-[68ch] min-w-0">
             {showToc && (
-              <details className="mb-8 rounded-md border border-line bg-paper px-4 py-3">
-                <summary className="font-mono text-xs text-mute cursor-pointer">on this page</summary>
+              <details className="mb-8 card">
+                <summary className="text-[13px] text-mute cursor-pointer">on this page</summary>
                 <Toc toc={post.toc} />
               </details>
             )}
@@ -87,7 +88,7 @@ export default function PostPage({ params }) {
           <CodeCopy />
 
           {post.original && (
-            <p className="font-mono text-xs text-mute mt-12 pt-6 border-t border-line max-w-[68ch]">
+            <p className="text-[13px] text-mute mt-12 pt-6 border-t border-line max-w-[68ch]">
               Also published on{' '}
               <a href={post.original} target="_blank" rel="noopener noreferrer" className="text-signal underline underline-offset-4">
                 daily.dev
@@ -99,19 +100,18 @@ export default function PostPage({ params }) {
             <nav aria-label="More writing" className="grid gap-4 sm:grid-cols-2 mt-14 pt-8 border-t border-line max-w-[68ch]">
               {older ? (
                 <a href={`/writing/${older.slug}/`} className="group no-underline">
-                  <span className="font-mono text-xs text-mute">← older</span>
-                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1">{older.title}</span>
+                  <span className="text-[13px] text-mute">← older</span>
+                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1" data-vt="title">{older.title}</span>
                 </a>
               ) : <span />}
               {newer && (
                 <a href={`/writing/${newer.slug}/`} className="group no-underline sm:text-right">
-                  <span className="font-mono text-xs text-mute">newer →</span>
-                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1">{newer.title}</span>
+                  <span className="text-[13px] text-mute">newer →</span>
+                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1" data-vt="title">{newer.title}</span>
                 </a>
               )}
             </nav>
           )}
-          <ReadingPill headings="#main article .post-body h3, #main article .post-body h2" />
         </article>
 
     </Shell>
