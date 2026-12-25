@@ -1,14 +1,13 @@
-import { MARKS } from '@/lib/marks';
+import { BLURBS } from '@/lib/marks';
 
-const CARDS = ['sprout', 'flow', 'forme', 'gradient-works', 'unclaimed'];
-const LOGOS = { sprout: 'sprout-icon.svg', flow: 'flow-icon.svg', forme: 'forme-icon.svg', atmos: 'atmos-icon.webp' };
+const CARDS = ['sprout', 'atmos', 'flow', 'forme', 'gradient-works', 'unclaimed'];
+const VECTOR = ['sprout', 'flow', 'forme', 'gradient-works', 'unclaimed', 'velora'];
 
 export const keyOf = (p) => p.slug ?? p.name;
 export const cardOf = (p) => (CARDS.includes(keyOf(p)) ? `/previews/${keyOf(p)}.webp` : null);
 
-export function Logo({ id: key }) {
-  if (LOGOS[key]) return <img src={`/previews/${LOGOS[key]}`} alt="" className="logo" />;
-  return <svg viewBox="0 0 24 24" className="logo logo-mark" aria-hidden="true"><path d={MARKS[key]?.[1] ?? 'M4 4h16v16H4z'} /></svg>;
+export function Logo({ id }) {
+  return <img src={`/previews/${id}-icon.${VECTOR.includes(id) ? 'svg' : 'webp'}`} alt="" className="logo" />;
 }
 
 export default function Folder({ p, children }) {
@@ -23,7 +22,7 @@ export default function Folder({ p, children }) {
         <span className="folder-body">
           <img src={cardOf(p) ?? p.screenshots?.[0]?.src ?? `/og/project-${key}.png`} alt="" loading="lazy" className="folder-sheet" />
           <span className="folder-flap">
-            <span>{(MARKS[key]?.[2] ?? p.tagline).replace(/\.$/, '')}</span>
+            <span>{(BLURBS[key] ?? p.tagline).replace(/\.$/, '')}</span>
             <time>{p.started?.slice(0, 4)}</time>
           </span>
         </span>

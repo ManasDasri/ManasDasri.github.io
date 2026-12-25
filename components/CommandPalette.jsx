@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Glass from './Glass';
 import { Logo } from './Folder';
 import { commands } from '@/lib/data';
-import { MARKS } from '@/lib/marks';
+import { BLURBS } from '@/lib/marks';
 import { toggleMotion } from './KoiPond';
 import { setTheme } from '@/lib/themes';
 
@@ -75,7 +75,7 @@ export default function CommandPalette() {
         {GROUPS.map((g) => (
           <Command.Group key={g} heading={g}>
             {commands.filter((c) => c.group === g).map((cmd) => {
-              const hint = cmd.hint ?? (cmd.project && MARKS[cmd.project]?.[2]);
+              const hint = cmd.hint ?? (cmd.project && BLURBS[cmd.project]);
               return (
                 <Command.Item key={g + cmd.label} value={g + ' ' + cmd.label} keywords={[cmd.label, hint ?? ''].filter(Boolean)} onSelect={() => runCommand(cmd)}>
                   <span className="cmd-ico"><Mark cmd={cmd} /></span>

@@ -5,6 +5,7 @@ import { play, wake } from './Sounds';
 
 const POKES = ['wow', 'laugh', 'sulk', 'dizzy'];
 const SLEEP_AFTER = 25000;
+const popup = () => document.querySelector('[role="dialog"], dialog[open]');
 
 export default function Bobble() {
   const root = useRef(null), head = useRef(null);
@@ -43,7 +44,7 @@ export default function Bobble() {
       }
       s.vy += (-s.y * 300 - s.vy * 7) * dt;
       s.y += s.vy * dt;
-      if (head.current) head.current.style.transform = `rotate(${s.turn}deg) scale(${1 + s.y / 260}, ${1 - s.y / 180})`;
+      if (head.current) head.current.style.transform = `translateY(${s.y * 0.5}px) rotate(${s.turn}deg)`;
       raf = s.held !== null || Math.abs(s.spin) + Math.abs(s.vy) + Math.abs(s.to - s.turn) > 0.04 ? requestAnimationFrame(tick) : 0;
     };
     run.current = () => {
@@ -52,6 +53,7 @@ export default function Bobble() {
       raf = requestAnimationFrame(tick);
     };
     const stir = () => {
+      if (popup()) return;
       clearTimeout(nap);
       nap = setTimeout(() => {
         asleep.current = true;
@@ -69,6 +71,11 @@ export default function Bobble() {
       run.current();
     };
     const look = (e) => {
+      if (popup()) {
+        setFace('c-c');
+        s.to = 0;
+        return;
+      }
       stir();
       if (e.pointerType !== 'mouse' || s.held !== null) return;
       const r = root.current.getBoundingClientRect();
@@ -79,6 +86,7 @@ export default function Bobble() {
       run.current();
     };
     const blink = setInterval(() => {
+      if (popup()) return;
       setMood((m) => m ?? 'blink');
       shut = setTimeout(() => setMood((m) => (m === 'blink' ? null : m)), 130);
     }, 4600);
