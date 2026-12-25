@@ -80,6 +80,7 @@ export default async function ProjectPage({ params }) {
           )}
           <p className="post-lede"><Surge>{p.description}</Surge></p>
           <div className="rise flex flex-wrap gap-x-6 gap-y-2 mt-6" style={{ '--i': 5 }}>
+            {p.slug === 'numo' && <a href="/projects/numo/beta/" className="btn btn-solid">Apply for the beta</a>}
             {p.link && !p.link.includes('github.com') && (
               <a href={p.link} target="_blank" rel="noopener noreferrer" className={linkClass}>
                 {p.linkLabel ?? hostOf(p.link)}
