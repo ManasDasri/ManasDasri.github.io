@@ -8,7 +8,7 @@ import Stack from '@/components/Stack';
 import Surge from '@/components/kit/Surge';
 import LastPlayed from '@/components/LastPlayed';
 import CopyEmail from '@/components/CopyEmail';
-import Posts from '@/components/Posts';
+import Posts, { Arrow } from '@/components/Posts';
 import { getContributions, getLeetCode, getNewRepos, getTickerData } from '@/lib/ticker';
 import { postCards } from '@/lib/posts';
 import { bookCall, oss, projects, socials } from '@/lib/data';
@@ -102,9 +102,8 @@ export default async function Home() {
       </section>
 
       <section id="writing" className="part">
-        <header className="part-head"><h2><Glass name="pen" />Writing</h2></header>
-        <Posts posts={postCards().slice(0, 4)} preview />
-        <a href="/writing/" className="more">Open braincache, my blog</a>
+        <header className="part-head"><h2><Glass name="pen" />Writing</h2><a href="/writing/">All posts <Arrow /></a></header>
+        <Posts posts={postCards().slice(0, 4)} />
       </section>
     </Shell>
   );
