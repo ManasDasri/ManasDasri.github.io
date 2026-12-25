@@ -6,7 +6,7 @@ import { readTheme, setTheme } from '@/lib/themes';
 import { warmFlick } from './keysound';
 import { play, soundOn, wake } from './Sounds';
 
-const LINKS = [['/projects/', 'Projects'], ['/writing/', 'Writing'], ['/reading/', 'Reading'], ['/resources/', 'Resources'], ['/components/', 'Components']];
+const LINKS = [['/projects/', 'Projects', 'folder'], ['/writing/', 'Writing', 'pen'], ['/reading/', 'Reading', 'book', 'sea'], ['/resources/', 'Resources', 'bookmark', 'blue'], ['/components/', 'Components', 'toggle', 'steel']];
 
 export default function Nav() {
   const [dark, setDark] = useState(false);
@@ -31,7 +31,7 @@ export default function Nav() {
     <nav aria-label="Site" className="nav">
       <a href="/" className="nav-mark">nyxenn</a>
       <div className="nav-links">
-        {LINKS.map(([href, label]) => <a key={href} href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        {LINKS.map(([href, label, icon, tone]) => <a key={href} href={href} aria-current={here.startsWith(href) ? 'page' : undefined}><Glass name={icon} tone={tone} size={16} />{label}</a>)}
       </div>
       <div className="nav-end">
         <button type="button" className="nav-key" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Search the site"><Glass name="search" size={16} /><kbd>⌘K</kbd></button>
