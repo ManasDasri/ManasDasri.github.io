@@ -46,7 +46,7 @@ export default async function ProjectPage({ params }) {
   const commits = repoName ? await recentCommits(repoName) : null;
 
   return (
-    <Shell art={['turtle', 'ray']}>
+    <Shell art={['ray', 'turtle-left']} pill={<ReadingPill />}>
         <header className="page-head">
           <nav aria-label="Projects" className="rise flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-mute">
             <a href="/projects/" className="hover:text-text">
@@ -173,8 +173,6 @@ export default async function ProjectPage({ params }) {
             </a>
           </section>
         )}
-
-        <ReadingPill />
 
         <a
           href={`/projects/${next.slug}/`}

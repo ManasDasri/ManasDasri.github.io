@@ -52,7 +52,7 @@ export default function PostPage({ params }) {
   const showToc = post.toc.length >= 3;
 
   return (
-    <Shell art={['ray', 'turtle']}>
+    <Shell art={['ray', 'turtle-left']} pill={<ReadingPill headings="#main article .post-body h3, #main article .post-body h2" />}>
         <article className="post">
           <a href="/writing/" className="rise back">
             ← <span className="braincache-logo is-small" aria-hidden="true" /> braincache
@@ -112,7 +112,6 @@ export default function PostPage({ params }) {
               )}
             </nav>
           )}
-          <ReadingPill headings="#main article .post-body h3, #main article .post-body h2" />
         </article>
 
     </Shell>

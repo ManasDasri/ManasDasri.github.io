@@ -10,7 +10,7 @@ import Reveals from './Reveals';
 import ViewCount from './ViewCount';
 import talk from '@/lib/campTalk.json';
 
-export default function Shell({ art = ['turtle'], children }) {
+export default function Shell({ art = ['turtle'], pill, children }) {
   return (
     <>
       <Reveals />
@@ -20,6 +20,7 @@ export default function Shell({ art = ['turtle'], children }) {
         <Art show={art} />
         {children}
       </main>
+      {pill}
       <Footer>
         <Campfire sessions={talk.sessions}>
           <p className="camp-pill">

@@ -53,7 +53,7 @@ export default function ReadingPill({ headings = '#main section h2' }) {
   const C = 2 * Math.PI * 7;
 
   return (
-    <div ref={root} className={`fixed bottom-5 left-[calc(50%-60px)] sm:left-1/2 -translate-x-1/2 z-40 transition-[opacity,transform,visibility] duration-300 ${done ? 'invisible opacity-0 translate-y-4' : ''}`}>
+    <div ref={root} className={`fixed bottom-5 max-[520px]:bottom-20 left-1/2 -translate-x-1/2 z-40 transition-[opacity,transform,visibility] duration-300 ${done ? 'invisible opacity-0 translate-y-4' : ''}`}>
       {open && (
         <ul className="reading-menu absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 sm:w-56 list-none m-0 p-1.5 rounded-2xl border border-line bg-paper/95 backdrop-blur shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)]">
           {sections.map((s, i) => (

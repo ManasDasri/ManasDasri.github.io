@@ -77,7 +77,7 @@ export default function Footer({ children }) {
       </details>
       <div className="shore">
         <div className="foot-end">
-          <span>Manas Dasari, India</span>
+          <span>© {new Date().getFullYear()} Manas Dasari</span>
           <a href="/recruiter/">Recruiter view</a>
           <a href="/feed.xml">RSS</a>
           <a href="/llms.txt">llms.txt</a>

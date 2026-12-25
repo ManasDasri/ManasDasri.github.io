@@ -725,8 +725,9 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .art-branch-right { right: -12px; top: 560px; transform: scaleX(-1); }
 .art-ray { left: calc(50% + 410px); top: 1040px; width: 230px; height: 238px; background-image: url(/art/ray.webp) !important; }
 .art-shark { right: calc(50% + 414px); top: 1600px; width: 230px; height: 236px; background-image: url(/art/shark.webp) !important; }
-.art-turtle { left: calc(50% + 420px); top: 2180px; width: 190px; height: 198px; background-image: url(/art/turtle.webp) !important; }
-:is(.art-ray, .art-shark, .art-turtle) { pointer-events: auto; filter: drop-shadow(0 2px 2px rgb(16 40 74 / 0.22)) drop-shadow(0 12px 12px rgb(16 40 74 / 0.14)); }
+.art-turtle, .art-turtle-left { left: calc(50% + 420px); top: 2180px; width: 190px; height: 198px; background-image: url(/art/turtle.webp) !important; }
+.art-turtle-left { left: auto; right: calc(50% + 420px); top: 1560px; }
+:is(.art-ray, .art-shark, .art-turtle, .art-turtle-left) { pointer-events: auto; filter: drop-shadow(0 2px 2px rgb(16 40 74 / 0.22)) drop-shadow(0 12px 12px rgb(16 40 74 / 0.14)); }
 @media (prefers-reduced-motion: reduce) { .art i { animation: none; } }
 
 .page-head { padding: 4.5rem 0 3.25rem; }
@@ -747,10 +748,11 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .folder-box { position: relative; display: block; aspect-ratio: 340 / 250; }
 .folder-box > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: rgb(var(--c-text) / 0.045); stroke: rgb(var(--c-text) / 0.15); transition: fill 0.3s, stroke 0.3s; } .folder-box > svg path { vector-effect: non-scaling-stroke; }
 .folder-name { position: absolute; left: 5%; top: 4.6%; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 14.5px; white-space: nowrap; color: rgb(var(--c-text)); } .folder-name b { font-weight: 600; } .folder-name .logo { width: 19px; height: 19px; }
-.folder-sheet { position: absolute; inset: 25.500% 1px 1px 11%; overflow: hidden; border-radius: 9px 0 13px 0; }
+@property --melt { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+.folder-sheet { --melt: 40%; position: absolute; inset: 25.500% 1px 1px 11%; overflow: hidden; border-radius: 9px 0 13px 0; box-shadow: inset 0 0 0 1px rgb(var(--c-text) / 0.08); -webkit-mask: linear-gradient(#000 calc(100% - var(--melt)), rgb(0 0 0 / 0.45) calc(100% - var(--melt) * 0.4), transparent); mask: linear-gradient(#000 calc(100% - var(--melt)), rgb(0 0 0 / 0.45) calc(100% - var(--melt) * 0.4), transparent); transition: --melt 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .folder-sheet img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.folder-sheet img + img { position: absolute; inset: 0; filter: blur(4px); -webkit-mask: linear-gradient(transparent 45%, #000 85%); mask: linear-gradient(transparent 45%, #000 85%); }
 .folder > a:is(:hover, :focus-visible) .folder-box > svg { fill: rgb(var(--c-text) / 0.075); stroke: rgb(var(--c-text) / 0.28); }
+.folder > a:is(:hover, :focus-visible) .folder-sheet { --melt: 0%; }
 .folder > a:is(:hover, :focus-visible) .folder-sheet img { transform: scale(1.025); transform-origin: 0 0; }
 .folder-about { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: 0.85rem; font-size: 13.5px; line-height: 1.55; color: rgb(var(--c-text) / 0.72); }
 .folder-links { display: flex; gap: 1rem; margin-top: 0.4rem; font-size: 13px; color: rgb(var(--c-mute)); } .folder-links span { margin-right: auto; }
@@ -775,7 +777,7 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
   .peek img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 6px; border-radius: 16px; background: rgb(var(--c-mount)); box-shadow: 0 0 0 1px rgb(var(--c-line)), 0 30px 50px -24px rgb(10 40 70 / 0.65); opacity: 0; transition: opacity 0.25s; }
   .peek img[data-on] { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .peek, .folder-sheet img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .peek, .folder-sheet, .folder-sheet img { transition: none; } }
 
 .copy { display: inline-grid; place-items: center; width: 26px; height: 26px; margin: -4px 0 -4px 2px; border-radius: 7px; vertical-align: middle; color: rgb(var(--c-mute)); } .copy:hover { color: rgb(var(--c-pop)); background: rgb(var(--c-mount)); }
 .copy svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -840,7 +842,7 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 @media (max-width: 760px) {
   .nav, .foot, .sheet > :not(.art) { margin-inline: 1.25rem; }
   .art-night { width: 150px; }
-  .art-clouds, .art-branch, .art-branch-right, .art-shark, .art-ray, .art-turtle { display: none; }
+  .art-clouds, .art-branch, .art-branch-right, .art-shark, .art-ray, .art-turtle, .art-turtle-left { display: none; }
   .page-head, .post { padding-top: 5.5rem; }
   .intro { padding: 3rem 0 4rem; }
   .nav-key { display: none; }
@@ -882,7 +884,7 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .shore > i, .bottle { position: absolute; background: center bottom / contain no-repeat; }
 .shore > i { pointer-events: none; }
 .shore-marble { left: 0; bottom: 0; width: min(23vw, 400px); height: 21rem; background-image: url(/art/marble.webp) !important; background-size: 100% 100% !important; }
-.shore-turtle { left: min(6.6vw, 114px); bottom: 7.9rem; width: min(8vw, 116px); height: 8rem; background-image: url(/art/turtle-oil.webp) !important; background-position: center !important; filter: drop-shadow(0 6px 5px rgb(8 20 50 / 0.35)); }
+.shore-turtle { left: min(6.6vw, 114px); bottom: 7.9rem; width: min(8vw, 116px); height: 8rem; background-image: url(/art/turtle.webp) !important; background-position: center !important; filter: drop-shadow(0 6px 5px rgb(8 20 50 / 0.35)); }
 .shore-lighthouse { right: 0; bottom: 0; width: min(22vw, 350px); height: 26rem; background-image: url(/art/lighthouse.webp) !important; background-position: right bottom !important; }
 .find-conch { left: calc(50% - 235px); bottom: 5rem; width: 66px; height: 62px; background-image: url(/art/conch.webp) !important; }
 .find-pearl { left: calc(50% - 330px); bottom: 8.6rem; width: 22px; height: 22px; background-image: url(/art/pearl.webp) !important; }
