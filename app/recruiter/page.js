@@ -1,5 +1,6 @@
 import DocLink from '@/components/DocLink';
-import { projects, socials, oss as OSS } from '@/lib/data';
+import { projects, socials, certificates, oss as OSS } from '@/lib/data';
+import Certificates from '@/components/Certificates';
 import { getTickerData } from '@/lib/ticker';
 import PrintButton from '@/components/PrintButton';
 import LitLines from '@/components/LitLines';
@@ -126,6 +127,11 @@ export default async function Recruiter() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="certificates" className="mt-14">
+        <h2 id="certificates" className={h2}>Certificates</h2>
+        <div className="bleed"><Certificates items={certificates} /></div>
       </section>
 
       <section aria-labelledby="writing" className="mt-14">

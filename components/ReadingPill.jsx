@@ -13,7 +13,7 @@ export default function ReadingPill({ headings = '#main section h2' }) {
     const heads = [...document.querySelectorAll(headings)];
     const list = heads.map((h) => ({ el: h.closest('section') ?? h, label: h.textContent.trim() }));
     setSections(list);
-    const footer = document.querySelector('#main > footer');
+    const footer = document.querySelector('.foot');
     let raf = 0;
     const update = () => {
       raf = 0;

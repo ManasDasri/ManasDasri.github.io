@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import { projects } from '@/lib/data';
 import Shell from '@/components/Shell';
-import RisoScene from '@/components/RisoScene';
+import { RisoPrint } from '@/components/RisoScene';
+import { inksFor } from '@/lib/press';
 import ReadingPill from '@/components/ReadingPill';
 import Section from '@/components/Section';
 import Diagram from '@/components/Diagram';
@@ -56,7 +57,9 @@ export default async function ProjectPage({ params }) {
               <a href={`/projects/${next.slug}/`} className="hover:text-text">{next.name} ›</a>
             </span>
           </nav>
-          <RisoScene scene={p.slug} className="rise mt-7 h-[140px] sm:h-[170px] rounded-xl border border-line" />
+          <div className="rise mt-7 h-[180px] sm:h-[260px] -mx-6 sm:-mx-9" style={{ background: inksFor(p.slug)[0] }}>
+            <RisoPrint scene={p.slug} inks={inksFor(p.slug)} className="w-full h-full" />
+          </div>
           <div className="rise morph flex items-center gap-5 mt-8 mb-4" style={{ '--i': 1 }}>
             {p.statusUrl ? (
               <LiveStatus url={p.statusUrl} label={p.status} />
@@ -65,7 +68,7 @@ export default async function ProjectPage({ params }) {
             )}
           </div>
           <h1
-            className="rise morph font-medium tracking-tight leading-[0.95] text-[clamp(2.1rem,7vw,3.2rem)] w-fit"
+            className="rise morph big-title w-fit"
             style={{ viewTransitionName: `project-${p.slug}`, '--i': 2 }}
           >
             {p.name}
@@ -180,7 +183,7 @@ export default async function ProjectPage({ params }) {
         >
           <span className="font-mono text-xs text-mute">next project</span>
           <span
-            className="block w-fit mt-2 font-fancy text-[clamp(2.1rem,7vw,3.2rem)] leading-none text-text group-hover:translate-x-1 transition-transform"
+            className="block w-fit mt-2 big-title text-text group-hover:translate-x-1 transition-transform"
             style={{ viewTransitionName: `project-${next.slug}` }}
           >
             {next.name}

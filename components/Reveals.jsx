@@ -3,11 +3,11 @@
 import { useEffect } from 'react';
 
 const ITEMS = [
-  '.about-list > li', '#open-source li', '.social-cell > *', '.cert > *', '.stack-block', '.project-cell > *', '.resource > *', '.paper-row > *',
-  '.post-row > *', '.latest > *', '.post-body > *', '.book', '.section-body > *', '.next-project > *', '#main > footer > *', '.desk',
+  '.about > *', '.poster', '.offcuts > li', '.ledger > li', '.year', '.posts > li', '.hello > *', '.foot-fire', '.project-cell > *', '.resource > *', '.paper-row > *',
+  '.post-row > *', '.latest > *', '.post-body > *', '.book', '.section-body > *', '.next-project > *',
 ].join(',');
-const CARDS = '.resource, .project-cell';
-const ROWS = `.social-cell, .cert, .paper-row, .post-row, ${CARDS}`;
+const CARDS = '.resource, .project-cell, .poster';
+const ROWS = `.paper-row, .post-row, ${CARDS}`;
 
 export default function Reveals() {
   useEffect(() => {
@@ -17,12 +17,12 @@ export default function Reveals() {
       const [{ gsap }, { SplitText }] = await Promise.all([import('gsap'), import('gsap/SplitText'), document.fonts.ready]);
       if (gone) return;
       gsap.registerPlugin(SplitText);
-      const below = (sel) => [...document.querySelectorAll(`#main :is(${sel})`)].filter((e) => {
+      const below = (sel) => [...document.querySelectorAll(`:is(#main, .foot) :is(${sel})`)].filter((e) => {
         const r = e.getBoundingClientRect();
         return r.height && r.top > innerHeight;
       });
       const items = below(ITEMS).filter((e) => !e.parentElement.closest(ITEMS));
-      const heads = below('.sec-title'), rules = below('.hatch-top');
+      const heads = below('.sec-title, .part-head h2, .hello h2'), rules = below('.hatch-top');
       const all = [...items, ...heads, ...rules];
       const shut = (e) => (e.matches('.book') ? { opacity: 0, y: -46, rotate: -5 } : { opacity: 0, y: 26 });
       items.forEach((e) => gsap.set(e, { ...shut(e), transition: 'none' }));
@@ -39,7 +39,7 @@ export default function Reveals() {
         const book = e.matches('.book');
         return gsap.to(e, {
           opacity: 1, y: 0, ...(book && { rotate: 0 }),
-          delay, duration: 0.95, ease: book ? 'bounce.out' : 'expo.out', clearProps: 'all',
+          delay, duration: 0.95, ease: book ? 'bounce.out' : 'expo.out', clearProps: 'opacity,transform,translate,rotate,scale,transition',
         });
       };
       const groups = new Map();
@@ -60,7 +60,7 @@ export default function Reveals() {
       const open = () => {
         io.disconnect();
         gsap.killTweensOf(all);
-        gsap.set(items, { clearProps: 'all' });
+        gsap.set(items, { clearProps: 'opacity,transform,translate,rotate,scale,transition' });
         gsap.set(heads, { clearProps: 'opacity' });
         gsap.set(rules, { clearProps: '--draw' });
       };

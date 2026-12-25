@@ -1,5 +1,5 @@
 import './globals.css';
-import '@fontsource-variable/mona-sans';
+import '@fontsource-variable/mona-sans/wdth.css';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '@fontsource/instrument-serif/latin-400.css';
