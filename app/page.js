@@ -39,15 +39,15 @@ export default async function Home() {
           </div>
         </header>
         <Wet>
-          <p>I’m a third-year CS student at Amrita. I build developer tools in Rust, Go, Python and TypeScript, because picking one felt like a commitment. On the side I train machine learning models. They learn faster than I do.</p>
+          <p>I’m a third-year CS student at Amrita. I like building developer tools, mostly in Rust, Go, Python and TypeScript, and I run machine learning experiments on the side.</p>
           <p>
-            Right now I’m working on <a href="/projects/sprout/">Sprout</a>, which maps your codebase so your AI agent can stop guessing, and <a href="/projects/atmos/">Atmos</a>, which tells all of India whether breathing is a good idea today.
-            {mergedPRs ? <> Strangers have also merged <a href={MERGED_PRS} {...out}>{mergedPRs} of my pull requests</a> into their projects, on purpose.</> : null}
+            Right now it’s <a href="/projects/sprout/">Sprout</a>, which shows you and your AI agent how a codebase fits together, and <a href="/projects/atmos/">Atmos</a>, which tells you if the air outside is good enough for a walk, anywhere in India.
+            {mergedPRs ? <> I also enjoy fixing things in other people’s projects, and <a href={MERGED_PRS} {...out}>{mergedPRs} of those pull requests</a> have been merged.</> : null}
           </p>
           <p className="intro-links">
             You can find me on {socials.slice(0, 3).map((s, i) => (
               <span key={s.label}>{['', ', ', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
-            ))}, read my <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>resume</a></span>, where I am very serious, or <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>book a call</a></span>, where I am slightly less so.
+            ))}, read my <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>resume</a></span>, or just <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>book a call</a></span>.
           </p>
         </Wet>
       </section>
