@@ -87,8 +87,7 @@ export default function Footer({ children }) {
           <a href="#top">Back to top ↑</a>
         </div>
         <i className="shore-marble" aria-hidden="true" /><i className="shore-turtle" aria-hidden="true" /><i className="shore-lighthouse" aria-hidden="true" />
-        <i className="find-conch" aria-hidden="true" /><i className="find-shell" aria-hidden="true" /><i className="find-star" aria-hidden="true" /><i className="find-aqua" aria-hidden="true" /><i className="find-pearl" aria-hidden="true" />
-        <a href="/Manas_resume.pdf" target="_blank" rel="noopener noreferrer" className="bottle"><span>my resume</span></a>
+        <i className="find-conch" aria-hidden="true" /><i className="find-shell" aria-hidden="true" /><i className="find-star" aria-hidden="true" /><i className="find-aqua" aria-hidden="true" /><i className="find-pearl" aria-hidden="true" /><i className="bottle" aria-hidden="true" />
       </div>
     </footer>
   );
