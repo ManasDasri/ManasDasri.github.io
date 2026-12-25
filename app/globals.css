@@ -689,6 +689,7 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .posts b { font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; color: rgb(var(--c-text)); }
 .post-arrow { display: inline-block; margin-left: 0.45rem; color: rgb(var(--c-mute)); } .posts .post-arrow { opacity: 0; translate: -4px 4px; transition: opacity 0.2s, translate 0.25s; } .posts a:is(:hover, :focus-visible) .post-arrow { opacity: 1; translate: 0; } .part-head .post-arrow { margin-left: 0.15rem; color: inherit; }
 .post-sum { text-wrap: pretty; margin-top: 0.25rem; font-size: 14.5px; line-height: 1.6; color: rgb(var(--c-text) / 0.62); }
+.posts li > a > * { transition: opacity 0.35s, filter 0.35s; } @media (hover: hover) { .posts:has(li:hover) li:not(:hover) > a > * { opacity: 0.45; filter: blur(2.5px); } }
 @media (max-width: 520px) { .posts li > a { grid-template-columns: 1fr; } .posts time { grid-row: auto; margin-bottom: 0.15rem; } }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
 .chips > span { padding: 0.16rem 0.55rem; border-radius: 7px; background: rgb(var(--c-mount)); box-shadow: 0 0 0 1px rgb(var(--c-line)); font-size: 12px; line-height: 1.5; color: rgb(var(--c-text) / 0.7); }
