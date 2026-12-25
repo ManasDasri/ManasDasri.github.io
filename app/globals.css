@@ -135,20 +135,22 @@ body {
 
 @keyframes open-tick { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
 
-.bookcase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.book-slot { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
-.book-stand { display: flex; align-items: flex-end; justify-content: center; padding-top: 1.6rem; perspective: 900px; perspective-origin: 50% 100%; }
-.book { display: block; width: 112px; transform-style: preserve-3d; }
-.book-turn { position: relative; display: block; transform-style: preserve-3d; transform: rotateY(27deg); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.15); }
-.book-turn img { display: block; width: 100%; height: auto; border-radius: 0 2px 2px 0; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.35); }
-.book-turn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(255 255 255 / 0.22), rgb(0 0 0 / 0.2) 3%, rgb(255 255 255 / 0.1) 5%, transparent 12%); }
-.book-spine { position: absolute; inset: 0 100% 0 auto; width: 26px; transform-origin: 100% 50%; transform: rotateY(-90deg); background: linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.12)), var(--spine); }
-
-.book-name { padding: 0.85rem 0.75rem 1.2rem; text-align: center; text-wrap: balance; font-size: 13px; line-height: 1.35; color: rgb(var(--c-text)); }
-.book-name span { display: block; margin-top: 0.2rem; font: 400 11px/1.4 'Mona Sans Variable', system-ui, sans-serif; color: rgb(var(--c-mute)); }
-@media (min-width: 640px) { .bookcase { grid-template-columns: repeat(4, minmax(0, 1fr)); } .book { width: 124px; } }
-@media (hover: hover) { .book-slot:hover .book-turn { transform: translateY(-12px) translateZ(34px) rotateY(0deg); } }
-@media (prefers-reduced-motion: reduce) { .book-turn { transition: none; } }
+.shelf { --cover: 8.1rem; --deep: 1.72rem; --ease-book: cubic-bezier(0.3, 0.9, 0.3, 1); padding-top: 1rem; }
+.shelf-row { display: flex; align-items: flex-end; margin: 0; padding: 0 0 0 0.25rem; list-style: none; }
+.tome { --t: calc(var(--deep) * var(--thick)); flex: none; width: var(--t); height: calc(var(--cover) * var(--ratio)); transition: width 0.55s var(--ease-book); }
+.tome[data-open] { width: calc(var(--cover) * 0.96 + var(--t) * 0.3 + 0.5rem); }
+.tome button { display: block; width: 100%; height: 100%; text-align: left; perspective: 1100px; perspective-origin: 50% 45%; }
+.tome-box { position: relative; display: block; width: var(--t); height: 100%; transform-style: preserve-3d; transform-origin: 100% 50%; transition: transform 0.55s var(--ease-book); }
+.tome[data-open] .tome-box { transform: translateX(calc(var(--t) * -0.7 + 0.25rem)) rotateY(-73deg); }
+.tome-spine { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 2px; color: var(--ink); background: linear-gradient(90deg, rgb(0 0 0 / 0.32), rgb(255 255 255 / 0.2) 18%, transparent 45%, rgb(0 0 0 / 0.3)), linear-gradient(transparent 7%, var(--ink) 7% 7.7%, transparent 7.7% 9%, var(--ink) 9% 9.4%, transparent 9.4% 90.6%, var(--ink) 90.6% 91%, transparent 91% 92.3%, var(--ink) 92.3% 93%, transparent 93%), var(--spine); }
+.tome-spine b { max-height: 76%; overflow: hidden; writing-mode: vertical-rl; white-space: nowrap; font-size: 11.5px; font-weight: 640; line-height: 1; letter-spacing: 0.01em; }
+.tome img { position: absolute; left: 100%; bottom: 0; width: var(--cover); max-width: none; height: 100%; transform-origin: 0 50%; transform: rotateY(90deg); border-radius: 0 3px 3px 0; backface-visibility: hidden; }
+.tome:last-child:not([data-open]) .tome-box { transform-origin: 0 100%; transform: translateX(0.72rem) rotate(-3.2deg); }
+.shelf-board { position: relative; height: 0.95rem; border-radius: 2px; background: linear-gradient(#5f7ba9, #38517f 14%, #263b63 70%, #1b2c4d); box-shadow: 0 -1px 0 rgb(206 221 246 / 0.75), 0 16px 22px -12px rgb(6 16 40 / 0.55); }
+.shelf-board::before { content: ''; position: absolute; right: 1.4rem; bottom: calc(100% - 3px); width: 4.2rem; height: 3.9rem; background: url(/art/conch.webp) center bottom / contain no-repeat; display: none; }
+.shelf-label { margin: 1.3rem 0 0; font-size: 14px; color: rgb(var(--c-mute)); animation: fade-in 0.4s ease-out; } .shelf-label b { margin-right: 0.35rem; font-weight: 600; color: rgb(var(--c-text)); }
+@media (min-width: 640px) { .shelf { --cover: 12.6rem; --deep: 3.05rem; } .tome-spine b { font-size: 15px; } .shelf-board::before { display: block; } }
+@media (prefers-reduced-motion: reduce) { .tome, .tome-box { transition: none; } }
 
 .bleed { margin-inline: -1.5rem; }
 @media (min-width: 640px) {
