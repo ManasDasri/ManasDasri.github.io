@@ -6,7 +6,7 @@ import { readTheme, setTheme } from '@/lib/themes';
 import { warmFlick } from './keysound';
 import { play, soundOn, wake } from './Sounds';
 
-const LINKS = [['/projects/', 'Projects'], ['/writing/', 'Writing'], ['/reading/', 'Reading'], ['/resources/', 'Resources']];
+const LINKS = [['/projects/', 'Projects'], ['/writing/', 'Writing'], ['/reading/', 'Reading'], ['/resources/', 'Resources'], ['/components/', 'Components']];
 
 export default function Nav() {
   const [dark, setDark] = useState(false);

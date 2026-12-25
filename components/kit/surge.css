@@ -1,0 +1,13 @@
+.surge {
+  animation: surge var(--surge-time, 1.3s) cubic-bezier(0.3, 0.1, 0.2, 1) calc(var(--n) * var(--surge-step, 30ms) + 150ms) backwards;
+}
+
+@keyframes surge {
+  from { opacity: 0; filter: blur(7px); color: var(--surge, #145480); }
+  35% { opacity: 0.75; filter: blur(2.2px); color: var(--surge, #145480); }
+  60% { opacity: 1; filter: blur(0); color: var(--surge, #145480); }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .surge { animation: none; }
+}

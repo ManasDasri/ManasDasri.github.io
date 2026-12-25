@@ -5,7 +5,7 @@ import { cardOf, Logo } from '@/components/Folder';
 import ReadingPill from '@/components/ReadingPill';
 import Section from '@/components/Section';
 import Diagram from '@/components/Diagram';
-import Wet from '@/components/Wet';
+import Surge from '@/components/kit/Surge';
 import LiveStatus from '@/components/LiveStatus';
 import Gallery from '@/components/Gallery';
 import RepoStats from '@/components/RepoStats';
@@ -77,7 +77,7 @@ export default async function ProjectPage({ params }) {
               Created by Manas Dasari and <a href={p.coCreator.href} target="_blank" rel="noopener noreferrer" className="ink-link">{p.coCreator.name}</a>
             </p>
           )}
-          <p className="post-lede"><Wet>{p.description}</Wet></p>
+          <p className="post-lede"><Surge>{p.description}</Surge></p>
           <div className="rise flex flex-wrap gap-x-6 gap-y-2 mt-6" style={{ '--i': 5 }}>
             {p.link && !p.link.includes('github.com') && (
               <a href={p.link} target="_blank" rel="noopener noreferrer" className={linkClass}>

@@ -3,7 +3,7 @@ import { getPost, getPosts } from '@/lib/posts';
 import Shell from '@/components/Shell';
 import { DEMOS } from '@/components/demos';
 import { Byline } from '@/components/Writing';
-import Wet from '@/components/Wet';
+import Surge from '@/components/kit/Surge';
 import CodeCopy from '@/components/CodeCopy';
 import ReadingPill from '@/components/ReadingPill';
 
@@ -61,7 +61,7 @@ export default function PostPage({ params }) {
             <h1 data-vt="title" style={{ '--i': 2 }} className="rise morph page-title">
               {post.title}
             </h1>
-            <p className="post-lede"><Wet>{post.summary}</Wet></p>
+            <p className="post-lede"><Surge>{post.summary}</Surge></p>
             <div className="rise mt-6" style={{ '--i': 3 }}><Byline post={post} /></div>
             <div className="rise chips mt-5" style={{ '--i': 4 }}>
               {post.tags.map((t) => (

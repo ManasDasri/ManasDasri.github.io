@@ -36,11 +36,13 @@ const ICONS = {
   plane: ['blue', ['M21 2.3c.6-.2 1.2.4 1 1l-6 17.9c-.3.9-1.5 1-1.9.1l-3.5-7.9-7.9-3.5c-.9-.4-.8-1.6.1-1.9z'], 'm10.8 13.2 5-5'],
 };
 
-export default function Glass({ name, size = 22, className = '' }) {
+export const names = Object.keys(ICONS);
+
+export default function Glass({ name, size = 22, tone: metal, className = '' }) {
   const id = 'g' + useId().replace(/\W/g, '');
   const [tone, shapes, glyph, width = 1.7] = ICONS[name];
   const edge = name === 'x-logo' || name === 'merge' ? 0.9 : 1.6;
-  const [top, up, deep, low, rim] = TONES[tone];
+  const [top, up, deep, low, rim] = TONES[metal ?? tone];
   return (
     <svg className={`glass ${className}`} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <defs>

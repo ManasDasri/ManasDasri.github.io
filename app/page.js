@@ -6,7 +6,7 @@ import Signature from '@/components/Signature';
 import Folder, { keyOf } from '@/components/Folder';
 import Moons from '@/components/Moons';
 import Stack from '@/components/Stack';
-import Wet from '@/components/Wet';
+import Surge from '@/components/kit/Surge';
 import LastPlayed from '@/components/LastPlayed';
 import CopyEmail from '@/components/CopyEmail';
 import Posts from '@/components/Posts';
@@ -50,7 +50,7 @@ export default async function Home() {
             <LastPlayed />
           </div>
         </header>
-        <Wet>
+        <Surge>
           <p>I’m a third-year CS student at Amrita. I like building developer tools, mostly in Rust, Go, Python and TypeScript, and I run machine learning experiments on the side.</p>
           <p>
             Right now it’s <a href="/projects/sprout/">Sprout</a>, which shows you and your AI agent how a codebase fits together, and <a href="/projects/atmos/">Atmos</a>, which tells you if the air outside is good enough for a walk, anywhere in India.
@@ -61,7 +61,7 @@ export default async function Home() {
               <span key={s.label}>{['', ', ', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
             ))}, read my <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>resume</a></span>, or just <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>book a call</a></span>.
           </p>
-        </Wet>
+        </Surge>
       </section>
 
       <section id="work" className="part">
