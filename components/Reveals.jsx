@@ -3,10 +3,10 @@
 import { useEffect } from 'react';
 
 const ITEMS = [
-  '.about > *', '.poster', '.offcuts > li', '.ledger > li', '.year', '.posts > li', '.hello > *', '.foot-fire', '.project-cell > *', '.resource > *', '.paper-row > *',
+  '.mounts > li', '.rows > li', '.hello > *', '.foot-fire', '.project-cell > *', '.resource > *', '.paper-row > *',
   '.post-row > *', '.latest > *', '.post-body > *', '.book', '.section-body > *', '.next-project > *',
 ].join(',');
-const CARDS = '.resource, .project-cell, .poster';
+const CARDS = '.resource, .project-cell';
 const ROWS = `.paper-row, .post-row, ${CARDS}`;
 
 export default function Reveals() {

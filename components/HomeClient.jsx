@@ -1,30 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Ink from './Ink';
+import Glass from './Glass';
 import { keySound, loadKeys } from './keysound';
 
 const EMAIL = 'dasarimanas049@gmail.com';
-
-const SENDERS = [
-  [/chatgpt|openai/, 'ChatGPT'], [/claude\.ai/, 'Claude'], [/perplexity/, 'Perplexity'], [/gemini\.google/, 'Gemini'],
-  [/github\.com/, 'GitHub'], [/linkedin|lnkd\.in/, 'LinkedIn'], [/^t\.co$|^x\.com$|twitter\.com/, 'X'], [/reddit/, 'Reddit'], [/ycombinator/, 'Hacker News'],
-];
-const sender = () => {
-  const from = new URLSearchParams(location.search).get('utm_source') || (document.referrer && new URL(document.referrer).hostname) || '';
-  return SENDERS.find(([re]) => re.test(from.toLowerCase()))?.[1];
-};
-
-export function Greeting() {
-  const [word, setWord] = useState(null);
-  useEffect(() => {
-    const who = sender();
-    if (who) return setWord(`${who} sent you? Hi`);
-    const h = new Date().getHours();
-    setWord(h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening');
-  }, []);
-  return <span className={word ? '' : 'invisible'}>{word ?? 'Hello'}</span>;
-}
 
 let ctx;
 const audio = () => {
@@ -76,7 +56,7 @@ export function NoteBox() {
       className="note-box relative rounded-xl border border-line bg-paper p-3"
     >
       <span className="sticker note-plane" data-sent={sent || undefined} style={{ rotate: `${text.length % 2 ? -9 : 5}deg` }} aria-hidden="true">
-        <Ink name="Plane" size={62} />
+        <Glass name="plane" size={46} />
       </span>
       <label htmlFor="note" className="sr-only">Leave me a note</label>
       <textarea

@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { projects } from '@/lib/data';
 import Shell from '@/components/Shell';
 import { RisoPrint } from '@/components/RisoScene';
-import { inksFor } from '@/lib/press';
+import { INK } from '@/lib/press';
 import ReadingPill from '@/components/ReadingPill';
 import Section from '@/components/Section';
 import Diagram from '@/components/Diagram';
@@ -57,8 +57,8 @@ export default async function ProjectPage({ params }) {
               <a href={`/projects/${next.slug}/`} className="hover:text-text">{next.name} ›</a>
             </span>
           </nav>
-          <div className="rise mt-7 h-[180px] sm:h-[260px] -mx-6 sm:-mx-9" style={{ background: inksFor(p.slug)[0] }}>
-            <RisoPrint scene={p.slug} inks={inksFor(p.slug)} className="w-full h-full" />
+          <div className="rise mt-7 h-[180px] sm:h-[260px] -mx-6 sm:-mx-9" style={{ background: INK[0] }}>
+            <RisoPrint scene={p.slug} inks={INK} className="w-full h-full" />
           </div>
           <div className="rise morph flex items-center gap-5 mt-8 mb-4" style={{ '--i': 1 }}>
             {p.statusUrl ? (

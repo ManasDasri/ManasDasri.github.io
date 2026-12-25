@@ -1,15 +1,16 @@
 import { execSync } from 'node:child_process';
+import Glass from './Glass';
 import { NoteBox } from './HomeClient';
-import DocLink from './DocLink';
-import { bookCall, socials } from '@/lib/data';
-import { SOCIAL_ICONS } from '@/lib/socialIcons';
-import Popcon from './Popcon';
 
 const EMAIL = 'dasarimanas049@gmail.com';
 
 const CREDITS = [
   ['Icons & art', [
     ['popconui', 'https://github.com/aeivrix/popconui'],
+    ['The Great Wave, Hokusai (The Met)', 'https://www.metmuseum.org/art/collection/search/45434'],
+    ['Koi, Keisai Eisen (The Met)', 'https://www.metmuseum.org/art/collection/search/36696'],
+    ['Wild Geese and Flying Fish, Hiroshige (The Met)', 'https://www.metmuseum.org/art/collection/search/36742'],
+    ['Carp Swimming by Water Weeds, Hokusai (Cleveland Museum of Art)', 'https://www.clevelandart.org/art/1943.3'],
     ['Jiggicons', 'https://jiggicons.com'],
     ['Kubai icons', 'https://icons.kubai.design'],
     ['Simple Icons', 'https://simpleicons.org'],
@@ -60,14 +61,8 @@ export default function Footer({ children }) {
     <footer className="foot">
       <section id="hello" className="hello">
         <div>
-          <h2>Say hello</h2>
-          <a href={`mailto:${EMAIL}`} className="hello-mail">{EMAIL}</a>
-          <ul className="hello-links">
-            <li><a href={bookCall} target="_blank" rel="noopener noreferrer">Book a call</a></li>
-            <li><DocLink doc="resume">Resume</DocLink></li>
-            <li><a href="/recruiter/">Recruiter view</a></li>
-            {socials.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer"><Popcon name={SOCIAL_ICONS[s.label]} size={15} />{s.label}</a></li>)}
-          </ul>
+          <h2><Glass name="mail" />Say hello</h2>
+          <p>Internships, freelance work, or a bug in something I made: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
         </div>
         <NoteBox />
       </section>
@@ -75,6 +70,7 @@ export default function Footer({ children }) {
       <p className="foot-fire-note">Down by the fire are two AI personas, one of me and one of a friend, talking to each other. Her figure links to her site.</p>
       <div className="foot-end">
         <span>Manas Dasari, India</span>
+        <a href="/recruiter/">Recruiter view</a>
         <a href="/feed.xml">RSS</a>
         <a href="/llms.txt">llms.txt</a>
         <a href={REPO} target="_blank" rel="noopener noreferrer">Source</a>

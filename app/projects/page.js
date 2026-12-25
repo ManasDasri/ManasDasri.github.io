@@ -2,7 +2,7 @@ import { byRank, projects } from '@/lib/data';
 import PageShell from '@/components/PageShell';
 import KoiShot from '@/components/KoiShot';
 import { RisoPrint } from '@/components/RisoScene';
-import { inksFor } from '@/lib/press';
+import { INK } from '@/lib/press';
 import Rosette from '@/components/Rosette';
 
 export const metadata = {
@@ -31,8 +31,8 @@ export default function Projects() {
                     <img src={p.screenshots[0].src} alt="" loading="lazy" />
                   </KoiShot>
                 ) : (
-                <span className="shot" style={{ background: inksFor(p.slug)[0] }}>
-                  <RisoPrint scene={p.slug} inks={inksFor(p.slug)} className="shot-art" />
+                <span className="shot" style={{ background: INK[0] }}>
+                  <RisoPrint scene={p.slug} inks={INK} className="shot-art" />
                 </span>
                 )}
               </a>

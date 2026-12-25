@@ -3,7 +3,7 @@
 import { openDoc } from '@/lib/docs';
 import { Command } from 'cmdk';
 import { useEffect, useState } from 'react';
-import Popcon from './Popcon';
+import Glass from './Glass';
 import { commands } from '@/lib/data';
 import { MARKS } from '@/lib/marks';
 import { toggleMotion } from './KoiPond';
@@ -20,7 +20,7 @@ function Mark({ cmd }) {
   }
   if (cmd.icon === 'hash') return <span className="font-mono text-[13px]">#</span>;
   if (cmd.icon === 'prompt') return <span className="font-mono text-[13px] text-pop">❯</span>;
-  return cmd.icon ? <Popcon name={cmd.icon} size={16} /> : null;
+  return cmd.icon ? <Glass name={cmd.icon} size={19} /> : null;
 }
 
 export default function CommandPalette() {
