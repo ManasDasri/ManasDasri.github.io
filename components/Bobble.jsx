@@ -76,7 +76,6 @@ export default function Bobble() {
       }
       s.vy += (-s.y * 300 - s.vy * 7) * dt;
       s.y += s.vy * dt;
-      if (head.current) head.current.style.transform = `translateY(${s.y * 0.5}px) rotate(${s.turn}deg)`;
       paint(s);
       const busy = Math.abs(s.spin) + Math.abs(s.vy) + Math.abs(lean - s.turn) + 9 * (Math.abs(s.hvx) + Math.abs(s.hvy) + Math.abs(s.lx - s.hx) + Math.abs(s.ly - s.hy));
       raf = s.held !== null || s.mix < 1 || busy > 0.04 ? requestAnimationFrame(tick) : 0;
