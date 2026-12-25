@@ -27,6 +27,8 @@ const CREDITS = [
   ['Data', [
     ['GitHub API', 'https://docs.github.com/en/rest'],
     ['GitHub Contributions API', 'https://github.com/grubersjoe/github-contributions-api'],
+    ['Last.fm', 'https://www.last.fm'],
+    ['lastfm-last-played by Bianca Rosa', 'https://github.com/biancarosa/lastfm-last-played'],
     ['cal.com', 'https://cal.com'],
     ['Open Library, for book covers', 'https://openlibrary.org'],
   ]],
