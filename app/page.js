@@ -19,7 +19,7 @@ export const metadata = {
 };
 
 const MERGED_PRS = 'https://github.com/search?q=author%3AManasDasri+is%3Apr+is%3Amerged+-user%3AManasDasri+-user%3ASprout-DevLabs+-user%3AFieldLensAI&type=pullrequests';
-const SHOWN = ['sprout', 'atmos', 'flow', 'forme'];
+const SHOWN = ['numo', 'sprout', 'atmos', 'flow'];
 const shown = SHOWN.map((k) => projects.find((p) => keyOf(p) === k));
 const day = (d) => new Date(d).toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const out = { target: '_blank', rel: 'noopener noreferrer' };
@@ -59,15 +59,15 @@ export default async function Home() {
           </div>
         </header>
         <Surge>
-          <p>I’m a third-year CS student at Amrita. The bobblehead was not an assignment. I mostly build developer tools in Rust, Go, Python and TypeScript, and run machine learning experiments on the side. The last one <a href="/projects/nerv/">came out backwards</a>, so I published that.</p>
+          <p>I’m a third-year CS student at Amrita, and yes, I gave myself a bobblehead. I build developer tools in Rust, Go, Python and TypeScript. My last ML experiment <a href="/projects/nerv/">came out backwards</a>, so naturally I published it.</p>
           <p>
-            Right now it’s <a href="/projects/sprout/">Sprout</a>, which tells your AI agent what it’s about to break, and <a href="/projects/atmos/">Atmos</a>, which checks the air anywhere in India and tells you if the balcony is a good idea.
-            {mergedPRs ? <> I also fix things in other people’s projects. <a href={MERGED_PRS} {...out}>{mergedPRs} of those pull requests</a> have been merged, which I’m choosing to read as encouragement.</> : null}
+            I’m working on my next big thing: <a href="/projects/numo/">Numo bots</a>! They ask before changing anything, which is more than my code ever did. <a href="/projects/sprout/">Sprout</a> warns your AI agent before it breaks something, and <a href="/projects/atmos/">Atmos</a> tells India when to stay on the couch.
+            {mergedPRs ? <> Strangers have merged <a href={MERGED_PRS} {...out}>{mergedPRs} of my pull requests</a>, on purpose.</> : null}
           </p>
           <p className="intro-links">
-            You can find me on {socials.slice(0, 3).map((s, i) => (
+            Find me on {socials.slice(0, 3).map((s, i) => (
               <span key={s.label}>{['', ', ', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
-            ))}, read my <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>resume</a></span>, where I’m much more serious, or just <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>book a call</a></span>.
+            ))}, skim my <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>resume</a></span>, which has zero jokes, or <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>book a call</a></span>.
           </p>
         </Surge>
       </section>

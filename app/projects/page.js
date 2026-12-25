@@ -8,7 +8,7 @@ export const metadata = {
   alternates: { canonical: '/projects/' },
 };
 
-const FIRST = ['forme', 'flow', 'atmos', 'sprout'];
+const FIRST = ['forme', 'flow', 'atmos', 'sprout', 'numo'];
 const order = (a, b) => FIRST.indexOf(b.slug) - FIRST.indexOf(a.slug) || byRank(a, b);
 const out = { target: '_blank', rel: 'noopener noreferrer' };
 

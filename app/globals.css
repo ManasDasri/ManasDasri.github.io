@@ -830,6 +830,13 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .bobble { position: relative; flex: none; width: 8.75rem; height: 8.75rem; margin: -1.6rem -0.5rem -1.3rem -0.75rem; touch-action: pan-y; user-select: none; }
 .bobble-head { position: absolute; inset: 0; transform-origin: 50% 82%; -webkit-mask: linear-gradient(#000 80%, transparent 92%); mask: linear-gradient(#000 80%, transparent 92%); }
 .bobble-head i { position: absolute; inset: 0; background: url(/art/bob.webp) 0 0 / 600% 600%; } .bobble-head .bobble-mood { background-image: url(/art/bob-moods.webp); background-size: 500% 300%; }
+.bobble-head .bobble-phones { background-image: url(/art/bob-phones.webp); background-size: 600% 300%; animation: phones-on 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes phones-on { from { opacity: 0; translate: 0 -26px; } }
+.bobble-notes b { position: absolute; right: 2px; top: 34%; font: 600 15px/1 system-ui, sans-serif; color: rgb(var(--c-pop)); opacity: 0; animation: note-up 3.6s ease-out infinite; } .bobble-notes b:nth-child(2) { right: auto; left: 2px; animation-delay: 1.2s; } .bobble-notes b:nth-child(3) { top: 24%; right: -4px; animation-delay: 2.4s; }
+@keyframes note-up { 0% { opacity: 0; transform: translateY(6px) rotate(-10deg); } 20% { opacity: 0.9; } 70%, 100% { opacity: 0; transform: translateY(-34px) translateX(7px) rotate(14deg); } }
+.bobble[data-music] .bobble-head { animation: nod 1.24s ease-in-out infinite; }
+@keyframes nod { 0%, 100% { rotate: -2.6deg; translate: 0 0; } 25%, 75% { translate: 0 3px; } 50% { rotate: 2.6deg; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .bobble[data-music] .bobble-head, .bobble-head .bobble-phones { animation: none; } .bobble-notes { display: none; } }
 .bobble-hint { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 12px; color: rgb(var(--c-mute)); opacity: 0; transition: opacity 0.2s; } .bobble:hover .bobble-hint, .bobble:focus-visible .bobble-hint { opacity: 1; }
 
 :is(#main, .foot) .font-mono:not(pre *, code, #terminal *) { font-family: inherit; }
@@ -905,3 +912,14 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .dark .t-key { color: #f3a56b; } .dark .t-str { color: #7fd6c6; } .dark .t-prop { color: #8ec5f2; }
 .kit-code .kit-run { gap: 0.6rem 0.8rem; } .kit-ways { display: flex; flex: 1 0 100%; gap: 0.3rem; }
 .kit-run code { flex: 1; min-width: 0; padding-left: 0.7rem; overflow-x: auto; white-space: pre; font-size: 14px; scrollbar-width: none; } .kit-run code::before { content: '$ '; color: rgb(var(--c-mute)); }
+
+.film { position: relative; margin: 2.5rem 0 0; padding: 17% 6.5%; border-radius: 18px; overflow: hidden; background: #131f4e url(/projects/numo/hills.webp) 100% 0 / 700px 640px no-repeat; image-rendering: pixelated; box-shadow: 0 0 0 1px rgb(var(--c-line)), 0 30px 60px -34px rgb(20 40 130 / 0.9); }
+.film-screen { position: relative; z-index: 1; border-radius: 12px; overflow: hidden; background: #0a0a0b; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 26px 60px -12px rgb(2 6 30 / 0.85), 0 0 90px -10px rgb(123 148 248 / 0.55); }
+.film-screen video { display: block; width: 100%; height: auto; image-rendering: auto; }
+.film-sound { position: absolute; right: 12px; bottom: 12px; padding: 0.38rem 0.8rem; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 999px; font-size: 12.5px; font-weight: 500; color: #fff; background: rgb(10 12 24 / 0.6); backdrop-filter: blur(8px); transition: background 0.2s; } .film-sound:hover { background: rgb(61 99 245 / 0.85); }
+.beta { margin-left: 0.6rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 12px; font-weight: 550; color: #fff; background: #3d63f5; }
+.building { position: absolute; left: calc(11% + 14px); bottom: 14px; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.32rem 0.35rem 0.32rem 0.7rem; border-radius: 999px; font-size: 12px; font-weight: 550; line-height: 1.3; color: #fff; background: rgb(12 18 44 / 0.5); border: 1px solid rgb(255 255 255 / 0.24); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 10px 24px -12px rgb(2 6 30 / 0.8); backdrop-filter: blur(10px); }
+.building i { width: 7px; height: 7px; border-radius: 50%; background: #ffd27a; animation: glow 2.2s ease-in-out infinite; } .building b { padding: 0.08rem 0.5rem; border-radius: 999px; font-weight: 600; color: #16244f; background: #fff; }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 210 122 / 0.55); } 60% { box-shadow: 0 0 0 6px rgb(255 210 122 / 0); } }
+@media (max-width: 640px) { .film { background-size: cover; image-rendering: auto; } .film-sound { right: 7px; bottom: 7px; padding: 0.2rem 0.55rem; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .building i { animation: none; } }

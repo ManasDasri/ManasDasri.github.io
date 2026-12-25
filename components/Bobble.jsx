@@ -5,7 +5,7 @@ import { play, wake } from './Sounds';
 
 const POKES = ['wow', 'laugh', 'cheeky', 'shy', 'love', 'cool', 'starry', 'wink', 'hum', 'star', 'sweat'];
 const FED_UP = ['sulk', 'cry', 'dizzy'];
-const MOODS = ['wow', 'laugh', 'dizzy', 'wink', 'star', 'sulk', 'love', 'shy', 'cry', 'cheeky', 'hum', 'cool', 'sweat', 'starry'];
+const MOODS = ['wow', 'laugh', 'dizzy', 'wink', 'star', 'sulk', 'love', 'shy', 'cry', 'cheeky', 'hum', 'cool', 'sweat', 'starry', 'vibe'];
 const LEAN = 8, WAYS = 16, REST = 16, SLICE = (Math.PI * 2) / WAYS;
 const cell = (i, cols, rows) => `${((i % cols) * 100) / (cols - 1)}% ${(Math.floor(i / cols) * 100) / (rows - 1)}%`;
 const popup = () => document.querySelector('[role="dialog"], dialog[open]');
@@ -17,6 +17,8 @@ export default function Bobble() {
   const calm = useRef(0), pokes = useRef(0), first = useRef(0);
   const [way, setWay] = useState(REST);
   const [mood, setMood] = useState(null);
+  const [music, setMusic] = useState(false);
+  const listening = useRef(false);
 
   const show = (name, ms = 1100) => {
     clearTimeout(calm.current);
@@ -32,7 +34,7 @@ export default function Bobble() {
     new Image().src = '/art/bob-moods.webp';
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const s = sim.current;
-    let raf = 0, then = 0, shut = 0, nextBlink = 0;
+    let raf = 0, then = 0, shut = 0, nextBlink = 0, idle = 0;
     const tick = (now) => {
       const dt = Math.min(0.032, (now - then) / 1000);
       then = now;
@@ -61,6 +63,8 @@ export default function Bobble() {
     const look = (e) => {
       if (popup()) return rest();
       if (e.pointerType !== 'mouse' || s.held !== null) return;
+      clearTimeout(idle);
+      if (listening.current) idle = setTimeout(rest, 2500);
       const r = root.current.getBoundingClientRect();
       const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, far = Math.hypot(dx, dy);
       s.to = dx / Math.hypot(dx, dy, 150);
@@ -80,10 +84,17 @@ export default function Bobble() {
       shut = setTimeout(() => setMood((m) => (m === 'blink' ? null : m)), 130);
     };
     if (!still) nextBlink = setTimeout(blink, 3000);
+    const tune = (e) => {
+      listening.current = e.detail;
+      setMusic(e.detail);
+      if (e.detail) idle = setTimeout(rest, 2500);
+    };
+    addEventListener('music', tune);
     addEventListener('pointermove', look, { passive: true });
     document.addEventListener('pointerleave', rest);
     return () => {
-      [shut, nextBlink, calm.current].forEach(clearTimeout);
+      removeEventListener('music', tune);
+      [shut, nextBlink, idle, calm.current].forEach(clearTimeout);
       cancelAnimationFrame(raf);
       removeEventListener('pointermove', look);
       document.removeEventListener('pointerleave', rest);
@@ -128,13 +139,16 @@ export default function Bobble() {
     show(mad ? FED_UP[(n % 14) - 11] : POKES[(first.current + n) % POKES.length], 1400);
   };
 
-  const face = MOODS.indexOf(mood);
+  const vibing = music && way === REST && (!mood || mood === 'blink');
+  const face = MOODS.indexOf(vibing ? 'vibe' : mood);
   return (
-    <button ref={root} type="button" className="bobble" onClick={poke} onPointerDown={grab} onPointerMove={drag} onPointerUp={drop} onPointerCancel={drop} aria-label="Bobblehead of me. Boop it">
+    <button ref={root} type="button" className="bobble" data-music={music || undefined} onClick={poke} onPointerDown={grab} onPointerMove={drag} onPointerUp={drop} onPointerCancel={drop} aria-label="Bobblehead of me. Boop it">
       <span ref={head} className="bobble-head" data-mood={mood ?? undefined}>
         <i style={{ backgroundPosition: cell(way + (mood === 'blink' ? 18 : 0), 6, 6), opacity: face < 0 ? 1 : 0 }} />
         {face >= 0 && <i className="bobble-mood" style={{ backgroundPosition: cell(face, 5, 3) }} />}
+        {music && <i className="bobble-phones" style={{ backgroundPosition: cell(face < 0 ? way : REST, 6, 3) }} />}
       </span>
+      {vibing && <span className="bobble-notes" aria-hidden="true"><b>♪</b><b>♫</b><b>♪</b></span>}
       <span className="bobble-hint" aria-hidden="true">boop me</span>
     </button>
   );

@@ -8,6 +8,7 @@ import Diagram from '@/components/Diagram';
 import Surge from '@/components/kit/Surge';
 import LiveStatus from '@/components/LiveStatus';
 import Gallery from '@/components/Gallery';
+import Film from '@/components/Film';
 import RepoStats from '@/components/RepoStats';
 import SproutTerminal from '@/components/SproutTerminal';
 import Study from '@/components/Study';
@@ -61,7 +62,7 @@ export default async function ProjectPage({ params }) {
             {p.statusUrl ? (
               <LiveStatus url={p.statusUrl} label={p.status} />
             ) : (
-              <span className="text-[13px] text-mute">{p.status}</span>
+              <span className="text-[13px] text-mute">{p.status}{p.building && <span className="beta">{p.badge}</span>}</span>
             )}
           </div>
           <h1
@@ -95,6 +96,7 @@ export default async function ProjectPage({ params }) {
               <RepoStats repo={p.repo} stats={stats} />
             </div>
           )}
+          {p.slug === 'numo' && <Film />}
           {cardOf(p) && <img src={cardOf(p)} alt={`${p.name}’s social preview card`} width="800" height="420" data-vt="cover" className="rise morph cover" style={{ '--i': 6 }} />}
         </header>
 
