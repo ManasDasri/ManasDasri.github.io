@@ -7,7 +7,7 @@ import { lastfm } from '@/lib/data';
 export default function LastPlayed() {
   const [track, setTrack] = useState(null);
   useEffect(() => {
-    if (!lastfm.user) return;
+    if (!lastfm.key) return;
     const q = new URLSearchParams({ method: 'user.getrecenttracks', user: lastfm.user, api_key: lastfm.key, format: 'json', limit: 1 });
     fetch(`https://ws.audioscrobbler.com/2.0/?${q}`)
       .then((r) => (r.ok ? r.json() : null))
