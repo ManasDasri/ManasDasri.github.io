@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Glass from './Glass';
 import { Logo } from './Folder';
 
-const SKIP = '.folders a, .posts a, .nav-links a, .nav-mark, .foot-end a, .credits a, .more, .bobble';
+const SKIP = '.tome button, .folders a, .posts a, .nav-links a, .nav-mark, .foot-end a, .credits a, .more, .bobble';
 const LINKS = [
   [/^mailto:/, 'mail'], [/\.pdf$/, 'file'], [/cal\.com/, 'calendar'], [/github\.com\/search/, 'merge'],
   [/linkedin\.com/, 'linkedin'], [/leetcode\.com/, 'leetcode'], [/^\/writing\//, 'pen'], [/^https:\/\/github\.com\/ManasDasri/, 'github'],
