@@ -1,4 +1,3 @@
-import { GeistPixelSquare } from 'geist/font/pixel/square';
 import Shell from '@/components/Shell';
 import Bobble from '@/components/Bobble';
 import Glass from '@/components/Glass';
@@ -45,7 +44,7 @@ export default async function Home() {
         <header className="who">
           <Bobble />
           <div>
-            <h1 className={GeistPixelSquare.className}>Manas Dasari<Signature className="signature" /></h1>
+            <h1>Manas Dasari<Signature className="signature" /></h1>
             <p>Systems engineer · Bengaluru · <a href="mailto:dasarimanas049@gmail.com">dasarimanas049@gmail.com</a><CopyEmail email="dasarimanas049@gmail.com" /></p>
             <LastPlayed />
           </div>
