@@ -11,11 +11,15 @@ vec4 face(float i, vec2 p) {
   vec4 iris = cell(2.0, p - gaze * vec2(0.023, 0.014)) * cell(3.0, p).a;
   return iris + cell(1.0, p) * (1.0 - iris.a);
 }
+float shuts(float i) { return abs(i - 4.0) < 0.5 || abs(i - 8.0) < 0.5 ? 1.0 : 0.0; }
 void main() {
-  vec2 q = (v - vec2(0.5, 0.52)) / vec2(0.36, 0.37);
-  float depth = 1.2 * exp(-1.3 * dot(q, q)) - 0.2;
-  vec2 p = v - turn * (depth * vec2(0.105, 0.075) + vec2(0.016, 0.01)) * (1.0 - smoothstep(0.69, 0.84, v.y));
-  gl_FragColor = mix(face(mood.x, p), face(mood.y, p), mood.z);
+  float depth = 1.0 - smoothstep(0.52, 1.3, length((v - vec2(0.505, 0.54)) / vec2(0.38, 0.36)));
+  vec2 p = v - turn * (depth * vec2(0.05, 0.036) + vec2(0.02, 0.012)) * (1.0 - smoothstep(0.7, 0.86, v.y));
+  float lid = clamp((p.y - 0.42) / 0.15, 0.0, 1.0);
+  float shut = shuts(mood.y), opens = shuts(mood.x) * (1.0 - shut);
+  float line = mix(lid, 1.0 - lid, opens);
+  float k = mix(mood.z, smoothstep(line - 0.08, line + 0.08, mood.z * 1.16 - 0.08), max(shut, opens));
+  gl_FragColor = mix(face(mood.x, p), face(mood.y, p), k);
 }`;
 
 export function paintHead(canvas, src, ready) {

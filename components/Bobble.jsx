@@ -68,7 +68,7 @@ export default function Bobble() {
       const glide = 1 - Math.exp(-dt * 15);
       s.ex += (s.lx - s.ex) * glide;
       s.ey += (s.ly - s.ey) * glide;
-      s.mix = Math.min(1, s.mix + dt * 14);
+      s.mix = Math.min(1, s.mix + dt * 11);
       const lean = s.to + s.hx * 3;
       if (s.held === null) {
         s.spin += ((lean - s.turn) * 170 - s.spin * 3.4) * dt;
@@ -123,7 +123,7 @@ export default function Bobble() {
       nextBlink = setTimeout(blink, 2200 + Math.random() * 4200);
       if (popup()) return;
       setMood((m) => m ?? 'blink');
-      shut = setTimeout(() => setMood((m) => (m === 'blink' ? null : m)), 150);
+      shut = setTimeout(() => setMood((m) => (m === 'blink' ? null : m)), 160);
     };
     nextBlink = setTimeout(blink, 3000);
     stir();
