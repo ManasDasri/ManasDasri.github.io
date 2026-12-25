@@ -7,7 +7,7 @@ const EMAIL = 'dasarimanas049@gmail.com';
 const CREDITS = [
   ['Icons & art', [
     ['popconui', 'https://github.com/aeivrix/popconui'],
-    ['Paintings made with an AI image model, after Van Gogh’s The Starry Night', 'https://www.moma.org/collection/works/79802'],
+    ['Oil paintings, made with an AI image model', 'https://openai.com/codex/'],
     ['Jiggicons', 'https://jiggicons.com'],
     ['Kubai icons', 'https://icons.kubai.design'],
     ['Simple Icons', 'https://simpleicons.org'],
