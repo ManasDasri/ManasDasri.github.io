@@ -945,9 +945,8 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .stack dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0.85rem; background: rgb(255 255 255 / 0.5); }
 .dark .stack dd { background: rgb(255 255 255 / 0.03); }
 .tool { display: inline-flex; align-items: center; gap: 0.5rem; height: 32px; padding: 0 0.7rem; border-radius: 8px; background: rgb(var(--c-text) / 0.05); color: rgb(var(--c-text) / 0.72); font-size: 13.5px; text-decoration: none; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
-.tool svg { width: 15px; height: 15px; opacity: 0.55; transition: color 0.25s, opacity 0.25s; }
+.tool svg { width: 17px; height: 17px; color: var(--tint, rgb(var(--c-text))); }
 .tool:hover, .tool:focus-visible { background: rgb(var(--c-mount)); color: rgb(var(--c-text)); box-shadow: 0 1px 3px rgb(10 30 60 / 0.14); }
-.tool:hover svg, .tool:focus-visible svg { color: var(--tint, currentColor); opacity: 1; }
 @media (max-width: 520px) { .stack > div { grid-template-columns: 1fr; } .stack dt { padding: 0.7rem 0.95rem; } }
 
 .hello h2 { height: 1.9rem; white-space: nowrap; }

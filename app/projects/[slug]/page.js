@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { projects } from '@/lib/data';
+import { projects, tints } from '@/lib/data';
 import Shell from '@/components/Shell';
 import { cardOf, Logo } from '@/components/Folder';
 import ReadingPill from '@/components/ReadingPill';
@@ -144,7 +144,7 @@ export default async function ProjectPage({ params }) {
               const Icon = t.icon;
               return (
                 <span key={t.label} className="stack-pill">
-                  {Icon && <Icon className="w-3 h-3" aria-hidden="true" />}
+                  {Icon && <Icon className="w-3.5 h-3.5" style={{ color: tints[t.label] }} aria-hidden="true" />}
                   {t.label}
                 </span>
               );
