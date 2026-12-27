@@ -101,7 +101,7 @@ export default function TidePool({ user, days: given, finds, unit = 'contributio
         </span>
       </figcaption>
       <div className="tide-year">
-        <svg ref={chart} viewBox={`0 0 ${W} ${f(TOP + step * 7)}`} onPointerMove={point} onPointerDown={point} onPointerLeave={() => setSpot(null)} role="img" aria-label={`${total}. One glass bead for each day with its count, brighter on busier days.`}>
+        <svg ref={chart} viewBox={`0 0 ${W} ${f(TOP + step * 7)}`} onPointerMove={point} onPointerDown={point} onPointerLeave={(e) => e.pointerType === 'mouse' && setSpot(null)} role="img" aria-label={`${total}. One glass bead for each day with its count, brighter on busier days.`}>
           <defs>
             <image id={`${id}sea`} href={SHEET} width="384" height="192" />
             {LEVELS.map((n) => <radialGradient key={n} id={`${id}${n}`} cx=".5" cy="1" r=".95"><stop className={`tide-glow-${n}`} /><stop offset="1" className={`tide-bead-${n}`} /></radialGradient>)}

@@ -929,3 +929,22 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 :is([data-open='wait'], [data-open='sign']) :is(.nav, #main) * { animation-play-state: paused; }
 :is([data-open='wait'], [data-open='sign'], [data-open='land']) .who .signature { visibility: hidden; }
 [data-open] .who .signature path { animation: none; }
+
+@media (max-width: 700px) {
+  .nav { gap: 0.35rem; }
+  .nav-end { margin-left: 0; gap: 0; }
+  .nav-sound, .nav-bulb { background: none; box-shadow: none; }
+  .art-night { width: 204px; right: 0; }
+  .page-head, .post { padding-top: 3.75rem; }
+  .part { padding-bottom: 3.75rem; }
+  #work .folders { display: flex; gap: 0.9rem; margin-inline: -1.25rem; padding: 2px 1.25rem 0.5rem; overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
+  #work .folder { flex: 0 0 82%; scroll-snap-align: start; }
+  .who h1 { font-size: clamp(2rem, 10.2vw, 2.5rem); white-space: nowrap; }
+  #work .building { left: calc(11% + 8px); white-space: nowrap; }
+  .foot-end { gap: 0 1.2rem; } .foot-end > * { padding-block: 0.65rem; }
+  :is(input, textarea, select) { font-size: 16px !important; }
+}
+@media (pointer: coarse) {
+  :is(.nav-mark, .part-head a, .pool button, .copy, .folder-links a, .note-box button) { position: relative; }
+  :is(.nav-mark, .part-head a, .pool button, .copy, .folder-links a, .note-box button)::before { content: ''; position: absolute; inset: -11px -8px; }
+}
