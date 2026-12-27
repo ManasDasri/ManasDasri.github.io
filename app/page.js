@@ -1,4 +1,5 @@
 import Shell from '@/components/Shell';
+import Opening from '@/components/Opening';
 import Bobble from '@/components/Bobble';
 import Glass from '@/components/Glass';
 import Signature from '@/components/Signature';
@@ -47,6 +48,8 @@ export default async function Home() {
   ].filter(Boolean);
 
   return (
+    <>
+    <Opening />
     <Shell art={['clouds', 'branch', 'branch-right', 'ray', 'shark', 'turtle']}>
 
       <section id="about" className="intro">
@@ -106,5 +109,6 @@ export default async function Home() {
         <Posts posts={postCards().slice(0, 4)} />
       </section>
     </Shell>
+    </>
   );
 }

@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import Glass, { names } from '../Glass';
 import Surge from './Surge';
+import TidePool from './TidePool';
 
 const INKS = [['Ink', 'rgb(var(--c-pop))'], ['Sea', '#1f9d8a'], ['Gold', '#d9952b'], ['Ember', '#d2542f']];
 const METALS = [['Mixed', undefined, 'conic-gradient(#4fa3e0, #4fbcae, #f3b74a, #8296ab, #4fa3e0)'], ['Blue', 'blue', '#4fa3e0'], ['Steel', 'steel', '#8296ab'], ['Gold', 'gold', '#f3b74a'], ['Sea', 'sea', '#4fbcae']];
@@ -29,6 +30,23 @@ function Dots({ label, items, value, onPick }) {
       {items.map(([name, pick, dot = pick]) => (
         <button key={name} type="button" aria-label={name} aria-pressed={pick === value} onClick={() => onPick(pick)}><i style={{ '--dot': dot }} /></button>
       ))}
+    </div>
+  );
+}
+
+export function PoolBench({ days }) {
+  const [name, setName] = useState('');
+  const [user, setUser] = useState();
+  const [done, copy] = useCopy();
+  const show = (e) => { e.preventDefault(); setUser(name.trim().replace(/^@|^(https?:\/\/)?github\.com\/|\/$/g, '') || undefined); };
+  return (
+    <div className="kit">
+      <TidePool user={user ?? 'ManasDasri'} days={user ? undefined : days ?? undefined} className="kit-pool"><b>{user ?? 'ManasDasri'}</b></TidePool>
+      <form className="kit-bar" onSubmit={show}>
+        <input type="text" value={name} maxLength={80} placeholder="Your GitHub username" aria-label="Your GitHub username" autoComplete="off" autoCapitalize="none" spellCheck="false" onChange={(e) => setName(e.target.value)} />
+        <button type="submit" className="kit-btn">Show my year</button>
+        <button type="button" className="kit-btn" onClick={() => copy('tag', `<TidePool user="${user ?? 'ManasDasri'}" />`)}><span aria-live="polite">{done ? 'Copied' : 'Copy the tag'}</span></button>
+      </form>
     </div>
   );
 }

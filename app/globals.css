@@ -785,21 +785,9 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 @media (prefers-reduced-motion: reduce) { .tip, .tip > span { transition: none; } }
 
 .pool { margin: 0 0 1.8rem; }
-.pool figcaption { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1rem; font-size: 14px; }
 .pool button { display: inline-flex; align-items: center; gap: 0.4rem; color: rgb(var(--c-mute)); transition: color 0.2s; } .pool button .glass { vertical-align: 0; opacity: 0.55; transition: opacity 0.2s; }
 .pool button:is(:hover, [aria-pressed='true']) { color: rgb(var(--c-text)); } .pool [aria-pressed='true'] { font-weight: 600; } .pool button:is(:hover, [aria-pressed='true']) .glass { opacity: 1; }
-.pool figcaption :is(a, span) { margin-left: auto; font-size: 13px; color: rgb(var(--c-mute)); text-decoration: none; text-align: right; } .pool figcaption a:hover { color: rgb(var(--c-pop)); }
-.pool-year { overflow: auto hidden; direction: rtl; scrollbar-width: none; }
-.pool-year > svg { display: block; width: 100%; min-width: 600px; height: auto; overflow: visible; direction: ltr; fill: rgb(var(--c-pop)); }
-.pool text { font-size: 9.5px; fill: rgb(var(--c-mute)); } .pool .pool-n { font-weight: 640; text-anchor: middle; letter-spacing: -0.03em; pointer-events: none; }
-.pool-dry { fill: rgb(var(--c-text) / 0.055); }
-.pool { --b1: #cfe1ee; --g1: #e9f4fb; --n1: #1d4a6c; --b2: #86b7db; --g2: #c3e2f6; --n2: #0b2b47; --b3: #2b6fa8; --g3: #6fb7e6; --n3: #fff; --b4: #0f3f6b; --g4: #3c86bf; --n4: #fff; }
-.dark .pool { --b1: #17304c; --g1: #2b5478; --n1: #bcdcf2; --b2: #22578a; --g2: #4389c0; --n2: #fff; --b3: #4a97d6; --g3: #93d0f7; --n3: #06182a; --b4: #9ed4f6; --g4: #e4f6ff; --n4: #06182a; }
-.bead-1 { stop-color: var(--b1); } .bead-2 { stop-color: var(--b2); } .bead-3 { stop-color: var(--b3); } .bead-4 { stop-color: var(--b4); } .bead-glow-1 { stop-color: var(--g1); } .bead-glow-2 { stop-color: var(--g2); } .bead-glow-3 { stop-color: var(--g3); } .bead-glow-4 { stop-color: var(--g4); }
-.pool .n-1 { fill: var(--n1); } .pool .n-2 { fill: var(--n2); } .pool .n-3 { fill: var(--n3); } .pool .n-4 { fill: var(--n4); }
-.pool-tide { animation: tide 1.1s cubic-bezier(0.3, 0.1, 0.2, 1); } @keyframes tide { from { clip-path: inset(0 100% 0 0); opacity: 0.3; } to { clip-path: inset(0 0 0 0); } }
-.pool-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.3rem; margin-top: 0.9rem; font-size: 12.5px; color: rgb(var(--c-mute)); } .pool-key span { display: inline-flex; align-items: center; gap: 0.32rem; }
-@media (prefers-reduced-motion: reduce) { .pool-tide { animation: none; } }
+.pool .tide-note a { color: inherit; text-decoration: none; } .pool .tide-note a:hover { color: rgb(var(--c-pop)); }
 
 
 .shore { position: relative; width: 100vw; height: 27rem; margin: -8.5rem 0 0 calc(50% - 50vw); overflow: clip; }
@@ -879,7 +867,8 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 
 .who h1 { display: flex; align-items: center; gap: 0.9rem; }
 .signature { flex: none; height: 2.9rem; width: auto; margin: -0.4rem 0; rotate: 4deg; stroke-width: 19; color: rgb(var(--c-text) / 0.8); }
-.signature path { stroke-dasharray: 1; animation: sign 2.4s 0.5s cubic-bezier(0.5, 0, 0.3, 1) backwards; }
+.signature, .opening-sign { --pen: 1.6s; --after: 0.5s; }
+.signature path, .opening-sign path { stroke-dasharray: 1; animation: sign calc(var(--long) * var(--pen)) calc(var(--at) * var(--pen) + var(--after)) linear backwards; }
 @keyframes sign { from { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } }
 .pool-badges { display: flex; gap: 0.7rem; margin-top: 1.1rem; animation: fade-in 0.5s ease-out; }
 .pool-badges[hidden] { display: none; }
@@ -893,6 +882,7 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .kit-note { max-width: 33rem; margin: 0.6rem 0 1.4rem; font-size: 14.5px; line-height: 1.65; color: rgb(var(--c-mute)); }
 .kit-stage { display: grid; align-items: center; min-height: 15rem; padding: 2.4rem 2rem; }
 .kit-stage p { font-size: clamp(1.45rem, 5vw, 2.15rem); font-weight: 600; line-height: 1.24; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: anywhere; }
+.kit-pool { padding: 1.6rem 1.5rem 1.4rem; }
 .kit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem; padding: 0.8rem 1rem; border-top: 1px solid rgb(var(--c-line)); font-size: 13px; color: rgb(var(--c-mute)); }
 .kit-bar input[type='text'] { flex: 1 1 13rem; min-width: 0; height: 2.3rem; padding: 0 0.8rem; border-radius: 9px; background: rgb(var(--c-ink)); box-shadow: 0 0 0 1px rgb(var(--c-line)); font-size: 14px; color: rgb(var(--c-text)); }
 .kit-bar label { display: flex; align-items: center; gap: 0.6rem; } .kit-bar input[type='range'] { width: 6.5rem; accent-color: rgb(var(--c-pop)); }
@@ -929,3 +919,13 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .letter button { flex: none; padding: 0.6rem 1.1rem; border-radius: 10px; font-size: 14.5px; font-weight: 600; color: rgb(var(--c-paper)); background: rgb(var(--c-text)); transition: background 0.2s; } .letter button:hover { background: rgb(var(--c-pop)); }
 .post-body small { font-size: 0.82em; color: rgb(var(--c-mute)); }
 .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; font-variant-numeric: tabular-nums; } .post-body :is(th, td) { padding: 0.6rem 0.75rem 0.6rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid rgb(var(--c-line)); } .post-body th { font-weight: 600; color: rgb(var(--c-text)); }
+
+.opening { display: none; position: fixed; inset: 0; z-index: 90; }
+:is([data-open='wait'], [data-open='sign'], [data-open='land']) .opening { display: block; }
+.opening-paper { position: absolute; inset: 0; background: rgb(var(--c-ink)) var(--paper) 0 0 / 256px; }
+.opening-sign { --pen: 0.95s; --after: 0.15s; --h: min(30vh, 17rem); position: absolute; left: calc(50% - var(--h) * 0.442); top: calc(50% - var(--h) / 2); height: var(--h); width: auto; transform: rotate(4deg); color: rgb(var(--c-text)); will-change: transform; }
+[data-open='wait'] .opening-sign { visibility: hidden; }
+[data-open='wait'] .opening-sign path { animation: none; }
+:is([data-open='wait'], [data-open='sign']) :is(.nav, #main) * { animation-play-state: paused; }
+:is([data-open='wait'], [data-open='sign'], [data-open='land']) .who .signature { visibility: hidden; }
+[data-open] .who .signature path { animation: none; }
