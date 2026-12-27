@@ -2,10 +2,12 @@
 
 import { useRef, useState } from 'react';
 import Glass, { names } from '../Glass';
+import Branch from './Branch';
 import Surge from './Surge';
 
 const INKS = [['Ink', 'rgb(var(--c-pop))'], ['Sea', '#1f9d8a'], ['Gold', '#d9952b'], ['Ember', '#d2542f']];
 const METALS = [['Mixed', undefined, 'conic-gradient(#4fa3e0, #4fbcae, #f3b74a, #8296ab, #4fa3e0)'], ['Blue', 'blue', '#4fa3e0'], ['Steel', 'steel', '#8296ab'], ['Gold', 'gold', '#f3b74a'], ['Sea', 'sea', '#4fbcae']];
+const BARKS = [['Indigo', 'indigo', '#456da8'], ['Plum', 'plum', '#ea8ba6'], ['Ink', 'ink', '#6b6d73'], ['Gold', 'gold', '#efb443']];
 
 function useCopy() {
   const [done, setDone] = useState(null), timer = useRef(0);
@@ -29,6 +31,23 @@ function Dots({ label, items, value, onPick }) {
       {items.map(([name, pick, dot = pick]) => (
         <button key={name} type="button" aria-label={name} aria-pressed={pick === value} onClick={() => onPick(pick)}><i style={{ '--dot': dot }} /></button>
       ))}
+    </div>
+  );
+}
+
+export function BranchBench() {
+  const [seed, setSeed] = useState(7);
+  const [tone, setTone] = useState('indigo');
+  const [done, copy] = useCopy();
+  const tag = `<Branch seed={${seed}}${tone === 'indigo' ? '' : ` tone="${tone}"`} />`;
+  return (
+    <div className="kit">
+      <Branch key={`${seed}${tone}`} seed={seed} tone={tone} className="kit-branch" />
+      <div className="kit-bar">
+        <Dots label="Colour" items={BARKS} value={tone} onPick={setTone} />
+        <button type="button" className="kit-tag" aria-label={`Copy ${tag}`} onClick={() => copy('tag', tag)}><code aria-live="polite">{done ? 'Copied' : tag}</code></button>
+        <button type="button" className="kit-btn" onClick={() => setSeed(1 + Math.floor(Math.random() * 999))}>Grow another</button>
+      </div>
     </div>
   );
 }

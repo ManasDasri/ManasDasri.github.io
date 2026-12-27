@@ -879,8 +879,8 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 
 .who h1 { display: flex; align-items: center; gap: 0.9rem; }
 .signature { flex: none; height: 2.9rem; width: auto; margin: -0.4rem 0; rotate: 4deg; stroke-width: 19; color: rgb(var(--c-text) / 0.8); }
-.signature, .opening-sign { --pen: 1.6s; --after: 0.5s; }
-.signature path, .opening-sign path { stroke-dasharray: 1; animation: sign calc(var(--long) * var(--pen)) calc(var(--at) * var(--pen) + var(--after)) linear backwards; }
+.signature { --pen: 1.6s; --after: 0.5s; }
+.signature path { stroke-dasharray: 1; animation: sign calc(var(--long) * var(--pen)) calc(var(--at) * var(--pen) + var(--after)) linear backwards; }
 @keyframes sign { from { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } }
 .pool-badges { display: flex; gap: 0.7rem; margin-top: 1.1rem; animation: fade-in 0.5s ease-out; }
 .pool-badges[hidden] { display: none; }
@@ -894,6 +894,8 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .kit-note { max-width: 33rem; margin: 0.6rem 0 1.4rem; font-size: 14.5px; line-height: 1.65; color: rgb(var(--c-mute)); }
 .kit-stage { display: grid; align-items: center; min-height: 15rem; padding: 2.4rem 2rem; }
 .kit-stage p { font-size: clamp(1.45rem, 5vw, 2.15rem); font-weight: 600; line-height: 1.24; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: anywhere; }
+.kit-branch { margin: 1.25rem 0; }
+.kit-tag { flex: 1; min-width: 0; height: 2.3rem; text-align: left; } .kit-tag code { font: 400 12.5px/1 'DM Mono', monospace; color: rgb(var(--c-text)); white-space: nowrap; }
 .kit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem; padding: 0.8rem 1rem; border-top: 1px solid rgb(var(--c-line)); font-size: 13px; color: rgb(var(--c-mute)); }
 .kit-bar input[type='text'] { flex: 1 1 13rem; min-width: 0; height: 2.3rem; padding: 0 0.8rem; border-radius: 9px; background: rgb(var(--c-ink)); box-shadow: 0 0 0 1px rgb(var(--c-line)); font-size: 14px; color: rgb(var(--c-text)); }
 .kit-bar label { display: flex; align-items: center; gap: 0.6rem; } .kit-bar input[type='range'] { width: 6.5rem; accent-color: rgb(var(--c-pop)); }
@@ -932,11 +934,11 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; font-variant-numeric: tabular-nums; } .post-body :is(th, td) { padding: 0.6rem 0.75rem 0.6rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid rgb(var(--c-line)); } .post-body th { font-weight: 600; color: rgb(var(--c-text)); }
 
 .opening { display: none; position: fixed; inset: 0; z-index: 90; }
-:is([data-open='wait'], [data-open='sign'], [data-open='land']) .opening { display: block; }
+:is([data-open='wait'], [data-open='wax'], [data-open='land']) .opening { display: block; }
 .opening-paper { position: absolute; inset: 0; background: rgb(var(--c-ink)) var(--paper) 0 0 / 256px; }
-.opening-sign { --pen: 0.95s; --after: 0.15s; --h: min(30vh, 17rem); position: absolute; left: calc(50% - var(--h) * 0.442); top: calc(50% - var(--h) / 2); height: var(--h); width: auto; transform: rotate(4deg); color: rgb(var(--c-text)); will-change: transform; }
-[data-open='wait'] .opening-sign { visibility: hidden; }
-[data-open='wait'] .opening-sign path { animation: none; }
-:is([data-open='wait'], [data-open='sign']) :is(.nav, #main) * { animation-play-state: paused; }
-:is([data-open='wait'], [data-open='sign'], [data-open='land']) .who .signature { visibility: hidden; }
-[data-open] .who .signature path { animation: none; }
+.opening-moon { --r: 6rem; position: absolute; left: calc(50% - var(--r)); top: calc(50% - var(--r)); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; overflow: hidden; transform: scale(0.36); background: rgb(150 170 200) url(/art/night.webp) calc(var(--r) * -3.6635) calc(var(--r) * -0.2275) / calc(var(--r) * 5.8768) auto no-repeat; }
+.opening-moon::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; background: rgb(var(--c-ink)); box-shadow: inset 0 0 0 3px rgb(var(--c-line)); }
+[data-open='wax'] .opening-moon::after { transform: translateX(-104%); animation: wax 1.05s cubic-bezier(0.45, 0, 0.35, 1) backwards; }
+[data-open='land'] .opening-moon::after { display: none; }
+@keyframes wax { from { transform: none; } }
+:is([data-open='wait'], [data-open='wax']) :is(.nav, #main) * { animation-play-state: paused; }

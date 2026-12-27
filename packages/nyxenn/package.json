@@ -1,8 +1,8 @@
 {
   "name": "nyxenn",
-  "version": "0.1.0",
-  "description": "Text surge and glass icons for React, from nyxenn.xyz",
-  "keywords": ["react", "components", "animation", "text", "icons", "svg"],
+  "version": "0.2.0",
+  "description": "A growing blossom branch, text surge and glass icons for React, from nyxenn.xyz",
+  "keywords": ["react", "components", "animation", "canvas", "generative", "text", "icons", "svg"],
   "homepage": "https://www.nyxenn.xyz/components/",
   "repository": { "type": "git", "url": "git+https://github.com/ManasDasri/ManasDasri.github.io.git", "directory": "packages/nyxenn" },
   "author": "Manas Dasari (https://www.nyxenn.xyz)",
