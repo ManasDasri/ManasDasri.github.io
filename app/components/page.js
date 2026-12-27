@@ -17,18 +17,18 @@ export default async function Components() {
   const days = await getContributions();
   return (
     <PageShell title="Components" intro="Pieces of this site, ready for yours. Add one with a single command. They need React and nothing else. I add new ones every two weeks." art={['branch', 'turtle']}>
+      <section aria-labelledby="surge" className="part">
+        <h2 id="surge" className="sec-title">{KIT.surge.title}</h2>
+        <p className="kit-note">{KIT.surge.description} Type your own line below.</p>
+        <SurgeBench />
+        <Get of="surge" />
+      </section>
       <section aria-labelledby="tide-pool" className="part">
         <h2 id="tide-pool" className="sec-title">{KIT['tide-pool'].title}</h2>
         <p className="kit-note">{KIT['tide-pool'].description} This is my year. Type your GitHub username to see yours.</p>
         <PoolBench days={days} />
         <Get of="tide-pool" />
         <p className="kit-note">The numbers come from a free public service, github-contributions-api.jogruber.de, which gets the username you type. You can also pass your own <code>days</code>.</p>
-      </section>
-      <section aria-labelledby="surge" className="part">
-        <h2 id="surge" className="sec-title">{KIT.surge.title}</h2>
-        <p className="kit-note">{KIT.surge.description} Type your own line below.</p>
-        <SurgeBench />
-        <Get of="surge" />
       </section>
       <section aria-labelledby="glass" className="part">
         <h2 id="glass" className="sec-title">{KIT.glass.title}</h2>
