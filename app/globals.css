@@ -948,3 +948,15 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
   :is(.nav-mark, .part-head a, .pool button, .copy, .folder-links a, .note-box button) { position: relative; }
   :is(.nav-mark, .part-head a, .pool button, .copy, .folder-links a, .note-box button)::before { content: ''; position: absolute; inset: -11px -8px; }
 }
+
+.drift { overflow: hidden; margin: 0 0 2rem; padding: 0.4rem 0; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.drift-row { display: flex; width: max-content; animation: drift 42s linear infinite; }
+.drift ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.drift li { display: flex; align-items: center; gap: 0.7rem; padding-right: 2.1rem; }
+.drift a { font-size: 1.7rem; font-weight: 660; line-height: 1.3; letter-spacing: -0.03em; white-space: nowrap; color: rgb(var(--c-text)); text-decoration: none; transition: color 0.2s; } .drift a:hover { color: rgb(var(--c-pop)); }
+.drift i { flex: none; width: 34px; height: 34px; background: url(/art/turtle-small.webp) center / contain no-repeat; animation: paddle 2.6s ease-in-out infinite alternate; } .drift li:nth-child(even) i { animation-delay: -1.7s; }
+.drift:is(:hover, :focus-within) :is(.drift-row, i) { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-33.3333%); } }
+@keyframes paddle { from { transform: translateY(2px) rotate(-7deg); } to { transform: translateY(-3px) rotate(6deg); } }
+@media (max-width: 700px) { .drift { margin-inline: -1.25rem; } .drift a { font-size: 1.45rem; } .drift i { width: 30px; height: 30px; } }
+@media (prefers-reduced-motion: reduce) { .drift { overflow-x: auto; } .drift-row, .drift i { animation: none; } .drift ul[aria-hidden] { display: none; } }
