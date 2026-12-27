@@ -6,7 +6,6 @@ import Signature from '@/components/Signature';
 import Folder, { keyOf } from '@/components/Folder';
 import TidePool from '@/components/TidePool';
 import Stack from '@/components/Stack';
-import Drift from '@/components/Drift';
 import Surge from '@/components/kit/Surge';
 import LastPlayed from '@/components/LastPlayed';
 import CopyEmail from '@/components/CopyEmail';
@@ -89,7 +88,6 @@ export default async function Home() {
 
       <section id="open-source" className="part">
         <header className="part-head"><h2><Glass name="merge" />Open source</h2></header>
-        <Drift items={oss} />
         {years.length > 0 && <TidePool years={years} />}
         <ul className="rows">
           {oss.slice(0, 5).map((o) => (
