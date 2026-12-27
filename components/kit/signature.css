@@ -1,0 +1,13 @@
+.ink-sign { display: block; overflow: visible; }
+.ink-sign mask path { stroke-dasharray: 1 2; animation: ink-sign linear backwards paused; }
+.ink-sign[data-seen] mask path { animation-play-state: running; }
+
+@keyframes ink-sign {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .ink-sign mask path { animation: none; }
+}

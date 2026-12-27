@@ -5,7 +5,7 @@ Small React components from [nyxenn.xyz](https://www.nyxenn.xyz/components/). Th
 ## Copy the code into your project
 
 ```sh
-npx nyxenn add branch
+npx nyxenn add signature
 npx nyxenn add surge
 npx nyxenn add glass
 ```
@@ -17,14 +17,14 @@ npm i nyxenn
 ```
 
 ```jsx
-import { Branch, Glass, Surge } from 'nyxenn';
+import { Glass, Signature, Surge } from 'nyxenn';
 
-<Branch seed={7} tone="plum" />
+<Signature style={{ width: 240 }} ink="..." />
 <h1><Surge>Every word arrives a moment after the last.</Surge></h1>
 <Glass name="moon" size={44} tone="gold" />
 ```
 
-**Branch** grows when it scrolls into view and fills the width you give it (3:2 unless you set another height). Every `seed` grows a different branch. `tone` is `indigo`, `plum`, `ink` or `gold`, `time` is how many seconds it takes, and `flip` grows it from the right. People who prefer reduced motion see it fully grown.
+**Signature** writes your signature when it scrolls into view. Sign the card at [nyxenn.xyz/components](https://www.nyxenn.xyz/components/) and copy the tag; `ink` holds your strokes. `weight` is the nib, `speed` makes it faster or slower, `still` shows it finished, and it takes the text colour around it. People who prefer reduced motion see it finished.
 
 **Surge** takes its look from three CSS variables: `--surge` (colour), `--surge-step` (gap between words) and `--surge-time` (length of each word).
 

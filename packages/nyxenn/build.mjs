@@ -18,4 +18,4 @@ for (const key of Object.keys(KIT)) {
     writeFileSync(`${at}/dist/${name.replace('.jsx', '.js')}`, js ? compile(code) : code);
   }
 }
-writeFileSync(`${at}/dist/index.js`, "export { default as Branch, tones } from './Branch.js';\nexport { default as Surge } from './Surge.js';\nexport { default as Glass, names } from './Glass.js';\n");
+writeFileSync(`${at}/dist/index.js`, "export { default as Signature } from './Signature.js';\nexport { default as Surge } from './Surge.js';\nexport { default as Glass, names } from './Glass.js';\n");
