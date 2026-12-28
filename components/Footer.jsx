@@ -35,6 +35,7 @@ export default function Footer() {
           <a href="/feed.xml">RSS</a>
           <a href="/llms.txt">llms.txt</a>
           <a href={REPO} target="_blank" rel="noopener noreferrer">Source</a>
+          <a href={`${REPO}#license`} target="_blank" rel="license noopener noreferrer">Reuse with credit</a>
         {sha && <a href={`${REPO}/commit/${sha}`} target="_blank" rel="noopener noreferrer">{sha.slice(0, 7)}</a>}
           <ViewCount />
           <a href="#top">Back to top ↑</a>
