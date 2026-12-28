@@ -33,7 +33,6 @@ const ICONS = {
   download: ['blue', ['M10.3 2.5h3.4v8h3.5c.9 0 1.3 1 .7 1.7l-5.2 5.3c-.4.4-1 .4-1.4 0l-5.2-5.3c-.6-.7-.2-1.7.7-1.7h3.5z', 'M4 18.5h16v1.2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z']],
   music: ['sea', ['M9 5.2c0-.7.5-1.3 1.2-1.5l9-2.1c.9-.2 1.8.5 1.8 1.5v3L9 9.2z', 'M9 6h2.6v12H9z', 'M18.4 4H21v11.5h-2.6z', 'M8 14.6a3.6 3.6 0 1 1 0 7.2 3.6 3.6 0 0 1 0-7.2z', 'M17.4 12.1a3.6 3.6 0 1 1 0 7.2 3.6 3.6 0 0 1 0-7.2z']],
   sound: ['blue', ['M11 3.3c1-.8 2.4-.1 2.4 1.2v15c0 1.3-1.4 2-2.4 1.2L6.3 17H4.5A2.5 2.5 0 0 1 2 14.5v-5A2.5 2.5 0 0 1 4.5 7h1.8z', 'M17 7.2c3 2.5 3 7.1 0 9.6-1 .8-2.3-.7-1.3-1.6 1.9-1.7 1.9-4.7 0-6.4-1-.9.3-2.4 1.3-1.6z']],
-  crt: ['steel', ['M8.5 17h7l1.6 3.4c.4.8 0 1.6-.9 1.6H7.8c-.9 0-1.3-.8-.9-1.6z', 'M5.5 1.8h13A3.7 3.7 0 0 1 22.200 5.5v10a3.7 3.7 0 0 1-3.7 3.7h-13a3.7 3.7 0 0 1-3.7-3.7v-10a3.7 3.7 0 0 1 3.7-3.7z'], 'm8.2 8 2.4 2.4-2.4 2.4M13 13h3', 1.6, 'M7.3 4.900q4.700-.7 9.400 0 2 .3 2.300 2.300.5 3.300 0 6.500-.3 2-2.300 2.300-4.700.7-9.400 0-2-.3-2.300-2.300-.5-3.300 0-6.500.3-2 2.300-2.300z'],
   plane: ['blue', ['M21 2.3c.6-.2 1.2.4 1 1l-6 17.9c-.3.9-1.5 1-1.9.1l-3.5-7.9-7.9-3.5c-.9-.4-.8-1.6.1-1.9z'], 'm10.8 13.2 5-5'],
 };
 
@@ -43,7 +42,7 @@ const DEPTH = [6.2, 5.6, 5, 4.4, 3.8, 3.2, 2.6];
 
 export default function Glass({ name, size = 22, tone: metal, className = '' }) {
   const id = 'g' + useId().replace(/\W/g, '');
-  const [tone, shapes, glyph, width = 1.7, screen] = ICONS[name];
+  const [tone, shapes, glyph, width = 1.7] = ICONS[name];
   const thin = name === 'x-logo' || name === 'merge' || name === 'github';
   const [glow, light, mid, deep, rim] = TONES[metal ?? tone];
   const ink = (key) => `url(#${id}${key})`;
@@ -81,7 +80,6 @@ export default function Glass({ name, size = 22, tone: metal, className = '' }) 
           </g>
         </g>
       ))}
-      {screen && <path d={screen} fill={TONES.sea[4]} stroke={TONES.sea[2]} strokeWidth=".7" />}
       {glyph && <><path d={glyph} transform="translate(.15 .7)" fill="none" stroke={rim} strokeOpacity=".5" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" /><path d={glyph} fill="none" stroke={ink('w')} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" /></>}
     </svg>
   );
