@@ -62,14 +62,13 @@ export default async function Home() {
           </div>
         </header>
         <Surge>
-          <p>Hey, I’m Manas. I like <span className="tie">computers <Glass name="crt" size={22} /></span> a little too much, and occasionally make them do useful things. Third-year CS at Amrita.</p>
-          <p>I’m drawn to how things work underneath: systems, developer tools, machines that learn. Big fan of Rust, small binaries, and <a href="/writing/you-probably-dont-need-a-server/">not paying for servers</a>.</p>
-          <p>Lately I’ve been building <a href="/projects/numo/">Numo</a>, a little team of bots with boundaries; <a href="/projects/sprout/">Sprout</a>, because AI agents should understand a codebase before touching it; and <a href="/projects/atmos/">Atmos</a>, an air quality app for India that somehow runs without a server.</p>
-          <p>I contribute to <a href={MERGED_PRS} {...out}>open source</a>, <a href="/writing/">write</a> about things I’ve figured out (and things I haven’t), and once accidentally <a href="/writing/i-ddosed-myself/">DDoSed myself</a>. The internet has been good to me.</p>
+          <p>Hey, I’m Manas. I like <span className="tie">computers <img src="/art/crt.svg" alt="" width="27" height="25" className="crt" /></span> a little too much. Third-year CS at Amrita, big fan of Rust and <a href="/writing/you-probably-dont-need-a-server/">not paying for servers</a>.</p>
+          <p>Lately I’ve been building <a href="/projects/numo/">Numo</a>, a team of bots with boundaries; <a href="/projects/sprout/">Sprout</a>, so AI agents look before they touch; and <a href="/projects/atmos/">Atmos</a>, air quality for India, no server needed.</p>
+          <p>I do <a href={MERGED_PRS} {...out}>open source</a>, <a href="/writing/">write things down</a>, and once accidentally <a href="/writing/i-ddosed-myself/">DDoSed myself</a>. The head is clickable.</p>
           <p className="intro-links">
             Around on {socials.slice(0, 3).map((s, i) => (
               <span key={s.label}>{['', ', ', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
-            ))}. <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>Resume</a></span> for formalities, <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>a call</a></span> for everything else. Oh, and the head is clickable.
+            ))}. <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>Resume</a></span> for formalities, <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>a call</a></span> for everything else.
           </p>
         </Surge>
       </section>
