@@ -542,10 +542,6 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 
 
-.odo { margin-right: 0.3em; display: inline-flex; font-variant-numeric: tabular-nums; color: rgb(var(--c-text)); font-weight: 600; }
-.odo-d { display: inline-block; height: 1em; overflow: hidden; line-height: 1; }
-.odo-d > span { display: block; width: 1ch; white-space: normal; word-break: break-all; transform: translateY(calc(var(--d) * -1em)); transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.12s); }
-@media (prefers-reduced-motion: reduce) { .odo-d > span { transition: none; } }
 
 .avatar-wrap { position: relative; flex-shrink: 0; }
 .avatar {
@@ -957,13 +953,11 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .dark .tally-beam { mix-blend-mode: screen; }
 .tally[data-lit] .tally-beam { animation: beam 8s linear 0.6s infinite both; }
 @keyframes beam { 0%, 43%, 100% { opacity: 0; } 6%, 36% { opacity: 1; } }
-.tally-n { position: absolute; left: 0; right: 0; top: 13.4rem; width: fit-content; margin: 0 auto; text-align: center; pointer-events: auto; color: rgb(var(--c-text) / 0.2); transition: color 1.2s; }
+.tally-n { position: absolute; left: 0; right: 0; top: 12.3rem; width: fit-content; margin: 0 auto; text-align: center; pointer-events: auto; color: rgb(var(--c-text) / 0.2); transition: color 1.2s; }
 .tally[data-found] > .tally-n { color: rgb(var(--c-pop) / 0.78); }
-.tally-n .odo { margin: 0; justify-content: center; font: 700 5.2rem/1 'Mona Sans Variable', system-ui, sans-serif; font-variant-numeric: normal; letter-spacing: 0; color: inherit; } .tally-n .odo-d > span { width: 0.64em; text-align: center; }
-.tally-n small { display: block; margin-top: 0.35rem; font-size: 13.5px; }
-.tally-lit { position: absolute; inset: 0; opacity: 0; -webkit-mask: conic-gradient(from calc(var(--beam) - 9deg) at var(--lamp), transparent, #000 5deg, #000 13deg, transparent 18deg); mask: conic-gradient(from calc(var(--beam) - 9deg) at var(--lamp), transparent, #000 5deg, #000 13deg, transparent 18deg); }
-.tally[data-lit] .tally-lit { opacity: 1; }
-.tally-lit .tally-n { pointer-events: none; color: rgb(var(--c-pop)); filter: drop-shadow(0 0 12px rgb(var(--glow) / 0.8)); } .dark .tally-lit .tally-n { color: #fff6df; }
+.tally-n canvas { display: block; width: 33.7rem; height: 7.57rem; }
+.tally-n small { display: block; margin-top: -0.3rem; font-size: 13.5px; }
+.tally-lamp { position: absolute; left: calc(100% - var(--lw) * 0.245); top: calc(100% - var(--lw) * 0.985); } .tally-lamp::after { content: ''; position: absolute; inset: calc(var(--lw) * -0.16); border-radius: 50%; background: radial-gradient(rgb(255 232 176 / 0.8), rgb(var(--glow) / 0.3) 26%, transparent 66%); opacity: 0; transition: opacity 0.9s 0.3s; } .tally[data-lit] .tally-lamp::after { opacity: 1; }
 .tally-boat { position: absolute; left: calc(50% - 250px); bottom: 5.4rem; width: 74px; opacity: 0; transform-origin: 50% 80%; filter: drop-shadow(0 5px 4px rgb(16 40 74 / 0.28)); }
 .tally:is([data-lit], [data-found]) .tally-boat { opacity: 1; animation: sail 2.6s cubic-bezier(0.2, 0.7, 0.3, 1) backwards, bob 3.8s ease-in-out infinite alternate; }
 @keyframes sail { from { translate: -170px 0; opacity: 0; } }
@@ -972,7 +966,7 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 @media (max-width: 760px) {
   .shore { height: 30rem; }
   .tally { --lw: min(42.4vw, 231px); --from: 345deg; --to: 245deg; }
-  .tally-n { top: 9.4rem; } .tally-n .odo { font-size: 4.2rem; } .tally-n small { font-size: 12.5px; }
+  .tally-n { top: 8.6rem; } .tally-n canvas { width: min(23.1rem, 94vw); height: 6.2rem; } .tally-n small { font-size: 12.5px; }
   .tally-boat { left: 22vw; bottom: 5.6rem; width: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { .tally[data-lit], .tally .tally-boat, .tally[data-lit] .tally-beam { animation: none !important; } .tally[data-lit] .tally-beam { opacity: 0.7; } }
