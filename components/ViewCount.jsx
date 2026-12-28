@@ -2,74 +2,102 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const FONT = ['0e11111111110e', '040c040404040e', '0e11010204081f', '1f02040201110e', '02060a121f0202', '1f101e0101110e', '0608101e11110e', '1f010204080808', '0e11110e11110e', '0e11110f01020c'];
-const ROWS = 11, LIFE = 3.2;
-const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+const MOST = 6000, REACH = 38, GOLD = '#d99a2b';
 
-function pattern(n, cols) {
-  const s = String(n), on = new Set(), left = (cols - (s.length * 6 - 1)) / 2;
-  [...s].forEach((d, i) => {
-    for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) if (parseInt(FONT[d].slice(y * 2, y * 2 + 2), 16) & (16 >> x)) on.add((y + 2) * cols + left + i * 6 + x);
-  });
-  return on;
+function spell(count, total, width, height, font) {
+  const page = document.createElement('canvas');
+  page.width = Math.ceil(width);
+  page.height = Math.ceil(height);
+  const g = page.getContext('2d', { willReadFrequently: true }), text = count.toLocaleString('en');
+  g.font = `800 100px ${font}`;
+  const size = Math.min((100 * width * 0.94) / g.measureText(text).width, height * 0.9);
+  g.font = `800 ${size}px ${font}`;
+  g.textAlign = 'center';
+  g.fillText(text, width / 2, height / 2 + size * 0.36);
+  const { data } = g.getImageData(0, 0, page.width, page.height);
+  let area = 0;
+  for (let i = 3; i < data.length; i += 4) area += data[i] > 127;
+  const grid = (gap, ox, oy) => {
+    const found = [];
+    for (let y = oy * gap; y < height; y += gap) for (let x = ox * gap; x < width; x += gap) if (data[((y | 0) * page.width + (x | 0)) * 4 + 3] > 127) found.push([x, y]);
+    return found;
+  };
+  let best;
+  for (let gap = Math.sqrt(area / total) * 1.06; ; gap *= 0.995) {
+    for (let n = 0; n < 16; n++) {
+      const found = grid(gap, (n % 4) / 4, (n >> 2) / 4);
+      if (found.length >= total && (!best || found.length < best.dots.length)) best = { gap, dots: found };
+      if (found.length === total) return best;
+    }
+    if (best) break;
+  }
+  const extra = best.dots.length - total, skip = new Set(Array.from({ length: extra }, (_, i) => Math.floor(((i + 0.5) * best.dots.length) / extra)));
+  return { gap: best.gap, dots: best.dots.filter((_, i) => !skip.has(i)) };
 }
 
-function water(canvas, count, calm) {
-  const g = canvas.getContext('2d'), css = getComputedStyle(canvas), rgb = (name) => css.getPropertyValue(name).trim().split(/\s+/).map(Number);
-  let cols, dots, before, after, frame, last = 0, drops = [], ticked = calm;
-  const draw = (now) => {
-    const { clientWidth: w, clientHeight: h } = canvas, dpr = Math.min(devicePixelRatio, 2), pitch = h / ROWS, wide = Math.round(w / pitch) | 1;
-    const fresh = wide !== cols, ink = rgb('--c-text'), pop = rgb('--c-pop');
-    if (fresh) [cols, before, after, dots] = [wide, pattern(count - 1, wide), pattern(count, wide), new Array(wide * ROWS).fill(0)];
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+function sand(canvas, count, total, calm) {
+  const g = canvas.getContext('2d'), mouse = { x: -999, y: -999 };
+  let dots = [], gap, width, height, frame, last = 0, met = 0, home = calm;
+  const paint = () => {
+    const dpr = Math.min(devicePixelRatio, 2), css = getComputedStyle(canvas);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
     g.scale(dpr, dpr);
-    const ease = fresh || !last ? 1 : 1 - Math.exp((last - now) / 160), left = (w - cols * pitch) / 2;
+    const dab = (d, r) => { g.moveTo(d.x + r, d.y); g.arc(d.x, d.y, r, 0, 7); };
+    g.fillStyle = `rgb(${css.getPropertyValue('--c-pop')} / ${home ? 0.92 : 0.45})`;
+    g.beginPath();
+    dots.forEach((d) => { if (!d.you) dab(d, gap * 0.37); });
+    g.fill();
+    const you = dots.find((d) => d.you);
+    if (!home || you.y < 0) return;
+    g.fillStyle = GOLD;
+    g.beginPath();
+    dab(you, Math.max(gap * 0.62, 2.6));
+    g.fill();
+  };
+  const step = (now) => {
+    const dt = Math.min(0.032, (now - last) / 1000 || 0.016), since = (now - met) / 1000;
     last = now;
-    drops = drops.filter((d) => now - d.at < LIFE * 1000);
-    dots.forEach((size, i) => {
-      const col = i % cols, row = Math.floor(i / cols);
-      let x = left + (col + 0.5) * pitch, y = (row + 0.5) * pitch, wave = 0, dx = 0, dy = 0;
-      drops.forEach((d) => {
-        const age = Math.max(0, now - d.at) / 1000, far = Math.hypot(x - d.x, y - d.y) / pitch, off = far - age * 15;
-        const push = d.force * Math.exp(-((off / 1.9) ** 2) - age * 1.1) * Math.min(1, age * 6);
-        wave += push;
-        dx += (push * (x - d.x)) / (far * pitch + 1);
-        dy += (push * (y - d.y)) / (far * pitch + 1);
-      });
-      wave = Math.min(1, wave);
-      size = dots[i] = size + (((ticked ? after : before).has(i) ? 1 : 0) - size) * ease;
-      const edge = Math.min(1, 1.7 * Math.max(0, 1 - 2 * Math.hypot((col + 0.5) / cols - 0.5, ((row + 0.5) / ROWS - 0.5) * 0.62)));
-      const alpha = (0.17 + 0.6 * wave) * edge * (1 - size) + 0.9 * size;
-      g.fillStyle = `rgb(${mix(ink, pop, Math.max(size, wave)).join(' ')} / ${alpha.toFixed(3)})`;
-      g.beginPath();
-      g.arc(x + dx * pitch * 0.45, y + dy * pitch * 0.45, pitch * ((0.12 + 0.17 * wave) * (1 - size) + 0.42 * size), 0, 7);
-      g.fill();
+    let busy = since < 2.6;
+    dots.forEach((d) => {
+      if (since < d.wait) return;
+      const px = d.x - mouse.x, py = d.y - mouse.y, far = Math.hypot(px, py) || 1, push = far < REACH ? (1 - far / REACH) * 2600 : 0;
+      d.vx += ((d.hx - d.x) * 46 + (px / far) * push - d.vx * 11) * dt;
+      d.vy += ((d.hy - d.y) * 46 + (py / far) * push - d.vy * 11) * dt;
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      if (Math.abs(d.vx) + Math.abs(d.vy) > 0.6) busy = true;
     });
-    frame = drops.length ? requestAnimationFrame(draw) : (last = 0);
+    paint();
+    frame = busy ? requestAnimationFrame(step) : 0;
   };
-  const redraw = () => { if (!frame) draw(performance.now()); };
-  const drop = (x, y, force) => {
-    drops = [...drops.slice(-9), { x, y, force, at: performance.now() }];
-    if (!frame) { last = performance.now(); frame = requestAnimationFrame(draw); }
+  const wake = () => { if (home && !calm && !frame) { last = performance.now(); frame = requestAnimationFrame(step); } };
+  const lay = () => {
+    if (canvas.clientWidth === width) return;
+    ({ clientWidth: width, clientHeight: height } = canvas);
+    const word = spell(count, total, width, height, getComputedStyle(canvas).fontFamily), right = Math.max(...word.dots.map(([x]) => x));
+    gap = word.gap;
+    const you = word.dots.reduce((a, b) => (a[1] + (right - a[0]) * 0.5 <= b[1] + (right - b[0]) * 0.5 ? a : b));
+    dots = word.dots.map((spot) => {
+      const [hx, hy] = spot, mine = spot === you;
+      const x = home ? hx : mine ? hx : Math.random() * width, y = home ? hy : mine ? -12 : height * (0.5 + (Math.random() + Math.random() - 1) * 0.5);
+      return { hx, hy, x, y, vx: 0, vy: 0, you: mine, wait: mine ? 1.5 : Math.random() * 0.35 };
+    });
+    paint();
   };
-  redraw();
+  lay();
   return {
-    drop,
-    redraw,
-    arrive() {
-      if (ticked) return;
-      ticked = true;
-      const pitch = canvas.clientHeight / ROWS;
-      drop(canvas.clientWidth / 2 + (String(count).length - 1) * 3 * pitch, canvas.clientHeight / 2, 1);
-    },
+    paint, lay,
+    meet() { if (!home) { home = true; met = performance.now(); wake(); } },
+    touch(x, y) { Object.assign(mouse, { x, y }); wake(); },
     stop: () => cancelAnimationFrame(frame),
   };
 }
 
 export default function ViewCount() {
-  const canvas = useRef(null), pool = useRef(null);
+  const canvas = useRef(null), beach = useRef(null);
   const [count, setCount] = useState(0);
+  const each = Math.ceil(count / MOST), views = count.toLocaleString('en');
   useEffect(() => {
     fetch('https://manas049.goatcounter.com/counter/TOTAL.json')
       .then((r) => (r.ok ? r.json() : null))
@@ -78,31 +106,28 @@ export default function ViewCount() {
   }, []);
   useEffect(() => {
     if (!count) return;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, { drop, redraw, arrive, stop } = water(canvas.current, count, calm);
-    pool.current = calm ? null : drop;
-    let timer;
-    const io = new IntersectionObserver(([e]) => {
-      clearTimeout(timer);
-      if (e.isIntersecting) timer = setTimeout(arrive, 700);
-    }, { threshold: 0.8 });
-    io.observe(canvas.current);
-    addEventListener('theme-change', redraw);
-    addEventListener('resize', redraw);
-    return () => { io.disconnect(); clearTimeout(timer); stop(); removeEventListener('theme-change', redraw); removeEventListener('resize', redraw); };
-  }, [count]);
+    let timer, off, gone;
+    const el = canvas.current;
+    document.fonts.load(`800 40px ${getComputedStyle(el).fontFamily}`, '0123456789').catch(() => {}).then(() => {
+      if (gone) return;
+      const s = (beach.current = sand(el, count, Math.ceil(count / each), matchMedia('(prefers-reduced-motion: reduce)').matches));
+      const io = new IntersectionObserver(([e]) => {
+        clearTimeout(timer);
+        if (e.isIntersecting) timer = setTimeout(s.meet, 450);
+      }, { threshold: 0.8 });
+      io.observe(el);
+      addEventListener('theme-change', s.paint);
+      addEventListener('resize', s.lay);
+      off = () => { io.disconnect(); s.stop(); removeEventListener('theme-change', s.paint); removeEventListener('resize', s.lay); };
+    });
+    return () => { gone = true; clearTimeout(timer); off?.(); };
+  }, [count, each]);
   if (!count) return null;
-  const trail = { x: 0, y: 0 };
-  const touch = (e) => {
-    const { offsetX: x, offsetY: y } = e.nativeEvent, tap = e.type === 'pointerdown';
-    if (!tap && (e.pointerType !== 'mouse' || Math.hypot(x - trail.x, y - trail.y) < 26)) return;
-    Object.assign(trail, { x, y });
-    pool.current?.(x, y, tap ? 1 : 0.4);
-  };
-  const views = `${count.toLocaleString('en')} views`;
+  const touch = (e) => beach.current?.touch(e.nativeEvent.offsetX, e.nativeEvent.offsetY), leave = () => beach.current?.touch(-999, -999);
   return (
-    <p className="tally" role="img" aria-label={views}>
-      <canvas ref={canvas} onPointerMove={touch} onPointerDown={touch} />
-      <small>views. That last ripple was you.</small>
+    <p className="tally">
+      <canvas ref={canvas} aria-hidden="true" onPointerMove={touch} onPointerDown={touch} onPointerLeave={leave} onPointerUp={(e) => e.pointerType !== 'mouse' && leave()} onPointerCancel={leave} />
+      <small>{views} views, one dot {each > 1 ? `for every ${each}` : 'each'}. The gold one is you.</small>
     </p>
   );
 }

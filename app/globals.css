@@ -944,8 +944,11 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
   :is(.nav-mark, .part-head a, .pool button, .copy, .folder-links a, .note-box button)::before { content: ''; position: absolute; inset: -11px -8px; }
 }
 
+.post-body blockquote { width: fit-content; max-width: min(100%, 34rem); margin: 1.1rem 0; padding: 0.6rem 1rem; border: 0; border-radius: 1.15rem 1.15rem 1.15rem 0.35rem; background: rgb(var(--c-pop) / 0.12); color: rgb(var(--c-text)); font-style: normal; }
+.post-body blockquote p { margin: 0; }
+.post-body blockquote + blockquote { margin-top: -0.6rem; }
 .shore { height: 31rem; }
-.tally { position: absolute; z-index: 2; left: 0; right: 0; top: 13.5rem; width: fit-content; margin: 0 auto; text-align: center; }
-.tally canvas { display: block; width: 27rem; height: 5.2rem; touch-action: pan-y; }
+.tally { position: absolute; z-index: 2; left: 0; right: 0; top: 12.9rem; width: fit-content; margin: 0 auto; text-align: center; }
+.tally canvas { display: block; width: 27rem; height: 6.4rem; touch-action: pan-y; }
 .tally small { display: block; margin-top: 0.15rem; font-size: 13.5px; color: rgb(var(--c-mute)); }
-@media (max-width: 760px) { .shore { height: 30rem; } .tally { top: 9.8rem; } .tally canvas { width: min(20rem, 88vw); height: 4.3rem; } .tally small { font-size: 12.5px; } }
+@media (max-width: 760px) { .shore { height: 30rem; } .tally { top: 9.8rem; } .tally canvas { width: min(20rem, 88vw); height: 5.2rem; } .tally small { font-size: 12.5px; } }
