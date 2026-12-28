@@ -62,13 +62,13 @@ export default async function Home() {
           </div>
         </header>
         <Surge>
-          <p>I make things and put them on the <span className="tie">internet <Glass name="crt" size={22} />.</span> CS at Amrita on the side, third year. The big head is mine.</p>
-          <p><a href="/projects/numo/">Numo</a> is the big one right now: bots that ask before they touch anything, like good houseguests. <a href="/projects/sprout/">Sprout</a> tells your AI agent what it’s about to break. <a href="/projects/atmos/">Atmos</a> checks the air so you have a reason to stay in.</p>
-          <p>300 people tested my app once. <a href="/writing/i-ddosed-myself/">All me</a>. Good turnout.{mergedPRs ? <> <a href={MERGED_PRS} {...out}>{mergedPRs} pull requests</a> merged into other people’s projects, no complaints so far.</> : null} Rustacean, if anyone asks.</p>
+          <p>I make things and leave them on the <span className="tie">internet <Glass name="crt" size={22} />.</span> Third-year CS at Amrita when I’m not doing that. The disproportionately large head is mine.</p>
+          <p><a href="/projects/numo/">Numo</a> is my current obsession: bots with the decency to ask before touching your stuff. <a href="/projects/sprout/">Sprout</a> tells your AI agent what it’s about to break. <a href="/projects/atmos/">Atmos</a> checks the air outside, mostly to validate my decision to stay in.</p>
+          <p>Somehow got 300 people to test my app. <a href="/writing/i-ddosed-myself/">They were all me</a>.{mergedPRs ? <> <a href={MERGED_PRS} {...out}>{mergedPRs} PRs</a> merged into other people’s codebases, and nobody’s asked me to leave yet.</> : null} Rustacean by choice, surprisingly.</p>
           <p className="intro-links">
-            {socials.slice(0, 3).map((s, i) => (
-              <span key={s.label}>{['', ', ', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
-            ))} if you’re around. <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>Resume</a></span> if it’s serious, <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>a call</a></span> if it’s fun.
+            Find me on {socials.slice(0, 2).map((s, i) => (
+              <span key={s.label}>{['', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
+            ))}, or say hi over <span className="tie"><Glass name="mail" size={21} /> <a href="mailto:dasarimanas049@gmail.com">email</a></span>. <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>Resume</a></span> if it’s serious, <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>a call</a></span> if it’s fun.
           </p>
         </Surge>
       </section>
