@@ -943,30 +943,23 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
   :is(.nav-mark, .part-head a, .pool button, .copy, .folder-links a, .note-box button)::before { content: ''; position: absolute; inset: -11px -8px; }
 }
 
-@property --beam { syntax: '<angle>'; inherits: true; initial-value: 257deg; }
 .shore { height: 31rem; }
-.tally { --lw: min(29.15vw, 375px); --from: 300deg; --to: 214deg; --lamp: calc(100% - var(--lw) * 0.245) calc(100% - var(--lw) * 0.985); --glow: 255 196 92; position: absolute; inset: 0; pointer-events: none; }
-.tally > * { z-index: 2; } .tally > .tally-beam { z-index: 1; }
-.tally[data-lit] { animation: sweep 8s linear 0.6s infinite both; }
-@keyframes sweep { 0% { --beam: var(--from); } 42.5%, 100% { --beam: var(--to); } }
-.tally-beam { position: absolute; inset: 0; opacity: 0; background: conic-gradient(from calc(var(--beam) - 9deg) at var(--lamp), transparent, rgb(var(--glow) / 0.75) 7deg, rgb(var(--glow) / 0.75) 11deg, transparent 18deg); mix-blend-mode: multiply; -webkit-mask: radial-gradient(circle at var(--lamp), #000, rgb(0 0 0 / 0.55) 30vw, transparent 74vw); mask: radial-gradient(circle at var(--lamp), #000, rgb(0 0 0 / 0.55) 30vw, transparent 74vw); }
-.dark .tally-beam { mix-blend-mode: screen; }
-.tally[data-lit] .tally-beam { animation: beam 8s linear 0.6s infinite both; }
-@keyframes beam { 0%, 43%, 100% { opacity: 0; } 6%, 36% { opacity: 1; } }
-.tally-n { position: absolute; left: 0; right: 0; top: 12.3rem; width: fit-content; margin: 0 auto; text-align: center; pointer-events: auto; color: rgb(var(--c-text) / 0.2); transition: color 1.2s; }
+.tally { --lw: min(29.15vw, 375px); position: absolute; inset: 0; pointer-events: none; }
+.tally > * { z-index: 2; }
+.tally-light { position: absolute; z-index: 1 !important; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; } .dark .tally-light { mix-blend-mode: screen; }
+.tally-n { position: absolute; left: 0; right: 0; top: 13.5rem; width: fit-content; margin: 0 auto; text-align: center; pointer-events: auto; color: rgb(var(--c-text) / 0.2); transition: color 1.2s; }
 .tally[data-found] > .tally-n { color: rgb(var(--c-pop) / 0.78); }
-.tally-n canvas { display: block; width: 33.7rem; height: 7.57rem; }
-.tally-n small { display: block; margin-top: -0.3rem; font-size: 13.5px; }
-.tally-lamp { position: absolute; left: calc(100% - var(--lw) * 0.245); top: calc(100% - var(--lw) * 0.985); } .tally-lamp::after { content: ''; position: absolute; inset: calc(var(--lw) * -0.16); border-radius: 50%; background: radial-gradient(rgb(255 232 176 / 0.8), rgb(var(--glow) / 0.3) 26%, transparent 66%); opacity: 0; transition: opacity 0.9s 0.3s; } .tally[data-lit] .tally-lamp::after { opacity: 1; }
-.tally-boat { position: absolute; left: calc(50% - 250px); bottom: 5.4rem; width: 74px; opacity: 0; transform-origin: 50% 80%; filter: drop-shadow(0 5px 4px rgb(16 40 74 / 0.28)); }
+.tally-n canvas { display: block; width: 27rem; height: 5.2rem; }
+.tally-n small { display: block; margin-top: 0.15rem; font-size: 13.5px; }
+.tally-lamp { position: absolute; left: calc(100% - var(--lw) * 0.245); top: calc(100% - var(--lw) * 0.985); }
+.tally-boat { position: absolute; left: calc(50% - 250px); bottom: 5.4rem; width: 74px; opacity: 0; transform-origin: 50% 80%; filter: drop-shadow(0 5px 4px rgb(16 40 74 / 0.28)) sepia(calc(var(--hit, 0) * 0.55)) brightness(calc(1 + var(--hit, 0) * 0.25)); }
 .tally:is([data-lit], [data-found]) .tally-boat { opacity: 1; animation: sail 2.6s cubic-bezier(0.2, 0.7, 0.3, 1) backwards, bob 3.8s ease-in-out infinite alternate; }
 @keyframes sail { from { translate: -170px 0; opacity: 0; } }
 @keyframes bob { from { transform: rotate(-5deg) translateY(2px); } to { transform: rotate(5deg) translateY(-4px); } }
-@media (max-width: 900px) { .tally { --from: 316deg; --to: 228deg; } }
 @media (max-width: 760px) {
   .shore { height: 30rem; }
-  .tally { --lw: min(42.4vw, 231px); --from: 345deg; --to: 245deg; }
-  .tally-n { top: 8.6rem; } .tally-n canvas { width: min(23.1rem, 94vw); height: 6.2rem; } .tally-n small { font-size: 12.5px; }
+  .tally { --lw: min(42.4vw, 231px); }
+  .tally-n { top: 9.6rem; } .tally-n canvas { width: min(20rem, 88vw); height: 4.3rem; } .tally-n small { font-size: 12.5px; }
   .tally-boat { left: 22vw; bottom: 5.6rem; width: 52px; }
 }
-@media (prefers-reduced-motion: reduce) { .tally[data-lit], .tally .tally-boat, .tally[data-lit] .tally-beam { animation: none !important; } .tally[data-lit] .tally-beam { opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .tally .tally-boat { animation: none !important; } }
