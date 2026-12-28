@@ -62,15 +62,13 @@ export default async function Home() {
           </div>
         </header>
         <Surge>
-          <p>I’m a third-year CS student at Amrita, and yes, I gave myself a bobblehead. I build developer tools in Rust, Go, Python and TypeScript. My last ML experiment <a href="/projects/nerv/">came out backwards</a>, so naturally I published it.</p>
-          <p>
-            I’m working on my next big thing: <a href="/projects/numo/">Numo bots</a>! They ask before changing anything, which is more than my code ever did. <a href="/projects/sprout/">Sprout</a> warns your AI agent before it breaks something, and <a href="/projects/atmos/">Atmos</a> tells India when to stay on the couch.
-            {mergedPRs ? <> Strangers have merged <a href={MERGED_PRS} {...out}>{mergedPRs} of my pull requests</a>, on purpose.</> : null}
-          </p>
+          <p>i make things and put them on the <span className="tie">internet <Glass name="crt" size={22} />.</span> cs at amrita on the side, third year. the big head is mine.</p>
+          <p><a href="/projects/numo/">numo</a> is the big one right now: bots that ask before they touch anything, like good houseguests. <a href="/projects/sprout/">sprout</a> tells your ai agent what it’s about to break. <a href="/projects/atmos/">atmos</a> checks the air so you have a reason to stay in.</p>
+          <p>300 people tested my app once. <a href="/writing/i-ddosed-myself/">all me</a>. good turnout.{mergedPRs ? <> <a href={MERGED_PRS} {...out}>{mergedPRs} pull requests</a> merged into other people’s projects, no complaints so far.</> : null} rustacean, paperwork pending.</p>
           <p className="intro-links">
-            Find me on {socials.slice(0, 3).map((s, i) => (
+            {socials.slice(0, 3).map((s, i) => (
               <span key={s.label}>{['', ', ', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
-            ))}, skim my <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>resume</a></span>, which has zero jokes, or <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>book a call</a></span>.
+            ))} if you’re around. <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>resume</a></span> if it’s serious, <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>a call</a></span> if it’s fun.
           </p>
         </Surge>
       </section>
