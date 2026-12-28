@@ -32,7 +32,7 @@ const BADGES = {
 };
 
 export default async function Home() {
-  const [{ mergedPRs, merges }, commits, leetcode, repos] = await Promise.all([getTickerData(), getContributions(), getLeetCode('ManasDasari'), getNewRepos()]);
+  const [{ merges }, commits, leetcode, repos] = await Promise.all([getTickerData(), getContributions(), getLeetCode('ManasDasari'), getNewRepos()]);
   const finds = {};
   repos?.forEach(({ repo, date }) => {
     const key = repo.split('/')[1].toLowerCase().replace(/\W/g, ''), known = projects.find((p) => keyOf(p) === key);
@@ -62,13 +62,14 @@ export default async function Home() {
           </div>
         </header>
         <Surge>
-          <p>I make things and leave them on the <span className="tie">internet <Glass name="crt" size={22} />.</span> Third-year CS at Amrita when I’m not doing that. The disproportionately large head is mine.</p>
-          <p><a href="/projects/numo/">Numo</a> is my current obsession: bots with the decency to ask before touching your stuff. <a href="/projects/sprout/">Sprout</a> tells your AI agent what it’s about to break. <a href="/projects/atmos/">Atmos</a> checks the air outside, mostly to validate my decision to stay in.</p>
-          <p>Somehow got 300 people to test my app. <a href="/writing/i-ddosed-myself/">They were all me</a>.{mergedPRs ? <> <a href={MERGED_PRS} {...out}>{mergedPRs} PRs</a> merged into other people’s codebases, and nobody’s asked me to leave yet.</> : null} Rustacean by choice, surprisingly.</p>
+          <p>Hey, I’m Manas. I like <span className="tie">computers <Glass name="crt" size={22} /></span> a little too much, and occasionally make them do useful things. Third-year CS at Amrita.</p>
+          <p>I’m drawn to how things work underneath: systems, developer tools, machines that learn. Big fan of Rust, small binaries, and <a href="/writing/you-probably-dont-need-a-server/">not paying for servers</a>.</p>
+          <p>Lately I’ve been building <a href="/projects/numo/">Numo</a>, a little team of bots with boundaries; <a href="/projects/sprout/">Sprout</a>, because AI agents should understand a codebase before touching it; and <a href="/projects/atmos/">Atmos</a>, an air quality app for India that somehow runs without a server.</p>
+          <p>I contribute to <a href={MERGED_PRS} {...out}>open source</a>, <a href="/writing/">write</a> about things I’ve figured out (and things I haven’t), and once accidentally <a href="/writing/i-ddosed-myself/">DDoSed myself</a>. The internet has been good to me.</p>
           <p className="intro-links">
-            Find me on {socials.slice(0, 3).map((s, i) => (
+            Around on {socials.slice(0, 3).map((s, i) => (
               <span key={s.label}>{['', ', ', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
-            ))}. <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>Resume</a></span> if it’s serious, <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>a call</a></span> if it’s fun.
+            ))}. <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>Resume</a></span> for formalities, <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>a call</a></span> for everything else. Oh, and the head is clickable.
           </p>
         </Surge>
       </section>
