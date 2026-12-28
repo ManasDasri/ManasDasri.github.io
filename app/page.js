@@ -62,9 +62,9 @@ export default async function Home() {
           </div>
         </header>
         <Surge>
-          <p>Hey, I’m Manas. I like <span className="tie">computers <img src="/art/crt.svg" alt="" width="27" height="25" className="crt" /></span> a little too much. Third-year CS at Amrita, big fan of Rust and <a href="/writing/you-probably-dont-need-a-server/">not paying for servers</a>.</p>
+          <p>Hey, I’m Manas. I like <span className="tie">computers <img src="/art/crt.svg" alt="" width="27" height="25" className="trinket" /></span> and <span className="tie">chess <img src="/art/knight.svg" alt="" width="22" height="25" className="trinket" /></span> a little too much. Third-year CS at Amrita, big fan of Rust and <a href="/writing/you-probably-dont-need-a-server/">not paying for servers</a>.</p>
           <p>Lately I’ve been building <a href="/projects/numo/">Numo</a>, a team of bots with boundaries; <a href="/projects/sprout/">Sprout</a>, so AI agents look before they touch; and <a href="/projects/atmos/">Atmos</a>, air quality for India, no server needed.</p>
-          <p>I do <a href={MERGED_PRS} {...out}>open source</a>, <a href="/writing/">write things down</a>, and once accidentally <a href="/writing/i-ddosed-myself/">DDoSed myself</a>. The head is clickable.</p>
+          <p>I do <a href={MERGED_PRS} {...out}>open source</a>, <a href="/writing/">write</a>, and once accidentally <a href="/writing/i-ddosed-myself/">DDoSed myself</a>. The head is clickable.</p>
           <p className="intro-links">
             Around on {socials.slice(0, 3).map((s, i) => (
               <span key={s.label}>{['', ', ', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
