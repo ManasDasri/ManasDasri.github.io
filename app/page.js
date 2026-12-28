@@ -66,9 +66,9 @@ export default async function Home() {
           <p><a href="/projects/numo/">Numo</a> is my current obsession: bots with the decency to ask before touching your stuff. <a href="/projects/sprout/">Sprout</a> tells your AI agent what it’s about to break. <a href="/projects/atmos/">Atmos</a> checks the air outside, mostly to validate my decision to stay in.</p>
           <p>Somehow got 300 people to test my app. <a href="/writing/i-ddosed-myself/">They were all me</a>.{mergedPRs ? <> <a href={MERGED_PRS} {...out}>{mergedPRs} PRs</a> merged into other people’s codebases, and nobody’s asked me to leave yet.</> : null} Rustacean by choice, surprisingly.</p>
           <p className="intro-links">
-            Find me on {socials.slice(0, 2).map((s, i) => (
-              <span key={s.label}>{['', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
-            ))}, or say hi over <span className="tie"><Glass name="mail" size={21} /> <a href="mailto:dasarimanas049@gmail.com">email</a></span>. <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>Resume</a></span> if it’s serious, <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>a call</a></span> if it’s fun.
+            Find me on {socials.slice(0, 3).map((s, i) => (
+              <span key={s.label}>{['', ', ', ' and '][i]}<a href={s.href} {...out} aria-label={s.label}><Glass name={SOCIAL_ICONS[s.label]} size={23} /></a></span>
+            ))}. <span className="tie"><Glass name="file" size={21} /> <a href="/Manas_resume.pdf" {...out}>Resume</a></span> if it’s serious, <span className="tie"><Glass name="calendar" size={21} /> <a href={bookCall} {...out}>a call</a></span> if it’s fun.
           </p>
         </Surge>
       </section>
