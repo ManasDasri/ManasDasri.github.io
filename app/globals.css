@@ -716,7 +716,7 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .nav-bulb .glass { filter: saturate(0.25) drop-shadow(0 1.5px 1.5px rgb(10 35 62 / 0.28)); }
 .dark .nav-bulb .glass { filter: drop-shadow(0 0 7px rgb(255 196 84 / 0.75)); }
 .tie { white-space: nowrap; }
-.trinket { display: inline-block; width: auto; height: 25px; margin: -4px 1px 0; vertical-align: middle; }
+.trinket { display: inline-block; width: auto; height: 24px; filter: drop-shadow(0 1px 1px rgb(60 40 20 / 0.3)); margin: -4px 1px 0; vertical-align: middle; }
 
 .part { padding-bottom: 5rem; scroll-margin-top: 2rem; }
 .part-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
