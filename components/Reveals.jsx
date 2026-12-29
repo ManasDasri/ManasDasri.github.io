@@ -27,8 +27,8 @@ export default function Reveals() {
 
       const show = (e, delay) => {
         if (heads.includes(e)) {
-          const split = new SplitText(e, { type: 'lines', mask: 'lines', linesClass: 'ln' });
-          gsap.set(e, { opacity: 1 });
+          const split = new SplitText(e.querySelector(':scope > span') ?? e, { type: 'lines', mask: 'lines', linesClass: 'ln' });
+          gsap.to(e, { opacity: 1, duration: 0.3 });
           return gsap.from(split.lines, { yPercent: 115, rotate: 2.5, transformOrigin: '0 100%', duration: 1.05, ease: 'expo.out', stagger: 0.08, onComplete: () => { split.revert(); gsap.set(e, { clearProps: 'opacity' }); } });
         }
         const book = e.matches('.book');
