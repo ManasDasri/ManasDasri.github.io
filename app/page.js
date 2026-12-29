@@ -74,7 +74,7 @@ export default async function Home() {
       </section>
 
       <section id="work" className="part">
-        <header className="part-head"><h2><Glass name="folder" />{new Intl.ListFormat('en-GB').format(shown.map((p) => p.name))}</h2></header>
+        <header className="part-head"><h2><Glass name="folder" />Projects</h2></header>
         <ul className="folders">{shown.map((p) => <Folder key={p.name} p={p} />)}</ul>
         <a href="/projects/" className="more">Show all {projects.length} projects</a>
       </section>
