@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 import { getPost, getPosts } from '@/lib/posts';
-import { grain } from '@/lib/marks';
 import Shell from '@/components/Shell';
 import { DEMOS } from '@/components/demos';
 import { Byline } from '@/components/Writing';
@@ -62,7 +61,7 @@ export default function PostPage({ params }) {
           <a href="/writing/" className="rise back">
             ← <span className="braincache-logo is-small" aria-hidden="true" /> braincache
           </a>
-          <div className="rise grain post-grain" style={grain(['#2a64a8', WARM[nth % WARM.length], '#0e2a52'], 62 + (nth * 17) % 34)}>
+          <div className="rise post-grain" style={{ '--glow': WARM[nth % WARM.length], '--x': `${62 + (nth * 17) % 34}%` }}>
             <h1 data-vt="title" className="morph page-title">{post.title}</h1>
           </div>
           <header className="mt-7 mb-10 max-w-[68ch]">
