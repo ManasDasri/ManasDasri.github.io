@@ -26,17 +26,7 @@
   .popcon-loop .popcon .pc, .popcon.popcon-loop .pc { animation: var(--pc-loop, popcon-part-loop) calc(var(--popcon-speed, .7s) * 3) infinite; }
 }
 
-/* The hop: jump, land with a squash, ripple, settle. Width and height move against each other. */
-@keyframes popcon-hop {
-  0%   { transform: none;                                                         animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  24%  { transform: translateY(calc(-1.75px * var(--popcon-lift, 1))) scale(.96, 1.045); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-  40%  { transform: translateY(0) scale(1.1, .9);                                 animation-timing-function: ease-out; }
-  54%  { transform: scale(.96, 1.04);                                             animation-timing-function: ease-in-out; }
-  67%  { transform: scale(1.03, .97);                                             animation-timing-function: ease-in-out; }
-  79%  { transform: scale(.985, 1.015);                                           animation-timing-function: ease-in-out; }
-  90%  { transform: scale(1.005, .995); }
-  100% { transform: none; }
-}
+@keyframes popcon-hop { 40% { transform: translateY(calc(-1.75px * var(--popcon-lift, 1))); animation-timing-function: ease-out; } }
 @keyframes popcon-hop-loop { /* the same hop, squeezed into the first third */
   0%   { transform: none;                                                         animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
   8%   { transform: translateY(calc(-1.75px * var(--popcon-lift, 1))) scale(.96, 1.045); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }

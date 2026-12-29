@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-export default function Film() {
+export default function Film({ slug, name, seconds }) {
   const video = useRef(null);
   const [loud, setLoud] = useState(false);
   const [still, setStill] = useState(false);
@@ -24,9 +24,9 @@ export default function Film() {
   };
 
   return (
-    <figure className="film">
+    <figure id="film" className={`film film-${slug}`}>
       <div className="film-screen" data-vt="cover">
-        <video ref={video} src="/projects/numo/launch.mp4" poster="/projects/numo/poster.webp" width="1440" height="810" muted loop playsInline preload="none" controls={still} aria-label="Numo’s launch video, 9 seconds" />
+        <video ref={video} src={`/projects/${slug}/launch.mp4`} poster={`/projects/${slug}/poster.webp`} width="1440" height="810" muted loop playsInline preload="none" controls={still} aria-label={`${name}’s launch video, ${seconds} seconds`} />
         {!still && <button type="button" className="film-sound" onClick={toggle} aria-pressed={loud}>{loud ? 'Mute' : 'Play with sound'}</button>}
       </div>
     </figure>

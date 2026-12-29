@@ -25,6 +25,7 @@ export default function Projects() {
                 <p className="folder-about">{p.description}</p>
                 <p className="folder-links">
                   <span>{p.kind}</span>
+                  {p.film && <a href={`/projects/${p.slug}/#film`} aria-label={`${p.name} launch film`}>Film</a>}
                   {site && <a href={site} {...out} aria-label={`${p.name} website`}>Site ↗</a>}
                   <a href={repo} {...out} aria-label={`${p.name} on GitHub`}>Code ↗</a>
                 </p>
