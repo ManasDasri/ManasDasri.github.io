@@ -41,10 +41,11 @@ export default async function ProjectPage({ params }) {
   const p = detailed[i];
   const next = detailed[(i + 1) % detailed.length];
   const prev = detailed[(i - 1 + detailed.length) % detailed.length];
+  const card = p.film ? null : cardOf(p);
   const repo = p.repoUrl ?? (p.repo ? `https://github.com/${p.repo}` : p.link?.includes('github.com') ? p.link : null);
   const stats = p.repo === 'Sprout-DevLabs/sprout' ? (await getTickerData()).sproutStats : null;
   const repoName = repo?.match(/github\.com\/([^/]+\/[^/#?]+)/)?.[1];
-  const commits = repoName ? await recentCommits(repoName) : null;
+  const commits = repoName && p.features ? await recentCommits(repoName) : null;
 
   return (
     <Shell art={['ray', 'turtle-left']} pill={<ReadingPill />}>
@@ -97,8 +98,8 @@ export default async function ProjectPage({ params }) {
               <RepoStats repo={p.repo} stats={stats} />
             </div>
           )}
-          {p.slug === 'numo' && <Film />}
-          {cardOf(p) && <img src={cardOf(p)} alt={`${p.name}’s social preview card`} width="800" height="420" data-vt="cover" className="rise morph cover" style={{ '--i': 6 }} />}
+          {p.film && <Film slug={p.slug} name={p.name} seconds={p.film} />}
+          {card && <img src={card} alt={`${p.name}’s social preview card`} width="800" height="420" data-vt="cover" className="rise morph cover" style={{ '--i': 6 }} />}
         </header>
 
         {p.problem && (
@@ -117,7 +118,7 @@ export default async function ProjectPage({ params }) {
 
         {p.screenshots && (
           <div className="part">
-            <Gallery shots={p.screenshots} cover={!cardOf(p)} />
+            <Gallery shots={p.screenshots} cover={!p.film && !card} />
           </div>
         )}
 
@@ -129,7 +130,7 @@ export default async function ProjectPage({ params }) {
 
         {p.study && <Study study={p.study} />}
 
-        <Section id="features" title={p.study ? 'The pipeline' : 'What it does'}>
+        {p.features && <Section id="features" title={p.study ? 'The pipeline' : 'What it does'}>
           <ul className="list-none p-0 m-0 flex flex-col gap-3 max-w-[68ch]">
             {p.features.map((f) => (
               <li key={f} className="flex gap-3 text-sm leading-relaxed text-text/90">
@@ -138,9 +139,9 @@ export default async function ProjectPage({ params }) {
               </li>
             ))}
           </ul>
-        </Section>
+        </Section>}
 
-        <Section id="architecture" title="How it's built" note="each layer feeds the one below">
+        {p.layers && <Section id="architecture" title="How it's built" note="each layer feeds the one below">
           <Diagram layers={p.layers} />
           <div className="flex flex-wrap gap-2 mt-8">
             {p.tags.map((t) => {
@@ -153,7 +154,7 @@ export default async function ProjectPage({ params }) {
               );
             })}
           </div>
-        </Section>
+        </Section>}
 
         {commits?.length > 0 && (
           <section className="part" aria-labelledby="activity">
