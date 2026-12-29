@@ -64,7 +64,7 @@ content:
         type: string
       - name: art
         label: Picture
-        description: Leave empty to pick one from the title and note
+        description: Leave empty for a plain grainy sky
         type: select
         options:
-          values: [nature, algorithms, roadmap, reading, data, tools, design, media]
+          values: [nature, algorithms, roadmap, bits]

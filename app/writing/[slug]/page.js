@@ -22,6 +22,8 @@ function Toc({ toc }) {
   );
 }
 
+const WARM = ['#ffb27a', '#f7a8b8', '#ffd58a', '#ff9d8a', '#c9b6ff'];
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -50,6 +52,7 @@ export default function PostPage({ params }) {
   if (!post) notFound();
   const all = getPosts(), i = all.findIndex((p) => p.slug === post.slug);
   const newer = all[i - 1], older = all[i + 1];
+  const nth = all.length - i;
   const showToc = post.toc.length >= 3;
 
   return (
@@ -58,10 +61,10 @@ export default function PostPage({ params }) {
           <a href="/writing/" className="rise back">
             ← <span className="braincache-logo is-small" aria-hidden="true" /> braincache
           </a>
-          <header className="mt-8 mb-10 max-w-[68ch]">
-            <h1 data-vt="title" style={{ '--i': 2 }} className="rise morph page-title">
-              {post.title}
-            </h1>
+          <div className="rise post-grain" style={{ '--glow': WARM[nth % WARM.length], '--x': `${62 + (nth * 17) % 34}%` }}>
+            <h1 data-vt="title" className="morph page-title">{post.title}</h1>
+          </div>
+          <header className="mt-7 mb-10 max-w-[68ch]">
             <p className="post-lede"><Surge>{post.summary}</Surge></p>
             <div className="rise mt-6" style={{ '--i': 3 }}><Byline post={post} /></div>
             <div className="rise chips mt-5" style={{ '--i': 4 }}>
