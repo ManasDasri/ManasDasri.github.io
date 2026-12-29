@@ -1,6 +1,5 @@
 import PageShell from '@/components/PageShell';
 import resources from '@/content/resources.json';
-import { RisoPrint } from '@/components/RisoScene';
 
 export const metadata = {
   title: 'Resources · Manas Dasari',
@@ -20,7 +19,7 @@ export default function Resources() {
             {items.map((r) => (
               <li key={r.url}>
                 <a href={r.url} target="_blank" rel="noopener noreferrer">
-                  <span className="mount"><RisoPrint seed={r.url} about={r} className="mount-print" /></span>
+                  <span className="mount">{r.art ? <img src={`/resources/${r.art}.webp`} alt="" loading="lazy" width="816" height="520" /> : <i className="mount-print" />}</span>
                   <b>{r.title}</b>
                   <span className="mount-line">{new URL(r.url).hostname.replace(/^www\./, '')}</span>
                   {r.note && <span className="mount-line">{r.note}</span>}

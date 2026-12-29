@@ -3,24 +3,28 @@
     "title": "The Nature of Code",
     "url": "https://natureofcode.com/introduction/",
     "note": "Exploring the unpredictable evolutionary and emergent properties of nature in software via the creative coding framework processing.",
-    "category": "learning"
+    "category": "learning",
+    "art": "nature"
   },
   {
     "title": "TheAlgorithms/Python",
     "url": "https://thealgorithms.github.io/Python/index.html",
     "note": "All algorithms implemented in Python",
-    "category": "learning"
+    "category": "learning",
+    "art": "algorithms"
   },
   {
     "title": "Developer Roadmaps",
     "url": "https://roadmap.sh/",
     "note": "Developer roadmaps for any stream, complete guides.",
-    "category": "learning"
+    "category": "learning",
+    "art": "roadmap"
   },
   {
     "title": "Hacker's Delight ",
     "url": "https://ptgmedia.pearsoncmg.com/images/9780321842688/samplepages/0321842685.pdf",
     "note": "Book on Algorithms and problem solving! ",
-    "category": "learning"
+    "category": "learning",
+    "art": "bits"
   }
 ]
