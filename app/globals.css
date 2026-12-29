@@ -710,7 +710,10 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .nav-bulb .glass { filter: saturate(0.25) drop-shadow(0 1.5px 1.5px rgb(10 35 62 / 0.28)); }
 .dark .nav-bulb .glass { filter: drop-shadow(0 0 7px rgb(255 196 84 / 0.75)); }
 .tie { white-space: nowrap; }
-.trinket { display: inline-block; width: auto; height: 24px; filter: drop-shadow(0 1px 1px rgb(60 40 20 / 0.3)); margin: -4px 1px 0; vertical-align: middle; }
+.trinket { display: inline-block; height: 24px; margin: -4px 1px 0; padding: 0; border: 0; background: none; vertical-align: middle; perspective: 160px; filter: drop-shadow(0 1px 1px rgb(60 40 20 / 0.3)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .trinket:active { cursor: grabbing; }
+.trinket > span { display: grid; transform-style: preserve-3d; transition: rotate var(--ms, 0ms) cubic-bezier(0.12, 0.7, 0.2, 1), transform 0.35s ease-out; } .trinket:hover > span { transform: rotateY(-22deg); }
+.trinket img { grid-area: 1 / 1; display: block; width: auto; height: 24px; max-width: none; } .trinket img:not(:first-child, :last-child) { filter: sepia(0.5) saturate(1.5) brightness(0.68); }
+@media (prefers-reduced-motion: reduce) { .trinket > span { transition: none; } }
 
 .part { padding-bottom: 5rem; scroll-margin-top: 2rem; }
 .part-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
