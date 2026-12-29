@@ -8,13 +8,11 @@ import TidePool from '@/components/TidePool';
 import Stack from '@/components/Stack';
 import Surge from '@/components/kit/Surge';
 import LastPlayed from '@/components/LastPlayed';
-import Uptime from '@/components/Uptime';
 import CopyEmail from '@/components/CopyEmail';
 import Posts, { Arrow } from '@/components/Posts';
 import { getContributions, getLeetCode, getNewRepos, getTickerData } from '@/lib/ticker';
 import { postCards } from '@/lib/posts';
 import { bookCall, oss, projects, socials } from '@/lib/data';
-import { daysUp } from '@/lib/uptime';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
 export const metadata = {
@@ -60,7 +58,6 @@ export default async function Home() {
           <div>
             <h1>Manas Dasari<Signature className="signature" /></h1>
             <p>Systems engineer · Bengaluru · <a href="mailto:dasarimanas049@gmail.com">dasarimanas049@gmail.com</a><CopyEmail email="dasarimanas049@gmail.com" /></p>
-            <Uptime built={daysUp()} />
             <LastPlayed />
           </div>
         </header>
