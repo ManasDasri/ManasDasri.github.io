@@ -282,7 +282,7 @@ float rnd(float k){ return hash(vec2(seed * 91.7 + 3.1, k)); }
 vec2 gen(vec2 p, vec2 size){
   vec2 uv = p / size.y;
   float ar = size.x / size.y, m = motif;
-  float inkC = .05 * step(.5, hash(floor(p / 3.))), popC = 0.;
+  float inkC = 0., popC = 0.;
   if (m < .5){
     inkC = max(inkC, stars(p, 13., .12) * .8);
     vec2 q = rot(-.5 + .5 * rnd(2.)) * (uv - vec2(ar * (.42 + .16 * rnd(3.)), .5));
@@ -403,9 +403,15 @@ void main(){
   vec2 o = vec2(1.1, .8);
   vec2 a = pick(p, size), b = pick(p + o, size);
   float cell = 3. * dpr;
-  float inkDots = a.x >= .999 ? 1. : screen(px, .785, cell, a.x);
-  float popDots = screen(px + 1.7 * dpr, .262, cell, b.y);
+  float inkDots = a.x >= .999 ? 1. : a.x <= 0. ? 0. : screen(px, .785, cell, a.x);
+  float popDots = b.y <= 0. ? 0. : screen(px + 1.7 * dpr, .262, cell, b.y);
   vec3 col = paper;
+  if (scene == 14) {
+    vec2 uv = p / size;
+    float t = length(uv - vec2(rnd(60.), 1.1)) + .25 * sin(uv.x * 3. + rnd(61.) * 6.) * uv.y;
+    float g = hash(floor(p * 1.5)) - .5;
+    col = mix(mix(paper, vec3(.32, .58, .88), .75), paper, smoothstep(.1, 1.15, t + g * .3)) + g * .09;
+  }
   col = mix(col, pop, popDots * .92);
   col = mix(col, ink, inkDots * .94);
   col += (hash(px) - .5) * .04;

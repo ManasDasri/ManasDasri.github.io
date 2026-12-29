@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getPost, getPosts } from '@/lib/posts';
+import { grain } from '@/lib/marks';
 import Shell from '@/components/Shell';
 import { DEMOS } from '@/components/demos';
 import { Byline } from '@/components/Writing';
@@ -21,6 +22,8 @@ function Toc({ toc }) {
     </ol>
   );
 }
+
+const WARM = ['#ffb27a', '#f7a8b8', '#ffd58a', '#a8e0d1', '#c9b6ff'];
 
 export const dynamicParams = false;
 
@@ -50,6 +53,7 @@ export default function PostPage({ params }) {
   if (!post) notFound();
   const all = getPosts(), i = all.findIndex((p) => p.slug === post.slug);
   const newer = all[i - 1], older = all[i + 1];
+  const nth = all.length - i;
   const showToc = post.toc.length >= 3;
 
   return (
@@ -58,6 +62,7 @@ export default function PostPage({ params }) {
           <a href="/writing/" className="rise back">
             ← <span className="braincache-logo is-small" aria-hidden="true" /> braincache
           </a>
+          <span className="rise grain post-grain" style={grain(['#2f6fb5', WARM[nth % WARM.length], '#12325f'], (nth * 37) % 90)} aria-hidden="true" />
           <header className="mt-8 mb-10 max-w-[68ch]">
             <h1 data-vt="title" style={{ '--i': 2 }} className="rise morph page-title">
               {post.title}
