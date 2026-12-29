@@ -894,8 +894,8 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 .kit-run code { flex: 1; min-width: 0; padding-left: 0.7rem; overflow-x: auto; white-space: pre; font-size: 14px; scrollbar-width: none; } .kit-run code::before { content: '$ '; color: rgb(var(--c-mute)); }
 
 .film { position: relative; margin: 2.5rem 0 0; padding: 17% 6.5%; border-radius: 18px; overflow: hidden; background: #131f4e url(/projects/numo/hills.webp) 100% 0 / 700px 640px no-repeat; image-rendering: pixelated; box-shadow: 0 0 0 1px rgb(var(--c-line)), 0 30px 60px -34px rgb(20 40 130 / 0.9); }
-.film-flow { background-color: #0a2219; background-image: url(/projects/flow/hills.webp); --glow: 217 182 101; box-shadow: 0 0 0 1px rgb(var(--c-line)), 0 30px 60px -34px rgb(10 60 40 / 0.9); }
-.film-unclaimed { background-color: #151538; background-image: url(/projects/unclaimed/hills.webp); --glow: 185 174 251; }
+.film-flow { background-color: #2c1342; background-image: url(/projects/flow/hills.webp); --glow: 255 190 96; box-shadow: 0 0 0 1px rgb(var(--c-line)), 0 30px 60px -34px rgb(120 40 50 / 0.9); }
+.film-unclaimed { background-color: #d9d0fb; background-image: url(/projects/unclaimed/hills.webp); --glow: 122 105 226; box-shadow: 0 0 0 1px rgb(var(--c-line)), 0 30px 60px -34px rgb(74 58 170 / 0.8); }
 .film-screen { position: relative; z-index: 1; border-radius: 12px; overflow: hidden; background: #0a0a0b; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 26px 60px -12px rgb(2 6 30 / 0.85), 0 0 90px -10px rgb(var(--glow, 123 148 248) / 0.55); }
 .film-screen video { display: block; width: 100%; height: auto; image-rendering: auto; }
 .film-sound { position: absolute; right: 12px; bottom: 12px; padding: 0.38rem 0.8rem; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 999px; font-size: 12.5px; font-weight: 500; color: #fff; background: rgb(10 12 24 / 0.6); backdrop-filter: blur(8px); transition: background 0.2s; } .film-sound:hover { background: rgb(61 99 245 / 0.85); }
