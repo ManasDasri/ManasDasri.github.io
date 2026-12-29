@@ -123,14 +123,14 @@ export default async function ProjectPage({ params }) {
         )}
 
         {p.slug === 'sprout' && (
-          <Section id="try" title="Try it" note="real sprout output on this site’s own repo; type help, or tap a command">
+          <Section id="try" title="Try Sprout right here" note="real sprout output on this site’s own repo; type help, or tap a command">
             <SproutTerminal />
           </Section>
         )}
 
         {p.study && <Study study={p.study} />}
 
-        {p.features && <Section id="features" title={p.study ? 'The pipeline' : 'What it does'}>
+        {p.features && <Section id="features" title={p.study ? 'The pipeline' : `What ${p.name} does`}>
           <ul className="list-none p-0 m-0 flex flex-col gap-3 max-w-[68ch]">
             {p.features.map((f) => (
               <li key={f} className="flex gap-3 text-sm leading-relaxed text-text/90">
@@ -141,7 +141,7 @@ export default async function ProjectPage({ params }) {
           </ul>
         </Section>}
 
-        {p.layers && <Section id="architecture" title="How it's built" note="each layer feeds the one below">
+        {p.layers && <Section id="architecture" title={`How ${p.name} is built`} note="each layer feeds the one below">
           <Diagram layers={p.layers} />
           <div className="flex flex-wrap gap-2 mt-8">
             {p.tags.map((t) => {
@@ -158,7 +158,7 @@ export default async function ProjectPage({ params }) {
 
         {commits?.length > 0 && (
           <section className="part" aria-labelledby="activity">
-            <h2 id="activity" className="sec-title mb-4">Activity</h2>
+            <h2 id="activity" className="sec-title mb-4">Latest commits</h2>
             <ol className="list-none m-0 p-0">
               {commits.map((c) => (
                 <li key={c.sha}>

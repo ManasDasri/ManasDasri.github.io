@@ -74,18 +74,18 @@ export default async function Home() {
       </section>
 
       <section id="work" className="part">
-        <header className="part-head"><h2><Glass name="folder" />Projects</h2></header>
+        <header className="part-head"><h2><Glass name="folder" />{new Intl.ListFormat('en-GB').format(shown.map((p) => p.name))}</h2></header>
         <ul className="folders">{shown.map((p) => <Folder key={p.name} p={p} />)}</ul>
         <a href="/projects/" className="more">Show all {projects.length} projects</a>
       </section>
 
       <section id="stack" className="part">
-        <header className="part-head"><h2><Glass name="stack" />Stack</h2></header>
+        <header className="part-head"><h2><Glass name="stack" />Languages and tools I work in</h2></header>
         <Stack />
       </section>
 
       <section id="open-source" className="part">
-        <header className="part-head"><h2><Glass name="merge" />Open source</h2></header>
+        <header className="part-head"><h2><Glass name="merge" />A year of code, plus merged PRs</h2></header>
         {years.length > 0 && <TidePool years={years} />}
         <ul className="rows">
           {oss.slice(0, 5).map((o) => (
@@ -103,7 +103,7 @@ export default async function Home() {
       </section>
 
       <section id="writing" className="part">
-        <header className="part-head"><h2><Glass name="pen" />Writing</h2><a href="/writing/">All posts <Arrow /></a></header>
+        <header className="part-head"><h2><Glass name="pen" />Latest on braincache</h2><a href="/writing/">All posts <Arrow /></a></header>
         <Posts posts={postCards().slice(0, 4)} />
       </section>
     </Shell>
