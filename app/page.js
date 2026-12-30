@@ -59,7 +59,7 @@ export default async function Home() {
           <Bobble />
           <div>
             <h1>Manas Dasari<Signature className="signature" /></h1>
-            <p>Systems engineer · <Bengaluru /> · <a href="mailto:dasarimanas049@gmail.com">dasarimanas049@gmail.com</a><CopyEmail email="dasarimanas049@gmail.com" /></p>
+            <p className="who-line"><span>Systems engineer</span><span className="who-mail"><a href="mailto:dasarimanas049@gmail.com">dasarimanas049@gmail.com</a><CopyEmail email="dasarimanas049@gmail.com" /></span><Bengaluru /></p>
             <LastPlayed />
           </div>
         </header>

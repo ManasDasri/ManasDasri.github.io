@@ -21,7 +21,7 @@ export default function Bengaluru() {
   }, []);
 
   return (
-    <span className="tie">Bengaluru <button type="button" className="blr" aria-label="Show another bit of Bengaluru" onClick={() => setAt(at + 1)} onPointerEnter={() => { over.current = true; }} onPointerLeave={() => { over.current = false; }}>
+    <span className="who-city">Bengaluru<button type="button" className="blr" aria-label="Show another bit of Bengaluru" onClick={() => setAt(at + 1)} onPointerEnter={() => { over.current = true; }} onPointerLeave={() => { over.current = false; }}>
       <span key={at} data-tip={name}><img src={`/art/blr/${id}.webp`} alt="" /></span>
     </button></span>
   );

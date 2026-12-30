@@ -955,6 +955,8 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 @media (prefers-reduced-motion: reduce) { .tally .hi-word { animation: none; } }
 .tally small { display: block; margin-top: 0.5rem; font-size: 13.5px; color: rgb(var(--c-mute)); }
 @media (max-width: 760px) { .shore { height: 30rem; } .tally { top: 11rem; width: min(20rem, 88vw); } .tally button { min-height: 3.4rem; font-size: 1.2rem; } .tally small { font-size: 12.5px; } }
-.blr { display: inline-block; width: 44px; height: 30px; margin: -10px 0 -4px; padding: 0; border: 0; background: none; vertical-align: middle; } .blr span { display: block; height: 100%; } .blr img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; animation: blr-pop 0.5s both; }
+.who-line { display: flex; flex-wrap: wrap; align-items: center; } .who-line > span { display: flex; align-items: center; white-space: nowrap; } .who-line > span + span::before { content: '·'; margin-inline: 0.3em; } .who-line > .who-mail + span::before { margin-left: 0; } .intro .who .last-played { margin-left: -3px; }
+@media (max-width: 760px) { .who-mail { order: 1; flex-basis: 100%; } .who-line > .who-mail::before { display: none; } }
+.blr { width: 44px; height: 30px; margin: -5px 0 -5px 6px; padding: 0; border: 0; background: none; } .blr span { display: block; height: 100%; } .blr img { width: 100%; height: 100%; object-fit: contain; object-position: 0 50%; transform-origin: 50% 100%; animation: blr-pop 0.5s both; }
 @keyframes blr-pop { 0% { transform: scale(0.7, 0); } 50% { transform: scale(0.92, 1.14); } 75% { transform: scale(1.05, 0.95); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .blr img { animation: none; } }
