@@ -759,7 +759,7 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
   .nav-key { display: none; }
 }
 @media (max-width: 520px) {
-  .who { flex-direction: column; align-items: flex-start; gap: 1.1rem; } .intro .who p { max-width: 15rem; }
+  .who { flex-direction: column; align-items: flex-start; gap: 1.1rem; } .intro .who p { max-width: 19rem; }
   .nav-links { gap: 0.9rem; } .nav { gap: 0.6rem; font-size: 13.5px; }
   .mounts, .folders { grid-template-columns: 1fr; }
   .rows a { grid-template-columns: minmax(0, 1fr) auto; } .row-when { grid-column: 1 / -1; line-height: 1.3; font-size: 12.5px; } .row-what { grid-column: 1 / -1; }
@@ -955,3 +955,6 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 @media (prefers-reduced-motion: reduce) { .tally .hi-word { animation: none; } }
 .tally small { display: block; margin-top: 0.5rem; font-size: 13.5px; color: rgb(var(--c-mute)); }
 @media (max-width: 760px) { .shore { height: 30rem; } .tally { top: 11rem; width: min(20rem, 88vw); } .tally button { min-height: 3.4rem; font-size: 1.2rem; } .tally small { font-size: 12.5px; } }
+.blr { display: inline-block; width: 44px; height: 30px; margin: -10px 0 -4px; padding: 0; border: 0; background: none; vertical-align: middle; } .blr span { display: block; height: 100%; } .blr img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; animation: blr-pop 0.5s both; }
+@keyframes blr-pop { 0% { transform: scale(0.7, 0); } 50% { transform: scale(0.92, 1.14); } 75% { transform: scale(1.05, 0.95); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .blr img { animation: none; } }

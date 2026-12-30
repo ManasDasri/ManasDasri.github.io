@@ -1,5 +1,6 @@
 import Shell from '@/components/Shell';
 import Opening from '@/components/Opening';
+import Bengaluru from '@/components/Bengaluru';
 import Bobble from '@/components/Bobble';
 import Glass from '@/components/Glass';
 import Signature from '@/components/Signature';
@@ -58,7 +59,7 @@ export default async function Home() {
           <Bobble />
           <div>
             <h1>Manas Dasari<Signature className="signature" /></h1>
-            <p>Systems engineer · Bengaluru · <a href="mailto:dasarimanas049@gmail.com">dasarimanas049@gmail.com</a><CopyEmail email="dasarimanas049@gmail.com" /></p>
+            <p>Systems engineer · <Bengaluru /> · <a href="mailto:dasarimanas049@gmail.com">dasarimanas049@gmail.com</a><CopyEmail email="dasarimanas049@gmail.com" /></p>
             <LastPlayed />
           </div>
         </header>
