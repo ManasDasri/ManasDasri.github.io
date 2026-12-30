@@ -64,7 +64,7 @@ export default async function Home() {
           </div>
         </header>
         <Surge>
-          <p>Hey, I’m Manas. I like <span className="tie">computers <Trinket src="/art/crt.svg" width="28" label="Spin the computer" /></span> and <span className="tie">chess <Trinket src="/art/knight.svg" width="20" label="Spin the knight" /></span> a little too much. Third-year CS at Amrita, big fan of Rust and <a href="/writing/you-probably-dont-need-a-server/">not paying for servers</a>.</p>
+          <p>Hey, I’m Manas. I like <span className="tie">computers <Trinket src="/art/crt.svg" width="28" label="Spin the computer" /></span> and <span className="tie">chess <Trinket src="/art/knight.svg" width="20" label="Spin the knight" /></span>. Third-year CS at Amrita, big fan of Rust and <a href="/writing/you-probably-dont-need-a-server/">not paying for servers</a>.</p>
           <p>Lately I’ve been building <a href="/projects/numo/">Numo</a>, a team of bots with boundaries; <a href="/projects/sprout/">Sprout</a>, so AI agents look before they touch; and <a href="/projects/atmos/">Atmos</a>, air quality for India, no server needed.</p>
           <p>I do <a href={MERGED_PRS} {...out}>open source</a>, <a href="/writing/">write</a>, and once accidentally <a href="/writing/i-ddosed-myself/">DDoSed myself</a>. The head is clickable.</p>
           <p className="intro-links">
