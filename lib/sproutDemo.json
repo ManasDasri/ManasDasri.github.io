@@ -99,38 +99,34 @@
   ".",
   "├── CNAME  ▂ 5",
   "├── LICENSE  ▁ 1",
-  "├── README.md  ▃ 9",
+  "├── README.md  ▄ 10",
   "├── SECURITY.md  ▁ 1",
   "├── app/  ▇ 175",
   "├── components/  █ 212",
   "├── content/  ▁ 14",
   "├── jsconfig.json  ▁ 1",
-  "├── lib/  ▆ 137",
+  "├── lib/  ▆ 138",
   "├── next.config.mjs  ▂ 4",
   "├── package-lock.json  █ 24",
   "├── package.json  █ 26",
   "├── packages/  ▁ 5",
   "├── postcss.config.js  ▁ 1",
   "├── public/  ▄ 80",
-  "├── scripts/  ▁ 21",
+  "├── scripts/  ▁ 22",
   "└── tailwind.config.js  ▅ 15",
   "",
   "7 directories, 10 files (4 hidden or ignored, --all to show)"
  ],
  "sprout --diff HEAD~3 -L 1": [
   ". HEAD~3",
-  "├── .github/  (1 changed)  +1 -3",
-  "├── .pages.yml  M  +1 -2",
-  "├── app/  (10 changed)  +508 -680",
-  "├── components/  (12 changed)  +22 -188",
-  "├── lib/  (6 changed)  +57 -267",
-  "├── package-lock.json  M  +0 -161",
-  "├── package.json  M  +0 -4",
+  "├── README.md  M  +1 -1",
+  "├── app/  (4 changed)  +7 -4",
+  "├── components/  (2 changed)  +5 -4",
+  "├── lib/  (2 changed)  +126 -221",
   "├── public/  (11 changed)  +5 -0",
-  "├── scripts/  (2 changed)  +1 -4",
-  "└── tailwind.config.js  M  +0 -4",
+  "└── scripts/  (2 changed)  +2 -3",
   "",
-  "46 files changed, +595 -1313"
+  "22 files changed, +146 -233"
  ],
  "sprout dependents components/Shell.jsx": [
   "5 files depend on components/Shell.jsx",
@@ -177,6 +173,10 @@
   "app/writing/[slug]/page.js — imports @/components/Shell",
   "+1 more",
   "",
+  "## usually changed in the same commits",
+  "app/globals.css — in 10 of its 11 commits",
+  "components/Footer.jsx — in 6 of its 11 commits",
+  "",
   "## declares",
   "export default function Shell({ art = ['turtle'], pill, children })"
  ],
@@ -204,6 +204,6 @@
   "(truncated: raise --budget for more detail)"
  ],
  "sprout --version": [
-  "sprout 0.6.0"
+  "sprout 0.8.0"
  ]
 }
