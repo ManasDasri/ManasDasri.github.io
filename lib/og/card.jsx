@@ -2,9 +2,6 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
-
 const C = { text: '#0F2A44', soft: '#5B6B78' };
 const font = (file) => readFileSync(join(process.cwd(), 'lib/og', file));
 const SKY = `data:image/jpeg;base64,${font('sky.jpg').toString('base64')}`;
@@ -27,6 +24,6 @@ export function shareCard({ kicker, title, subtitle, meta, path, badge }) {
         <div style={{ marginTop: 36, fontSize: 26, color: C.soft, maxWidth: 860 }}>{meta}</div>
       </div>
     ),
-    { ...size, fonts: FONTS }
+    { width: 1200, height: 630, fonts: FONTS }
   );
 }

@@ -1,6 +1,4 @@
-# The site's icon: "md" in a blocky pixel font on a near-black tile. Drawn once on a 16×16
-# grid, then written as SVG and scaled up pixel for pixel to the PNG and ICO sizes, so every
-# size stays crisp. Run from the repo root: python3 scripts/icon.py
+# Draws the site's "md" pixel icon in every size. Run from the repo root: python3 scripts/icon.py
 from PIL import Image
 
 INK, TILE, PIXEL = (7, 11, 20), '#070B14', '#ECE4D6'  # the Koi Pond palette: night water, cream

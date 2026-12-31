@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Art from './Art';
-import Popcon from './Popcon';
 import { readTheme, setTheme } from '@/lib/themes';
 
 const PIECES = [
@@ -94,7 +93,12 @@ export default function Lost() {
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
           className="w-9 h-9 flex items-center justify-center rounded-full bg-text text-paper"
         >
-          <Popcon name="bulb" filled={dark} />
+          <span className="popcon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill={dark ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 17.5h6M10 20.5h4" />
+              <path className="pc" d="M9 17.5c0-2-2.5-3.5-2.5-7a5.5 5.5 0 0 1 11 0c0 3.5-2.5 5-2.5 7" />
+            </svg>
+          </span>
         </button>
       </nav>
     </main>

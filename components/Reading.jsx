@@ -1,8 +1,8 @@
 import { reading } from '@/lib/data';
 import Shelf from './Shelf';
 
-export function ReadingGroups() {
-  const books = reading.filter((r) => r.kind === 'book' || r.kind === 'read');
+export default function Reading() {
+  const books = reading.filter((r) => r.kind === 'read');
   const papers = reading.filter((r) => r.kind === 'paper');
   return (
     <>

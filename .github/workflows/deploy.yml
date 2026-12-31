@@ -3,9 +3,7 @@ on:
   push:
     branches: ['main']
   schedule:
-    # LeetCode sends no CORS headers, so its stats can only be fetched at build
-    # time. Rebuild hourly so a new solve shows up within the hour; GitHub
-    # delays scheduled runs under load, so daily meant up to ~29h of staleness.
+    # Hourly, because LeetCode stats can only be fetched at build time
     - cron: '0 * * * *'
   workflow_dispatch:
 permissions:

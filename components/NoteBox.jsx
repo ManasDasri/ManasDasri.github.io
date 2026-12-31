@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Glass from './Glass';
 import { keySound, loadKeys } from './keysound';
-
-const EMAIL = 'dasarimanas049@gmail.com';
+import { EMAIL } from '@/lib/data';
 
 let ctx;
 const audio = () => {
@@ -18,7 +17,7 @@ const pop = (key, up = false) => {
 };
 const QUIET = ['Shift', 'Meta', 'Control', 'Alt', 'CapsLock', 'Tab'];
 
-export function NoteBox() {
+export default function NoteBox() {
   const [text, setText] = useState('');
   const [sound, setSound] = useState(true);
   const [sent, setSent] = useState(false);

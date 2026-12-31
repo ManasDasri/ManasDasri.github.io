@@ -1,10 +1,9 @@
-import ViewCount from './ViewCount';
 import { execSync } from 'node:child_process';
 import Glass from './Glass';
 import Hello from './Hello';
-import { NoteBox } from './HomeClient';
-
-const EMAIL = 'dasarimanas049@gmail.com';
+import NoteBox from './NoteBox';
+import ViewCount from './ViewCount';
+import { EMAIL } from '@/lib/data';
 
 const REPO = 'https://github.com/ManasDasri/ManasDasri.github.io';
 
@@ -36,7 +35,7 @@ export default function Footer() {
           <a href="/llms.txt">llms.txt</a>
           <a href={REPO} target="_blank" rel="noopener noreferrer">Source</a>
           <a href={`${REPO}#license`} target="_blank" rel="license noopener noreferrer">Reuse with credit</a>
-        {sha && <a href={`${REPO}/commit/${sha}`} target="_blank" rel="noopener noreferrer">{sha.slice(0, 7)}</a>}
+          {sha && <a href={`${REPO}/commit/${sha}`} target="_blank" rel="noopener noreferrer">{sha.slice(0, 7)}</a>}
           <a href="#top">Back to top ↑</a>
         </div>
         <i className="shore-marble" aria-hidden="true" /><i className="shore-turtle" aria-hidden="true" /><i className="shore-lighthouse" aria-hidden="true" />
