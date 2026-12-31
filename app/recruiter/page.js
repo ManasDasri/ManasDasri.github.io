@@ -1,4 +1,4 @@
-import { projects, socials, certificates, oss as OSS } from '@/lib/data';
+import { EMAIL, projects, socials, certificates, oss, repoOf, siteOf, studio } from '@/lib/data';
 import Certificates from '@/components/Certificates';
 import { getTickerData } from '@/lib/ticker';
 import PrintButton from '@/components/PrintButton';
@@ -16,7 +16,6 @@ export const metadata = {
   twitter: { card: 'summary_large_image', images: ['/og/recruiter.png'] },
 };
 
-const EMAIL = 'dasarimanas049@gmail.com';
 const REVIEWED = '2026-11-08';
 const FEATURED = ['clause-risk-review', 'nerv', 'sprout'];
 const SKILLS = [
@@ -67,7 +66,7 @@ export default async function Recruiter() {
         <h2 id="evidence" className={h2}>Selected evidence</h2>
         <ol className="list-none p-0 m-0 grid gap-5">
           {featured.map((p) => {
-            const repo = p.repoUrl ?? (p.repo && `https://github.com/${p.repo}`);
+            const repo = repoOf(p);
             return (
               <li key={p.slug} className="card break-inside-avoid">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -84,7 +83,7 @@ export default async function Recruiter() {
                 <p className="flex flex-wrap gap-x-5 gap-y-1 mt-4 mb-0 font-mono text-sm">
                   <a href={`/projects/${p.slug}/`} className={link}>{p.study ? 'read the case study' : 'project page'}</a>
                   {repo && <a href={repo} className={link}>code</a>}
-                  {p.link && !p.link.includes('github.com') && <a href={p.link} className={link}>{p.linkLabel ?? 'live site'}</a>}
+                  {siteOf(p) && <a href={p.link} className={link}>{p.linkLabel ?? 'live site'}</a>}
                 </p>
               </li>
             );
@@ -117,7 +116,7 @@ export default async function Recruiter() {
       <section aria-labelledby="oss" className="mt-14">
         <h2 id="oss" className={h2}>Notable open source contributions</h2>
         <ul className="list-none p-0 m-0 flex flex-col gap-3">
-          {OSS.map((o) => (
+          {oss.map((o) => (
             <li key={o.repo + o.pr} className="text-sm leading-relaxed">
               <a href={o.href} className={`${link} font-mono`}>{o.repo}</a>
               <span className="text-text/85"> · {o.about}{o.stars ? ` (${o.stars} stars)` : ''}</span>
@@ -142,6 +141,7 @@ export default async function Recruiter() {
 
       <footer className="mt-16 pt-8 border-t border-line">
         <p className="font-head text-lg text-text m-0">Get in touch</p>
+        <p className="text-sm text-text/85 mt-2 mb-0">For custom models and client work, I founded <a href={studio} className={link}>Gradient Works</a>, an applied AI studio.</p>
         <div className="flex flex-wrap gap-2.5 mt-4">
           <a href={`mailto:${EMAIL}`} className={primary}>{EMAIL}</a>
           <a href="/Manas_resume.pdf" target="_blank" rel="noopener noreferrer" className={secondary}>Resume</a>

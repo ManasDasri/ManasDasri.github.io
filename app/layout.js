@@ -3,7 +3,6 @@ import '@fontsource-variable/mona-sans/wdth.css';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '@fontsource/shadows-into-light/latin-400.css';
-import './popconui.css';
 import { SITE, socials } from '@/lib/data';
 import { PAGE_TURN, PREFETCH } from '@/lib/pageturn';
 import { THEME_SCRIPT } from '@/lib/themes';

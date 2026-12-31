@@ -57,68 +57,67 @@ export default function PostPage({ params }) {
 
   return (
     <Shell art={['ray', 'turtle-left']} pill={<ReadingPill headings="#main article .post-body h3, #main article .post-body h2" />}>
-        <article className="post">
-          <a href="/writing/" className="rise back">
-            ← <span className="braincache-logo is-small" aria-hidden="true" /> braincache
-          </a>
-          <div className="rise post-grain" style={{ '--glow': WARM[nth % WARM.length], '--x': `${62 + (nth * 17) % 34}%` }}>
-            <h1 data-vt="title" className="morph page-title">{post.title}</h1>
+      <article className="post">
+        <a href="/writing/" className="rise back">
+          ← <span className="braincache-logo is-small" aria-hidden="true" /> braincache
+        </a>
+        <div className="rise post-grain" style={{ '--glow': WARM[nth % WARM.length], '--x': `${62 + (nth * 17) % 34}%` }}>
+          <h1 data-vt="title" className="morph page-title">{post.title}</h1>
+        </div>
+        <header className="mt-7 mb-10 max-w-[68ch]">
+          <p className="post-lede"><Surge>{post.summary}</Surge></p>
+          <div className="rise mt-6" style={{ '--i': 3 }}><Byline post={post} /></div>
+          <div className="rise chips mt-5" style={{ '--i': 4 }}>
+            {post.tags.map((t) => (
+              <span key={t}>
+                {t}
+              </span>
+            ))}
           </div>
-          <header className="mt-7 mb-10 max-w-[68ch]">
-            <p className="post-lede"><Surge>{post.summary}</Surge></p>
-            <div className="rise mt-6" style={{ '--i': 3 }}><Byline post={post} /></div>
-            <div className="rise chips mt-5" style={{ '--i': 4 }}>
-              {post.tags.map((t) => (
-                <span key={t}>
-                  {t}
-                </span>
-              ))}
-            </div>
-          </header>
+        </header>
 
-          <div className="max-w-[68ch] min-w-0">
-            {showToc && (
-              <details className="mb-8 card">
-                <summary className="text-[13px] text-mute cursor-pointer">on this page</summary>
-                <Toc toc={post.toc} />
-              </details>
-            )}
-            {post.segments.map((s, i) => {
-              if (s.html) return <div key={i} className={`post-body${i ? '' : ' post-open'}`} dangerouslySetInnerHTML={{ __html: s.html }} />;
-              const Demo = DEMOS[s.demo];
-              return Demo ? <Demo key={i} /> : null;
-            })}
-          </div>
-          <CodeCopy />
+        <div className="max-w-[68ch] min-w-0">
+          {showToc && (
+            <details className="mb-8 card">
+              <summary className="text-[13px] text-mute cursor-pointer">on this page</summary>
+              <Toc toc={post.toc} />
+            </details>
+          )}
+          {post.segments.map((s, i) => {
+            if (s.html) return <div key={i} className={`post-body${i ? '' : ' post-open'}`} dangerouslySetInnerHTML={{ __html: s.html }} />;
+            const Demo = DEMOS[s.demo];
+            return Demo ? <Demo key={i} /> : null;
+          })}
+        </div>
+        <CodeCopy />
 
-          {post.original && (
-            <p className="text-[13px] text-mute mt-12 pt-6 border-t border-line max-w-[68ch]">
-              Also published on{' '}
-              <a href={post.original} target="_blank" rel="noopener noreferrer" className="text-signal underline underline-offset-4">
-                daily.dev
+        {post.original && (
+          <p className="text-[13px] text-mute mt-12 pt-6 border-t border-line max-w-[68ch]">
+            Also published on{' '}
+            <a href={post.original} target="_blank" rel="noopener noreferrer" className="text-signal underline underline-offset-4">
+              daily.dev
+            </a>
+            .
+          </p>
+        )}
+        <div className="max-w-[68ch]"><Newsletter /></div>
+        {(newer || older) && (
+          <nav aria-label="More writing" className="grid gap-4 sm:grid-cols-2 mt-14 pt-8 border-t border-line max-w-[68ch]">
+            {older ? (
+              <a href={`/writing/${older.slug}/`} className="group no-underline">
+                <span className="text-[13px] text-mute">← older</span>
+                <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1" data-vt="title">{older.title}</span>
               </a>
-              .
-            </p>
-          )}
-          <div className="max-w-[68ch]"><Newsletter /></div>
-          {(newer || older) && (
-            <nav aria-label="More writing" className="grid gap-4 sm:grid-cols-2 mt-14 pt-8 border-t border-line max-w-[68ch]">
-              {older ? (
-                <a href={`/writing/${older.slug}/`} className="group no-underline">
-                  <span className="text-[13px] text-mute">← older</span>
-                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1" data-vt="title">{older.title}</span>
-                </a>
-              ) : <span />}
-              {newer && (
-                <a href={`/writing/${newer.slug}/`} className="group no-underline sm:text-right">
-                  <span className="text-[13px] text-mute">newer →</span>
-                  <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1" data-vt="title">{newer.title}</span>
-                </a>
-              )}
-            </nav>
-          )}
-        </article>
-
+            ) : <span />}
+            {newer && (
+              <a href={`/writing/${newer.slug}/`} className="group no-underline sm:text-right">
+                <span className="text-[13px] text-mute">newer →</span>
+                <span className="block font-head text-lg font-medium text-text group-hover:text-text transition-colors mt-1" data-vt="title">{newer.title}</span>
+              </a>
+            )}
+          </nav>
+        )}
+      </article>
     </Shell>
   );
 }

@@ -54,7 +54,7 @@ export default function Certificates({ items }) {
               <img src={c.image} alt="" loading="lazy" className="cert-thumb" />
               <span className="min-w-0">
                 <span className="cert-name">{c.title}</span>
-                <span className="cert-meta">{c.logo}{c.issuer}</span>
+                <span className="cert-meta">{c.issuer}</span>
               </span>
               <span className="cert-date">{c.issued}</span>
             </a>

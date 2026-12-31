@@ -1,5 +1,4 @@
-# Pages CMS (app.pagescms.org): sign in with GitHub, open this repo, write.
-# Saving commits to the branch you have open; on main that deploys the site.
+# Pages CMS (app.pagescms.org): saving on main deploys the site
 media:
   input: public/blog
   output: /blog

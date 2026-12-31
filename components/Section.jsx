@@ -1,11 +1,4 @@
-'use client';
-
-import { createContext, useContext } from 'react';
-
-export const InTab = createContext(false);
-
 export default function Section({ id, title, note, children }) {
-  if (useContext(InTab)) return children;
   return (
     <section id={id} className="part">
       <header className="mb-5">

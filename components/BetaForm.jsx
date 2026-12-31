@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-
-const EMAIL = 'dasarimanas049@gmail.com';
+import { EMAIL } from '@/lib/data';
 
 export default function BetaForm() {
   const [sent, setSent] = useState(false);

@@ -1,9 +1,7 @@
-import { SITE, projects, socials, status, oss, certificates } from '@/lib/data';
+import { EMAIL, SITE, projects, socials, status, oss, certificates, repoOf, siteOf, studio } from '@/lib/data';
 import { getPosts } from '@/lib/posts';
 
 export const dynamic = 'force-static';
-
-const repoOf = (p) => p.repoUrl ?? (p.repo ? `https://github.com/${p.repo}` : p.link?.includes('github.com') ? p.link : null);
 
 export function GET() {
   const lines = [
@@ -12,12 +10,13 @@ export function GET() {
     '> Systems engineer and CS undergrad at Amrita School of Engineering (class of 2028) who builds developer tools in Rust, Go, Python and TypeScript and runs reproducible machine learning experiments. Based in India.',
     '',
     `Status: ${status}.`,
-    `Contact: dasarimanas049@gmail.com · Résumé and recruiter view: ${SITE}/recruiter/`,
+    `Contact: ${EMAIL} · Résumé and recruiter view: ${SITE}/recruiter/`,
+    `Client work: Gradient Works, an applied AI studio I founded: ${studio}`,
     '',
     '## Projects',
     '',
     ...projects.map((p) => {
-      const links = [p.slug && `[case study](${SITE}/projects/${p.slug}/)`, p.link && !p.link.includes('github.com') && `[site](${p.link})`, repoOf(p) && `[code](${repoOf(p)})`].filter(Boolean).join(' · ');
+      const links = [p.slug && `[case study](${SITE}/projects/${p.slug}/)`, siteOf(p) && `[site](${p.link})`, repoOf(p) && `[code](${repoOf(p)})`].filter(Boolean).join(' · ');
       return `- **${p.name}** (${p.status}, started ${p.started}): ${p.tagline}${p.coCreator ? ` Co-created with ${p.coCreator.name}.` : ''}${p.proof ? ` Evidence: ${p.proof}.` : ''} ${links}`;
     }),
     '',

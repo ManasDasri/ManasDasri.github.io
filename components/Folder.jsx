@@ -1,6 +1,6 @@
 import { BLURBS } from '@/lib/marks';
 
-const CARDS = ['sprout', 'atmos', 'flow', 'forme', 'gradient-works', 'unclaimed'];
+const CARDS = ['sprout', 'atmos', 'flow', 'forme', 'unclaimed'];
 const RASTER = ['atmos', 'linklab'];
 
 export const keyOf = (p) => p.slug ?? p.name;
@@ -10,7 +10,7 @@ export function Logo({ id }) {
   return <img src={`/previews/${id}-icon.${RASTER.includes(id) ? 'webp' : 'svg'}`} alt="" className="logo" />;
 }
 
-const TYPE = { numo: 'app', sprout: 'tool', atmos: 'app', flow: 'app', forme: 'library', 'clause-risk-review': 'ml', nerv: 'research', kairon: 'research', velora: 'app', 'gradient-works': 'studio', unclaimed: 'tool', linklab: 'rust' };
+const TYPE = { numo: 'app', sprout: 'tool', atmos: 'app', flow: 'app', forme: 'library', 'clause-risk-review': 'ml', nerv: 'research', kairon: 'research', velora: 'app', unclaimed: 'tool', linklab: 'rust' };
 
 export default function Folder({ p, children }) {
   const key = keyOf(p);
