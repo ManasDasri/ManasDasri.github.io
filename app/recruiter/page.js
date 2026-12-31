@@ -1,4 +1,4 @@
-import { EMAIL, projects, socials, certificates, oss, repoOf, siteOf } from '@/lib/data';
+import { EMAIL, projects, socials, certificates, oss, repoOf, siteOf, studio } from '@/lib/data';
 import Certificates from '@/components/Certificates';
 import { getTickerData } from '@/lib/ticker';
 import PrintButton from '@/components/PrintButton';
@@ -141,6 +141,7 @@ export default async function Recruiter() {
 
       <footer className="mt-16 pt-8 border-t border-line">
         <p className="font-head text-lg text-text m-0">Get in touch</p>
+        <p className="text-sm text-text/85 mt-2 mb-0">For custom models and client work, I founded <a href={studio} className={link}>Gradient Works</a>, an applied AI studio.</p>
         <div className="flex flex-wrap gap-2.5 mt-4">
           <a href={`mailto:${EMAIL}`} className={primary}>{EMAIL}</a>
           <a href="/Manas_resume.pdf" target="_blank" rel="noopener noreferrer" className={secondary}>Resume</a>

@@ -582,6 +582,7 @@ body::after { content: ''; position: fixed; z-index: 20; inset: auto 0 0; height
 
 .hello { position: relative; z-index: 3; scroll-margin-top: 2rem; }
 .hello p { margin: 0.7rem 0 1.4rem; font-size: 15.5px; line-height: 1.7; color: rgb(var(--c-text) / 0.78); }
+.hello p .logo { display: inline-block; vertical-align: -0.32em; }
 .foot-end { display: flex; flex-wrap: wrap; gap: 0.4rem 0.85rem; padding: 2.2rem 0 1.1rem; font-size: 13.5px; }
 .foot-end a { color: rgb(var(--c-mute)); text-decoration: none; }
 .foot-end a:hover { color: rgb(var(--c-pop)); }

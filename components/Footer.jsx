@@ -1,9 +1,10 @@
 import { execSync } from 'node:child_process';
+import { Logo } from './Folder';
 import Glass from './Glass';
 import Hello from './Hello';
 import NoteBox from './NoteBox';
 import ViewCount from './ViewCount';
-import { EMAIL } from '@/lib/data';
+import { EMAIL, studio } from '@/lib/data';
 
 const REPO = 'https://github.com/ManasDasri/ManasDasri.github.io';
 
@@ -23,7 +24,7 @@ export default function Footer() {
       <section id="hello" className="hello">
         <div>
           <h2><Glass name="mail" /><Hello /></h2>
-          <p>Internships, freelance work, or a bug in something I made: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+          <p>Internships, freelance work, or a bug in something I made: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Need a custom model? That’s <span className="tie"><Logo id="gradient-works" /> <a href={studio} target="_blank" rel="noopener noreferrer">Gradient Works</a></span>, my applied AI studio.</p>
         </div>
         <NoteBox />
       </section>

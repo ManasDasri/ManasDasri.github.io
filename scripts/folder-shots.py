@@ -10,7 +10,6 @@ SHOTS = {
     'forme': ('forme2', 10, 0, 1120),
     'clause-risk-review': ('clause-results', 190, 0, 800),
     'nerv': ('nerv', 80, 0, 960),
-    'gradient-works': ('gradient', 20, 0, 1130),
     'velora': ('velora', 0, 0, 1160),
     'kairon': ('kairon-chart', 0, 0, 1000),
     'unclaimed': ('unclaimed-clean', 0, 0, 1110),

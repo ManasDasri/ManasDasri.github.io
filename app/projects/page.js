@@ -4,7 +4,7 @@ import Folder from '@/components/Folder';
 
 export const metadata = {
   title: 'Projects · Manas Dasari',
-  description: 'Everything I’ve built: ML research, developer tools, real-time apps, quant research and an applied AI studio.',
+  description: 'Everything I’ve built: ML research, developer tools, real-time apps and quant research.',
   alternates: { canonical: '/projects/' },
 };
 
@@ -14,7 +14,7 @@ const out = { target: '_blank', rel: 'noopener noreferrer' };
 
 export default function Projects() {
   return (
-    <PageShell title="Projects" intro="Everything I’ve built: developer tools, real-time apps, ML research and an applied AI studio. Open a folder to see how each one works." art={['shark', 'ray', 'turtle']}>
+    <PageShell title="Projects" intro="Everything I’ve built: developer tools, real-time apps and ML research. Open a folder to see how each one works." art={['shark', 'ray', 'turtle']}>
       <section className="part">
         <ul className="folders">
           {[...projects].sort(order).map((p) => {

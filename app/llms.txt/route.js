@@ -1,4 +1,4 @@
-import { EMAIL, SITE, projects, socials, status, oss, certificates, repoOf, siteOf } from '@/lib/data';
+import { EMAIL, SITE, projects, socials, status, oss, certificates, repoOf, siteOf, studio } from '@/lib/data';
 import { getPosts } from '@/lib/posts';
 
 export const dynamic = 'force-static';
@@ -11,6 +11,7 @@ export function GET() {
     '',
     `Status: ${status}.`,
     `Contact: ${EMAIL} · Résumé and recruiter view: ${SITE}/recruiter/`,
+    `Client work: Gradient Works, an applied AI studio I founded: ${studio}`,
     '',
     '## Projects',
     '',
