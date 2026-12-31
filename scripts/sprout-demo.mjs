@@ -10,9 +10,9 @@ const COMMANDS = [
   '--size -L 1 --sort size',
   '--churn -L 1',
   '--diff HEAD~3 -L 1',
-  'dependents components/KoiPond.jsx',
+  'dependents components/Shell.jsx',
   'impact components/Section.jsx',
-  'context components/KoiPond.jsx --budget 300',
+  'context components/Shell.jsx --budget 300',
   '--ai --budget 300',
   '--version',
 ];
